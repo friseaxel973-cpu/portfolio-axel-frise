@@ -30,9 +30,11 @@ Fichiers sources du projet (alternance, Ville de Creil). Ces fichiers ne sont pa
 
 ## Notes
 
-- Traduction anglaise de l'invitation 2026 : texte fourni par le service, mise en page par Axel.
+- Traduction anglaise de l'invitation 2026 : texte fourni, corrigé et validé par le service ; mise en page par Axel.
+- Goodies 2025 (carnet, stylo, post-it, tote bags) : pas issus des devis d'Axel. La silhouette de Creil des tote bags existait déjà.
 - Bons piscine, cinéma et cartes questions 2026 restés dans l'ancienne DA : choix du service.
 - Photos 2026 : à récupérer auprès du photographe.
+- Ne jamais publier les photos où l'on reconnaît des élus ou des habitants.
 
 ## Aperçus
 
