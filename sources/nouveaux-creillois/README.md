@@ -11,6 +11,7 @@ Fichiers sources du projet (alternance, Ville de Creil). Ces fichiers ne sont pa
 | `porte-vues-intercalaires.pdf` | 14 intercalaires, un par service (Jeunesse, CCAS, Médiathèques…) |
 | `bons-cinema-piscine.pdf` | Bons retenus : cinéma/théâtre de la Faïencerie, piscine |
 | `enveloppe.pdf` | Enveloppe « La Ville de Creil vous souhaite la bienvenue » |
+| `photos-photographe/` | 13 photos du photographe de la Ville (cérémonie de décembre 2025) : supports en situation, kit d'accueil, remise des sacs. Créditer le photographe ; personnes identifiables, vérifier le droit à l'image avant toute publication |
 
 ## 2026 — nouvelle DA (bleu gris, terracotta, photo de la ville), samedi 7 novembre 2026
 
@@ -26,6 +27,12 @@ Fichiers sources du projet (alternance, Ville de Creil). Ces fichiers ne sont pa
 | `boite-a-questions.pdf`, `questions.pdf` | Boîte à questions et les 8 cartes questions (nouveauté 2026) |
 | `plan-simplifie.pdf` | Plan simplifié avec les lieux utiles (nouveauté 2026) |
 | `signaletique.pdf` | Fléchage (haut, droite, gauche) |
+
+## Notes
+
+- Traduction anglaise de l'invitation 2026 : texte fourni par le service, mise en page par Axel.
+- Bons piscine, cinéma et cartes questions 2026 restés dans l'ancienne DA : choix du service.
+- Photos 2026 : à récupérer auprès du photographe.
 
 ## Aperçus
 
