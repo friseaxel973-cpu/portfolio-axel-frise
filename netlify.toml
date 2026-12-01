@@ -7,3 +7,11 @@
   for = "/img/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# Les fichiers sources (PDF de travail) restent dans le dépôt pour la sauvegarde,
+# mais ne sont jamais servis par le site.
+[[redirects]]
+  from = "/sources/*"
+  to = "/404.html"
+  status = 404
+  force = true
