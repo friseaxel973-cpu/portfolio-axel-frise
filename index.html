@@ -1,798 +1,1313 @@
-<title>Portfolio Axel Frise</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Portfolio d'Axel Frise, étudiant en BTS Communication et alternant au service communication de la Ville de Creil.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Caveat:wght@500;600&display=swap">
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Axel Frise · Portfolio</title>
+<meta name="description" content="Portfolio d'Axel Frise, étudiant en BTS Communication et alternant à la Ville de Creil : projets détaillés, réalisations, parcours et coulisses.">
+<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="logo/signature-sapin.svg">
 <style>
-/* Concept : « Hors champ ». Le site est un cadre de tournage propre et calme ; le personnage reste toujours
-   juste à côté du cadre, et un trait de crayon sert de main de l'auteur. Palette et typo : celles du portfolio. */
+@font-face { font-family: 'Instrument Serif'; src: url(fonts/instrument-serif-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url(fonts/space-grotesk-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url(fonts/space-grotesk-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url(fonts/space-grotesk-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Caveat'; src: url(fonts/caveat-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Caveat'; src: url(fonts/caveat-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Mona Sans'; src: url(fonts/mona-sans-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Mona Sans'; src: url(fonts/mona-sans-latin-800-normal.woff2) format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
 :root {
-  --bone: #E8E6E0;      /* fond */
-  --paper: #F2F0EA;     /* surfaces claires */
-  --ink: #1A1A18;       /* texte, charbon */
-  --forest: #2E3529;    /* sections sombres */
-  --olive: #5C6B4E;     /* accent, logo */
-  --lichen: #AEB89F;    /* crayon sur fond sombre */
-  --mute: #5E6157;      /* texte secondaire sur clair */
-  --line: rgba(26, 26, 24, .16);
-  --line-d: rgba(232, 230, 224, .18);
-  /* teintes de catégorie (corpus et couvertures) */
-  --c-affiche: #C2913C;
-  --c-video: #2F5B58;
-  --c-edition: #6B4A5E;
-  --c-reseaux: #7A8A4C;
-  --c-event: #9C5638;
-  --c-identite: #4D6276;
-  --ui: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --pen: "Caveat", "Segoe Print", "Bradley Hand", cursive;
-  --sub: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  color-scheme: light;
+  --paper: #ECE6D6;
+  --paper-2: #E2D8C1;
+  --kraft: #CDBC97;
+  --sapin: #1F3828;
+  --sapin-deep: #142519;
+  --moss: #4C6A4F;
+  --sage: #9AAE93;
+  --ink: #17201A;
+  --ink-soft: #4A5547;
+  --amber: #C0862E;
+  --amber-ink: #8A5A12;
+  --amber-light: #DDA64C;
+  --line: rgba(23, 32, 26, .16);
+  --line-d: rgba(236, 230, 214, .18);
+  --serif: 'Instrument Serif', 'Times New Roman', serif;
+  --sans: 'Space Grotesk', system-ui, sans-serif;
+  --hand: 'Caveat', 'Segoe Print', cursive;
+  --wrap: 1240px;
+  --gut: clamp(16px, 4vw, 48px);
+  --ease: cubic-bezier(.2, .8, .2, 1);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--bone); color: var(--ink); font-family: var(--ui); font-size: 17px; line-height: 1.5; overflow-x: hidden; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--sans); overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: 0; z-index: 200; pointer-events: none; background: url(img/paper/grain.png); opacity: .22; mix-blend-mode: multiply; }
 body.locked { overflow: hidden; }
-[hidden] { display: none !important; }
-a { color: inherit; }
-button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
-:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; border-radius: 2px; }
 img { max-width: 100%; display: block; }
-.wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-.pen { font-family: var(--pen); font-weight: 600; color: var(--olive); line-height: 1.05; }
-.stroke { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
+.wrap { width: min(var(--wrap), 100% - 2 * var(--gut)); margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ---------- en-tête */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bone); }
-.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(232, 230, 224, .88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .3s; }
-.top.scrolled { border-bottom-color: var(--line); }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 72px; }
-.brand { display: flex; align-items: center; height: 48px; }
-.brand img { height: 58px; width: auto; }
-.nav { display: flex; align-items: center; gap: 28px; font-size: 15px; }
-.nav a { text-decoration: none; position: relative; padding: 6px 0; }
-.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--olive); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
-.nav a:hover::after { transform: scaleX(1); }
-.filmbtn { display: inline-flex; align-items: center; gap: 12px; background: var(--forest); color: var(--bone); border-radius: 999px; padding: 6px 18px 6px 6px; font-weight: 500; font-size: 15px; text-decoration: none; transition: background .25s, transform .25s; }
-.filmbtn:hover { background: var(--ink); transform: translateY(-1px); }
-.filmbtn .thumb { width: 34px; height: 34px; border-radius: 50%; background: center / cover no-repeat url("img/2.webp"); position: relative; flex: none; }
-.filmbtn .thumb::after { content: ""; position: absolute; left: 13px; top: 10px; border-left: 11px solid var(--bone); border-top: 7px solid transparent; border-bottom: 7px solid transparent; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
-.menu { display: none; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.02; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(42px, 6vw, 84px); }
+h3 { font-size: clamp(30px, 3.4vw, 46px); }
+p { margin: 0 0 1em; text-wrap: pretty; }
+.lede { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; max-width: 60ch; }
+.hand { font-family: var(--hand); font-weight: 700; font-size: 24px; line-height: 1.1; }
+.todo { font-family: var(--hand); font-weight: 600; font-size: 19px; color: var(--amber-ink); white-space: nowrap; }
+.on-dark .todo { color: var(--amber-light); }
 
-/* ---------- accueil : hors champ */
-.hero { padding-block: clamp(40px, 7vw, 96px) clamp(48px, 7vw, 110px); }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
-.hero h1 { margin: 0; font-size: clamp(42px, 6.4vw, 92px); line-height: .98; letter-spacing: -.035em; font-weight: 700; text-wrap: balance; max-width: 13ch; }
-.hero p { margin: 28px 0 0; max-width: 46ch; font-size: clamp(17px, 1.4vw, 20px); color: var(--mute); }
-.hero .actions { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
-.bigfilm { display: inline-flex; align-items: center; gap: 16px; background: var(--forest); color: var(--bone); border-radius: 999px; padding: 8px 26px 8px 8px; text-decoration: none; font-size: 18px; font-weight: 500; box-shadow: 0 14px 30px -14px rgba(46,53,41,.7); transition: transform .25s, box-shadow .25s; }
-.bigfilm:hover { transform: translateY(-2px); box-shadow: 0 20px 36px -14px rgba(46,53,41,.75); }
-.bigfilm .thumb { width: 56px; height: 56px; border-radius: 50%; background: center / cover no-repeat url("img/2.webp"); position: relative; flex: none; }
-.bigfilm .thumb::after { content: ""; position: absolute; left: 22px; top: 18px; border-left: 16px solid var(--bone); border-top: 10px solid transparent; border-bottom: 10px solid transparent; filter: drop-shadow(0 1px 3px rgba(0,0,0,.5)); }
-.bigfilm small { display: block; font-size: 13px; color: var(--lichen); font-weight: 400; }
-.textlink { font-weight: 500; text-decoration: none; border-bottom: 2px solid var(--olive); padding-bottom: 2px; }
+/* boutons */
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; border: 1.5px solid currentColor; background: transparent; text-decoration: none; font-weight: 500; font-size: 16px; line-height: 1; transition: background .25s, color .25s, transform .25s var(--ease); }
+.btn:hover { transform: translateY(-2px); }
+.btn.solid { background: var(--sapin); border-color: var(--sapin); color: var(--paper); }
+.btn.solid:hover { background: var(--sapin-deep); }
+.btn.amber { background: var(--amber); border-color: var(--amber); color: var(--sapin-deep); }
+.btn svg { width: 14px; height: 14px; }
 
-.stage { position: relative; aspect-ratio: 4 / 5; max-height: 640px; justify-self: end; width: min(100%, 470px); }
-.viewfinder { position: absolute; inset: 0 14% 6% 0; border-radius: 4px; background: var(--paper); overflow: hidden; }
-.viewfinder::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 33.333% 33.333%; opacity: .55; }
-.corner { position: absolute; width: 26px; height: 26px; border: 2px solid var(--ink); }
-.corner.tl { left: 14px; top: 14px; border-right: 0; border-bottom: 0; }
-.corner.tr { right: 14px; top: 14px; border-left: 0; border-bottom: 0; }
-.corner.bl { left: 14px; bottom: 14px; border-right: 0; border-top: 0; }
-.corner.br { right: 14px; bottom: 14px; border-left: 0; border-top: 0; }
-.rec { position: absolute; left: 22px; top: 20px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-variant-numeric: tabular-nums; margin-left: 30px; }
-.rec i { width: 9px; height: 9px; border-radius: 50%; background: #B23A2B; animation: blink 1.6s steps(2, start) infinite; }
-@keyframes blink { to { visibility: hidden; } }
-.empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--mute); font-size: 15px; padding: 24px; }
-.empty b { display: block; font-size: clamp(30px, 3vw, 40px); color: rgba(26,26,24,.16); letter-spacing: -.02em; }
-.figure { position: absolute; right: -2%; bottom: 0; height: 64%; width: auto; filter: drop-shadow(0 18px 14px rgba(26,26,24,.22)); z-index: 2; }
-.note1 { position: absolute; right: -4%; top: 4%; width: 46%; font-size: 25px; transform: rotate(-4deg); z-index: 3; }
-.note1 svg { width: 70px; height: 90px; display: block; margin: 4px 0 0 30px; color: var(--olive); }
+/* en-tête */
+.top { position: fixed; top: 0; left: 0; right: 0; z-index: 90; transition: background .3s, box-shadow .3s, transform .4s var(--ease); }
+.top .bar { display: flex; align-items: center; gap: 28px; height: 76px; }
+.top.scrolled { background: rgba(236, 230, 214, .94); box-shadow: 0 1px 0 var(--line); backdrop-filter: blur(6px); }
+.top.hide { transform: translateY(-100%); }
+.brand { display: block; width: 86px; flex: none; }
+.brand img { width: 100%; height: auto; }
+.nav { display: flex; gap: 26px; margin-left: auto; }
+.nav a { text-decoration: none; font-size: 15px; font-weight: 500; position: relative; padding: 6px 0; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+.nav a:hover::after, .nav a.on::after { transform: scaleX(1); }
+.filmbtn { padding: 10px 18px; font-size: 14px; }
+.menubtn { display: none; margin-left: auto; background: none; border: 0; width: 44px; height: 44px; padding: 10px; }
+.menubtn i { display: block; height: 2px; background: var(--ink); margin: 6px 0; border-radius: 2px; }
+.drawer { position: fixed; inset: 0; z-index: 120; background: var(--sapin); color: var(--paper); padding: 96px var(--gut) 40px; display: flex; flex-direction: column; gap: 6px; transform: translateY(-100%); transition: transform .5s var(--ease); }
+.drawer.open { transform: none; }
+.drawer a { font-family: var(--serif); font-size: 44px; text-decoration: none; line-height: 1.25; }
+.drawer .close { position: absolute; top: 18px; right: var(--gut); background: none; border: 0; color: var(--paper); font-size: 15px; padding: 14px 6px; }
+.drawer .btn { margin-top: 24px; align-self: flex-start; font-family: var(--sans); font-size: 16px; }
 
-/* bande de pellicule (bord de film) */
-.edge { border-block: 1px solid var(--line); overflow: hidden; white-space: nowrap; font-size: 12px; letter-spacing: .14em; color: var(--mute); padding-block: 9px; }
-.edge span { display: inline-block; padding-right: 48px; }
+/* en-tête sur la page sombre (NEXT PLAY) */
+body.darkpage .top { color: var(--paper); }
+body.darkpage .top.scrolled { background: rgba(16, 26, 19, .94); box-shadow: 0 1px 0 rgba(237, 231, 215, .12); }
+body.darkpage .top .filmbtn { background: var(--amber); border-color: var(--amber); color: #101A13; }
+body.darkpage .menubtn i { background: var(--paper); }
+body.darkpage .brand img { content: url(logo/signature-paper.svg); }
 
-/* ---------- sections */
-section { scroll-margin-top: 84px; }
-.sec { padding-block: clamp(72px, 9vw, 130px); }
-.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; margin-bottom: clamp(36px, 4vw, 56px); }
-.sec-head h2 { margin: 0; font-size: clamp(34px, 4.4vw, 60px); line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
-.sec-head p { margin: 14px 0 0; color: var(--mute); max-width: 52ch; }
-.inside { font-size: 14px; color: var(--mute); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-.inside:hover { color: var(--ink); }
-.inside svg { width: 16px; height: 16px; }
-
-/* à propos */
-.about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 6vw, 96px); }
-.about .lead { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.3; letter-spacing: -.01em; margin: 0; max-width: 30ch; }
-.facts { display: grid; gap: 0; border-top: 1px solid var(--line); }
-.facts div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.facts dt { color: var(--mute); font-size: 15px; }
-.facts dd { margin: 0; }
-
-/* ---------- en profondeur */
-.deep { background: var(--forest); color: var(--bone); position: relative; overflow: hidden; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
-.deep .bg { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; }
-.deep .bg.on { opacity: 1; }
-.bg-color { background: radial-gradient(40% 45% at 72% 30%, rgba(194,145,60,.55), transparent 70%), radial-gradient(35% 40% at 88% 70%, rgba(156,86,56,.5), transparent 70%), radial-gradient(30% 35% at 60% 80%, rgba(122,138,76,.5), transparent 70%), var(--forest); }
-.bg-livre { background: radial-gradient(60% 70% at 75% 45%, rgba(77,98,118,.65), transparent 70%), var(--forest); }
-.bg-voix { background: linear-gradient(#000 0 11%, transparent 11% 89%, #000 89%), radial-gradient(70% 60% at 70% 50%, #2a2b27, #121310 80%); }
-.deep .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(28px, 5vw, 80px); align-items: center; padding-block: 96px; }
-.deep .kicker { font-size: 15px; color: var(--lichen); margin: 0 0 18px; }
-.titles { display: flex; flex-direction: column; align-items: flex-start; }
-.titles button { text-align: left; font-size: clamp(44px, 7.4vw, 112px); line-height: .98; font-weight: 700; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.4px rgba(232,230,224,.42); transition: color .35s, -webkit-text-stroke-color .35s, transform .35s; padding: 2px 0; }
-.titles button.on { color: var(--bone); -webkit-text-stroke-color: var(--bone); transform: translateX(10px); }
-.credits { position: relative; min-height: 300px; }
-.credit { position: absolute; inset: 0; opacity: 0; transform: translateY(14px); transition: opacity .45s, transform .45s; pointer-events: none; }
-.credit.on { opacity: 1; transform: none; pointer-events: auto; }
-.credit dl { margin: 0 0 26px; display: grid; gap: 14px; }
-.credit dt { font-size: 13px; color: var(--lichen); }
-.credit dd { margin: 0; font-size: 19px; }
-.credit .go { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line-d); padding: 12px 20px; border-radius: 999px; text-decoration: none; transition: background .25s, color .25s; }
-.credit .go:hover { background: var(--bone); color: var(--forest); }
-.deep .pen { color: var(--lichen); font-size: 24px; position: absolute; left: max(20px, env(safe-area-inset-left, 0px)); bottom: 36px; z-index: 1; }
-
-/* ---------- projets développés */
-.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 22px; }
-.card { position: relative; text-align: left; border-radius: 6px; color: var(--bone); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; min-height: 260px; overflow: visible; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; box-shadow: 0 1px 0 rgba(26,26,24,.06); isolation: isolate; }
-.card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--bgc, var(--ink)); z-index: -1; }
-.card:hover, .card:focus-visible { transform: translateY(-8px); box-shadow: 0 26px 40px -22px rgba(26,26,24,.55); }
-.card .cat { font-size: 13px; opacity: .8; }
-.card h3 { margin: 0; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.02; letter-spacing: -.025em; text-wrap: balance; }
-.card .meta { font-size: 14px; opacity: .85; }
-.card .mark { position: absolute; right: 18px; top: 16px; font-family: var(--pen); font-size: 22px; opacity: .9; }
-.card .tip { position: absolute; left: 12px; right: 12px; bottom: calc(100% + 10px); background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; font-size: 14px; line-height: 1.45; box-shadow: 0 18px 30px -18px rgba(26,26,24,.4); opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s; pointer-events: none; z-index: 5; }
-.card .tip b { display: block; font-size: 15px; margin-bottom: 4px; }
-.card:hover .tip, .card:focus-visible .tip { opacity: 1; transform: none; }
-.s12 { grid-column: span 12; min-height: 200px; } .s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s7 { grid-column: span 7; } .s8 { grid-column: span 8; } .s3 { grid-column: span 3; } .s6 { grid-column: span 6; }
-.tall { min-height: 340px; }
-
-/* tiroir de fiche courte */
-.drawer { position: fixed; inset: 0; z-index: 80; background: rgba(26,26,24,.45); display: flex; justify-content: flex-end; }
-.drawer .panel { width: min(560px, 100%); height: 100%; overflow-y: auto; background: var(--paper); padding: calc(28px + env(safe-area-inset-top, 0px)) max(28px, env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) 28px; animation: slidein .35s cubic-bezier(.2,.8,.2,1); }
-@keyframes slidein { from { transform: translateX(40px); opacity: 0; } }
-.panel .close { float: right; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); font-size: 20px; }
-.panel .swatch { height: 160px; border-radius: 6px; margin: 54px 0 24px; display: flex; align-items: flex-end; padding: 18px; color: var(--bone); font-size: 14px; }
-.panel h3 { margin: 0 0 8px; font-size: 34px; line-height: 1.02; letter-spacing: -.025em; }
-.panel .sum { color: var(--mute); margin: 0 0 22px; }
-
-/* fiche E5 (partagée) */
-.e5 { display: grid; border-top: 1px solid var(--line); }
-.e5 > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 18px; padding: 15px 0; border-bottom: 1px solid var(--line); }
-.e5 dt { color: var(--mute); font-size: 15px; }
-.e5 dd { margin: 0; min-width: 0; }
-.todo { font-family: var(--pen); font-size: 22px; color: var(--olive); line-height: 1.1; }
-.skills { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.skills li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; align-items: start; }
-.skills li::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--olive); margin-top: 6px; }
-.skills li.yes::before { background: var(--olive); }
-.skills li span { color: var(--mute); font-size: 14px; display: block; }
-
-/* ---------- corpus */
-.corpus { background: var(--ink); color: var(--bone); position: relative; overflow: hidden; }
-.corpus .sec-head p { color: rgba(232,230,224,.65); }
-.field { position: relative; height: min(76vh, 640px); min-height: 480px; }
-.pastille { position: absolute; left: 0; top: 0; width: var(--d); height: var(--d); border-radius: 50%; background: var(--c); color: var(--bone); display: grid; place-items: center; text-align: center; padding: 10px; font-size: 14px; font-weight: 500; line-height: 1.15; will-change: transform; transition: box-shadow .3s; }
-.pastille:hover, .pastille:focus-visible { box-shadow: 0 0 0 6px rgba(232,230,224,.18); }
-.pastille .ann { position: absolute; left: 70%; bottom: 82%; width: 190px; text-align: left; font-family: var(--pen); font-size: 23px; color: var(--lichen); pointer-events: none; transform: rotate(-5deg); }
-.pastille .ann svg { width: 60px; height: 50px; display: block; margin-left: -6px; color: var(--lichen); transform: scaleY(-1) rotate(10deg); }
-.pcard { position: absolute; left: 0; bottom: 18px; width: min(380px, 100%); background: var(--paper); color: var(--ink); border-radius: 6px; padding: 16px 18px; font-size: 15px; transform: translateY(10px); opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; z-index: 4; }
-.pcard.on { opacity: 1; transform: none; }
-.pcard b { display: block; font-size: 17px; }
-.pcard small { color: var(--mute); }
-.legend { display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 14px; color: rgba(232,230,224,.75); margin-top: 18px; }
-.legend span { display: inline-flex; align-items: center; gap: 8px; }
-.legend i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
-
-/* ---------- parcours */
-.strip { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(132px, 1fr); gap: 0; overflow-x: auto; background: var(--ink); color: var(--bone); border-radius: 6px; padding: 30px 0; scrollbar-width: thin; }
-.strip::before, .strip::after { content: ""; position: absolute; left: 0; right: 0; height: 12px; background: repeating-linear-gradient(90deg, transparent 0 14px, var(--bone) 14px 26px, transparent 26px 40px); opacity: .9; pointer-events: none; }
-.strip::before { top: 9px; } .strip::after { bottom: 9px; }
-.frame { padding: 20px 16px; border-right: 1px solid rgba(232,230,224,.14); min-height: 190px; display: flex; flex-direction: column; justify-content: space-between; }
-.frame:last-child { border-right: 0; }
-.frame .when { font-size: 13px; color: var(--lichen); font-variant-numeric: tabular-nums; }
-.frame b { font-size: 18px; line-height: 1.15; letter-spacing: -.01em; }
-.frame p { margin: 8px 0 0; font-size: 14px; color: rgba(232,230,224,.7); }
-.frame.future { background: repeating-linear-gradient(135deg, transparent 0 12px, rgba(232,230,224,.035) 12px 24px); }
-.frame.future .when { color: #D9B36A; }
-.tools { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.tools div { border-top: 2px solid var(--ink); padding-top: 14px; }
-.tools h3 { margin: 0 0 10px; font-size: 19px; }
-.tools ul { margin: 0; padding: 0; list-style: none; color: var(--mute); display: grid; gap: 4px; }
-
-/* bonus */
-.bonus { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); gap: 22px; }
-.filmcard { position: relative; border-radius: 6px; overflow: hidden; min-height: 420px; color: var(--bone); text-decoration: none; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(22px, 3vw, 40px); background: center / cover no-repeat url("img/2.webp"); }
-.filmcard::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 30%, rgba(0,0,0,.72)); }
-.filmcard > * { position: relative; }
-.filmcard h3 { margin: 0; font-size: clamp(34px, 4vw, 58px); letter-spacing: -.03em; line-height: 1; }
-.filmcard p { margin: 10px 0 18px; max-width: 46ch; color: rgba(232,230,224,.85); }
-.filmcard .sub { font-family: var(--sub); font-style: italic; font-weight: 500; color: #FFE14D; font-size: 18px; text-shadow: 0 2px 2px rgba(0,0,0,.7); }
-.filmcard .play { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; background: var(--bone); color: var(--forest); border-radius: 999px; padding: 12px 22px; font-weight: 500; transition: transform .25s; }
-.filmcard:hover .play { transform: translateY(-2px); }
-.cv { border-radius: 6px; border: 1.5px dashed rgba(26,26,24,.3); padding: 26px; display: flex; flex-direction: column; justify-content: space-between; min-height: 420px; }
-.cv h3 { margin: 0; font-size: 28px; letter-spacing: -.02em; }
-
-/* contact */
-.contact { background: var(--forest); color: var(--bone); }
-.contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; padding-block: clamp(80px, 10vw, 140px) 40px; }
-.contact h2 { margin: 0 0 18px; font-size: clamp(40px, 6vw, 84px); letter-spacing: -.035em; line-height: .95; }
-.contact p { color: rgba(232,230,224,.75); max-width: 40ch; margin: 0 0 28px; }
-.links { display: flex; flex-wrap: wrap; gap: 12px; }
-.links span { border: 1px solid var(--line-d); border-radius: 999px; padding: 12px 20px; color: rgba(232,230,224,.6); }
-.sig { justify-self: end; width: min(100%, 520px); }
-.foot { border-top: 1px solid var(--line-d); }
-.foot .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-block: 22px calc(22px + env(safe-area-inset-bottom, 0px)); font-size: 14px; color: rgba(232,230,224,.6); grid-template-columns: none; align-items: center; }
-
-/* ---------- pages projet */
-.page { min-height: 100vh; }
-.back { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; text-decoration: none; color: var(--mute); margin: 30px 0 0; }
-.back:hover { color: var(--ink); }
-.phead { padding-block: 40px 60px; }
-.phead .type { font-size: 15px; color: var(--mute); }
-.phead h1 { margin: 12px 0 0; font-size: clamp(48px, 8vw, 128px); line-height: .9; letter-spacing: -.045em; text-wrap: balance; }
-.phead .lede { margin: 26px 0 0; font-size: clamp(19px, 1.7vw, 24px); max-width: 42ch; line-height: 1.35; }
-.pbody { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); padding-block: 40px 120px; }
-.pbody h2 { font-size: 26px; letter-spacing: -.02em; margin: 0 0 18px; }
-.slot { border-radius: 6px; border: 1.5px dashed rgba(26,26,24,.28); display: grid; place-items: center; color: var(--mute); font-size: 15px; text-align: center; padding: 24px; }
-.next { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 40px; border-top: 1px solid var(--line); }
-.next a { text-decoration: none; font-size: clamp(24px, 3vw, 40px); font-weight: 700; letter-spacing: -.025em; }
-.next a.inside { font-size: 15px; font-weight: 400; letter-spacing: 0; }
-.next a span { display: block; font-size: 14px; font-weight: 400; color: var(--mute); letter-spacing: 0; }
-
-/* archétype événement : Color Solidaire */
-.p-event .phead { position: relative; overflow: hidden; }
-.dots { position: absolute; top: 0; bottom: 0; left: 48%; right: 0; pointer-events: none; }
-.p-event .phead .wrap { position: relative; z-index: 1; }
-.dots i { position: absolute; border-radius: 50%; filter: blur(.5px); opacity: .85; }
-.bigdate { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 clamp(18px, 3vw, 40px); margin-top: 40px; font-variant-numeric: tabular-nums; }
-.bigdate b { font-size: clamp(56px, 9vw, 140px); line-height: .85; letter-spacing: -.05em; }
-.bigdate span { font-size: 14px; color: var(--mute); }
-.count { margin-top: 26px; display: inline-flex; align-items: baseline; gap: 10px; background: var(--ink); color: var(--bone); border-radius: 999px; padding: 10px 20px; }
-.count b { font-size: 22px; font-variant-numeric: tabular-nums; }
-.program { display: grid; gap: 0; border-top: 2px solid var(--ink); }
-.program div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.program b { font-variant-numeric: tabular-nums; }
-
-/* archétype édition : Les p'tits Creillois */
-.p-book { background: #E6E2D6; }
-.spread { display: grid; grid-template-columns: 1fr 1fr; background: #FBF8F0; border-radius: 4px; box-shadow: 0 30px 50px -30px rgba(26,26,24,.45); position: relative; margin-top: 30px; }
-.spread::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 40px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgba(26,26,24,.1) 45%, rgba(26,26,24,.16) 50%, rgba(26,26,24,.1) 55%, transparent); pointer-events: none; }
-.spread > div { padding: clamp(24px, 4vw, 56px); min-width: 0; }
-.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
-.kid { text-align: center; }
-.kid .ring { width: 100%; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font-family: var(--pen); font-size: 34px; margin-bottom: 10px; }
-.kid b { display: block; }
-.kid span { font-size: 14px; color: var(--mute); line-height: 1.35; display: block; }
-.bird { position: absolute; width: 34px; height: 26px; color: #2F67B1; z-index: 3; cursor: pointer; transition: transform .2s; }
-.bird:hover { transform: scale(1.15) rotate(-8deg); }
-.toast { position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); background: var(--ink); color: var(--bone); padding: 12px 20px; border-radius: 999px; font-size: 15px; opacity: 0; transition: opacity .3s, transform .3s; z-index: 90; pointer-events: none; }
-.toast.on { opacity: 1; transform: translate(-50%, 0); }
-
-/* archétype vidéo : La Voix Off */
-.p-film { background: #0F100D; color: var(--bone); }
-.p-film .back, .p-film .phead .type { color: rgba(232,230,224,.6); }
-.p-film .phead { position: relative; padding-block: 12vh; }
-.p-film .phead::before, .p-film .phead::after { content: ""; position: absolute; left: 0; right: 0; height: 7vh; background: #000; }
-.p-film .phead::before { top: 0; } .p-film .phead::after { bottom: 0; }
-.p-film .subt { margin-top: 30px; font-family: var(--sub); font-style: italic; font-weight: 500; color: #FFE14D; font-size: clamp(18px, 1.8vw, 24px); }
-.p-film .e5 { border-color: var(--line-d); }
-.p-film .e5 > div { border-color: var(--line-d); }
-.p-film .e5 dt { color: rgba(232,230,224,.55); }
-.p-film .todo { color: var(--lichen); }
-.p-film .skills li::before { border-color: var(--lichen); }
-.p-film .skills li.yes::before { background: var(--lichen); }
-.p-film .skills li span { color: rgba(232,230,224,.55); }
-.p-film .next { border-color: var(--line-d); }
-.p-film .next a span { color: rgba(232,230,224,.55); }
-.eps { display: grid; gap: 0; border-top: 1px solid var(--line-d); }
-.ep { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line-d); }
-.ep .n { font-size: 14px; color: rgba(232,230,224,.5); font-variant-numeric: tabular-nums; padding-top: 4px; }
-.ep b { font-size: 22px; letter-spacing: -.015em; }
-.ep p { margin: 4px 0 0; color: rgba(232,230,224,.65); font-size: 15px; }
-
-/* intro : le logo */
-.intro { position: fixed; inset: 0; z-index: 100; background: var(--bone); display: grid; place-items: center; cursor: pointer; }
-.intro.out { opacity: 0; transition: opacity .6s ease; pointer-events: none; }
-.logo-anim { position: relative; width: min(78vw, 760px); aspect-ratio: 1235 / 212; }
-.logo-anim .lp { position: absolute; inset: 0; width: 100%; height: 100%; animation: land .9s cubic-bezier(.3,1.5,.5,1) both; }
-.logo-anim .deco { position: absolute; left: 4%; right: 4%; bottom: -14%; height: 7%; background: var(--olive); border-radius: 99px; transform-origin: left; animation: slide .6s .7s cubic-bezier(.2,.8,.2,1) both; }
-.logo-anim .ls { position: absolute; left: 31%; top: -38%; width: 44%; height: auto; clip-path: inset(0 100% 0 0); animation: trace 1.3s 1.05s cubic-bezier(.45,.05,.4,1) forwards; filter: drop-shadow(0 0 1.5px var(--bone)) drop-shadow(0 0 1.5px var(--bone)); }
+/* intro du logo */
+.intro { position: fixed; inset: 0; z-index: 150; background: var(--paper); display: grid; place-items: center; cursor: pointer; }
+.intro.out { opacity: 0; transition: opacity .7s ease; pointer-events: none; }
+.logo-anim { position: relative; width: min(78vw, 740px); aspect-ratio: 1247 / 212; }
+.logo-anim .lp { position: absolute; inset: 0; width: 100%; height: 100%; animation: land .9s cubic-bezier(.3, 1.5, .5, 1) both; }
+.logo-anim .deco { position: absolute; left: 4%; right: 4%; bottom: -14%; height: 7%; background: var(--amber); border-radius: 99px; transform-origin: left; animation: slide .6s .7s var(--ease) both; }
+.logo-anim .ls { position: absolute; left: 31%; top: -38%; width: 44%; height: auto; clip-path: inset(0 100% 0 0); animation: trace 1.3s 1.05s cubic-bezier(.45, .05, .4, 1) forwards; filter: drop-shadow(0 0 2px var(--paper)) drop-shadow(0 0 2px var(--paper)); }
 .intro.fade .lp, .intro.fade .deco { opacity: 0; transition: opacity .5s; }
 @keyframes land { from { transform: translateY(-40px) scale(.96); opacity: 0; } }
 @keyframes slide { from { transform: scaleX(0); } }
 @keyframes trace { to { clip-path: inset(0 0 0 0); } }
-.skiphint { position: absolute; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; text-align: center; font-size: 13px; color: var(--mute); }
+.skiphint { position: absolute; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; text-align: center; font-size: 13px; color: var(--ink-soft); }
 
-/* transition de page : cache de tournage */
-.bars { position: fixed; inset: 0; z-index: 95; pointer-events: none; }
-.bars i { position: absolute; left: 0; right: 0; height: 51%; background: var(--ink); transform: scaleY(0); transition: transform .38s cubic-bezier(.7,0,.3,1); }
-.bars i:first-child { top: 0; transform-origin: top; } .bars i:last-child { bottom: 0; transform-origin: bottom; }
-.bars.on i { transform: scaleY(1); }
+/* ---------- ACCUEIL ---------- */
+.hero { position: relative; min-height: max(100svh, 720px); overflow: hidden; }
+.hero-text { position: relative; z-index: 5; padding-top: clamp(112px, 15vh, 170px); will-change: transform, opacity; }
+.hero h1 { font-size: clamp(52px, 7.4vw, 112px); line-height: .95; max-width: 13ch; }
+.hero .lede { margin-top: 26px; max-width: 46ch; color: var(--ink-soft); }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.land { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; }
+.land .l { position: absolute; left: 50%; width: max(100vw, 1500px); max-width: none; height: auto; transform: translate3d(-50%, calc(var(--p, 0) * var(--d, 0px)), 0); will-change: transform; }
+.land .sun { left: auto; right: 13%; width: clamp(190px, 19vw, 300px); top: -22%; transform: translate3d(0, calc(var(--p, 0) * 140px), 0); }
+.land .far { bottom: 16%; --d: 120px; }
+.land .mid { bottom: 6%; --d: 90px; }
+.land .firsb { bottom: 3%; --d: 66px; }
+.land .near { bottom: -8%; --d: 44px; }
+.land .firsf { bottom: -17%; --d: 22px; }
+.land .front { bottom: -9%; --d: 0px; }
+.me { position: absolute; right: 23%; bottom: 12%; width: clamp(110px, 11vw, 170px); margin: 0; transform: translate3d(0, calc(var(--p, 0) * 30px), 0); }
+.me img { width: 100%; filter: drop-shadow(0 12px 10px rgba(10, 20, 12, .35)); }
+.me .note { position: absolute; right: 104%; top: -4%; width: 170px; text-align: right; color: var(--sapin); transform: rotate(-4deg); }
+.me .note svg { position: absolute; right: -36px; top: 30px; width: 46px; height: 34px; }
+.scrollcue { position: absolute; left: 50%; bottom: 22px; z-index: 6; transform: translateX(-50%); color: var(--paper); font-size: 13px; display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: .85; }
+.scrollcue i { width: 1px; height: 28px; background: currentColor; animation: cue 2s infinite; transform-origin: top; }
+@keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 
-@media (max-width: 960px) {
-  .hero .wrap, .about, .deep .wrap, .pbody, .bonus, .contact .wrap { grid-template-columns: minmax(0, 1fr); }
-  .stage { justify-self: center; width: min(100%, 420px); }
-  .s3, .s4, .s5, .s6, .s7, .s8 { grid-column: span 6; }
-  .tools { grid-template-columns: minmax(0, 1fr); }
-  .sig { justify-self: start; }
-  .credits { min-height: 280px; }
+/* sections */
+section { position: relative; }
+.on-dark { background: var(--sapin); color: var(--paper); }
+.pad { padding: clamp(80px, 11vw, 150px) 0; }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; margin-bottom: clamp(48px, 6vw, 80px); }
+.sec-head p { margin: 0; color: var(--ink-soft); max-width: 48ch; }
+.on-dark .sec-head p { color: rgba(236, 230, 214, .72); }
+.tear { position: absolute; left: 0; right: 0; height: clamp(50px, 6vw, 90px); background-repeat: no-repeat; background-size: max(100%, 1400px) 100%; background-position: center; pointer-events: none; z-index: 3; }
+.tear.to-paper { bottom: -2px; background-image: url(img/paper/edge-paper.webp); }
+.tear.to-sapin { bottom: -2px; background-image: url(img/paper/edge-sapin.webp); }
+.tear.to-kraft { bottom: -2px; background-image: url(img/paper/edge-kraft.webp); }
+
+/* projets détaillés */
+#projets { padding-top: clamp(40px, 6vw, 80px); }
+.features { display: grid; gap: clamp(70px, 9vw, 130px); }
+.feature { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 24px; align-items: center; }
+.feature .pic { grid-column: 1 / 8; position: relative; text-decoration: none; display: block; transition: transform .5s var(--ease); }
+.feature .pic:hover { transform: rotate(-.6deg) translateY(-6px); }
+.feature .pic > img { width: 100%; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .3)); }
+.feature .txt { grid-column: 8 / 13; padding-left: clamp(0px, 2vw, 32px); }
+.feature.flip .pic { grid-column: 6 / 13; grid-row: 1; }
+.feature.flip .txt { grid-column: 1 / 6; grid-row: 1; padding: 0 clamp(0px, 2vw, 32px) 0 0; }
+.feature .ctx { color: var(--amber-light); margin-bottom: 14px; display: block; }
+.feature h3 { font-size: clamp(40px, 4.6vw, 66px); }
+.feature p { margin: 20px 0 0; color: rgba(236, 230, 214, .78); }
+.facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 10px 28px; margin: 26px 0 30px; padding: 16px 0 0; border-top: 1px solid var(--line-d); }
+.facts div { font-size: 14px; color: rgba(236, 230, 214, .62); }
+.facts b { display: block; font-weight: 500; font-size: 16px; color: var(--paper); }
+.feature .btn { color: var(--paper); }
+.tape { position: absolute; width: 120px; height: auto; z-index: 2; pointer-events: none; }
+
+/* composition Color' Solidaire */
+.colorcomp { position: relative; aspect-ratio: 1.45; border-radius: 4px; }
+.colorcomp .sheet { position: absolute; inset: 6% 4%; background: var(--paper); box-shadow: 0 18px 28px rgba(0, 0, 0, .35); transform: rotate(-1.2deg); }
+.colorcomp .b { position: absolute; width: 38%; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .25)); transition: transform .8s var(--ease); }
+.colorcomp .b1 { left: 2%; top: 4%; width: 34%; }
+.colorcomp .b2 { right: 6%; top: -2%; width: 30%; }
+.colorcomp .b3 { left: 30%; bottom: 0; width: 28%; }
+.colorcomp .b4 { right: -2%; bottom: 8%; width: 24%; }
+.colorcomp .b5 { left: 9%; bottom: 8%; width: 15%; }
+.feature .pic:hover .colorcomp .b1 { transform: translate(-6px, -6px) rotate(-6deg); }
+.feature .pic:hover .colorcomp .b2 { transform: translate(8px, -6px) rotate(8deg); }
+.colorcomp .label { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-2deg); text-align: center; color: var(--ink); z-index: 3; }
+.colorcomp .label b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.4vw, 64px); line-height: 1; }
+.colorcomp .label span { font-family: var(--hand); font-size: clamp(20px, 2vw, 28px); font-weight: 700; color: var(--sapin); }
+
+/* à propos */
+#moi { background: var(--paper); }
+.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 6vw, 96px); align-items: center; }
+.turn { position: relative; height: clamp(440px, 62vh, 620px); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.turn.drag { cursor: grabbing; }
+.turn .disc { position: absolute; left: 50%; bottom: 3%; width: 62%; aspect-ratio: 4 / 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(31, 56, 40, .34), rgba(31, 56, 40, 0)); }
+.turn .fig { position: absolute; left: 50%; bottom: 5%; height: 92%; aspect-ratio: 560 / 1000; transform: translateX(-50%); }
+.turn .fig img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; -webkit-user-drag: none; }
+.turn .fig img.on { opacity: 1; }
+.turn .tag { position: absolute; color: var(--sapin); transition: opacity .35s; }
+.turn .tag svg { position: absolute; width: 56px; height: 40px; overflow: visible; }
+.turn .t1 { left: -4%; top: 6%; } .turn .t1 svg { left: 70%; top: 24px; }
+.turn .t2 { right: -6%; top: 32%; text-align: right; } .turn .t2 svg { right: 72%; top: 26px; transform: scaleX(-1); }
+.turn .t3 { left: -6%; top: 58%; } .turn .t3 svg { left: 66%; top: 20px; }
+.turn.away .tag { opacity: 0; }
+.turnctl { position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; }
+.turnctl button { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--sapin); background: var(--paper); display: grid; place-items: center; }
+.turnctl button svg { width: 18px; height: 18px; }
+.turnctl span { font-family: var(--hand); font-size: 21px; font-weight: 600; color: var(--ink-soft); padding: 0 6px; white-space: nowrap; }
+.about h2 { font-size: clamp(40px, 5vw, 70px); }
+.about .lede { margin-top: 24px; }
+.about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; margin-top: 34px; border-top: 1px solid var(--line); }
+.about-grid div { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.about-grid dt { font-family: var(--hand); font-size: 22px; font-weight: 700; color: var(--moss); line-height: 1; margin-bottom: 6px; }
+.about-grid dd { margin: 0; font-size: 16px; }
+
+/* autres réalisations */
+#realisations { background: var(--paper-2); }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 26px; }
+.card { position: relative; background: var(--paper); padding: 26px 22px 22px; box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 10px 22px -12px rgba(23, 32, 26, .35); transform: rotate(var(--r, 0deg)); transition: transform .45s var(--ease), box-shadow .45s; text-align: left; border: 0; width: 100%; display: flex; flex-direction: column; min-height: 270px; }
+.card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9px; background: var(--c, var(--moss)); }
+.card:hover, .card:focus-visible { transform: translateY(-10px) rotate(0deg); box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 26px 34px -16px rgba(23, 32, 26, .45); }
+.card .tape { width: 92px; top: -16px; left: 50%; transform: translateX(-50%) rotate(-3deg); }
+.card .kind { font-family: var(--hand); font-size: 21px; font-weight: 700; color: var(--c, var(--moss)); line-height: 1; }
+.card h4 { font-family: var(--serif); font-weight: 400; font-size: 31px; line-height: 1.02; margin: 10px 0 12px; }
+.card p { font-size: 15px; color: var(--ink-soft); margin: 0; }
+.card .yr { margin-top: auto; padding-top: 16px; font-size: 13px; color: var(--ink-soft); display: flex; justify-content: space-between; gap: 8px; }
+.card .more { font-weight: 500; color: var(--ink); }
+.pop { position: absolute; left: 0; top: 0; z-index: 30; width: min(380px, 86vw); background: var(--sapin); color: var(--paper); padding: 22px 22px 20px; box-shadow: 0 24px 40px -14px rgba(0, 0, 0, .5); opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .25s var(--ease); pointer-events: none; }
+.pop.show { opacity: 1; transform: none; }
+.pop h5 { font-family: var(--serif); font-weight: 400; font-size: 28px; margin: 0 0 8px; line-height: 1.05; }
+.pop p { font-size: 15px; color: rgba(236, 230, 214, .82); margin: 0 0 12px; }
+.pop ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.pop li { font-size: 12.5px; padding: 4px 10px; border: 1px solid var(--line-d); border-radius: 99px; }
+
+/* corpus */
+#corpus { background: var(--paper); }
+.corpus-wrap { position: relative; height: clamp(520px, 70vh, 700px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.dot { position: absolute; left: 0; top: 0; border-radius: 50%; display: grid; place-items: center; text-align: center; color: var(--paper); font-weight: 500; font-size: 14px; line-height: 1.15; padding: 10px; border: 0; background: var(--c); box-shadow: inset 0 0 0 3px rgba(244, 240, 230, .85), 0 8px 18px -8px rgba(0, 0, 0, .45); will-change: transform; transition: box-shadow .3s; }
+.dot:hover, .dot:focus-visible { box-shadow: inset 0 0 0 3px rgba(244, 240, 230, .85), 0 0 0 4px var(--paper), 0 0 0 6px var(--c); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 18px; font-size: 14px; color: var(--ink-soft); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--c); margin-right: 8px; vertical-align: -1px; }
+.cinfo { position: absolute; right: 0; bottom: 20px; width: min(360px, 80%); background: var(--paper); border: 1px solid var(--line); padding: 16px 18px; z-index: 4; pointer-events: none; transition: opacity .25s; }
+.cinfo b { font-family: var(--serif); font-weight: 400; font-size: 26px; display: block; line-height: 1.05; margin-bottom: 4px; }
+.cinfo span { font-size: 14.5px; color: var(--ink-soft); }
+.cnote { position: absolute; z-index: 5; color: var(--amber-ink); pointer-events: none; transition: opacity .3s; }
+.cnote svg { position: absolute; width: 64px; height: 44px; overflow: visible; }
+
+/* parcours */
+#parcours .route { position: relative; }
+.route svg.path { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.stops { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 46px 22px; }
+.stop { position: relative; padding-top: 34px; }
+.stop::before { content: ""; position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 5px rgba(192, 134, 46, .22); }
+.stop.future::before { background: transparent; border: 2px dashed var(--amber-light); box-shadow: none; }
+.stop .when { font-family: var(--hand); font-size: 22px; font-weight: 700; color: var(--amber-light); line-height: 1; }
+.stop b { display: block; font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.05; margin: 8px 0 6px; }
+.stop p { font-size: 14.5px; color: rgba(236, 230, 214, .7); margin: 0; }
+.future-label { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; color: rgba(236, 230, 214, .7); font-size: 14px; }
+.future-label::after { content: ""; flex: 1; border-top: 1px dashed var(--line-d); }
+.tools { margin-top: clamp(70px, 8vw, 110px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+.tools h4 { font-family: var(--hand); font-weight: 700; font-size: 26px; color: var(--amber-light); margin: 0 0 12px; }
+.stamps { display: flex; flex-wrap: wrap; gap: 8px; }
+.stamps span { padding: 8px 14px; border: 1.5px solid rgba(236, 230, 214, .55); border-radius: 4px; font-size: 14.5px; transform: rotate(var(--r, 0deg)); }
+
+/* coulisses : l'IA */
+#coulisses { background: var(--paper); }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; counter-reset: s; }
+.step { counter-increment: s; }
+.step img { width: 100%; filter: drop-shadow(0 12px 14px rgba(23, 32, 26, .25)); transform: rotate(var(--r, 0deg)); }
+.step .n { font-family: var(--hand); font-size: 26px; font-weight: 700; color: var(--amber-ink); margin: 14px 0 2px; }
+.step .n::before { content: counter(s) ". "; }
+.step b { display: block; font-family: var(--serif); font-weight: 400; font-size: 27px; line-height: 1.05; margin-bottom: 8px; }
+.step p { font-size: 15px; color: var(--ink-soft); }
+.who { margin-top: clamp(60px, 7vw, 100px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.who > div { padding: 24px 26px 8px 0; }
+.who > div + div { padding-left: 26px; border-left: 1px solid var(--line); }
+.who h4 { font-family: var(--serif); font-weight: 400; font-size: 32px; margin: 0 0 14px; line-height: 1; }
+.who ul { margin: 0; padding: 0 0 0 18px; }
+.who li { margin-bottom: 8px; font-size: 16px; }
+.toolsai { margin-top: clamp(50px, 6vw, 80px); width: 100%; border-collapse: collapse; font-size: 16px; }
+.toolsai th { text-align: left; font-family: var(--hand); font-size: 22px; font-weight: 700; color: var(--moss); padding: 0 16px 10px 0; border-bottom: 1px solid var(--line); }
+.toolsai td { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.toolsai td:first-child { font-weight: 700; white-space: nowrap; }
+.quote { margin: clamp(60px, 7vw, 100px) auto 0; max-width: 24ch; text-align: center; font-family: var(--serif); font-size: clamp(34px, 4.4vw, 60px); line-height: 1.05; }
+.quote small { display: block; margin-top: 14px; font-family: var(--hand); font-size: 24px; color: var(--moss); }
+
+/* contact */
+#contact { padding-bottom: 60px; }
+.contact h2 { font-size: clamp(58px, 10vw, 150px); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 50px; align-items: end; margin-top: 44px; }
+.links { display: grid; border-top: 1px solid var(--line-d); }
+.links a, .links div { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line-d); text-decoration: none; font-size: 18px; }
+.links span { color: rgba(236, 230, 214, .6); font-size: 15px; }
+.foot { margin-top: 80px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; font-size: 13.5px; color: rgba(236, 230, 214, .6); }
+.foot img { width: 150px; }
+
+/* ---------- PAGES PROJET ---------- */
+.page { min-height: 100vh; }
+.p-hero { padding: clamp(130px, 18vh, 190px) 0 clamp(50px, 6vw, 80px); position: relative; }
+.back { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; text-decoration: none; margin-bottom: 34px; font-weight: 500; }
+.back svg { width: 16px; height: 16px; }
+.p-hero h1 { font-size: clamp(52px, 8vw, 120px); max-width: 13ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.chips span { padding: 7px 14px; border: 1px solid currentColor; border-radius: 99px; font-size: 14px; opacity: .85; }
+.p-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 70px; margin-top: 40px; align-items: start; }
+.p-intro .lede { margin: 0; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.kpis div { border-top: 2px solid currentColor; padding-top: 12px; }
+.kpis b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 4vw, 56px); line-height: 1; }
+.kpis span { font-size: 14px; opacity: .75; }
+
+/* fiche E6 */
+.fiche { position: relative; background: var(--paper); color: var(--ink); padding: clamp(28px, 4vw, 56px); box-shadow: 0 24px 40px -22px rgba(0, 0, 0, .45); }
+.fiche .tape { top: -18px; left: 40px; transform: rotate(-4deg); }
+.fiche-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; margin-bottom: 22px; }
+.fiche-head h2 { font-size: clamp(38px, 4.4vw, 60px); }
+.fiche-head .hand { color: var(--moss); }
+.rub { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 12px 40px; padding: 22px 0; border-top: 1px solid var(--line); }
+.rub > b { font-family: var(--hand); font-size: 25px; font-weight: 700; color: var(--moss); line-height: 1.05; }
+.rub p:last-child, .rub ul:last-child { margin-bottom: 0; }
+.rub ul { padding-left: 18px; margin: 0 0 1em; }
+.rub li { margin-bottom: 4px; }
+.qqq { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.qqq i { font-style: normal; display: block; font-size: 13px; color: var(--ink-soft); }
+.skills { display: grid; gap: 10px; }
+.skill { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; }
+.skill .dotk { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--sapin); margin-top: 3px; }
+.skill.yes .dotk { background: var(--sapin); }
+.skill span { font-size: 16px; }
+.skill small { display: block; color: var(--ink-soft); font-size: 14px; }
+.pnav { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 60px 0 90px; }
+.pnav a { text-decoration: none; padding: 22px 0; border-top: 2px solid currentColor; }
+.pnav a span { display: block; font-size: 14px; opacity: .7; }
+.pnav a b { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3vw, 40px); }
+.pnav a:last-child { text-align: right; }
+
+/* Nouveaux Creillois */
+.nc { --nc-blue: #AFC0D6; --nc-terra: #C46D47; --nc-navy: #253246; background: #E9EDF2; color: var(--nc-navy); }
+.nc .p-hero { background: var(--nc-blue); }
+.nc .p-hero .wrap { position: relative; z-index: 2; }
+.nc .p-hero h1 em { font-style: normal; color: var(--nc-terra); }
+.nc .tear.to-nc { bottom: -2px; background-image: url(img/paper/edge-paper.webp); filter: hue-rotate(160deg) saturate(.3) brightness(1.03); }
+.kit { position: relative; height: 380vh; }
+.kit-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); align-items: center; gap: 30px; width: min(var(--wrap), 100% - 2 * var(--gut)); margin-inline: auto; }
+.table { position: relative; height: min(76vh, 720px); perspective: 1600px; }
+.piece { position: absolute; left: 50%; top: 50%; width: var(--w); transform-style: preserve-3d; will-change: transform; box-shadow: 0 30px 40px -18px rgba(20, 30, 45, .45); background: #fff; }
+.piece img { width: 100%; }
+.kit-cap { position: relative; z-index: 30; background: rgba(233, 237, 242, .9); padding: 22px 22px 18px; box-shadow: 0 0 40px 20px rgba(233, 237, 242, .9); }
+.kit-cap h2 { font-size: clamp(38px, 4vw, 56px); margin-bottom: 18px; }
+.kit-cap ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.kit-cap li { padding: 9px 0 9px 16px; border-left: 2px solid rgba(37, 50, 70, .18); font-size: 15.5px; color: rgba(37, 50, 70, .55); transition: color .3s, border-color .3s; }
+.kit-cap li.on { color: var(--nc-navy); border-color: var(--nc-terra); font-weight: 500; }
+.compare .switch { display: inline-flex; border: 1.5px solid var(--nc-navy); border-radius: 99px; padding: 4px; margin: 10px 0 34px; }
+.compare .switch button { border: 0; background: none; padding: 10px 22px; border-radius: 99px; font-weight: 500; }
+.compare .switch button[aria-pressed="true"] { background: var(--nc-navy); color: #fff; }
+.cmp-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 50px; align-items: start; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.gallery figure { margin: 0; background: #fff; padding: 8px; box-shadow: 0 12px 20px -12px rgba(20, 30, 45, .4); transform: rotate(var(--r, 0deg)); }
+.gallery figcaption { font-size: 12.5px; padding-top: 6px; color: rgba(37, 50, 70, .7); }
+.gallery .wide { grid-column: span 2; }
+.changes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.changes li { padding: 16px 0; border-top: 1px solid rgba(37, 50, 70, .2); display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; }
+.changes li::before { content: "+"; font-family: var(--serif); font-size: 26px; line-height: .9; color: var(--nc-terra); }
+.changes li.minus::before { content: "−"; }
+.onsite { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 30px; align-items: center; }
+.onsite .credit { font-size: 13px; opacity: .7; margin-top: 10px; }
+.nc .fiche { background: #fff; }
+
+/* NEXT PLAY */
+.np { --np-bg: #101A13; --np-amber: #D9A040; --np-paper: #EDE7D7; background: var(--np-bg); color: var(--np-paper); }
+.np .mona { font-family: 'Mona Sans', var(--sans); font-weight: 800; letter-spacing: -.02em; }
+.np .p-hero h1 { font-family: 'Mona Sans', var(--sans); font-weight: 800; font-size: clamp(64px, 12vw, 188px); letter-spacing: -.04em; line-height: .85; }
+.np .p-hero h1 em { font-family: var(--serif); font-weight: 400; font-style: italic; color: var(--np-amber); letter-spacing: 0; font-size: .42em; display: block; margin-top: 12px; }
+.np .back { color: var(--np-paper); }
+.ep1 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 50px; align-items: center; }
+.ep1 .ph { position: relative; }
+.ep1 .ph img { width: 100%; filter: drop-shadow(0 22px 30px rgba(0, 0, 0, .5)); }
+.ep1 .sub { position: absolute; left: 12%; right: 12%; bottom: 13%; text-align: center; font: italic 500 clamp(15px, 1.5vw, 21px)/1.3 'Helvetica Neue', Arial, sans-serif; color: #F5D33B; text-shadow: 0 2px 4px rgba(0, 0, 0, .8); }
+.marker { color: var(--np-amber); }
+.schema { width: 100%; height: auto; }
+.schema path, .schema circle, .schema line { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.schema .draw { stroke-dasharray: var(--len); stroke-dashoffset: calc(var(--len) * (1 - var(--k, 0))); }
+.series { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.serie { border-top: 6px solid var(--c); background: rgba(237, 231, 215, .05); padding: 20px 18px 18px; }
+.serie b { display: block; font-family: 'Mona Sans', var(--sans); font-weight: 800; font-size: 22px; letter-spacing: -.01em; margin-bottom: 8px; color: var(--c); }
+.serie p { font-size: 14.5px; color: rgba(237, 231, 215, .75); margin: 0; }
+.serie span { display: block; margin-top: 12px; font-size: 12.5px; color: rgba(237, 231, 215, .55); }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid rgba(237, 231, 215, .2); }
+.week div { padding: 14px 12px; min-height: 120px; border-right: 1px solid rgba(237, 231, 215, .12); font-size: 13.5px; }
+.week div:last-child { border-right: 0; }
+.week i { display: block; font-style: normal; color: rgba(237, 231, 215, .55); margin-bottom: 10px; }
+.week b { display: block; font-family: 'Mona Sans', var(--sans); font-weight: 800; color: var(--c, var(--np-paper)); font-size: 15px; }
+.np .fiche .tape { opacity: .9; }
+
+/* Color' Solidaire */
+.cs { --cs-pink: #D9467E; --cs-yellow: #EFBD2E; --cs-blue: #3B9CC4; background: #F3EEE2; color: var(--ink); }
+.cs .p-hero { overflow: hidden; }
+.cs .p-hero .wrap { position: relative; z-index: 2; }
+.cs .burst { position: absolute; width: var(--s); filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .18)); z-index: 1; animation: pop .9s var(--ease) both; animation-delay: var(--dl); }
+@keyframes pop { from { transform: scale(.2) rotate(-30deg); opacity: 0; } }
+.count { display: flex; gap: 22px; margin-top: 30px; align-items: flex-end; flex-wrap: wrap; }
+.count div b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 7vw, 100px); line-height: .9; font-variant-numeric: tabular-nums; }
+.count div span { font-size: 14px; color: var(--ink-soft); }
+.plan-com { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.plan-com div { background: #fff; padding: 22px; border-top: 8px solid var(--c); box-shadow: 0 14px 24px -18px rgba(0, 0, 0, .4); }
+.plan-com b { display: block; font-family: var(--serif); font-weight: 400; font-size: 27px; margin-bottom: 6px; line-height: 1.05; }
+.plan-com p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+.timeline-cs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
+.timeline-cs div { padding: 18px 18px 0 0; }
+.timeline-cs i { font-style: normal; font-family: var(--hand); font-size: 22px; font-weight: 700; color: var(--cs-pink); }
+.timeline-cs b { display: block; font-family: var(--serif); font-weight: 400; font-size: 25px; line-height: 1.05; margin: 4px 0 6px; }
+.timeline-cs p { font-size: 14.5px; color: var(--ink-soft); margin: 0; }
+
+/* transitions de page */
+.curtain { position: fixed; inset: 0; z-index: 140; pointer-events: none; background: var(--sapin) url(img/paper/grain.png); transform: translateY(100%); }
+.curtain.in { transition: transform .45s cubic-bezier(.7, 0, .3, 1); transform: translateY(0); }
+.curtain.out { transition: transform .5s cubic-bezier(.7, 0, .3, 1); transform: translateY(-100%); }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1080px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stops { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .series { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (max-width: 720px) {
+@media (max-width: 860px) {
+  .nav, .top .filmbtn { display: none; }
+  .menubtn { display: block; }
+  .sec-head, .about, .contact-grid, .p-intro, .cmp-grid, .onsite, .ep1 { grid-template-columns: minmax(0, 1fr); }
+  .feature .pic, .feature.flip .pic { grid-column: 1 / -1; grid-row: 1; }
+  .feature .txt, .feature.flip .txt { grid-column: 1 / -1; grid-row: 2; padding: 28px 0 0; }
+  .who { grid-template-columns: minmax(0, 1fr); }
+  .who > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .tools { grid-template-columns: minmax(0, 1fr); }
+  .rub { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .qqq { grid-template-columns: minmax(0, 1fr); }
+  .kit { height: auto; }
+  .kit-stage { position: relative; height: auto; grid-template-columns: minmax(0, 1fr); padding: 60px 0; }
+  .table { height: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; perspective: none; }
+  .piece { position: relative; left: auto; top: auto; width: auto; transform: none !important; }
+  .plan-com, .timeline-cs { grid-template-columns: minmax(0, 1fr); }
+  .timeline-cs div { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .week { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .week div { min-height: 0; border-bottom: 1px solid rgba(237, 231, 215, .12); }
+  .me .note { display: none; }
+}
+@media (max-width: 600px) {
   body { font-size: 16px; }
-  .nav a:not(.filmbtn) { display: none; }
-  .sec-head { grid-template-columns: minmax(0, 1fr); }
-  .field { height: 92vh; min-height: 620px; }
-  .pastille { font-size: 12px; }
-  .pastille .ann { font-size: 19px; width: 140px; }
-  .filmbtn span.txt { display: none; }
-  .filmbtn { padding: 5px; }
-  .s3, .s4, .s5, .s6, .s7, .s8 { grid-column: span 12; }
-  .facts div, .e5 > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .spread { grid-template-columns: minmax(0, 1fr); }
-  .spread::after { display: none; }
-  .bigdate { grid-template-columns: repeat(3, auto); }
-  .program div { grid-template-columns: 90px minmax(0, 1fr); }
-  .note1 { font-size: 21px; right: -2%; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .card { min-height: 0; }
+  .stops { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .series { grid-template-columns: minmax(0, 1fr); }
+  .about-grid { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: repeat(2, auto); }
+  .kpis { grid-template-columns: minmax(0, 1fr); }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-text { padding-top: 104px; }
+  .land { height: 44%; }
+  .land .l { width: 1100px; }
+  .land .sun { width: 96px; right: 6%; top: 2%; }
+  .me { right: 10%; width: 84px; bottom: 26%; }
+  .turn { height: 440px; }
+  .turn .tag { display: none; }
+  .corpus-wrap { height: 680px; }
+  .dot { font-size: 12.5px; padding: 6px; }
+  .cinfo { left: 0; right: 0; width: auto; bottom: 10px; }
+  .toolsai td:first-child { white-space: normal; }
+  .pnav { grid-template-columns: minmax(0, 1fr); }
+  .pnav a:last-child { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .logo-anim .lp, .logo-anim .deco { animation: none; }
-  .logo-anim .ls { animation: none; clip-path: none; }
-  .rec i { animation: none; }
-  .card, .titles button, .credit, .bars i { transition: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 </style>
+</head>
+<body>
 
 <div class="intro" id="intro" role="presentation">
   <div class="logo-anim" aria-label="Portfolio, signé Axel Frise">
-    <img class="lp" src="logo/portfolio-olive.svg" alt="">
+    <img class="lp" src="logo/portfolio-sapin.svg" alt="">
     <div class="deco"></div>
-    <img class="ls" src="logo/signature-charcoal.svg" alt="">
+    <img class="ls" src="logo/signature-sapin.svg" alt="">
   </div>
   <div class="skiphint">Cliquez pour passer</div>
 </div>
-<div class="bars" id="bars"><i></i><i></i></div>
+<div class="curtain" id="curtain"></div>
 
 <header class="top" id="top">
-  <div class="wrap">
-    <a class="brand" href="#accueil" aria-label="Accueil"><img src="logo/signature-forest.svg" alt="Axel Frise"></a>
-    <nav class="nav" aria-label="Navigation principale">
-      <a href="#accueil" data-goto="projets">Projets</a>
-      <a href="#accueil" data-goto="apropos">À propos</a>
-      <a href="#accueil" data-goto="contact">Contact</a>
-      <a class="filmbtn" href="https://claude.ai/artifact/4W4683U2yzTW8eQ3yn8agm" target="_blank" rel="noopener"><span class="thumb" aria-hidden="true"></span><span class="txt">Voir le film</span></a>
+  <div class="wrap bar">
+    <a class="brand" href="#" data-home aria-label="Accueil"><img src="logo/signature-sapin.svg" alt="Axel Frise"></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#" data-goto="projets">Projets</a>
+      <a href="#" data-goto="moi">À propos</a>
+      <a href="#" data-goto="parcours">Parcours</a>
+      <a href="#" data-goto="coulisses">Coulisses</a>
+      <a href="#" data-goto="contact">Contact</a>
     </nav>
+    <a class="btn solid filmbtn" href="https://claude.ai/artifact/4W4683U2yzTW8eQ3yn8agm" target="_blank" rel="noopener"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Voir le film</a>
+    <button class="menubtn" id="menubtn" aria-label="Ouvrir le menu" aria-expanded="false"><i></i><i></i><i></i></button>
   </div>
 </header>
 
-<main id="app"></main>
-
-<div class="drawer" id="drawer" hidden>
-  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="dTitle">
-    <button class="close" id="dClose" aria-label="Fermer">×</button>
-    <div id="dBody"></div>
-  </div>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <button class="close" id="menuclose">Fermer</button>
+  <a href="#" data-goto="projets">Projets</a>
+  <a href="#" data-goto="moi">À propos</a>
+  <a href="#" data-goto="parcours">Parcours</a>
+  <a href="#" data-goto="coulisses">Coulisses</a>
+  <a href="#" data-goto="contact">Contact</a>
+  <a class="btn amber" href="https://claude.ai/artifact/4W4683U2yzTW8eQ3yn8agm" target="_blank" rel="noopener">Voir le film Hors champ</a>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<main id="home">
+
+  <!-- ACCUEIL -->
+  <section class="hero" id="accueil">
+    <div class="wrap hero-text" id="herotext">
+      <h1>Je raconte des histoires en images.</h1>
+      <p class="lede">Axel Frise, 19 ans. Étudiant en BTS Communication à Compiègne, alternant chef de projet événementiel à la Ville de Creil. De l'idée à l'impression, de l'affiche à la vidéo.</p>
+      <div class="ctas">
+        <a class="btn solid" href="#" data-goto="projets">Voir mes projets</a>
+        <a class="btn" href="https://claude.ai/artifact/4W4683U2yzTW8eQ3yn8agm" target="_blank" rel="noopener"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Le portfolio en film</a>
+      </div>
+    </div>
+    <div class="land" id="land" aria-hidden="true">
+      <img class="l sun" src="img/paper/sun.webp" alt="">
+      <img class="l far" src="img/paper/land-far.webp" alt="">
+      <img class="l mid" src="img/paper/land-mid.webp" alt="">
+      <img class="l firsb" src="img/paper/firs-back.webp" alt="">
+      <img class="l near" src="img/paper/land-near.webp" alt="">
+      <figure class="me">
+        <span class="note hand">et lui, c'est moi
+          <svg viewBox="0 0 46 34"><path d="M2 4 C 16 6, 30 12, 40 28 M40 28 L 30 26 M40 28 L 41 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </span>
+        <img src="img/perso/turn0.webp" alt="">
+      </figure>
+      <img class="l firsf" src="img/paper/firs-front.webp" alt="">
+      <img class="l front" src="img/paper/land-front.webp" alt="">
+    </div>
+    <div class="scrollcue" aria-hidden="true">Descendre<i></i></div>
+  </section>
+
+  <!-- PROJETS DÉTAILLÉS -->
+  <section class="on-dark pad" id="projets">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Trois projets, de la demande au résultat.</h2>
+        <p>Une situation par contexte : l'alternance, l'école et un projet personnel. Chacun a sa page, avec la fiche complète : objectifs, cibles, supports, rôle, résultats et réflexion.</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <a class="pic" href="#nouveaux-creillois" aria-label="Ouvrir le projet Nouveaux Creillois">
+            <img src="img/nc/t-inv.webp" alt="Invitation 2026 de la cérémonie d'accueil des nouveaux Creillois">
+          </a>
+          <div class="txt">
+            <span class="ctx hand">en alternance, Ville de Creil</span>
+            <h3>Accueillir les nouveaux Creillois</h3>
+            <p>Le kit complet d'une cérémonie d'accueil : invitation, bons, enveloppe, plan, signalétique. Créé de zéro en 2025, repensé avec une nouvelle identité en 2026.</p>
+            <div class="facts">
+              <div><b>2025 et 2026</b>deux éditions</div>
+              <div><b>15 supports</b>en 2026</div>
+              <div><b>Conception</b>et impression</div>
+            </div>
+            <a class="btn" href="#nouveaux-creillois">Ouvrir le projet</a>
+          </div>
+        </article>
+        <article class="feature flip">
+          <a class="pic" href="#color-solidaire" aria-label="Ouvrir le projet Color' Solidaire">
+            <div class="colorcomp">
+              <div class="sheet"></div>
+              <img class="b b1" src="img/color/blob-pink.webp" alt="">
+              <img class="b b2" src="img/color/blob-yellow.webp" alt="">
+              <img class="b b3" src="img/color/blob-blue.webp" alt="">
+              <img class="b b4" src="img/color/blob-orange.webp" alt="">
+              <img class="b b5" src="img/color/blob-violet.webp" alt="">
+              <div class="label"><b>Color' Solidaire</b><span>dimanche 4 avril 2027</span></div>
+            </div>
+          </a>
+          <div class="txt">
+            <span class="ctx hand">à l'école, en équipe de 9</span>
+            <h3>Organiser une course colorée solidaire</h3>
+            <p>Un color run au profit de l'association Les Petits Princes, organisé par notre classe. Je suis au pôle communication : identité, plan de com, réseaux.</p>
+            <div class="facts">
+              <div><b>4 avril 2027</b>Tracy-le-Mont</div>
+              <div><b>100 %</b>des recettes reversées</div>
+              <div><b>En cours</b>de préparation</div>
+            </div>
+            <a class="btn" href="#color-solidaire">Ouvrir le projet</a>
+          </div>
+        </article>
+        <article class="feature">
+          <a class="pic" href="#next-play" aria-label="Ouvrir le projet NEXT PLAY">
+            <img src="img/np/t-stadium.webp" alt="Le personnage filme dans un stade au coucher du soleil">
+          </a>
+          <div class="txt">
+            <span class="ctx hand">projet personnel</span>
+            <h3>NEXT PLAY, un média sur le football américain</h3>
+            <p>Un média que je lance seul pour expliquer la NFL en français : épisodes vidéo, carrousels, schémas tactiques. Né de l'option sport du BTS.</p>
+            <div class="facts">
+              <div><b>22 nov. 2026</b>lancement</div>
+              <div><b>3 plateformes</b>YouTube, TikTok, Instagram</div>
+              <div><b>5 séries</b>éditoriales</div>
+            </div>
+            <a class="btn" href="#next-play">Ouvrir le projet</a>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="tear to-paper"></div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section class="pad" id="moi">
+    <div class="wrap about">
+      <div class="turn" id="turn" aria-label="Mon personnage, que l'on peut faire tourner">
+        <div class="disc"></div>
+        <div class="fig" id="fig">
+          <img src="img/perso/turn0.webp" alt="Mon personnage vu de face" class="on">
+          <img src="img/perso/turn1.webp" alt="">
+          <img src="img/perso/turn2.webp" alt="">
+          <img src="img/perso/turn3.webp" alt="">
+          <img src="img/perso/turn4.webp" alt="">
+          <img src="img/perso/turn5.webp" alt="">
+        </div>
+        <span class="tag t1 hand">ma casquette NY,<br>toujours la même
+          <svg viewBox="0 0 56 40"><path d="M2 6 C 20 4, 38 12, 50 30 M50 30 L 40 29 M50 30 L 50 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <span class="tag t2 hand">un casque audio,<br>pour le montage
+          <svg viewBox="0 0 56 40"><path d="M2 6 C 20 4, 38 12, 50 30 M50 30 L 40 29 M50 30 L 50 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <span class="tag t3 hand">bracelet œil de tigre
+          <svg viewBox="0 0 56 40"><path d="M2 10 C 18 8, 34 10, 48 22 M48 22 L 38 23 M48 22 L 45 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <div class="turnctl">
+          <button type="button" id="turnL" aria-label="Tourner vers la gauche"><svg viewBox="0 0 18 18"><path d="M11 4 6 9l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <span>faites-le tourner</span>
+          <button type="button" id="turnR" aria-label="Tourner vers la droite"><svg viewBox="0 0 18 18"><path d="m7 4 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+      <div>
+        <h2>Le football américain, la caméra et le voyage.</h2>
+        <p class="lede">Je suis Axel. En alternance au service communication de la Ville de Creil, je conçois les supports des événements de la ville : affiches, invitations, signalétique, vidéos et contenus pour les réseaux. Ce que je préfère, c'est suivre un projet de la demande jusqu'à l'impression, puis le voir en vrai, sur place.</p>
+        <p>Ce petit personnage, c'est moi en figurine. Il habite le film <i>Hors champ</i>, l'autre façon de découvrir ce portfolio.</p>
+        <dl class="about-grid">
+          <div><dt>Formation</dt><dd>BTS Communication, Compiègne, 2025 à 2027</dd></div>
+          <div><dt>Alternance</dt><dd>Chef de projet événementiel, Ville de Creil, 3 jours par semaine</dd></div>
+          <div><dt>Qualités</dt><dd>Organisé, exigeant sur les détails, curieux <span class="todo">à valider</span></dd></div>
+          <div><dt>Projet</dt><dd>La communication sportive, avec en ligne de mire le développement international de la NFL</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTRES RÉALISATIONS -->
+  <section class="pad" id="realisations">
+    <div class="tear to-kraft" style="top:-60px;bottom:auto;transform:none"></div>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>D'autres projets, en bref.</h2>
+        <p>Des réalisations plus courtes, qui montrent chacune une facette du métier. Survolez une carte pour en savoir plus. <span class="todo">projets d'école à ajouter</span></p>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+    <div class="tear to-paper"></div>
+  </section>
+
+  <!-- CORPUS -->
+  <section class="pad" id="corpus">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Et tout le reste.</h2>
+        <p>Les petites missions et les déclinaisons du quotidien. Chaque pastille est une réalisation, sa couleur indique le type de support.</p>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="corpus-wrap" id="corpusbox">
+        <span class="cnote hand" id="cnote">commencez par celle-ci
+          <svg viewBox="0 0 64 44"><path d="M2 8 C 22 4, 44 14, 58 36 M58 36 L 47 35 M58 36 L 58 25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <div class="cinfo" id="cinfo"><b>Survolez une pastille</b><span>La description de la réalisation s'affiche ici.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCOURS -->
+  <section class="on-dark pad" id="parcours">
+    <div class="tear to-sapin" style="top:-60px;bottom:auto"></div>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Le chemin parcouru, et la suite.</h2>
+        <p>Les étapes déjà franchies, puis celles qui ne sont pas encore tournées : une année de travail, la Nouvelle-Zélande, les études en sport business.</p>
+      </div>
+      <div class="route">
+        <div class="stops">
+          <div class="stop"><span class="when">2025</span><b>Le bac</b><p>Puis direction la communication.</p></div>
+          <div class="stop"><span class="when">une saison</span><b>Le foot US en club</b><p>Le début d'une passion qui ne m'a plus quitté.</p></div>
+          <div class="stop"><span class="when">sept. 2025</span><b>BTS Communication</b><p>À Compiègne, en alternance.</p></div>
+          <div class="stop"><span class="when">2025 à 2027</span><b>Ville de Creil</b><p>Chef de projet événementiel au service communication.</p></div>
+          <div class="stop"><span class="when">nov. 2026</span><b>NEXT PLAY</b><p>Lancement de mon média sur le football américain.</p></div>
+          <div class="stop"><span class="when">avril 2027</span><b>Color' Solidaire</b><p>L'événement de la classe, au profit des Petits Princes.</p></div>
+          <div class="stop"><span class="when">juin 2027</span><b>Fin du BTS</b><p>Et fin de l'alternance en août.</p></div>
+          <div class="future-label">pas encore tourné</div>
+          <div class="stop future"><span class="when">sept. 2027</span><b>Une année de travail</b><p>Pour financer la suite, idéalement dans la communication.</p></div>
+          <div class="stop future"><span class="when">2028</span><b>PVT Nouvelle-Zélande</b><p>Travailler, voyager, progresser en anglais. Le Canada si le tirage au sort le permet.</p></div>
+          <div class="stop future"><span class="when">ensuite</span><b>Sport business</b><p>Bachelor puis master, idéalement en alternance.</p></div>
+          <div class="stop future"><span class="when">l'objectif</span><b>La NFL</b><p>Le marketing international, de Paris à Londres, puis New York.</p></div>
+        </div>
+      </div>
+      <div class="tools">
+        <div><h4>Créer</h4><div class="stamps"><span style="--r:-1deg">InDesign</span><span style="--r:1deg">Photoshop</span><span style="--r:-.5deg">Illustrator</span><span style="--r:1.5deg">Canva</span></div></div>
+        <div><h4>Filmer et monter</h4><div class="stamps"><span style="--r:1deg">PlayPlay</span><span style="--r:-1deg">CapCut</span><span style="--r:.5deg">After Effects</span><span style="--r:-1.5deg">mon téléphone</span></div></div>
+        <div><h4>Avec l'IA</h4><div class="stamps"><span style="--r:-1deg">Adobe Firefly</span><span style="--r:1deg">Kling</span><span style="--r:-.5deg">Claude</span></div><p class="todo" style="margin-top:12px">outils à vérifier</p></div>
+      </div>
+    </div>
+    <div class="tear to-paper"></div>
+  </section>
+
+  <!-- COULISSES : L'IA -->
+  <section class="pad" id="coulisses">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>L'IA, je m'en sers comme d'un outil.</h2>
+        <p>On me demandera forcément comment j'utilise l'intelligence artificielle. Voici la réponse, avec les étapes réelles de la création de ce portfolio : ce que j'ai décidé, ce que les outils ont produit, et ce que j'ai corrigé.</p>
+      </div>
+      <div class="steps">
+        <div class="step" style="--r:-1deg"><img src="img/ia/t-sheet.webp" alt="Planche du personnage sous quatre angles"><p class="n">Le personnage</p><b>Une planche de référence</b><p>J'ai décrit ma vraie tenue (sweat, casquette NY, bracelet œil de tigre), puis généré une planche sous quatre angles avec Firefly pour garder le même personnage partout.</p></div>
+        <div class="step" style="--r:1deg"><img src="img/ia/t-edit.webp" alt="Retouche : ajout d'une caméra dans la main du personnage"><p class="n">Les corrections</p><b>Une retouche à la fois</b><p>Chaque image est corrigée par consignes précises : ajouter la caméra, garder la lumière, corriger un accessoire. Je trie et je rejette beaucoup.</p></div>
+        <div class="step" style="--r:-.5deg"><img src="img/ia/t-scene.webp" alt="Scène du film dans un stade"><p class="n">Les scènes</p><b>Des décors au service du récit</b><p>Le scénario et les cadrages sont les miens. Les décors sont générés, puis animés avec Kling, plan par plan.</p></div>
+        <div class="step" style="--r:1deg"><img src="img/ia/t-cinema.webp" alt="Scène du cinéma où mes créations sont projetées"><p class="n">L'intégration</p><b>Mes vraies créations dans le film</b><p>Mes supports réels sont intégrés par le code, pas réinventés par l'IA. Le site et le film sont codés avec Claude, à partir de mes choix.</p></div>
+      </div>
+      <div class="who">
+        <div><h4>Ce que je décide</h4><ul><li>L'idée, le scénario et la direction artistique</li><li>Les cadrages et le choix des images</li><li>Ce qui est gardé, corrigé ou jeté</li><li>Les textes et ce qui est montré</li></ul></div>
+        <div><h4>Ce que l'IA produit</h4><ul><li>Des propositions d'images et des variantes</li><li>L'animation des décors</li><li>Du code, que je teste et fais corriger</li><li>Des pistes, jamais une version finale</li></ul></div>
+        <div><h4>Ce que je ne lui confie pas</h4><ul><li>Les visages de vraies personnes</li><li>Les chiffres et les faits, toujours vérifiés</li><li>La validation finale d'un support</li><li>Mes supports réels : ils restent tels quels</li></ul></div>
+      </div>
+      <table class="toolsai">
+        <thead><tr><th>Outil</th><th>À quoi il me sert</th><th>Où on le voit</th></tr></thead>
+        <tbody>
+          <tr><td>Adobe Firefly</td><td>Générer ou retoucher des éléments d'image, que je détoure et intègre ensuite dans mes compositions.</td><td>Le personnage, certaines illustrations des affiches rétro</td></tr>
+          <tr><td>Kling</td><td>Animer des images fixes en courts plans vidéo.</td><td>Les scènes du film Hors champ</td></tr>
+          <tr><td>Claude</td><td>Coder le site et le film, m'aider à structurer et à relire. Pour NEXT PLAY, le montage est fait avec lui, à partir de mon script et de ma voix.</td><td>Ce site, le film, les épisodes NEXT PLAY</td></tr>
+        </tbody>
+      </table>
+      <p class="todo" style="margin-top:14px">texte à relire ensemble avant publication</p>
+      <p class="quote">Une image générée n'est qu'un brouillon. Le travail commence après.<small>ma règle</small></p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="on-dark pad contact" id="contact">
+    <div class="tear to-sapin" style="top:-60px;bottom:auto"></div>
+    <div class="wrap">
+      <h2>On en parle ?</h2>
+      <div class="contact-grid">
+        <div class="links">
+          <div>E-mail <span class="todo">à compléter</span></div>
+          <div>LinkedIn <span class="todo">à compléter</span></div>
+          <div>Instagram <span class="todo">à compléter</span></div>
+          <div>CV visuel <span>bientôt</span></div>
+        </div>
+        <div>
+          <p class="lede" style="color:rgba(236,230,214,.8)">Vous préférez une autre façon de voir ce portfolio ? Le film Hors champ raconte les mêmes projets, au scroll, avec mon personnage.</p>
+          <a class="btn amber" href="https://claude.ai/artifact/4W4683U2yzTW8eQ3yn8agm" target="_blank" rel="noopener"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Voir le film</a>
+        </div>
+      </div>
+      <div class="foot">
+        <img src="logo/signature-paper.svg" alt="Axel Frise">
+        <span>Portfolio BTS Communication, session 2027. Site conçu et dirigé par Axel Frise, codé avec Claude.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ PAGE : NOUVEAUX CREILLOIS ============ -->
+<article class="page nc" id="p-nouveaux-creillois" hidden>
+  <header class="p-hero">
+    <div class="wrap">
+      <a class="back" href="#" data-goto="projets"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tous les projets</a>
+      <h1>Accueillir les <em>nouveaux</em> Creillois</h1>
+      <div class="chips"><span>Alternance</span><span>Ville de Creil</span><span>Décembre 2025 et novembre 2026</span><span>Print et réseaux sociaux</span></div>
+      <div class="p-intro">
+        <p class="lede">Chaque année, la Ville de Creil accueille ses nouveaux habitants à l'Hôtel de Ville : présentation de la ville et de ses services, visite guidée, pot de l'amitié. J'ai conçu tous les supports de cette cérémonie, de l'invitation au plan remis sur place. Deux éditions, deux identités.</p>
+        <div class="kpis">
+          <div><b>≈ 400</b><span>invitations imprimées</span></div>
+          <div><b>≈ 30</b><span>nouveaux habitants présents</span></div>
+          <div><b>15</b><span>supports conçus en 2026</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="kit" id="kit">
+    <div class="kit-stage">
+      <div class="table" id="table">
+        <div class="piece" data-k="0" style="--w:34%"><img src="img/nc/inv-cover.webp" alt="Invitation 2026, couverture"></div>
+        <div class="piece" data-k="1" style="--w:26%"><img src="img/nc/inv-letter.webp" alt="Invitation 2026, lettre bilingue"></div>
+        <div class="piece" data-k="2" style="--w:30%"><img src="img/nc/env26.webp" alt="Enveloppe 2026"></div>
+        <div class="piece" data-k="3" style="--w:28%"><img src="img/nc/bcom.webp" alt="Bon offert par les commerçants"></div>
+        <div class="piece" data-k="4" style="--w:28%"><img src="img/nc/bpis.webp" alt="Bon piscine numéroté"></div>
+        <div class="piece" data-k="5" style="--w:28%"><img src="img/nc/bcin.webp" alt="Bon cinéma numéroté"></div>
+        <div class="piece" data-k="6" style="--w:34%"><img src="img/nc/plan.webp" alt="Plan simplifié de la ville"></div>
+        <div class="piece" data-k="7" style="--w:20%"><img src="img/nc/q1.webp" alt="Carte question"></div>
+        <div class="piece" data-k="8" style="--w:22%"><img src="img/nc/story.webp" alt="Story d'annonce"></div>
+      </div>
+      <div class="kit-cap">
+        <h2>Le kit d'accueil 2026</h2>
+        <ol id="kitlist">
+          <li>L'invitation, en français et en anglais</li>
+          <li>La lettre du maire</li>
+          <li>L'enveloppe remise sur place</li>
+          <li>Le bon des commerçants</li>
+          <li>Le bon piscine, numéroté</li>
+          <li>Le bon cinéma, numéroté</li>
+          <li>Le plan simplifié de la ville</li>
+          <li>Les cartes de la boîte à questions</li>
+          <li>L'annonce sur les réseaux</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad compare">
+    <div class="wrap">
+      <h2>D'une édition à l'autre.</h2>
+      <div class="switch" role="group" aria-label="Choisir l'édition">
+        <button type="button" data-ed="2025" aria-pressed="false">2025</button>
+        <button type="button" data-ed="2026" aria-pressed="true">2026</button>
+      </div>
+      <div class="cmp-grid">
+        <div>
+          <div class="gallery" data-ed="2026">
+            <figure class="wide" style="--r:-.6deg"><img src="img/nc/post.webp" alt="Visuel réseaux sociaux 2026"><figcaption>Annonce réseaux</figcaption></figure>
+            <figure style="--r:.8deg"><img src="img/nc/aff.webp" alt="Affiche creil.fr 2026"><figcaption>Affiche creil.fr</figcaption></figure>
+            <figure style="--r:.5deg"><img src="img/nc/boite.webp" alt="Boîte à questions"><figcaption>Boîte à questions</figcaption></figure>
+            <figure style="--r:-.8deg"><img src="img/nc/sig.webp" alt="Signalétique"><figcaption>Fléchage</figcaption></figure>
+            <figure style="--r:.4deg"><img src="img/nc/env26.webp" alt="Enveloppe 2026"><figcaption>Enveloppe</figcaption></figure>
+          </div>
+          <div class="gallery" data-ed="2025" hidden>
+            <figure style="--r:-.6deg"><img src="img/nc/garde25.webp" alt="Page de garde du porte-vues 2025"><figcaption>Porte-vues : couverture</figcaption></figure>
+            <figure style="--r:.8deg"><img src="img/nc/inter25.webp" alt="Intercalaire du porte-vues"><figcaption>Un intercalaire par service</figcaption></figure>
+            <figure style="--r:.4deg"><img src="img/nc/env25.webp" alt="Enveloppe 2025"><figcaption>Enveloppe</figcaption></figure>
+            <figure class="wide" style="--r:-.5deg"><img src="img/nc/b25cin.webp" alt="Bon cinéma 2025"><figcaption>Bon cinéma et théâtre</figcaption></figure>
+            <figure style="--r:.7deg"><img src="img/nc/b25pis.webp" alt="Bon piscine 2025"><figcaption>Bon piscine</figcaption></figure>
+          </div>
+        </div>
+        <div>
+          <p class="hand" style="color:var(--nc-terra);margin:0 0 8px">ce qui a changé en 2026</p>
+          <ul class="changes">
+            <li>Une nouvelle identité : photo de Creil, terracotta et bleu gris, titre manuscrit</li>
+            <li>Une invitation au nouveau format, traduite en anglais</li>
+            <li>Un bon de bienvenue offert par les commerçants</li>
+            <li>Une boîte à questions et ses cartes, pour un temps d'échange</li>
+            <li>Un plan simplifié avec les lieux utiles mis en évidence</li>
+            <li class="minus">Le porte-vues remplacé par des brochures en libre-service</li>
+          </ul>
+          <p style="margin-top:18px;font-size:15px;opacity:.8">Les évolutions de 2026 viennent des demandes du service organisateur. Les bons piscine, cinéma et les cartes questions sont restés dans l'ancienne charte, à sa demande.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" style="padding-top:0">
+    <div class="wrap onsite">
+      <div><img src="img/nc/t-kit.webp" alt="Le kit remis aux nouveaux habitants en 2025 : enveloppe, carnet, stylo, post-it" style="filter:drop-shadow(0 18px 24px rgba(20,30,45,.3))"></div>
+      <div>
+        <h2>Sur place, en 2025.</h2>
+        <p class="lede" style="margin-top:18px">L'enveloppe de bienvenue posée avec les cadeaux de la Ville, prête à être remise. En 2025, j'étais présent le jour de la cérémonie.</p>
+        <img src="img/nc/t-pupitre.webp" alt="Le pupitre avec l'affiche creil.fr" style="margin-top:20px;filter:drop-shadow(0 14px 20px rgba(20,30,45,.3))">
+        <p class="credit">Photos : photographe de la Ville de Creil.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" style="padding-top:0">
+    <div class="wrap" id="fiche-nc"></div>
+    <nav class="wrap pnav" aria-label="Autres projets"><a href="#next-play"><span>Projet précédent</span><b>NEXT PLAY</b></a><a href="#color-solidaire"><span>Projet suivant</span><b>Color' Solidaire</b></a></nav>
+  </section>
+</article>
+
+<!-- ============ PAGE : COLOR' SOLIDAIRE ============ -->
+<article class="page cs" id="p-color-solidaire" hidden>
+  <header class="p-hero">
+    <img class="burst" src="img/color/blob-pink.webp" alt="" style="--s:clamp(160px,22vw,320px);right:-4%;top:12%;--dl:.1s">
+    <img class="burst" src="img/color/blob-yellow.webp" alt="" style="--s:clamp(110px,13vw,200px);right:13%;top:34%;--dl:.25s">
+    <img class="burst" src="img/color/blob-blue.webp" alt="" style="--s:clamp(90px,10vw,160px);right:31%;top:30%;--dl:.4s">
+    <img class="burst" src="img/color/blob-violet.webp" alt="" style="--s:clamp(60px,7vw,110px);right:24%;top:11%;--dl:.55s">
+    <div class="wrap">
+      <a class="back" href="#" data-goto="projets"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tous les projets</a>
+      <h1>Color' Solidaire</h1>
+      <div class="chips"><span>École</span><span>BTS Communication</span><span>Équipe de 9</span><span>Événementiel</span></div>
+      <div class="count" id="count" aria-live="polite"></div>
+      <div class="p-intro">
+        <p class="lede">Un color run caritatif organisé par notre classe, le dimanche 4 avril 2027 à la Clairière de la Folie, à Tracy-le-Mont. L'association Les Petits Princes, qui réalise les rêves d'enfants malades, en reçoit 100 % des recettes. Je suis au pôle communication.</p>
+        <div class="kpis">
+          <div><b>9</b><span>étudiants organisateurs</span></div>
+          <div><b>100 %</b><span>des recettes reversées</span></div>
+          <div><b>janv.</b><span>début de la communication</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <section class="pad" style="padding-top:20px">
+    <div class="wrap">
+      <h2 style="margin-bottom:34px">Le plan de communication.</h2>
+      <div class="plan-com">
+        <div style="--c:var(--cs-pink)"><b>Identité</b><p>Partir du logo existant et le pousser au maximum : une charte complète, déclinable sur tous les supports.</p></div>
+        <div style="--c:var(--cs-yellow)"><b>Réseaux sociaux</b><p>Communication sur le compte de classe COM'9 à partir de janvier : coulisses, annonces, rappels.</p></div>
+        <div style="--c:var(--cs-blue)"><b>Print et terrain</b><p>Affiches, flyers, banderole et panneaux aux ronds-points pour toucher les habitants autour de Tracy-le-Mont.</p></div>
+      </div>
+      <h2 style="margin:clamp(60px,7vw,100px) 0 30px">Les étapes.</h2>
+      <div class="timeline-cs">
+        <div><i>automne 2026</i><b>Cadrage</b><p>Choix du lieu, de la date et de l'association.</p></div>
+        <div><i>déc. 2026</i><b>Charte et plan de com</b><p>Identité, supports, calendrier de publication.</p></div>
+        <div><i>janv. à mars 2027</i><b>Campagne</b><p>Réseaux sociaux, affichage, partenaires.</p></div>
+        <div><i>4 avril 2027</i><b>Le jour J</b><p>Puis le bilan : participants, sommes récoltées, retombées.</p></div>
+      </div>
+      <p class="todo" style="margin-top:20px">visuels et résultats à intégrer au fil du projet</p>
+    </div>
+  </section>
+  <section class="pad" style="padding-top:0">
+    <div class="wrap" id="fiche-cs"></div>
+    <nav class="wrap pnav" aria-label="Autres projets"><a href="#nouveaux-creillois"><span>Projet précédent</span><b>Nouveaux Creillois</b></a><a href="#next-play"><span>Projet suivant</span><b>NEXT PLAY</b></a></nav>
+  </section>
+</article>
+
+<!-- ============ PAGE : NEXT PLAY ============ -->
+<article class="page np" id="p-next-play" hidden>
+  <header class="p-hero">
+    <div class="wrap">
+      <a class="back" href="#" data-goto="projets"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tous les projets</a>
+      <h1>NEXT PLAY<em>le football américain, expliqué en français</em></h1>
+      <div class="chips"><span>Projet personnel</span><span>Né de l'option sport du BTS</span><span>Lancé le 22 novembre 2026</span><span>@nextplay_fr</span></div>
+      <div class="p-intro">
+        <p class="lede">En France, le football américain se suit surtout en anglais. NEXT PLAY explique la NFL simplement : des épisodes analysés comme en salle vidéo, des schémas tracés au marqueur, l'actu de la semaine en carrousel. Je le lance seul, de la ligne éditoriale à la publication.</p>
+        <div class="kpis">
+          <div><b>5</b><span>séries éditoriales</span></div>
+          <div><b>3</b><span>plateformes</span></div>
+          <div><b>4</b><span>publications par semaine</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <section class="pad" style="padding-top:10px">
+    <div class="wrap ep1">
+      <div class="ph"><img src="img/np/t-stadium.webp" alt="Image de la scène NEXT PLAY du film"><div class="sub">ok pause, là, regardez la ligne de scrimmage…</div></div>
+      <div>
+        <p class="hand marker" style="margin:0 0 8px">épisode 1, série DECODE</p>
+        <h2 class="mona" style="font-size:clamp(34px,4vw,54px);line-height:1">La NFL va revenir à Paris : voici pourquoi</h2>
+        <p style="margin-top:18px;color:rgba(237,231,215,.78)">Un premier épisode soigné plutôt qu'une vidéo rapide sur l'actu : format horizontal, voix off, schémas animés. Publié le même jour sur YouTube et TikTok, pour comparer les deux plateformes.</p>
+        <p class="todo">capture ou lien de l'épisode à intégrer</p>
+      </div>
+    </div>
+  </section>
+  <section class="pad" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:40px">
+        <h2 class="mona" style="font-size:clamp(36px,4.6vw,64px);line-height:1">LE SCHÉMA</h2>
+        <p style="color:rgba(237,231,215,.72)">Une action de match redessinée au marqueur, comme sur le tableau du coach. C'est la signature visuelle du média, la « Film Room ».</p>
+      </div>
+      <svg class="schema marker" id="schema" viewBox="0 0 900 360" role="img" aria-label="Schéma d'une action tracé au marqueur">
+        <line x1="40" y1="200" x2="860" y2="200" style="stroke-dasharray:10 10;opacity:.5"/>
+        <g class="o"><circle cx="300" cy="225" r="14"/><circle cx="350" cy="225" r="14"/><circle cx="400" cy="225" r="14"/><circle cx="450" cy="225" r="14"/><circle cx="500" cy="225" r="14"/><circle cx="400" cy="290" r="14"/><circle cx="150" cy="230" r="14"/><circle cx="700" cy="230" r="14"/><circle cx="560" cy="250" r="14"/></g>
+        <g class="x"><path d="M290 160l20 20m0-20-20 20M390 160l20 20m0-20-20 20M490 160l20 20m0-20-20 20M140 130l20 20m0-20-20 20M690 120l20 20m0-20-20 20M440 90l20 20m0-20-20 20"/></g>
+        <path class="draw" d="M150 216 C 150 120, 170 70, 260 60 S 420 50, 470 40" />
+        <path class="draw" d="M700 216 C 700 140, 640 110, 600 70" />
+        <path class="draw" d="M560 236 C 600 200, 700 190, 790 170" />
+        <path class="draw" d="M400 276 C 380 250, 330 250, 300 262" style="stroke-dasharray:6 8"/>
+      </svg>
+    </div>
+  </section>
+  <section class="pad" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="mona" style="font-size:clamp(34px,4vw,54px);line-height:1;margin-bottom:30px">Cinq séries, une couleur chacune.</h2>
+      <div class="series">
+        <div class="serie" style="--c:#D9A040"><b>DECODE</b><p>Le grand format en chapitres : comprendre un sujet de fond.</p><span>YouTube, TikTok</span></div>
+        <div class="serie" style="--c:#8FB07A"><b>LE SCHÉMA</b><p>Une action redessinée au marqueur.</p><span>carrousel, chaque jeudi</span></div>
+        <div class="serie" style="--c:#E07B4F"><b>ROOKIE</b><p>Les règles de base, pour débuter.</p><span>chaque dimanche</span></div>
+        <div class="serie" style="--c:#6FA6B8"><b>MADE IN FRANCE</b><p>Les Français du foot US, en interviews.</p><span>à partir de décembre</span></div>
+        <div class="serie" style="--c:#D8CBAA"><b>LE BRIEF</b><p>L'actu de la semaine en quelques slides.</p><span>carrousel, chaque mardi</span></div>
+      </div>
+      <h2 class="mona" style="font-size:clamp(28px,3vw,40px);line-height:1;margin:clamp(60px,7vw,90px) 0 22px">Une semaine de publication.</h2>
+      <div class="week">
+        <div><i>lundi</i><b>Préparation</b>actu, choix des actions</div>
+        <div style="--c:#D8CBAA"><i>mardi</i><b>LE BRIEF</b></div>
+        <div><i>mercredi</i></div>
+        <div style="--c:#8FB07A"><i>jeudi</i><b>LE SCHÉMA</b></div>
+        <div><i>vendredi</i></div>
+        <div><i>samedi</i></div>
+        <div style="--c:#E07B4F"><i>dimanche</i><b>ROOKIE</b></div>
+      </div>
+    </div>
+  </section>
+  <section class="pad" style="padding-top:0">
+    <div class="wrap" id="fiche-np"></div>
+    <nav class="wrap pnav" aria-label="Autres projets"><a href="#color-solidaire"><span>Projet précédent</span><b>Color' Solidaire</b></a><a href="#nouveaux-creillois"><span>Projet suivant</span><b>Nouveaux Creillois</b></a></nav>
+  </section>
+</article>
 
 <script>
 (() => {
-  const FILM = 'https://claude.ai/artifact/4W4683U2yzTW8eQ3yn8agm';
-  const TODO = t => `<span class="todo">${t}</span>`;
-  const SKILLS = [
-    ['Veille créative et technologique', 'au service de la demande'],
-    ['Création de contenus et de solutions de communication', ''],
-    ['Production et diffusion des solutions de communication', ''],
-    ['Achats et relations avec des prestataires', ''],
-    ['Contrôle et évaluation des solutions de communication', ''],
-  ];
-  const skillsHTML = (on, notes = {}) => `<ul class="skills">${SKILLS.map(([s, d], i) => `<li class="${on.includes(i) ? 'yes' : ''}"><div>${s}<span>${notes[i] || (on.includes(i) ? d : 'pas travaillée sur ce projet')}</span></div></li>`).join('')}</ul>`;
-  const e5 = rows => `<dl class="e5">${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // ---------- les 3 projets détaillés (fiches E5)
-  const DEEP = [
-    { id: 'color-solidaire', title: 'Color Solidaire', ctx: 'École · projet de groupe', role: 'Pôle communication', when: 'Dimanche 4 avril 2027', bg: 'bg-color' },
-    { id: 'ptits-creillois', title: "Les p'tits Creillois", ctx: 'Alternance · Ville de Creil', role: 'Conception et création, presque seul', when: 'Tome 1 en cours', bg: 'bg-livre' },
-    { id: 'la-voix-off', title: 'La Voix Off', ctx: 'Projet personnel', role: 'Auteur, réalisateur, monteur', when: "Lancement pendant l'année d'intérim", bg: 'bg-voix' },
+  // ---------- données ----------
+  const CARDS = [
+    { k: 'Événementiel', c: '#9C5638', t: "Creil c'est l'été", y: 'été 2026', d: 'Teaser, programme quotidien et signalétique d’un mois d’animations gratuites.', more: "Quatre semaines d'animations sur deux sites, du 11 juillet au 9 août. J'ai monté le teaser vidéo sur PlayPlay, créé les posts et stories qui annonçaient le programme presque chaque jour, à partir du style de l'affiche, et installé la signalétique sur les deux lieux en filmant des stories pendant le montage.", s: ['Teaser vidéo', 'Posts et stories', 'Signalétique', 'Stories sur place'] },
+    { k: 'Événementiel', c: '#9C5638', t: 'Marché de Noël 2026', y: 'déc. 2026', d: 'Une vingtaine de déclinaisons pour un week-end au profit du Téléthon.', more: "À partir d'une affiche existante, j'ai décliné tous les supports : réseaux et web, tickets de manège et de patinoire, tickets de tombola, badges ronds et badges A6 tour de cou pour l'organisation. Tout est imprimé, découpé et plastifié en interne. J'étais aussi sur place le 5 décembre.", s: ['Réseaux et web', 'Tickets', 'Badges', 'Impression interne'] },
+    { k: 'Print', c: '#B9791F', t: 'Foire aux marrons 2026', y: 'nov. 2026', d: 'Participation à l’affiche, puis toutes les déclinaisons.', more: "L'affiche de départ n'avait pas été validée par le service concerné : j'ai participé à sa reprise, puis décliné le visuel pour les réseaux, le site, la bannière Facebook et la signature mail, et créé les visuels des lots du marron de la chance.", s: ['Affiche', 'Réseaux et web', 'Signature mail', 'Lots tombola'] },
+    { k: 'Vidéo', c: '#2F5B58', t: 'Les teasers', y: '2025 et 2026', d: 'Quatre teasers pour les réseaux de la Ville.', more: "Les teasers de Creil c'est l'été, de Manga Creil 2026 et du Salon du livre (2025 et 2026). Un même exercice, de plus en plus maîtrisé : capter l'attention en quelques secondes avec la charte de la Ville.", s: ['PlayPlay', 'Formats réseaux'] },
+    { k: 'Identité', c: '#4D6276', t: 'Les 40 ans du Salon du livre', y: 'nov. 2026', d: 'Le logo des goodies de la 40e édition.', more: "Pour les 40 ans du Salon du livre et de la BD de Creil, j'ai créé le logo anniversaire présent sur les goodies (carnet, stylo), inspiré de l'affiche réalisée par un graphiste extérieur, ainsi que le teaser pour les réseaux.", s: ['Logo', 'Goodies', 'Teaser'] },
+    { k: 'Édition', c: '#6B4A5E', t: 'Le carnet de coloriage', y: '2025 et 2026', d: 'Les lieux de Creil à colorier, distribués aux enfants.', more: "Un carnet de coloriage qui reprend des lieux reconnaissables de la ville. Imprimé à quelques centaines d'exemplaires, distribué dans les écoles et pendant Creil c'est l'été. Une V2 est prévue, avec des jeux et des ateliers de sensibilisation.", s: ['Illustration', 'Mise en page', 'Distribution'] },
+    { k: 'Print', c: '#B9791F', t: 'Les affiches rétro de Creil', y: 'en cours', d: 'Une série d’affiches de voyage, déclinée en goodies.', more: "Une série d'affiches façon affiche de voyage rétro, en aplats, avec les lieux emblématiques de la ville, dont une sur le sport. Elles seront déclinées en cartes postales, badges et tasses pour le stock de goodies de la Ville.", s: ['Illustration', 'Firefly et détourage', 'Goodies'] },
+    { k: 'Réseaux sociaux', c: '#7A8A4C', t: 'Les stories en direct', y: '2025 et 2026', d: 'Filmer et publier sur le vif pendant les événements.', more: "Stories vidéo tournées et publiées en direct : Salon du livre, réception d'un maire et d'un ambassadeur d'une ville jumelée, présence des élus à la rentrée des classes.", s: ['Tournage', 'Publication', 'Direct'] }
   ];
-
-  // ---------- projets développés
-  const DEV = [
-    { id: 'next-play', t: 'NEXT PLAY', cat: 'Média personnel', c: '#1C4A30', span: 's7 tall', mark: 'ép. 1 le 22/11',
-      sum: 'Le média NFL et foot US que je lance seul, né du projet d’option sport du BTS.',
-      rows: [['Quoi', 'Un média 100 % NFL et foot US, sur un compte séparé de La Voix Off.'], ['Séries', 'DECODE (grand format en chapitres), LE SCHÉMA, ROOKIE, MADE IN FRANCE ; LE BRIEF en carrousel.'], ['DA', 'Style « Film Room » : annotations au marqueur, Mona Sans, vert forêt et ambre.'], ['Diffusion', 'YouTube, TikTok en horizontal et Instagram, sous @nextplay_fr.'], ['Statut', 'Épisode 1, « La NFL va revenir à Paris : voici pourquoi », le dimanche 22 novembre 2026 à 18 h.']] },
-    { id: 'com9', t: "COM'9", cat: 'Réseaux sociaux · école', c: 'var(--c-reseaux)', span: 's5 tall', mark: '@com9.officiel',
-      sum: 'Le compte Instagram et TikTok de notre classe : vlogs, carrousels et com de Color Solidaire.',
-      rows: [['Quoi', 'Le compte collectif de 9 étudiants, 2 à 3 publications par semaine.'], ['Ma part', 'La première publication : un carrousel de présentation des 9 membres façon « fiche perso », réalisé sur InDesign.'], ['Suite', 'Construire la communauté jusqu’en janvier, puis porter la com de Color Solidaire.']] },
-    { id: 'affiches', t: 'Affiches de la Ville de Creil', cat: 'Affiche · alternance', c: 'var(--c-affiche)', span: 's4', mark: 'série',
-      sum: 'Les affiches de mon alternance : sport, rentrée solidaire, collecte de dons, Salon du livre.',
-      rows: [['Série', 'Affiche sport au Stade Vélodrome Roger Salengro, fête de la rentrée et collecte solidaire, collecte de dons pour les sinistrés des incendies, remerciements du Salon du livre et de la BD.'], ['Client', 'Ville de Creil, service communication.'], ['Visuels', TODO('affiches à ajouter en HD')]] },
-    { id: 'noel', t: 'Marché de Noël 2026', cat: 'Événement · alternance', c: 'var(--c-event)', span: 's4', mark: '4 et 5 déc.',
-      sum: 'La communication du Marché de Noël de Creil, au profit de l’AFM-Téléthon.',
-      rows: [['Quoi', 'Affiche, programme décliné dans la même DA, tombola, tour de manège, accès véhicule.'], ['Outil', 'InDesign, avec un programme modifiable par le service.'], ['Quand', 'Vendredi 4 et samedi 5 décembre 2026.']] },
-    { id: 'teaser', t: "Creil c'est l'été", cat: 'Vidéo · alternance', c: 'var(--c-video)', span: 's4', mark: 'teaser',
-      sum: 'Le teaser vidéo de l’événement d’été de la ville, dans ses codes visuels.',
-      rows: [['Quoi', 'Un teaser vidéo pour l’événement « Creil c’est l’été ».'], ['Outil', 'PlayPlay, avec les codes de la Ville : dégradés bleus, typo ronde, accents magenta.']] },
-    { id: 'decathlon', t: 'Première séance', cat: 'Campagne · école', c: 'var(--c-identite)', span: 's5', mark: 'Decathlon',
-      sum: 'Une campagne Decathlon pour remettre les 15–24 ans au sport, au cinéma et sur les réseaux.',
-      rows: [['Mission', 'BTS, Mission 2 « Devenez une agence média », en groupe, rendu fin janvier 2027.'], ['Idée', 'Un spot de cinéma au format bande-annonce : un garçon qui reprend le basket.'], ['Signature', '« Il n’est jamais trop tard pour reprendre. »'], ['Médias', 'Cinéma et réseaux sociaux, avec un contenu propre à chacun.']] },
-    { id: 'osarc', t: "Au bar de l'OSARC", cat: 'Édition · option sport', c: 'var(--c-edition)', span: 's7', mark: 'n° 35',
-      sum: 'Une double page magazine sur Ludovic Faure et le mountainboard, en direction fanzine.',
-      rows: [['Quoi', 'Interview de Ludovic Faure, président du club de mountainboard de Venette, pour l’OSARC Mag’ n° 35.'], ['Ma part', 'Une double page à la construction différente : papier kraft, déchirures, annotations manuscrites.'], ['Suite', 'Des propositions de nouveau logo pour le club.']] },
-    { id: 'aboutit', t: 'About it', cat: 'Podcast · anglais', c: '#3B3F37', span: 's12', mark: 'podcast',
-      sum: 'Notre podcast en anglais, filmé : j’en fais le montage vidéo et le jingle animé.',
-      rows: [['Quoi', 'Un podcast en anglais animé à cinq, filmé en vidéo.'], ['Ma part', 'Le montage vidéo et le jingle animé à partir du logo.']] },
-  ];
-
-  // ---------- corpus
-  const CATS = { affiche: ['Affiche', 'var(--c-affiche)'], video: ['Vidéo', 'var(--c-video)'], edition: ['Édition', 'var(--c-edition)'], reseaux: ['Réseaux', 'var(--c-reseaux)'], event: ['Événement', 'var(--c-event)'], identite: ['Identité', 'var(--c-identite)'] };
+  const CATS = { print: ['Print', '#B9791F'], video: ['Vidéo', '#2F5B58'], edition: ['Édition', '#6B4A5E'], reseaux: ['Réseaux sociaux', '#7A8A4C'], event: ['Événementiel', '#9C5638'], identite: ['Identité', '#4D6276'], ecole: ['École', '#3D5C42'] };
   const CORPUS = [
-    ['Livret citoyen', 'edition', 'Refonte du livret citoyen des CM2 en document d’activités.'],
-    ['Logo 40 ans', 'identite', 'Pistes de logo pour les 40 ans du Salon du livre de Creil (1986–2026).'],
-    ['Fiche manifestation', 'identite', 'La fiche manifestation de la Ville transformée en questionnaire en ligne.'],
-    ['Illustration', 'affiche', 'Retouche d’une illustration pour le Salon du livre : détourage sélectif.'],
-    ['Creil illustrée', 'affiche', 'Une affiche de Creil façon affiche de voyage rétro, en aplats.'],
-    ['YouthTrip', 'identite', 'Une agence de com fictive pour les jeunes voyageurs, pour l’épreuve d’entrepreneuriat.'],
-    ['Logo AMC', 'identite', 'Propositions de nouveau logo pour le club de mountainboard de Venette.'],
-    ['Tombola', 'event', 'L’affiche des lots de la tombola du Marché de Noël.'],
-    ['Carrousel 9 membres', 'reseaux', 'La présentation des 9 membres de COM’9, façon fiche perso.'],
-    ['Rentrée solidaire', 'affiche', 'La fête de la rentrée et sa collecte solidaire.'],
-    ['Collecte de dons', 'affiche', 'Une collecte pour les sinistrés des incendies et les pompiers.'],
-    ['Entreprise fictive', 'video', 'En anglais : quatre youtubeurs de Chantilly présentent leur entreprise.'],
+    ['print', 'Collecte incendies', "Affiche d'une collecte de dons pour les sinistrés et les secours, été 2026."],
+    ['reseaux', 'Les élus', 'Carrousel de présentation des élus après les municipales de 2026.'],
+    ['print', 'Archéologie', "Visuels des Journées européennes de l'archéologie 2026, à partir des gabarits nationaux."],
+    ['print', 'Patrimoine', 'Visuels des Journées européennes du patrimoine 2026, à partir des gabarits nationaux.'],
+    ['video', 'Les vœux', "Diaporama photo de l'année, diffusé à l'arrivée des invités (vœux 2026 et 2027)."],
+    ['print', 'Marrons 2025', 'Premières déclinaisons et visuels des lots, ma première Foire aux marrons.'],
+    ['event', 'Noël 2025', 'Tickets de tombola et déclinaisons du Marché de Noël 2025.'],
+    ['print', 'Repas des aînés', 'Quelques créations et déclinaisons pour le repas des aînés 2025.'],
+    ['identite', 'Le protocole', 'Bandeaux du pupitre du maire, invitations officielles (18 juin, 11 novembre), cartes de visite.'],
+    ['print', 'La rentrée', 'Affiche de la fête de la rentrée et de la collecte solidaire.'],
+    ['ecole', 'Première séance', 'Campagne Decathlon en groupe : spot cinéma et réseaux sociaux.'],
+    ['ecole', "L'OSARC", 'Double page magazine sur un rider de mountainboard du club de Venette.'],
+    ['ecole', 'About it', "Podcast en anglais, en équipe : montage et jingle."],
+    ['ecole', 'COM’9', 'Le compte de la classe : carrousel de présentation des 9 membres.']
   ];
-
-  // ---------- pages projet
-  const PAGES = {
-    'color-solidaire': () => {
-      const days = Math.max(0, Math.ceil((new Date('2027-04-04T09:00:00') - new Date()) / 864e5));
-      const dots = Array.from({ length: 26 }, (_, i) => { const c = ['#C2913C', '#9C5638', '#7A8A4C', '#4D6276', '#6B4A5E'][i % 5]; const s = 8 + (i * 37) % 70; return `<i style="left:${(i * 53) % 100}%;top:${(i * 29) % 100}%;width:${s}px;height:${s}px;background:${c};opacity:${.25 + ((i * 7) % 6) / 10}"></i>`; }).join('');
-      return `<article class="page p-event">
-        <div class="wrap"><a class="back" href="#accueil">← Tous les projets</a></div>
-        <header class="phead"><div class="dots" aria-hidden="true">${dots}</div><div class="wrap">
-          <div class="type">Projet détaillé · école · fiche E5</div>
-          <h1>Color Solidaire</h1>
-          <p class="lede">Un color run caritatif organisé par notre groupe de BTS. 100 % des recettes reviennent à l’association Les Petits Princes.</p>
-          <div class="bigdate" aria-label="4 avril 2027"><b>04</b><b>04</b><b>27</b><span>jour</span><span>mois</span><span>année</span></div>
-          <div class="count">Départ dans <b>${days}</b> jours</div>
-        </div></header>
-        <div class="wrap pbody">
-          <div>
-            <h2>Le programme de la com</h2>
-            <div class="program">
-              <div><b>Janvier 2027</b><span>Lancement de la com sur COM’9, le compte de la classe.</span></div>
-              <div><b>Supports</b><span>Affiches, flyers, contenus réseaux en coulisses, banderole, panneaux de ronds-points.</span></div>
-              <div><b>Charte</b><span>On part du logo existant et on pousse l’identité au maximum.</span></div>
-              <div><b>4 avril</b><span>Le jour J à la Clairière de la Folie, Tracy-le-Mont.</span></div>
-            </div>
-            <div class="slot" style="aspect-ratio:3/4;margin-top:36px">Ton affiche Color Solidaire, en grand</div>
-          </div>
-          <div>
-            <h2>Fiche E5</h2>
-            ${e5([['Contexte', 'Projet de groupe du BTS : 9 étudiants, avec des associations de l’aide à la personne, du handicap et du sport adapté. En collaboration avec Les Petits Princes.'],
-              ['Objectifs de com', TODO('à compléter')], ['Cible', TODO('à compléter')],
-              ['Supports et outils', 'Plan de communication complet et charte graphique ; suite Adobe et Canva.'],
-              ['Mon rôle', 'Pôle communication.'],
-              ['Compétences', skillsHTML([1, 2], { 4: 'à préciser après l’événement' })],
-              ['Résultats', TODO('après l’événement')], ['Réflexion', TODO('ton recul sur le projet')]])}
-          </div>
-        </div>
-        <div class="wrap"><div class="next"><a href="#ptits-creillois"><span>Projet suivant</span>Les p’tits Creillois</a><a href="#accueil" class="inside">Retour à l’accueil</a></div></div>
-      </article>`;
+  const SK = ['Veille créative et technologique au service de la demande', 'Création de contenus et de solutions de communication', 'Production et diffusion', 'Achats et relations avec des prestataires', 'Contrôle et évaluation'];
+  const FICHES = {
+    nc: {
+      title: 'La fiche du projet', who: ['Qui', 'La Ville de Creil, pour le service organisateur de la cérémonie'], what: ['Quoi', "Les supports d'une cérémonie d'accueil des nouveaux habitants"], when: ['Quand', 'Décembre 2025, puis samedi 7 novembre 2026'],
+      obj: ['Donner envie aux nouveaux habitants de venir et de s’inscrire', 'Leur présenter la ville, ses services et ses élus', 'Leur remettre de quoi découvrir Creil : bons, plan, documentation'],
+      cible: "Les nouveaux habitants de Creil, de tous âges et de tous horizons. En 2026, aussi les non-francophones, avec l'invitation traduite en anglais.",
+      sup: "2025 : enveloppe, bons cinéma et piscine, porte-vues avec page de garde et intercalaires. 2026 : affiche, story et post, invitation bilingue (trois versions), enveloppe, bon des commerçants, bons piscine et cinéma numérotés, boîte à questions et cartes, plan simplifié, fléchage.",
+      outils: 'InDesign, Photoshop, impression et façonnage en interne', todoOutils: true,
+      role: "Conception graphique de tous les supports, mise en page des questions, préparation des fichiers, impression et façonnage en interne. Présent sur place en 2025.",
+      res: ["Environ 400 invitations imprimées et une trentaine de nouveaux habitants présents", "Bons numérotés de 1 à 50 : leur retour permettra de mesurer leur utilisation", "Une identité 2026 cohérente sur une quinzaine de supports"],
+      skills: [[1, 'Recherche d’inspirations avant la création de 2025'], [1, 'Création des deux identités et de tous les supports'], [1, 'Préparation des fichiers, impression, façonnage, réseaux'], [1, 'Goodies 2026 issus de mes comparatifs de devis'], [1, 'Comparaison 2025 et 2026, suivi des bons numérotés']],
+      choix: "Une vraie photo de Creil pour ancrer l'accueil dans la ville. Le terracotta et le bleu gris pour une chaleur sans les codes institutionnels. Un titre manuscrit pour un ton humain. La bande en diagonale, reprise partout, fait le lien entre les supports.",
+      refl: "Le taux de participation reste faible au regard des invitations. Pour 2027, je proposerais une relance, une invitation numérique avec un QR code d'inscription et des relais auprès des bailleurs et des agences. Avec le recul, j'aurais aimé harmoniser tous les supports dans la nouvelle charte.",
+      todo: true
     },
-    'ptits-creillois': () => `<article class="page p-book">
-        <div class="wrap"><a class="back" href="#accueil">← Tous les projets</a></div>
-        <div class="wrap" style="position:relative">
-          <header class="phead">
-            <div class="type">Projet détaillé · alternance · fiche E5</div>
-            <h1>Les p’tits Creillois</h1>
-            <p class="lede">Un livre illustré pour les 5–7 ans, commandé par la Ville de Creil. Un oiseau bleu se cache à chaque page ; il s’en cache un ici aussi.</p>
-          </header>
-          <div class="spread">
-            <div>
-              <h2>Le trio</h2>
-              <p style="color:var(--mute);margin:0">Trois enfants de Creil qui interrogent les habitants de la ville.</p>
-              <div class="trio">
-                <div class="kid"><div class="ring">A</div><b>Arthur, 7 ans</b><span>Roux, casquette bleue, sac rouge. Il doute, puis il ose.</span></div>
-                <div class="kid"><div class="ring">C</div><b>Chloé, 8 ans</b><span>Nattes blondes, lunettes, sweat jaune. Elle observe et trouve.</span></div>
-                <div class="kid"><div class="ring">I</div><b>Inès, 9 ans</b><span>Deux chignons, pull vert. Elle fonce, propose, se trompe.</span></div>
-              </div>
-              <div class="slot" style="aspect-ratio:4/3;margin-top:28px">Planche des personnages</div>
-            </div>
-            <div>
-              <h2>Fiche E5</h2>
-              ${e5([['Contexte', 'Mission d’alternance au service communication de la Ville de Creil, projet validé par mes supérieurs.'],
-                ['Cible', 'Les enfants de 5 à 7 ans.'],
-                ['Objectifs de com', TODO('à compléter')],
-                ['Supports et outils', 'Un livre d’une vingtaine de pages, style crayonné et gouache ; InDesign et Firefly.'],
-                ['Diffusion', 'Goodie lors des événements de la ville et dotation aux écoles.'],
-                ['Mon rôle', 'Conception et création, presque seul : histoire, personnages, mise en page.'],
-                ['Compétences', skillsHTML([0, 1, 3], { 3: 'impression en interne ou chez un imprimeur, à trancher' })],
-                ['Résultats', TODO('à compléter')]])}
-            </div>
-          </div>
-          <div class="next" style="margin-top:60px"><a href="#la-voix-off"><span>Projet suivant</span>La Voix Off</a><a href="#accueil" class="inside">Retour à l’accueil</a></div>
-          <button class="bird" id="bird" aria-label="Un oiseau bleu" style="right:6%;top:46%"><svg viewBox="0 0 34 26"><path d="M3 15c5-1 8-6 14-6 4 0 7 2 9 5l5-2-3 5c-1 5-6 8-12 8-6 0-11-3-13-10z" fill="currentColor"/><circle cx="22" cy="12" r="1.4" fill="#fff"/></svg></button>
-        </div>
-      </article>`,
-    'la-voix-off': () => `<article class="page p-film">
-        <div class="wrap"><a class="back" href="#accueil">← Tous les projets</a></div>
-        <header class="phead"><div class="wrap">
-          <div class="type">Projet détaillé · personnel · fiche E5</div>
-          <h1>La Voix Off</h1>
-          <p class="lede">Mon compte vidéo autour d’un parcours : la préparation, le PVT en Nouvelle-Zélande puis au Canada, et un documentaire au bout.</p>
-          <p class="subt">Un récit de construction de soi, pas un simple vlog de lieux.</p>
-        </div></header>
-        <div class="wrap pbody">
-          <div>
-            <h2>Les séries</h2>
-            <div class="eps">
-              <div class="ep"><span class="n">01</span><div><b>The Plan</b><p>Le parcours et l’ambition, avant le départ.</p></div></div>
-              <div class="ep"><span class="n">02</span><div><b>PVT Guide</b><p>Le côté pratique du PVT.</p></div></div>
-              <div class="ep"><span class="n">03</span><div><b>NZ Files</b><p>Le vlog sur place, puis la suite au Canada.</p></div></div>
-              <div class="ep"><span class="n">04</span><div><b>The Journey</b><p>La préparation et les coulisses du documentaire.</p></div></div>
-            </div>
-          </div>
-          <div>
-            <h2>Fiche E5</h2>
-            ${e5([['Contexte', 'Projet personnel, séparé de mon média sport NEXT PLAY.'],
-              ['Objectif', 'Construire une communauté avant le départ, la faire grandir pendant le voyage, puis sortir le documentaire.'],
-              ['Cible', TODO('à compléter')],
-              ['DA', 'Sous-titres jaunes en italique, fond noir, LUT cinéma, voix off posée, plans larges et cold open.'],
-              ['Outils', 'iPhone 15 et CapCut ; TikTok pour commencer.'],
-              ['Mon rôle', 'Tout : écriture, tournage, voix, montage.'],
-              ['Compétences', skillsHTML([0, 1, 2])],
-              ['Statut', 'Pas encore lancé : la première vidéo sortira quand elle sera au niveau voulu.']])}
-          </div>
-        </div>
-        <div class="wrap"><div class="next"><a href="#color-solidaire"><span>Projet suivant</span>Color Solidaire</a><a href="#accueil" class="inside">Retour à l’accueil</a></div></div>
-      </article>`,
+    cs: {
+      title: 'La fiche du projet', who: ['Qui', "Notre classe de BTS, pour l'association Les Petits Princes"], what: ['Quoi', "Un color run caritatif, de l'organisation à la communication"], when: ['Quand', 'Dimanche 4 avril 2027, préparation depuis l’automne 2026'],
+      obj: ['Réunir un maximum de participants', 'Collecter des fonds : 100 % des recettes pour Les Petits Princes', 'Faire connaître l’association et l’événement localement'],
+      cible: 'Les familles, les étudiants et les sportifs amateurs du Compiégnois, et les abonnés du compte COM’9.',
+      sup: 'Charte graphique, affiches, flyers, contenus réseaux sociaux (coulisses, annonces), banderole, panneaux aux ronds-points.',
+      outils: 'Suite Adobe, Canva, Instagram et TikTok',
+      role: "Pôle communication, avec une autre étudiante : identité, plan de communication et contenus. L'équipe compte cinq pôles, de la logistique aux activités.",
+      res: ['À venir après le 4 avril 2027 : participants, sommes reversées, portée des publications'],
+      skills: [[1, 'Analyse de ce qui se fait en color run et en événements solidaires'], [1, 'Charte, affiches, contenus réseaux'], [1, 'Campagne à partir de janvier, affichage local'], [0, 'Impressions et partenaires à documenter'], [1, 'Bilan après l’événement']],
+      choix: "À rédiger au fil du projet : pourquoi pousser le logo existant plutôt que d'en créer un nouveau, pourquoi le compte de classe comme canal principal.",
+      refl: 'À rédiger après l’événement.',
+      todo: true
+    },
+    np: {
+      title: 'La fiche du projet', who: ['Qui', "Moi, seul, à partir du projet de l'option sport du BTS"], what: ['Quoi', 'Un média sur le football américain, en français'], when: ['Quand', 'Lancé le 22 novembre 2026, en cours'],
+      obj: ['Expliquer la NFL simplement à un public francophone', 'Construire une communauté autour d’un format reconnaissable', 'Tester les plateformes pour savoir où concentrer l’effort'],
+      cible: 'Les fans francophones de football américain, des débutants qui découvrent la NFL aux connaisseurs.',
+      sup: 'Épisodes vidéo DECODE, carrousels LE BRIEF et LE SCHÉMA, vidéos ROOKIE, interviews MADE IN FRANCE.',
+      outils: 'YouTube, TikTok, Instagram. Montage réalisé avec Claude, à partir de mes scripts et de ma voix',
+      role: "Tout : ligne éditoriale, direction artistique, scripts, voix off, choix des actions, publication et suivi.",
+      res: ['Statistiques à intégrer : vues, abonnés, rétention', 'Test YouTube contre TikTok sur l’épisode 1 : conclusion attendue en février'],
+      skills: [[1, 'Étude de ce qui existe et de comment se démarquer'], [1, 'DA « Film Room », séries, scripts'], [1, 'Publication sur trois plateformes, rythme hebdomadaire'], [0, 'Pas d’achat de prestation pour l’instant'], [1, 'Suivi des statistiques et test entre plateformes']],
+      choix: "La « Film Room » : des schémas au marqueur comme sur le tableau du coach, pour expliquer plutôt que commenter. Une couleur par série pour qu'on reconnaisse un format d'un coup d'œil. Pas de visage : la voix et le schéma suffisent.",
+      refl: 'À rédiger avec les premiers résultats.',
+      todo: true
+    }
   };
 
-  // ---------- accueil
-  const svgArrowDown = '<svg viewBox="0 0 70 90" aria-hidden="true"><path class="stroke" d="M10 6 C 40 18, 58 40, 42 78 M42 78 l-12 -6 M42 78 l7 -12"/></svg>';
-  const insideIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 5.5 L11 8 L6.5 10.5 Z" fill="currentColor"/></svg>';
-  function home() {
-    const edge = Array.from({ length: 8 }, () => '<span>AXEL FRISE  ▸  PORTFOLIO  ▸  BTS COMMUNICATION 2025 — 2027  ▸  HORS CHAMP</span>').join('');
-    return `
-    <section class="hero" id="accueil-hero">
-      <div class="wrap">
-        <div>
-          <h1>Je raconte des histoires en images, du crayon jusqu’à l’écran.</h1>
-          <p>Axel Frise, étudiant en BTS Communication à Compiègne et alternant au service communication de la Ville de Creil.</p>
-          <div class="actions">
-            <a class="bigfilm" href="${FILM}" target="_blank" rel="noopener"><span class="thumb" aria-hidden="true"></span><span>Voir le film « Hors champ »<small>Mon portfolio, raconté au scroll</small></span></a>
-            <a class="textlink" href="#accueil" data-goto="projets">Voir les projets</a>
-          </div>
-        </div>
-        <div class="stage">
-          <div class="viewfinder">
-            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-            <div class="rec"><i></i><span id="tc">00:00:00</span></div>
-            <div class="empty"><div><b>le champ</b>tout ce que la caméra voit</div></div>
-          </div>
-          <img class="figure" src="img/fig0.webp" alt="Le petit personnage d’Axel, en figurine, debout à côté du cadre avec son clap">
-          <div class="note1 pen">et lui, c’est moi. Toujours un peu hors champ.${svgArrowDown}</div>
-        </div>
-      </div>
-    </section>
-    <div class="edge" aria-hidden="true">${edge}</div>
-
-    <section class="sec" id="apropos">
-      <div class="wrap">
-        <div class="sec-head"><div><h2>À propos</h2></div><a class="inside" href="${FILM}" target="_blank" rel="noopener">${insideIcon}Dans le film : scènes 1 à 3</a></div>
-        <div class="about">
-          <p class="lead">Trois jours par semaine, je fais la communication d’une ville. Le reste du temps, je lance mes propres projets : un média sur la NFL, un compte vidéo, un livre pour enfants.</p>
-          <dl class="facts">
-            <div><dt>Formation</dt><dd>BTS Communication, Compiègne, 2025–2027</dd></div>
-            <div><dt>Alternance</dt><dd>Service communication de la Ville de Creil : contenus éditoriaux, identité visuelle, vidéo, événementiel</dd></div>
-            <div><dt>Ce que je vise</dt><dd>La communication sportive, à l’international, jusqu’à la NFL</dd></div>
-            <div><dt>Ce que j’aime</dt><dd>Raconter des histoires en images, du crayon jusqu’à l’écran</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <section class="deep" id="projets" aria-labelledby="deepTitle">
-      ${DEEP.map((d, i) => `<div class="bg ${d.bg}${i === 0 ? ' on' : ''}" data-bg="${i}"></div>`).join('')}
-      <div class="wrap">
-        <div>
-          <p class="kicker" id="deepTitle">En profondeur : les trois projets de mes fiches E5</p>
-          <div class="titles" role="list">${DEEP.map((d, i) => `<button role="listitem" class="${i === 0 ? 'on' : ''}" data-i="${i}" data-href="#${d.id}">${d.title}</button>`).join('')}</div>
-        </div>
-        <div class="credits">${DEEP.map((d, i) => `<div class="credit${i === 0 ? ' on' : ''}" data-c="${i}"><dl><div><dt>Contexte</dt><dd>${d.ctx}</dd></div><div><dt>Mon rôle</dt><dd>${d.role}</dd></div><div><dt>Quand</dt><dd>${d.when}</dd></div></dl><a class="go" href="#${d.id}">Lire le projet</a></div>`).join('')}</div>
-      </div>
-      <div class="pen">survolez un titre</div>
-    </section>
-
-    <section class="sec" id="developpes">
-      <div class="wrap">
-        <div class="sec-head"><div><h2>Développés</h2><p>Huit projets d’école, d’alternance et personnels. Survolez pour un aperçu, cliquez pour la fiche courte.</p></div><a class="inside" href="${FILM}" target="_blank" rel="noopener">${insideIcon}Dans le film : scènes 4 à 9</a></div>
-        <div class="grid">${DEV.map((p, i) => `<button class="card ${p.span}" style="--bgc:${p.c}" data-dev="${i}"><span class="cat">${p.cat}</span><span class="mark">${p.mark}</span><h3>${p.t}</h3><span class="meta">Voir la fiche</span><span class="tip" role="tooltip"><b>${p.t}</b>${p.sum}</span></button>`).join('')}</div>
-      </div>
-    </section>
-
-    <section class="corpus" id="corpus">
-      <div class="wrap sec" style="padding-bottom:40px">
-        <div class="sec-head"><div><h2>Le corpus</h2><p>Tout le reste, une pastille par création. Survolez-en une pour savoir ce que c’est.</p></div></div>
-        <div class="field" id="field"><div class="pcard" id="pcard"></div></div>
-        <div class="legend">${Object.values(CATS).map(([n, c]) => `<span style="--c:${c}"><i></i>${n}</span>`).join('')}</div>
-      </div>
-    </section>
-
-    <section class="sec" id="parcours">
-      <div class="wrap">
-        <div class="sec-head"><div><h2>Parcours et outils</h2><p>Une image par étape. Les dernières ne sont pas encore tournées.</p></div><a class="inside" href="${FILM}" target="_blank" rel="noopener">${insideIcon}Dans le film : scènes 2 et 11</a></div>
-        <div class="strip" tabindex="0" aria-label="Parcours, à faire défiler">
-          <div class="frame"><span class="when">avant</span><div><b>Bac</b><p>Le point de départ.</p></div></div>
-          <div class="frame"><span class="when">une saison</span><div><b>Football américain</b><p>Une année en club, et une passion qui reste.</p></div></div>
-          <div class="frame"><span class="when">2025</span><div><b>BTS Communication</b><p>À Compiègne, en alternance.</p></div></div>
-          <div class="frame"><span class="when">2025 — 2027</span><div><b>Ville de Creil</b><p>Alternant au service communication.</p></div></div>
-          <div class="frame"><span class="when">2026</span><div><b>COM’9 et NEXT PLAY</b><p>Le compte de la classe, puis mon propre média.</p></div></div>
-          <div class="frame"><span class="when">avril 2027</span><div><b>Color Solidaire</b><p>Notre color run caritatif.</p></div></div>
-          <div class="frame future"><span class="when">pas encore tourné</span><div><b>Année d’intérim</b><p>Préparer le départ.</p></div></div>
-          <div class="frame future"><span class="when">pas encore tourné</span><div><b>PVT Nouvelle-Zélande, puis Canada</b><p>Et La Voix Off pour le raconter.</p></div></div>
-          <div class="frame future"><span class="when">le cap</span><div><b>Sport business, puis la NFL</b><p>La communication sportive à l’international.</p></div></div>
-        </div>
-        <div class="tools">
-          <div><h3>Créer</h3><ul><li>InDesign</li><li>Photoshop</li><li>Illustrator</li><li>Firefly</li></ul></div>
-          <div><h3>Animer et monter</h3><ul><li>After Effects</li><li>CapCut</li><li>PlayPlay</li></ul></div>
-          <div><h3>Aller vite</h3><ul><li>Canva</li></ul></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="bonus" style="padding-top:0">
-      <div class="wrap">
-        <div class="sec-head"><div><h2>Bonus</h2></div></div>
-        <div class="bonus">
-          <a class="filmcard" href="${FILM}" target="_blank" rel="noopener">
-            <span class="sub">« Bon. On va le faire autrement. »</span>
-            <h3>Hors champ</h3>
-            <p>Le même portfolio, raconté comme un film : mon personnage traverse le monde réel et fabrique chaque projet sous vos yeux.</p>
-            <span class="play">Voir le film</span>
-          </a>
-          <div class="cv"><div><h3>CV visuel</h3><p style="color:var(--mute)">Une page, à télécharger ou à imprimer.</p></div><span class="pen" style="font-size:24px">à venir</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <div>
-          <h2>On en parle&nbsp;?</h2>
-          <p>Une alternance, un projet, une question sur un de mes travaux : écrivez-moi.</p>
-          <div class="links"><span>E-mail</span><span>LinkedIn</span><span>Instagram</span></div>
-        </div>
-        <img class="sig" src="logo/signature-bone.svg" alt="Signature d’Axel Frise">
-      </div>
-      <div class="foot"><div class="wrap"><span>© 2026 Axel Frise</span><a href="${FILM}" target="_blank" rel="noopener">Voir la version film</a></div></div>
-    </section>`;
+  // ---------- fiches E6 ----------
+  function fiche(f) {
+    const li = a => '<ul>' + a.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+    const sk = '<div class="skills">' + f.skills.map(([y, n], i) => `<div class="skill ${y ? 'yes' : ''}"><i class="dotk" aria-hidden="true"></i><span>${SK[i]}<small>${n}</small></span></div>`).join('') + '</div>';
+    return `<div class="fiche"><img class="tape" src="img/paper/tape0.webp" alt="">
+      <div class="fiche-head"><h2>${f.title}</h2><span class="hand">les rubriques de l'épreuve</span></div>
+      <div class="rub"><b>Contexte</b><div class="qqq">${[f.who, f.what, f.when].map(([a, b]) => `<p><i>${a}</i>${b}</p>`).join('')}</div></div>
+      <div class="rub"><b>Objectifs</b>${li(f.obj)}</div>
+      <div class="rub"><b>Cibles</b><p>${f.cible}</p></div>
+      <div class="rub"><b>Supports et outils</b><div><p>${f.sup}</p><p><i>Outils :</i> ${f.outils}${f.todoOutils ? ' <span class="todo">à confirmer</span>' : ''}</p></div></div>
+      <div class="rub"><b>Mon rôle</b><p>${f.role}</p></div>
+      <div class="rub"><b>Compétences</b>${sk}</div>
+      <div class="rub"><b>Résultats</b>${li(f.res)}</div>
+      <div class="rub"><b>Argumentation des choix</b><p>${f.choix}</p></div>
+      <div class="rub"><b>Réflexion personnelle</b><p>${f.refl}${f.todo ? ' <span class="todo">à relire avec toi</span>' : ''}</p></div>
+    </div>`;
   }
+  $('#fiche-nc').innerHTML = fiche(FICHES.nc);
+  $('#fiche-cs').innerHTML = fiche(FICHES.cs);
+  $('#fiche-np').innerHTML = fiche(FICHES.np);
 
-  // ---------- comportements
-  const app = document.getElementById('app');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let rafCorpus = 0, tcTimer = 0;
-
-  function mountHome() {
-    // en profondeur
-    const btns = app.querySelectorAll('.titles button');
-    const setDeep = i => {
-      btns.forEach(b => b.classList.toggle('on', +b.dataset.i === i));
-      app.querySelectorAll('.credit').forEach(c => c.classList.toggle('on', +c.dataset.c === i));
-      app.querySelectorAll('.deep .bg').forEach(b => b.classList.toggle('on', +b.dataset.bg === i));
+  // ---------- cartes + encart ----------
+  const cardsEl = $('#cards');
+  const pop = document.createElement('div'); pop.className = 'pop'; pop.setAttribute('role', 'tooltip'); document.body.appendChild(pop);
+  CARDS.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'card'; b.style.setProperty('--c', c.c); b.style.setProperty('--r', ([-1.2, .8, -.4, 1.1, .5, -.9, 1.3, -.6][i]) + 'deg');
+    b.innerHTML = `<img class="tape" src="img/paper/tape${i % 2}.webp" alt=""><span class="kind">${c.k}</span><h4>${c.t}</h4><p>${c.d}</p><span class="yr"><span>${c.y}</span><span class="more">En savoir plus</span></span>`;
+    const show = () => {
+      pop.innerHTML = `<h5>${c.t}</h5><p>${c.more}</p><ul>${c.s.map(x => '<li>' + x + '</li>').join('')}</ul>`;
+      const r = b.getBoundingClientRect();
+      const w = Math.min(380, innerWidth * .86);
+      let left = r.left + r.width / 2 - w / 2 + scrollX;
+      left = Math.max(scrollX + 12, Math.min(left, scrollX + innerWidth - w - 12));
+      pop.style.left = left + 'px';
+      pop.classList.add('show');
+      const ph = pop.offsetHeight;
+      const above = r.top > ph + 30;
+      pop.style.top = (above ? r.top + scrollY - ph - 14 : r.bottom + scrollY + 14) + 'px';
     };
-    btns.forEach(b => {
-      b.addEventListener('mouseenter', () => setDeep(+b.dataset.i));
-      b.addEventListener('focus', () => setDeep(+b.dataset.i));
-      b.addEventListener('click', () => { location.hash = b.dataset.href; });
-    });
-    // fiches courtes
-    app.querySelectorAll('[data-dev]').forEach(b => b.addEventListener('click', () => openDrawer(DEV[+b.dataset.dev])));
-    // compteur du viseur
-    const tc = document.getElementById('tc'); const t0 = performance.now();
-    clearInterval(tcTimer);
-    tcTimer = setInterval(() => { const s = Math.floor((performance.now() - t0) / 1000); tc.textContent = `00:${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }, 1000);
-    corpus();
-  }
-
-  function corpus() {
-    const field = document.getElementById('field'), card = document.getElementById('pcard');
-    const W = () => field.clientWidth, H = () => field.clientHeight;
-    const small = W() < 700;
-    const items = CORPUS.map(([t, k, d], i) => {
-      const el = document.createElement('button');
-      el.className = 'pastille';
-      const dia = small ? 78 + (i % 3) * 10 : 112 + (i % 4) * 22;
-      el.style.setProperty('--d', dia + 'px'); el.style.setProperty('--c', CATS[k][1]);
-      el.innerHTML = t + (i === 4 ? `<span class="ann">commencez par celle-ci<svg viewBox="0 0 60 50"><path class="stroke" d="M50 6 C 34 10, 16 22, 10 44 M10 44 l-4 -12 M10 44 l11 -6"/></svg></span>` : '');
-      el.setAttribute('aria-label', `${t} : ${CATS[k][0]}`);
-      const show = () => { card.innerHTML = `<b>${t}</b><small>${CATS[k][0]}</small><div>${d}</div>`; card.classList.add('on'); };
-      el.addEventListener('mouseenter', show); el.addEventListener('focus', show);
-      el.addEventListener('mouseleave', () => card.classList.remove('on')); el.addEventListener('blur', () => card.classList.remove('on'));
-      field.appendChild(el);
-      // position de base sur une grille souple
-      const cols = small ? 3 : 4, rows = Math.ceil(CORPUS.length / cols), c = i % cols, r = Math.floor(i / cols);
-      return { el, dia, bx: (c + .5) / cols + (((i * 37) % 10) - 5) / 100, by: (r + .5) / rows + (((i * 53) % 10) - 5) / 140, ph: i * 1.7, sp: .25 + (i % 5) * .05 };
-    });
-    let visible = true;
-    new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(field);
-    cancelAnimationFrame(rafCorpus);
-    const tick = now => {
-      if (visible || !items[0].done) {
-        const w = W(), h = H() - 80;
-        items.forEach(it => {
-          const t = reduce ? 0 : now / 1000 * it.sp;
-          const amp = small ? 6 : 14;
-          const x = it.bx * w - it.dia / 2 + Math.sin(t + it.ph) * amp;
-          const y = it.by * h - it.dia / 2 + Math.cos(t * .8 + it.ph) * amp;
-          it.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-          it.done = true;
-        });
-      }
-      if (!reduce) rafCorpus = requestAnimationFrame(tick);
-    };
-    rafCorpus = requestAnimationFrame(tick);
-  }
-
-  // tiroir
-  const drawer = document.getElementById('drawer'), dBody = document.getElementById('dBody');
-  let lastFocus = null;
-  function openDrawer(p) {
-    lastFocus = document.activeElement;
-    dBody.innerHTML = `<div class="swatch" style="background:${p.c}">${p.cat}</div><h3 id="dTitle">${p.t}</h3><p class="sum">${p.sum}</p>${e5(p.rows)}<div class="slot" style="aspect-ratio:16/10;margin-top:26px">Visuels du projet</div>`;
-    drawer.hidden = false; document.body.classList.add('locked'); document.getElementById('dClose').focus();
-  }
-  function closeDrawer() { drawer.hidden = true; document.body.classList.remove('locked'); if (lastFocus) lastFocus.focus(); }
-  document.getElementById('dClose').addEventListener('click', closeDrawer);
-  drawer.addEventListener('click', e => { if (e.target === drawer) closeDrawer(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) closeDrawer(); });
-
-  // toast
-  const toast = document.getElementById('toast'); let toastT = 0;
-  function say(t) { toast.textContent = t; toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 3200); }
-
-  // routes
-  const bars = document.getElementById('bars');
-  let first = true, pendingGoto = null;
-  function render() {
-    const id = location.hash.slice(1);
-    cancelAnimationFrame(rafCorpus); clearInterval(tcTimer);
-    if (PAGES[id]) {
-      app.innerHTML = PAGES[id]();
-      scrollTo(0, 0);
-      const bird = document.getElementById('bird');
-      if (bird) bird.addEventListener('click', () => { bird.style.visibility = 'hidden'; say('Trouvé ! Dans le livre, l’oiseau bleu se cache à chaque page.'); });
-    } else {
-      app.innerHTML = home(); mountHome();
-      if (pendingGoto) { const t = document.getElementById(pendingGoto); pendingGoto = null; if (t) t.scrollIntoView(); }
-      else if (!first) scrollTo(0, 0);
-    }
-    first = false;
-  }
-  function go() {
-    if (reduce || first) { render(); return; }
-    bars.classList.add('on');
-    setTimeout(() => { render(); bars.classList.remove('on'); }, 400);
-  }
-  addEventListener('hashchange', go);
-  document.addEventListener('click', e => {
-    const g = e.target.closest('[data-goto]'); if (!g) return;
-    e.preventDefault();
-    const target = g.dataset.goto;
-    if (PAGES[location.hash.slice(1)]) { pendingGoto = target; location.hash = '#accueil'; }
-    else { const t = document.getElementById(target); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
+    const hide = () => pop.classList.remove('show');
+    b.addEventListener('mouseenter', show); b.addEventListener('mouseleave', hide);
+    b.addEventListener('focus', show); b.addEventListener('blur', hide);
+    b.addEventListener('click', () => pop.classList.contains('show') ? hide() : show());
+    cardsEl.appendChild(b);
   });
-  const top = document.getElementById('top');
-  addEventListener('scroll', () => top.classList.toggle('scrolled', scrollY > 8), { passive: true });
+  addEventListener('scroll', () => pop.classList.remove('show'), { passive: true });
 
-  // intro du logo, une fois par visite
-  const intro = document.getElementById('intro');
-  let seen = false; try { seen = sessionStorage.getItem('af-intro') === '1'; } catch (e) {}
-  function endIntro() { if (intro.classList.contains('out')) return; intro.classList.add('out'); document.body.classList.remove('locked'); setTimeout(() => intro.remove(), 700); try { sessionStorage.setItem('af-intro', '1'); } catch (e) {} }
-  if (seen || reduce) intro.remove();
+  // ---------- corpus ----------
+  const box = $('#corpusbox'), cinfo = $('#cinfo'), cnote = $('#cnote');
+  $('#legend').innerHTML = Object.values(CATS).map(([n, c]) => `<span><i style="--c:${c}"></i>${n}</span>`).join('');
+  const dots = CORPUS.map(([cat, name, desc], i) => {
+    const el = document.createElement('button');
+    el.type = 'button'; el.className = 'dot'; el.style.setProperty('--c', CATS[cat][1]);
+    el.textContent = name; el.setAttribute('aria-label', name + ' : ' + desc);
+    const sz = (innerWidth < 600 ? 74 : 96) + ((i * 37) % 4) * (innerWidth < 600 ? 8 : 12);
+    el.style.width = el.style.height = sz + 'px';
+    const info = () => { cinfo.innerHTML = `<b>${name}</b><span>${desc}</span>`; cnote.style.opacity = 0; };
+    el.addEventListener('mouseenter', info); el.addEventListener('focus', info); el.addEventListener('click', info);
+    box.appendChild(el);
+    return { el, sz, x: 0, y: 0, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22 };
+  });
+  function placeDots() {
+    const W = box.clientWidth, H = box.clientHeight;
+    const cols = W < 600 ? 3 : 5, rows = Math.ceil(dots.length / cols);
+    dots.forEach((d, i) => {
+      const c = i % cols, r = Math.floor(i / cols);
+      d.x = (c + .5) * W / cols - d.sz / 2 + (r % 2 ? W / cols / 4 : -W / cols / 6);
+      d.y = (r + .5) * (H - 70) / rows - d.sz / 2 + 10;
+      d.x = Math.max(0, Math.min(W - d.sz, d.x)); d.y = Math.max(0, Math.min(H - d.sz - 60, d.y));
+      d.el.style.transform = `translate(${d.x}px, ${d.y}px)`;
+    });
+    const t = dots[0]; cnote.style.left = Math.max(0, t.x - 150) + 'px'; cnote.style.top = Math.max(0, t.y - 40) + 'px';
+  }
+  let corpusOn = false;
+  function drift() {
+    if (!corpusOn) return;
+    const W = box.clientWidth, H = box.clientHeight - 60;
+    dots.forEach(d => {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0 || d.x > W - d.sz) d.vx *= -1;
+      if (d.y < 0 || d.y > H - d.sz) d.vy *= -1;
+      d.el.style.transform = `translate(${d.x}px, ${d.y}px)`;
+    });
+    requestAnimationFrame(drift);
+  }
+  placeDots(); addEventListener('resize', placeDots);
+  if (!reduce) new IntersectionObserver(es => es.forEach(e => { const was = corpusOn; corpusOn = e.isIntersecting; if (corpusOn && !was) requestAnimationFrame(drift); })).observe(box);
+
+  // ---------- personnage qui tourne ----------
+  const turn = $('#turn'), figs = $$('#fig img');
+  let angle = 0, vel = 0, dragging = false, lastX = 0, idleT = 0, autoHold = 1.6;
+  function renderTurn() {
+    const a = ((angle % 360) + 360) % 360, f = a / 60, i = Math.floor(f) % 6, t = f - Math.floor(f);
+    const idx = t < .5 ? i : (i + 1) % 6;
+    figs.forEach((im, k) => im.classList.toggle('on', k === idx));
+    const sq = 1 - .28 * Math.sin(Math.PI * t);
+    $('#fig').style.transform = `translateX(-50%) scaleX(${sq.toFixed(3)})`;
+    turn.classList.toggle('away', !(a < 20 || a > 340));
+  }
+  let lastTs = 0;
+  function loop(ts) {
+    const dt = Math.min(.05, (ts - lastTs) / 1000 || 0); lastTs = ts;
+    if (!dragging) {
+      if (Math.abs(vel) > 2) { angle += vel * dt; vel *= .94; }
+      else if (!reduce) {
+        const a = ((angle % 360) + 360) % 360;
+        const nearFront = a < 3 || a > 357;
+        if (nearFront) { idleT += dt; if (idleT > autoHold) { angle += 40 * dt; idleT = 0; autoHold = 3.2; } else angle = Math.round(angle / 360) * 360; }
+        else angle += 40 * dt;
+      }
+    }
+    renderTurn(); requestAnimationFrame(loop);
+  }
+  turn.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; vel = 0; turn.classList.add('drag'); turn.setPointerCapture(e.pointerId); });
+  turn.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; angle -= dx * .7; vel = -dx * 40; });
+  const endDrag = () => { dragging = false; turn.classList.remove('drag'); };
+  turn.addEventListener('pointerup', endDrag); turn.addEventListener('pointercancel', endDrag);
+  $('#turnL').addEventListener('click', e => { e.stopPropagation(); angle -= 60; vel = 0; });
+  $('#turnR').addEventListener('click', e => { e.stopPropagation(); angle += 60; vel = 0; });
+  $$('.turnctl button').forEach(b => b.addEventListener('pointerdown', e => e.stopPropagation()));
+  requestAnimationFrame(loop);
+
+  // ---------- parallaxe de l'accueil ----------
+  const hero = $('#accueil'), land = $('#land'), ht = $('#herotext');
+  function heroScroll() {
+    const h = hero.offsetHeight, p = Math.max(0, Math.min(1, scrollY / h));
+    land.style.setProperty('--p', p.toFixed(4));
+    ht.style.transform = `translate3d(0, ${(-p * 60).toFixed(1)}px, 0)`;
+    ht.style.opacity = (1 - p * 1.4).toFixed(3);
+  }
+
+  // ---------- kit 3D des Nouveaux Creillois ----------
+  const pieces = $$('#table .piece'), kitItems = $$('#kitlist li');
+  // positions en fraction de la table (x en largeur, y en hauteur) : [x, y, z, rotX, rotY, rotZ]
+  const START = [[-.55, -.5, 320, -28, 18, -24], [.45, -.6, 260, 22, -14, 30], [-.4, .55, 180, -12, 30, 12], [.6, .2, 380, 30, -22, -18], [-.1, -.15, 420, -40, 10, 40], [.35, .6, 340, 18, 34, -36], [-.6, .05, 280, 26, -30, 8], [.1, -.65, 240, -22, 22, -50], [.65, -.45, 300, 12, -18, 26]];
+  const END = [[-.30, -.27, 0, 0, 0, -3], [.04, -.17, 0, 0, 0, 2], [-.31, .1, 0, 0, 0, 2], [-.29, .34, 0, 0, 0, -2], [.06, .24, 0, 0, 0, 3], [.1, .41, 0, 0, 0, -1.5], [.35, .25, 0, 0, 0, 1], [-.21, -.04, 0, 0, 0, 5], [.36, -.2, 0, 0, 0, -3]];
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const table = $('#table');
+  function kitScroll() {
+    const kit = $('#kit'); if (!kit || kit.offsetParent === null || innerWidth <= 860) return;
+    const r = kit.getBoundingClientRect(), total = kit.offsetHeight - innerHeight;
+    const p = Math.max(0, Math.min(1, -r.top / total));
+    const TW = table.clientWidth, TH = table.clientHeight;
+    pieces.forEach((el, i) => {
+      const t0 = i * .07, t = ease(Math.max(0, Math.min(1, (p - t0) / .38)));
+      const s = START[i], e = END[i];
+      const x = lerp(s[0], e[0], t) * TW, y = lerp(s[1], e[1], t) * TH, z = lerp(s[2], e[2], t), rx = lerp(s[3], e[3], t), ry = lerp(s[4], e[4], t), rz = lerp(s[5], e[5], t);
+      el.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
+      el.style.zIndex = Math.round(t * 10) + i;
+      el.style.opacity = Math.min(1, .6 + t * 1.2).toFixed(2);
+    });
+    const active = Math.min(kitItems.length - 1, Math.floor(p * kitItems.length * 1.05));
+    kitItems.forEach((li, i) => li.classList.toggle('on', i === active));
+  }
+  $$('.compare .switch button').forEach(b => b.addEventListener('click', () => {
+    $$('.compare .switch button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    $$('.compare .gallery').forEach(g => g.hidden = g.dataset.ed !== b.dataset.ed);
+  }));
+
+  // ---------- schéma NEXT PLAY ----------
+  const drawn = $$('#schema .draw');
+  drawn.forEach(p => p.style.setProperty('--len', p.getTotalLength ? Math.ceil(p.getTotalLength()) : 600));
+  function schemaScroll() {
+    const s = $('#schema'); if (!s || s.closest('[hidden]')) return;
+    const r = s.getBoundingClientRect(); const k = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * .8)));
+    drawn.forEach((p, i) => p.style.setProperty('--k', reduce ? 1 : Math.max(0, Math.min(1, k * 1.4 - i * .12)).toFixed(3)));
+  }
+
+  // ---------- compte à rebours Color' Solidaire ----------
+  function countdown() {
+    const target = new Date('2027-04-04T09:00:00+02:00'), now = new Date(), ms = target - now, el = $('#count');
+    if (!el) return;
+    if (ms <= 0) { el.innerHTML = '<div><b>C’est fait</b><span>le bilan arrive</span></div>'; return; }
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24;
+    el.innerHTML = `<div><b>${d}</b><span>jours</span></div><div><b>${h}</b><span>heures</span></div><div><span class="hand" style="color:var(--cs-pink);font-size:26px">avant le départ</span></div>`;
+  }
+  countdown(); setInterval(countdown, 60000);
+
+  // ---------- en-tête et navigation ----------
+  const top = $('#top');
+  const secIds = ['projets', 'moi', 'parcours', 'coulisses', 'contact'];
+  let lastY = scrollY;
+  function onScroll() {
+    const y = scrollY;
+    top.classList.toggle('scrolled', y > 10);
+    top.classList.toggle('hide', y > 500 && y > lastY && !document.body.classList.contains('menu'));
+    lastY = y;
+    if (!$('#home').hidden) {
+      heroScroll();
+      let cur = '';
+      secIds.forEach(id => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * .4) cur = id; });
+      $$('.nav a').forEach(a => a.classList.toggle('on', a.dataset.goto === cur));
+    }
+    kitScroll(); schemaScroll();
+  }
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); } }, { passive: true });
+  addEventListener('resize', onScroll);
+
+  const drawer = $('#drawer'), menubtn = $('#menubtn');
+  function menu(open) { drawer.classList.toggle('open', open); document.body.classList.toggle('menu', open); drawer.setAttribute('aria-hidden', !open); menubtn.setAttribute('aria-expanded', open); }
+  menubtn.addEventListener('click', () => menu(true));
+  $('#menuclose').addEventListener('click', () => menu(false));
+
+  // ---------- routeur ----------
+  const ROUTES = ['nouveaux-creillois', 'color-solidaire', 'next-play'];
+  const curtain = $('#curtain');
+  let pendingGoto = null;
+  function show() {
+    const id = location.hash.slice(1);
+    const page = ROUTES.includes(id) ? id : null;
+    $('#home').hidden = !!page;
+    document.body.classList.toggle('darkpage', page === 'next-play');
+    ROUTES.forEach(r => { document.getElementById('p-' + r).hidden = r !== page; });
+    document.title = page ? ({ 'nouveaux-creillois': 'Nouveaux Creillois', 'color-solidaire': "Color' Solidaire", 'next-play': 'NEXT PLAY' })[page] + ' · Axel Frise' : 'Axel Frise · Portfolio';
+    if (pendingGoto) { const t = document.getElementById(pendingGoto); pendingGoto = null; if (t) { t.scrollIntoView({ behavior: 'auto' }); onScroll(); return; } }
+    scrollTo(0, 0); onScroll();
+  }
+  function go(fn) {
+    if (reduce) { fn(); return; }
+    curtain.className = 'curtain in';
+    setTimeout(() => { fn(); curtain.className = 'curtain out'; setTimeout(() => { curtain.className = 'curtain'; }, 520); }, 460);
+  }
+  addEventListener('hashchange', () => go(show));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-goto]'); const h = e.target.closest('[data-home]');
+    if (a) {
+      e.preventDefault(); menu(false);
+      const id = a.dataset.goto;
+      if ($('#home').hidden) { pendingGoto = id; history.pushState(null, '', location.pathname + location.search); go(show); }
+      else { const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
+    } else if (h) {
+      e.preventDefault(); menu(false);
+      if ($('#home').hidden) { history.pushState(null, '', location.pathname + location.search); go(show); }
+      else scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    }
+  });
+  show();
+
+  // ---------- intro du logo ----------
+  const intro = $('#intro');
+  let seen = false; try { seen = sessionStorage.getItem('af-intro2') === '1'; } catch (e) {}
+  function endIntro() { if (!intro || intro.classList.contains('out')) return; intro.classList.add('out'); document.body.classList.remove('locked'); setTimeout(() => intro.remove(), 800); try { sessionStorage.setItem('af-intro2', '1'); } catch (e) {} }
+  if (seen || reduce || location.hash.length > 1) intro.remove();
   else {
     document.body.classList.add('locked');
     intro.addEventListener('click', endIntro);
@@ -800,6 +1315,7 @@ section { scroll-margin-top: 84px; }
     setTimeout(() => intro.classList.add('fade'), 2700);
     setTimeout(endIntro, 3500);
   }
-  render();
 })();
 </script>
+</body>
+</html>
