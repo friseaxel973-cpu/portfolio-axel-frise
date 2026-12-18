@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axel Frise · Portfolio</title>
+<meta name="description" content="Portfolio d’Axel Frise, étudiant en BTS Communication et alternant au service communication de la Ville de Creil.">
+<style>
+@font-face{font-family:U;src:url(fonts/unbounded-latin-900-normal.woff2) format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:U;src:url(fonts/unbounded-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:F;src:url(fonts/funnel-display-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:F;src:url(fonts/funnel-display-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:F;src:url(fonts/funnel-display-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:F;src:url(fonts/funnel-display-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:H;src:url(fonts/caveat-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:H;src:url(fonts/caveat-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Mona Sans';src:url(fonts/mona-sans-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Mona Sans';src:url(fonts/mona-sans-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:IS;src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-style:italic;font-display:swap}
+
+:root{
+  --ink:#121714; --ink-soft:#4E5751; --mute:#5E6660; --paper:#F4F4F1; --line:rgba(18,23,20,.14);
+  --sapin:#1F3828; --deep:#0F1C14; --night:#0A120D; --gold:#E9A23B; --cream:#EDEBE4; --moss:#3E5B45;
+  --f1:U, 'Arial Black', sans-serif; --f2:F, system-ui, sans-serif; --hand:H, cursive;
+  --serif:var(--f1); --sans:var(--f2);
+  --wrap:1340px; --gut:clamp(20px,3.4vw,48px); --ease:cubic-bezier(.2,.7,.2,1); --bar:9vh;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;font-family:var(--f2);font-size:18px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--f1);font-weight:900;letter-spacing:-.035em;line-height:.95;margin:0;text-wrap:balance}
+p{margin:0 0 1em}
+:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px;border-radius:3px}
+.wrap{width:min(var(--wrap),100% - 2*var(--gut));margin-inline:auto}
+.pad{padding:clamp(90px,11vw,160px) 0}
+.lede{font-size:clamp(18px,1.45vw,21px);line-height:1.5;max-width:34em}
+.hand{font-family:var(--hand);font-weight:700;line-height:1.05}
+.todo{display:inline-block;font-family:var(--hand);font-weight:700;font-size:19px;color:#B0452B;background:rgba(233,162,59,.18);padding:0 8px;border-radius:4px;transform:rotate(-1deg)}
+.tape{position:absolute;width:118px;height:auto;z-index:3;pointer-events:none;opacity:.92}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.nw{white-space:nowrap}
+
+/* ---------- en-tête ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--bar);min-height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut);color:#fff;transition:background .4s,height .4s}
+.top.solid{background:rgba(10,18,13,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);height:64px}
+.top .brand{font-family:var(--f1);font-weight:900;font-size:17px;letter-spacing:-.02em;text-decoration:none;background:none;border:0;padding:0}
+.top nav{display:flex;gap:clamp(18px,2.4vw,34px);font-weight:500;font-size:15px}
+.top nav a{text-decoration:none;opacity:.86;transition:opacity .2s}
+.top nav a:hover{opacity:1}
+.top .burger{display:none;background:none;border:0;padding:8px;margin-right:-8px}
+.top .burger span{display:block;width:24px;height:2px;background:currentColor;margin:5px 0;transition:transform .3s}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100vh;min-height:620px;background:#000;color:#fff;overflow:hidden}
+.hero .img{position:absolute;inset:0;transform-origin:42% 55%}
+.hero .img img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 30%,transparent 45%,rgba(0,0,0,.62) 88%)}
+.hero .bar{position:absolute;left:0;right:0;height:var(--bar);background:#000;z-index:3}
+.hero .bar.t{top:0}.hero .bar.b{bottom:0}
+.hero .txt{position:absolute;z-index:4;left:var(--gut);right:var(--gut);bottom:calc(var(--bar) + clamp(28px,4vh,48px));display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:48px}
+.hero h1{font-size:clamp(46px,5.4vw,92px);line-height:.92;letter-spacing:-.04em}
+.hero .side{max-width:430px}
+.hero .side .lede{font-size:18px;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:0;transition:transform .25s var(--ease),background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.line{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7);color:#fff}
+.btn svg{width:13px;height:13px}
+.hero .tc{position:absolute;z-index:4;left:var(--gut);bottom:calc(var(--bar)/2 - 9px);font-size:13px;opacity:.55}
+.hero .scrollcue{position:absolute;z-index:4;right:var(--gut);bottom:calc(var(--bar)/2 - 9px);font-size:13px;opacity:.55}
+.hero.opening .bar{height:50.5vh;transition:none}
+.hero .bar{transition:height 1.5s cubic-bezier(.7,0,.2,1)}
+.hero.opening .txt,.hero.opening .tc{opacity:0;transform:translateY(16px)}
+.hero .txt,.hero .tc{transition:opacity 1s .9s,transform 1s .9s var(--ease)}
+
+/* ---------- À l'affiche ---------- */
+.affiche{background:radial-gradient(110% 50% at 50% 0%,#1C3324 0%,var(--deep) 55%,var(--night) 100%);color:var(--cream);position:relative;overflow:clip}
+.affiche::before{content:"";position:absolute;left:50%;top:-12%;width:80%;height:900px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(233,162,59,.16),transparent);pointer-events:none}
+.aff-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;position:relative;margin-bottom:clamp(60px,8vw,110px)}
+.aff-head h2{font-size:clamp(64px,9vw,150px);line-height:.86;letter-spacing:-.045em}
+.aff-head p{max-width:22em;font-size:18px;color:#C3C8BE;margin:0}
+.scene{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.5fr);gap:clamp(36px,5vw,80px);align-items:start;padding:clamp(40px,5vw,70px) 0 clamp(70px,9vw,130px);position:relative}
+.scene + .scene{border-top:1px solid rgba(237,235,228,.12)}
+.scene.flip{grid-template-columns:minmax(0,1.5fr) minmax(0,.78fr)}
+.scene.flip .poster-col{order:2}
+.poster-col{position:sticky;top:110px}
+.poster{display:block;text-decoration:none;aspect-ratio:707/1000;border-radius:3px;overflow:hidden;position:relative;box-shadow:0 34px 60px -22px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06);transition:transform .6s var(--ease),box-shadow .6s;background:#222}
+.poster:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 44px 80px -24px rgba(0,0,0,.85),0 0 90px -12px rgba(233,162,59,.5)}
+.poster>img{width:100%;height:100%;object-fit:cover}
+.billing{margin-top:24px;text-align:center;text-transform:uppercase;font-weight:500;font-size:11.5px;line-height:1.4;letter-spacing:.03em;color:#9FA69B}
+.billing b{display:block;font-family:var(--f1);font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--cream);margin-bottom:8px;text-transform:none}
+.ctx{font-size:14px;font-weight:500;color:#A9B0A5}
+.scene h3{font-size:clamp(44px,5.2vw,86px);line-height:.9;letter-spacing:-.045em;margin:14px 0 22px}
+.scene .desc{font-size:clamp(17px,1.3vw,19px);max-width:31em;color:#D9DCD3}
+.facts{display:flex;flex-wrap:wrap;gap:clamp(22px,3vw,44px);margin:28px 0 34px}
+.facts div{font-size:14px;line-height:1.35;color:#A9B0A5;max-width:10em}
+.facts strong{display:block;font-family:var(--f1);font-weight:900;font-size:clamp(30px,2.8vw,42px);letter-spacing:-.04em;color:var(--cream);margin-bottom:6px;line-height:1}
+.see{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:16px;text-decoration:none;color:var(--gold);padding-bottom:3px;border-bottom:2px solid currentColor;background:none;border-top:0;border-left:0;border-right:0}
+.see::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);transition:transform .25s}
+.see:hover::after{transform:translate(3px) rotate(45deg)}
+
+/* tableau de collage */
+.board{position:relative;height:clamp(400px,38vw,540px);margin-top:42px;border-radius:4px}
+.board .it{position:absolute;background:#fff;box-shadow:0 20px 34px -16px rgba(0,0,0,.55);transform:rotate(var(--r,0deg));transition:transform .9s var(--ease),opacity .9s}
+.board .it img{width:100%}
+.board .it.round{border-radius:50%;overflow:hidden;background:none;box-shadow:0 12px 20px -10px rgba(0,0,0,.5)}
+.board .it.phone{border-radius:14px;overflow:hidden}
+.board .it.clear{background:none;box-shadow:none}
+.board .it.clear img{filter:drop-shadow(0 14px 18px rgba(0,0,0,.3))}
+.board .it .tape{width:96px}
+.board .note{position:absolute;z-index:6;font-family:var(--hand);font-weight:700;font-size:clamp(21px,1.75vw,27px);line-height:1.02;color:var(--ink);transform:rotate(var(--r,-3deg))}
+.board .note svg{position:absolute;overflow:visible;width:70px;height:60px}
+.board .note path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.board.pre .it{opacity:0;transform:translateY(40px) rotate(calc(var(--r,0deg) * 4)) scale(.96)}
+.board.pre .note{opacity:0}
+.board .note{transition:opacity .8s 1s}
+.board-nc{background:#AFC0D6}
+.board-bx{background:#E2C48F}
+.board-cs{background:#fff}
+
+/* affiche Color */
+.p-color{background:#fff;color:#1b1b1b}
+.powder{position:absolute;inset:0;overflow:hidden}
+.powder i{position:absolute;aspect-ratio:1;border-radius:50%;filter:blur(24px);opacity:.92;mix-blend-mode:multiply}
+.p-color .t{display:block;position:absolute;z-index:2;left:9%;right:9%;bottom:21%;font-family:var(--f1);font-weight:900;font-size:clamp(30px,3vw,48px);line-height:.9;letter-spacing:-.045em}
+.p-color .d{position:absolute;z-index:2;left:9%;right:9%;bottom:7%;font-size:12.5px;line-height:1.35;font-weight:500;display:flex;justify-content:space-between;gap:12px}
+.p-color .d strong{font-weight:800}
+.stamp{position:absolute;z-index:2;top:7%;right:7%;transform:rotate(8deg);border:2px solid #1b1b1b;border-radius:999px;padding:6px 13px;font-family:var(--f1);font-weight:700;font-size:12px;background:#fff}
+/* affiche Box */
+.p-box{background:#E2C48F;color:#1b1b1b}
+.p-box::before{content:"";position:absolute;inset:4.5%;border:2.5px dashed rgba(255,255,255,.85);border-radius:4px}
+.p-box .lg{position:absolute;left:16%;width:68%;height:auto;top:9%;object-fit:contain}
+.p-box svg.valise{position:absolute;left:8%;right:8%;width:84%;top:38%}
+.p-box .tg{display:block;position:absolute;left:8%;right:8%;bottom:8.5%;text-align:center;font-family:var(--hand);font-weight:700;font-size:clamp(24px,2.3vw,36px);line-height:1;color:#2F7C7F}
+.p-box .tg small{display:block;font-family:var(--f2);font-weight:500;font-size:12.5px;color:#3a2f22;margin-top:8px}
+/* Color board */
+.cs-notes{position:absolute;inset:0;padding:6%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3%;align-items:center}
+.board .cs-card{position:relative;left:auto;top:auto;width:auto;background:#fff;color:var(--ink);padding:18px 16px 16px;box-shadow:0 18px 30px -16px rgba(0,0,0,.35);transform:rotate(var(--r));position:relative;border-top:8px solid var(--c);z-index:2}
+.cs-card i{display:block;font-style:normal;font-family:var(--hand);font-weight:700;font-size:20px;color:var(--c);line-height:1}
+.cs-card b{display:block;font-family:var(--f1);font-weight:900;font-size:18px;letter-spacing:-.03em;line-height:1.05;margin:6px 0}
+.cs-card span{font-size:13.5px;line-height:1.35;color:var(--ink-soft);display:block}
+
+/* ---------- NEXT PLAY ---------- */
+.np-band{background:#1F3828;color:#F1EBDD;position:relative;overflow:hidden}
+.np-band .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(40px,6vw,90px);align-items:center}
+.np-band .kick{font-size:14px;font-weight:500;color:#C9C2AE;margin-bottom:18px}
+.np-band h2{font-family:'Mona Sans',var(--f2);font-weight:800;font-size:clamp(64px,9vw,148px);letter-spacing:-.045em;line-height:.84}
+.np-band h2 em{display:block;font-family:IS,serif;font-style:italic;font-weight:400;letter-spacing:0;font-size:.3em;line-height:1.05;color:var(--gold);margin-top:16px}
+.np-band p{color:#D8D1BE;max-width:30em}
+.np-band .facts div{color:#BDB6A1}
+.np-band .facts strong{color:#F1EBDD;font-family:'Mona Sans',var(--f2);font-weight:800}
+.np-band svg.field{width:100%;height:auto}
+.np-band svg.field *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.np-band .draw{stroke-dasharray:var(--len);stroke-dashoffset:calc(var(--len) * (1 - var(--k,0)))}
+
+/* ---------- À propos ---------- */
+.about{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,6vw,90px);align-items:center}
+.about .ph{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/3.4}
+.about .ph img{width:100%;height:100%;object-fit:cover;object-position:46% 50%}
+.about .ph .note{position:absolute;left:6%;top:7%;font-family:var(--hand);font-weight:700;font-size:28px;line-height:1;color:#fff;transform:rotate(-4deg);text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.about h2{font-size:clamp(40px,4.4vw,68px);margin-bottom:28px}
+.about dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;margin:34px 0 0}
+.about dl div{border-top:2px solid var(--ink);padding-top:12px}
+.about dt{font-size:13.5px;color:var(--mute);margin-bottom:4px}
+.about dd{margin:0;font-weight:500;font-size:16.5px;line-height:1.4}
+
+/* ---------- réalisations ---------- */
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:clamp(44px,5vw,70px)}
+.sec-head h2{font-size:clamp(40px,4.6vw,72px)}
+.sec-head p{max-width:25em;color:var(--mute);margin:0;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{position:relative;text-align:left;background:#fff;border:0;padding:24px 22px 20px;min-height:250px;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(0,0,0,.04),0 16px 30px -22px rgba(0,0,0,.4);border-top:6px solid var(--c);transition:transform .35s var(--ease),box-shadow .35s}
+.card:hover,.card:focus-visible{transform:translateY(-6px);box-shadow:0 26px 40px -24px rgba(0,0,0,.45)}
+.card .kind{font-size:13px;font-weight:700;color:var(--c)}
+.card h4{font-size:22px;letter-spacing:-.035em;line-height:1.02;margin:12px 0 10px}
+.card p{font-size:15px;line-height:1.45;color:var(--ink-soft);margin:0}
+.card .yr{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.card .yr .more{font-weight:700;color:var(--ink)}
+.pop{position:absolute;top:0;left:0;z-index:60;width:min(380px,86vw);background:var(--ink);color:var(--cream);padding:20px 22px;border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .2s,transform .2s}
+.pop.show{opacity:1;transform:none}
+.pop h5{font-family:var(--f1);font-weight:900;font-size:18px;letter-spacing:-.03em;margin:0 0 8px}
+.pop p{font-size:14.5px;line-height:1.5;margin:0 0 10px;color:#D5D8D0}
+.pop ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.pop li{font-size:12.5px;border:1px solid rgba(237,235,228,.3);border-radius:99px;padding:3px 10px}
+
+/* ---------- corpus : générique ---------- */
+.credits{background:var(--night);color:var(--cream);text-align:center}
+.credits h2{font-size:clamp(40px,4.6vw,72px)}
+.credits .intro{color:#A9B0A5;max-width:30em;margin:22px auto 0;font-size:17px}
+.roll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(40px,6vw,100px);max-width:1000px;margin:clamp(60px,7vw,90px) auto 0;text-align:left}
+.cr{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:20px;padding:16px 0;border-top:1px solid rgba(237,235,228,.12);align-items:baseline}
+.cr .cat{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--c);font-weight:700;text-align:right}
+.cr b{display:block;font-family:var(--f1);font-weight:700;font-size:17px;letter-spacing:-.02em;margin-bottom:3px}
+.cr span{font-size:14.5px;color:#AEB4AA;line-height:1.45}
+
+/* ---------- parcours ---------- */
+.stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.stop{padding:22px 24px 0 0;position:relative}
+.stop::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.stop .when{font-family:var(--hand);font-weight:700;font-size:23px;color:var(--moss)}
+.stop b{display:block;font-family:var(--f1);font-weight:900;letter-spacing:-.035em;font-size:22px;line-height:1.05;margin:6px 0 8px}
+.stop p{font-size:15.5px;color:var(--ink-soft);margin:0}
+.next{position:relative;color:#fff;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;background:#0d1712}
+.next .bgimg{position:absolute;inset:-6% 0;background-size:cover;background-position:50% 50%}
+.next .bgimg img{width:100%;height:100%;object-fit:cover}
+.next::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,10,.55),rgba(8,14,10,.05) 35%,rgba(8,14,10,.8) 80%)}
+.next .wrap{position:relative;z-index:2;padding:clamp(90px,10vw,140px) 0 clamp(60px,7vw,90px)}
+.next h2{font-size:clamp(48px,6.6vw,112px);line-height:.9;max-width:11em;margin-bottom:clamp(40px,5vw,70px)}
+.future{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.fut{border-top:2px solid rgba(255,255,255,.8);padding-top:14px}
+.fut .when{font-family:var(--hand);font-weight:700;font-size:23px;color:var(--gold)}
+.fut b{display:block;font-family:var(--f1);font-weight:900;font-size:21px;letter-spacing:-.03em;line-height:1.05;margin:6px 0 8px}
+.fut p{font-size:15px;color:rgba(255,255,255,.82);margin:0}
+.next .credit{position:absolute;z-index:2;right:var(--gut);top:24px;font-size:12px;opacity:.6}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:clamp(60px,7vw,90px)}
+.tools h4{font-size:18px;letter-spacing:-.03em;margin-bottom:14px}
+.tools .tags{display:flex;flex-wrap:wrap;gap:8px}
+.tools .tags span{border:1.5px solid var(--ink);border-radius:99px;padding:6px 14px;font-size:14.5px;font-weight:500}
+
+/* ---------- coulisses ---------- */
+.coulisses{background:#E7E6E0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.step img{aspect-ratio:3/2;object-fit:cover;width:100%;border-radius:3px;margin-bottom:16px}
+.step .n{font-size:13px;color:var(--mute);margin:0 0 4px}
+.step b{display:block;font-family:var(--f1);font-weight:900;letter-spacing:-.03em;font-size:19px;line-height:1.08;margin-bottom:8px}
+.step p:last-child{font-size:15px;color:var(--ink-soft)}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:clamp(50px,6vw,80px)}
+.who > div{background:#fff;padding:24px}
+.who h4{font-size:19px;letter-spacing:-.03em;margin-bottom:12px}
+.who ul{margin:0;padding-left:18px;font-size:15.5px}
+.who li{margin-bottom:5px}
+.toolsai{width:100%;border-collapse:collapse;margin-top:clamp(40px,5vw,60px);font-size:15.5px}
+.toolsai th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:0 16px 10px 0}
+.toolsai td{border-top:1px solid var(--line);padding:16px 16px 16px 0;vertical-align:top}
+.toolsai td:first-child{font-weight:800;white-space:nowrap}
+.rule{margin-top:clamp(60px,7vw,100px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.rule img{border-radius:3px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.rule blockquote{margin:0;font-family:var(--f1);font-weight:900;letter-spacing:-.04em;font-size:clamp(30px,3.2vw,50px);line-height:1}
+.rule blockquote small{display:block;font-family:var(--hand);font-weight:700;letter-spacing:0;font-size:26px;color:var(--moss);margin-top:16px}
+
+/* ---------- contact ---------- */
+.contact{background:#000;color:var(--cream);position:relative;overflow:hidden}
+.contact .fin{font-family:IS,serif;font-style:italic;font-size:clamp(30px,3vw,44px);color:var(--gold);margin:0 0 10px}
+.contact h2{font-size:clamp(64px,10vw,170px);line-height:.85;letter-spacing:-.05em}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,90px);margin-top:clamp(50px,6vw,80px);align-items:start}
+.links div{display:flex;justify-content:space-between;gap:20px;align-items:baseline;border-top:1px solid rgba(237,235,228,.2);padding:18px 0;font-family:var(--f1);font-weight:700;font-size:clamp(20px,2vw,28px);letter-spacing:-.03em}
+.links div span{font-family:var(--f2);font-size:14px;letter-spacing:0;color:#9FA69B;font-weight:500}
+.contact .lede{color:#C9CDC4}
+.foot{display:flex;gap:40px;justify-content:space-between;align-items:flex-end;margin-top:clamp(80px,10vw,140px);padding-top:30px;border-top:1px solid rgba(237,235,228,.15);font-size:13.5px;color:#8E958A}
+.foot p{margin:0 0 6px;max-width:60em}
+.foot .sig{font-family:var(--f1);font-weight:900;font-size:20px;color:var(--cream);letter-spacing:-.03em;white-space:nowrap}
+
+/* rideau de transition */
+.curtain{position:fixed;inset:0;z-index:100;pointer-events:none}
+.curtain::before,.curtain::after{content:"";position:absolute;left:0;right:0;height:50.5%;background:#000;transform:scaleY(0);transition:transform .45s cubic-bezier(.7,0,.3,1)}
+.curtain::before{top:0;transform-origin:top}.curtain::after{bottom:0;transform-origin:bottom}
+.curtain.in::before,.curtain.in::after{transform:scaleY(1)}
+
+/*PAGES_CSS*/
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .future{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}
+}
+@media (max-width:860px){
+  :root{--bar:7vh}
+  body{font-size:17px}
+  .top nav{position:fixed;inset:0;background:var(--night);flex-direction:column;justify-content:center;align-items:flex-start;padding:0 var(--gut);gap:10px;font-family:var(--f1);font-weight:900;font-size:36px;letter-spacing:-.03em;opacity:0;pointer-events:none;transition:opacity .3s}
+  .top.open nav{opacity:1;pointer-events:auto}
+  .top .burger{display:block;position:relative;z-index:2}
+  .top.open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}
+  .top.open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+  .hero{height:100svh;min-height:560px}
+  .hero .img img{object-position:36% 60%}
+  .hero .txt{grid-template-columns:1fr;gap:20px}
+  .hero h1{font-size:clamp(40px,11vw,64px)}
+  .hero .side .lede{font-size:16px}
+  .hero .scrollcue{display:none}
+  .aff-head,.sec-head{flex-direction:column;align-items:flex-start;gap:20px}
+  .aff-head h2{font-size:13.5vw}
+  .scene>div{min-width:0}
+  .scene h3{font-size:clamp(34px,10.5vw,56px)}
+  .sec-head h2,.credits h2,.about h2{font-size:clamp(32px,9vw,48px)}
+  .next h2{font-size:clamp(40px,11vw,64px)}
+  .contact h2{font-size:clamp(48px,14vw,80px)}
+  .np-band h2{font-size:clamp(56px,16vw,90px)}
+  .scene,.scene.flip{grid-template-columns:1fr;gap:34px}
+  .scene.flip .poster-col{order:0}
+  .poster-col{position:relative;top:0;max-width:340px}
+  .board{height:auto;aspect-ratio:1/1.05}
+  .cs-notes{grid-template-columns:repeat(2,minmax(0,1fr));align-content:center}
+  .board .note{display:none}
+  .board{aspect-ratio:1/1.1}
+  .np-band .grid,.about,.contact-grid,.rule{grid-template-columns:1fr}
+  .about dl{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .roll{grid-template-columns:1fr}
+  .cr{grid-template-columns:1fr;gap:4px}
+  .cr .cat{text-align:left}
+  .stops{grid-template-columns:1fr 1fr;row-gap:34px}
+  .future,.tools,.who,.steps{grid-template-columns:1fr}
+  .toolsai,.toolsai tbody,.toolsai tr,.toolsai td{display:block}
+  .toolsai thead{display:none}
+  .toolsai td{border:0;padding:4px 0}
+  .toolsai tr{border-top:1px solid var(--line);padding:14px 0}
+  .foot{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="valise" viewBox="0 0 420 330">
+      <!-- couvercle ouvert -->
+      <path d="M58 150 L92 26 Q95 16 106 16 L314 16 Q325 16 328 26 L362 150 Z" fill="#6E3A22"/>
+      <path d="M78 146 L106 40 Q108 32 117 32 L303 32 Q312 32 314 40 L342 146 Z" fill="#F1E6CF"/>
+      <g fill="none" stroke="#3B3B3B" stroke-width="2.2" opacity=".55">
+        <circle cx="160" cy="80" r="26"/><circle cx="160" cy="80" r="19" stroke-dasharray="3 4"/>
+        <rect x="222" y="56" width="58" height="44" rx="3" transform="rotate(8 251 78)"/>
+        <path d="M228 70h44M228 82h30" transform="rotate(8 251 78)"/>
+        <circle cx="290" cy="122" r="18" stroke="#2F7C7F"/><path d="M120 120 q20-10 40 0 t40 0" stroke="#2F7C7F"/>
+      </g>
+      <text x="139" y="86" font-family="Arial" font-weight="700" font-size="13" fill="#3B3B3B" opacity=".6">PARIS</text>
+      <!-- poignée -->
+      <path d="M178 16 L178 4 Q178 0 182 0 L238 0 Q242 0 242 4 L242 16" fill="none" stroke="#4A2615" stroke-width="7"/>
+      <!-- contenu -->
+      <rect x="92" y="132" width="70" height="44" rx="3" fill="#C9302C"/><rect x="96" y="138" width="62" height="12" rx="2" fill="#F1E6CF" opacity=".9"/>
+      <circle cx="104" cy="178" r="7" fill="#222"/><circle cx="150" cy="178" r="7" fill="#222"/>
+      <g transform="translate(176 78)">
+        <rect x="16" y="0" width="34" height="48" rx="12" fill="#1E1E1E"/>
+        <circle cx="33" cy="62" r="20" fill="#B9783C"/><circle cx="20" cy="46" r="7" fill="#B9783C"/><circle cx="46" cy="46" r="7" fill="#B9783C"/>
+        <circle cx="26" cy="60" r="2.4" fill="#222"/><circle cx="40" cy="60" r="2.4" fill="#222"/><ellipse cx="33" cy="70" rx="6" ry="4" fill="#E2C48F"/>
+        <rect x="9" y="78" width="48" height="40" rx="12" fill="#C9302C"/><path d="M33 82v32" stroke="#E9C46A" stroke-width="3" stroke-dasharray="3 6"/>
+      </g>
+      <rect x="262" y="110" width="58" height="72" rx="2" fill="#fff" transform="rotate(9 291 146)"/>
+      <path d="M272 126h36M272 138h30M272 150h34M272 162h22" stroke="#9A8F7A" stroke-width="3" transform="rotate(9 291 146)"/>
+      <circle cx="338" cy="168" r="17" fill="#2F7C7F"/><circle cx="338" cy="168" r="11" fill="#E2C48F"/>
+      <!-- corps -->
+      <path d="M36 166 Q36 150 52 150 L368 150 Q384 150 384 166 L384 300 Q384 316 368 316 L52 316 Q36 316 36 300 Z" fill="#8B4A2B"/>
+      <path d="M36 166 Q36 150 52 150 L368 150 Q384 150 384 166 L384 190 L36 190 Z" fill="#9E5733"/>
+      <rect x="96" y="150" width="16" height="166" fill="#6E3A22"/><rect x="308" y="150" width="16" height="166" fill="#6E3A22"/>
+      <rect x="92" y="226" width="24" height="18" rx="3" fill="#D9B26A"/><rect x="304" y="226" width="24" height="18" rx="3" fill="#D9B26A"/>
+      <path d="M36 300 Q36 316 52 316 L70 316 L36 282 Z M384 300 Q384 316 368 316 L350 316 L384 282 Z" fill="#4A2615"/>
+      <!-- étiquettes de voyage -->
+      <g transform="rotate(-8 176 250)"><rect x="140" y="222" width="76" height="52" rx="4" fill="#2F7C7F"/><text x="178" y="254" text-anchor="middle" font-family="Arial" font-weight="700" font-size="15" fill="#F1E6CF">TOKYO</text></g>
+      <g transform="rotate(7 262 262)"><circle cx="262" cy="262" r="28" fill="#F1E6CF"/><circle cx="262" cy="262" r="22" fill="none" stroke="#C9302C" stroke-width="3"/><text x="262" y="267" text-anchor="middle" font-family="Arial" font-weight="700" font-size="12" fill="#C9302C">RIO</text></g>
+      <g transform="rotate(-4 340 214)"><rect x="330" y="198" width="38" height="30" rx="3" fill="#E9A23B"/><path d="M335 208h28M335 216h18" stroke="#6E3A22" stroke-width="2.4"/></g>
+      <g transform="rotate(10 62 236)"><rect x="46" y="214" width="34" height="44" rx="3" fill="#F1E6CF"/><path d="M52 226h22M52 234h16M52 242h20" stroke="#2F7C7F" stroke-width="2.4"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top" id="top">
+  <button class="brand" type="button" data-home>Axel Frise</button>
+  <nav aria-label="Sections">
+    <a href="#" data-goto="projets">Projets</a>
+    <a href="#" data-goto="moi">À&nbsp;propos</a>
+    <a href="#" data-goto="parcours">Parcours</a>
+    <a href="#" data-goto="contact">Contact</a>
+  </nav>
+  <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<div class="curtain" id="curtain" aria-hidden="true"></div>
+
+<main id="home">
+  <!-- ACCUEIL -->
+  <section class="hero opening" id="accueil">
+    <div class="img"><img src="img/film/hero.webp" alt="Mon personnage en figurine, clap à la main, traverse un stade vide au coucher du soleil. Image du film Hors champ." fetchpriority="high"></div>
+    <div class="shade"></div>
+    <div class="bar t"></div><div class="bar b"></div>
+    <div class="txt">
+      <h1><span class="nw">Je raconte</span><br><span class="nw">des histoires</span><br><span class="nw">en&nbsp;images.</span></h1>
+      <div class="side">
+        <p class="lede">Axel Frise, étudiant en BTS Communication et alternant au service communication de la <span class="nw">Ville de Creil.</span></p>
+        <div class="btns">
+          <a class="btn gold" href="https://claude.ai/artifact/4W4683U2yzTW8eQ3yn8agm" target="_blank" rel="noopener"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Voir le film Hors champ</a>
+          <a class="btn line" href="#" data-goto="projets">Voir les projets</a>
+        </div>
+      </div>
+    </div>
+    <div class="tc">Portfolio, BTS Communication, session 2027</div>
+    <div class="scrollcue">Faites défiler</div>
+  </section>
+
+  <!-- À L'AFFICHE -->
+  <section class="affiche pad" id="projets">
+    <div class="wrap">
+      <div class="aff-head">
+        <h2>À&nbsp;l’affiche</h2>
+        <p>Trois projets détaillés&#8239;: un en alternance, deux à l’école. Chacun raconté de la demande au&nbsp;résultat.</p>
+      </div>
+
+      <!-- Nouveaux Creillois -->
+      <article class="scene">
+        <div class="poster-col">
+          <a class="poster" href="#nouveaux-creillois" aria-label="Voir le projet Nouveaux Creillois"><img src="img/nc/story.webp" style="object-position:50% 0" alt="Visuel 2026 de la cérémonie d’accueil des Nouveaux Creillois"></a>
+          <div class="billing"><b>Nouveaux Creillois</b>Un projet d’alternance à la Ville de Creil<br>Identité visuelle et supports print<br>Éditions 2025 et 2026<br>Impression et façonnage en interne</div>
+        </div>
+        <div>
+          <div class="ctx">Alternance, Ville de Creil, 2025 et 2026</div>
+          <h3>Nouveaux Creillois</h3>
+          <p class="desc">La cérémonie qui accueille les nouveaux habitants à l’Hôtel de Ville. J’en ai créé l’identité en 2025, puis une nouvelle direction artistique en 2026, déclinée sur tous les supports de la matinée.</p>
+          <div class="facts"><div><strong>2</strong>éditions, deux identités</div><div><strong>15</strong>supports conçus en 2026</div><div><strong>≈&nbsp;400</strong>invitations imprimées</div></div>
+          <a class="see" href="#nouveaux-creillois">Voir le projet</a>
+          <div class="board board-nc pre">
+            <div class="it" style="--r:-3deg;left:4%;top:7%;width:45%"><img src="img/nc/inv-cover.webp" alt="Invitation 2026"><img class="tape" src="img/paper/tape0.webp" alt="" style="left:36%;top:-14px;transform:rotate(4deg)"></div>
+            <div class="it phone" style="--r:4deg;left:53%;top:5%;width:19%"><img src="img/nc/story.webp" alt="Story 2026"></div>
+            <div class="it" style="--r:2deg;left:8%;top:56%;width:40%"><img src="img/nc/bcom.webp" alt="Bon de bienvenue des commerçants"><img class="tape" src="img/paper/tape1.webp" alt="" style="left:-34px;top:24%;transform:rotate(-70deg)"></div>
+            <div class="it" style="--r:-2deg;left:55%;top:54%;width:40%"><img src="img/nc/plan.webp" alt="Plan simplifié de la ville"></div>
+            <div class="note" style="--r:-4deg;left:75%;top:12%;width:24%">invitation bilingue, à la demande du&nbsp;service<svg style="left:-62px;top:20px"><path d="M60 8 C40 10 20 18 6 34 M6 34 l3-12 M6 34 l12-2"/></svg></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Color' Solidaire -->
+      <article class="scene flip">
+        <div class="poster-col">
+          <a class="poster p-color" href="#color-solidaire" aria-label="Voir le projet Color’ Solidaire">
+            <div class="powder"><i style="left:-10%;top:4%;width:70%;background:#F2559B"></i><i style="left:34%;top:-6%;width:62%;background:#F7C531"></i><i style="left:8%;top:30%;width:56%;background:#3FA7E0"></i><i style="left:46%;top:28%;width:58%;background:#8C5BD6"></i><i style="left:30%;top:14%;width:34%;background:#FF8A3D"></i></div>
+            <span class="stamp">Prochainement</span>
+            <span class="t">Color’<br>Solidaire</span>
+            <span class="d"><span><strong>Dimanche 4&nbsp;avril 2027</strong><br>Clairière de la Folie</span><span style="text-align:right">Tracy-le-Mont<br>pour Les Petits&nbsp;Princes</span></span>
+          </a>
+          <div class="billing"><b>Color’ Solidaire</b>Un projet d’école, BTS Communication<br>Course colorée caritative<br>Au profit de l’association Les Petits Princes<br>Communication sur le compte de classe COM’9</div>
+        </div>
+        <div>
+          <div class="ctx">École, BTS Communication, 2026 et 2027</div>
+          <h3>Color’ Solidaire</h3>
+          <p class="desc">Une course colorée caritative organisée par notre classe, au profit de l’association Les Petits Princes. Je suis au pôle communication&#8239;: identité, plan de communication et contenus.</p>
+          <div class="facts"><div><strong>9</strong>étudiants organisateurs</div><div><strong>100&nbsp;%</strong>des recettes reversées</div><div><strong id="jday">J-</strong>avant le départ</div></div>
+          <a class="see" href="#color-solidaire">Voir le projet</a>
+          <div class="board board-cs pre">
+            <div class="powder" style="opacity:.55"><i style="left:-8%;top:-20%;width:40%;background:#F2559B"></i><i style="left:70%;top:50%;width:40%;background:#3FA7E0"></i><i style="left:40%;top:70%;width:30%;background:#F7C531"></i></div>
+            <div class="cs-notes">
+              <div class="cs-card it" style="--r:-2deg;--c:#D9467E"><i>automne 2026</i><b>Cadrage</b><span>Le lieu, la date, l’association.</span></div>
+              <div class="cs-card it" style="--r:2deg;--c:#E0A814"><i>déc. 2026</i><b>Charte et plan de&nbsp;com</b><span>Identité, supports, calendrier.</span></div>
+              <div class="cs-card it" style="--r:-1deg;--c:#3B9CC4"><i>janv. à mars</i><b>Campagne</b><span>Réseaux, affichage, partenaires.</span></div>
+              <div class="cs-card it" style="--r:3deg;--c:#8C5BD6"><i>4 avril 2027</i><b>Le jour&nbsp;J</b><span>Puis le bilan et les résultats.</span></div>
+            </div>
+            <div class="note" style="--r:-3deg;left:6%;top:83%;width:60%">les visuels arrivent avec la campagne, en&nbsp;janvier</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Box -->
+      <article class="scene">
+        <div class="poster-col">
+          <a class="poster p-box" href="#box" aria-label="Voir le projet My Worldwide Box">
+            <img class="lg" src="img/box/logo.webp" alt="Logo My Worldwide Box">
+            <svg class="valise" viewBox="0 0 420 330" aria-hidden="true"><use href="#valise"/></svg>
+            <span class="tg">«&#8239;Le monde livré chez&nbsp;vous&#8239;»<small>Une box voyage par mois, un pays à chaque&nbsp;fois</small></span>
+          </a>
+          <div class="billing"><b>My Worldwide Box</b>Un projet d’école, exercice de production<br>Concept, identité, supports et packaging<br>Projet mené seul<br>Prototype fabriqué à la main</div>
+        </div>
+        <div>
+          <div class="ctx">École, BTS Communication, 1re&nbsp;année</div>
+          <h3>My Worldwide Box</h3>
+          <p class="desc">Une box mensuelle sur le thème du voyage&#8239;: un pays par mois, ses saveurs et ses symboles. Mon premier gros projet de BTS, mené seul, du nom jusqu’au prototype.</p>
+          <div class="facts"><div><strong>8</strong>pistes de logo explorées</div><div><strong>11</strong>supports imaginés</div><div><strong>1</strong>prototype fabriqué</div></div>
+          <a class="see" href="#box">Voir le projet</a>
+          <div class="board board-bx pre">
+            <div class="it" style="--r:-3deg;left:4%;top:6%;width:44%"><img src="img/box/pistes.webp" alt="Pistes de recherche du logo"><img class="tape" src="img/paper/tape0.webp" alt="" style="left:38%;top:-14px;transform:rotate(-3deg)"></div>
+            <div class="it" style="--r:3deg;left:56%;top:4%;width:25%"><img src="img/box/exterieur.webp" alt="Gabarit à plat de la box, face extérieure"></div>
+            <div class="it clear" style="--r:-2deg;left:22%;top:50%;width:42%"><svg viewBox="0 0 420 330" aria-hidden="true"><use href="#valise"/></svg></div>
+            <div class="it" style="--r:4deg;left:70%;top:47%;width:24%"><img src="img/box/recette.webp" alt="Carte recette glissée dans la box"><img class="tape" src="img/paper/tape1.webp" alt="" style="right:-28px;top:-8px;transform:rotate(38deg)"></div>
+            <div class="note" style="--r:-4deg;left:2%;top:54%;width:19%">8&nbsp;pistes avant le logo final</div>
+            <div class="note" style="--r:3deg;left:78%;top:2%;width:21%;text-align:left">la box s’ouvre comme une&nbsp;valise</div>
+            <div class="note" style="--r:3deg;left:2%;top:76%;width:20%">un magnet par pays&#8239;: à la fin, un&nbsp;planisphère</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- NEXT PLAY -->
+  <section class="np-band pad" id="perso">
+    <div class="wrap grid">
+      <div>
+        <p class="kick">Projet personnel</p>
+        <h2>NEXT PLAY<em>le football américain, expliqué en français</em></h2>
+        <p style="margin-top:30px">Un média que je lance seul depuis le 22&nbsp;novembre 2026, né du projet de l’option sport du BTS. Ce n’est pas une fiche de l’épreuve, mais c’est le projet qui dit le mieux où je veux aller&#8239;: la communication sportive.</p>
+        <div class="facts"><div><strong>5</strong>séries éditoriales</div><div><strong>3</strong>plateformes</div><div><strong>4</strong>publications par semaine</div></div>
+        <a class="see" href="#next-play">Découvrir NEXT PLAY</a>
+      </div>
+      <svg class="field" id="npfield" viewBox="0 0 640 420" role="img" aria-label="Une action de football américain tracée au marqueur, signature visuelle de NEXT PLAY">
+        <line x1="20" y1="250" x2="620" y2="250" stroke="#F1EBDD" stroke-width="3" stroke-dasharray="2 14" opacity=".5"/>
+        <g stroke="#E9A23B" stroke-width="5"><circle cx="230" cy="292" r="16"/><circle cx="280" cy="292" r="16"/><circle cx="330" cy="292" r="16"/><circle cx="380" cy="292" r="16"/><circle cx="430" cy="292" r="16"/><circle cx="330" cy="356" r="16"/><circle cx="110" cy="296" r="16"/><circle cx="560" cy="300" r="16"/></g>
+        <g stroke="#F1EBDD" stroke-width="5"><path d="M220 210l20 20m0-20-20 20M320 210l20 20m0-20-20 20M420 210l20 20m0-20-20 20M140 160l20 20m0-20-20 20M520 150l20 20m0-20-20 20M320 110l20 20m0-20-20 20"/></g>
+        <path class="draw" d="M110 278 C 110 180, 140 120, 230 100 S 380 80, 430 64" stroke="#E9A23B" stroke-width="5"/>
+        <path class="draw" d="M560 282 C 562 200, 520 150, 488 96" stroke="#E9A23B" stroke-width="5"/>
+        <path class="draw" d="M330 372 C 300 400, 240 400, 200 384" stroke="#E9A23B" stroke-width="5" stroke-dasharray="10 12"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section class="pad" id="moi">
+    <div class="wrap about">
+      <div class="ph"><img src="img/film/about.webp" alt="Mon personnage en figurine filme avec une petite caméra, dans le stade du film" loading="lazy"><span class="note">lui, c’est moi</span></div>
+      <div>
+        <h2>Le football américain, la caméra et le&nbsp;voyage.</h2>
+        <p class="lede">Je suis Axel. En alternance au service communication de la Ville de Creil, je conçois les supports des événements de la ville&#8239;: affiches, invitations, signalétique, vidéos et contenus pour les réseaux. Ce que je préfère, c’est suivre un projet de la demande jusqu’à l’impression, puis le voir en vrai, sur&nbsp;place.</p>
+        <p>Ce personnage, c’est moi en figurine. C’est le héros du film <i>Hors champ</i>, l’autre façon de découvrir ce portfolio.</p>
+        <dl>
+          <div><dt>Formation</dt><dd>BTS Communication, Compiègne, 2025 à 2027</dd></div>
+          <div><dt>Alternance</dt><dd>Chef de projet événementiel, Ville de Creil</dd></div>
+          <div><dt>Qualités</dt><dd>Organisé, exigeant sur les détails, curieux <span class="todo">à valider</span></dd></div>
+          <div><dt>Projet</dt><dd>La communication sportive, jusqu’au développement international de la NFL</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- RÉALISATIONS -->
+  <section class="pad" id="realisations" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>D’autres projets, en&nbsp;bref.</h2>
+        <p>Des réalisations plus courtes, qui montrent chacune une facette du métier. Survolez une carte pour en savoir plus. <span class="todo">projets d’école à ajouter</span></p>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- CORPUS -->
+  <section class="credits pad" id="corpus">
+    <div class="wrap">
+      <h2>Et tout le&nbsp;reste.</h2>
+      <p class="intro">Les petites missions et les déclinaisons du quotidien, présentées comme un générique de&nbsp;fin.</p>
+      <div class="roll" id="roll"></div>
+    </div>
+  </section>
+
+  <!-- PARCOURS -->
+  <section class="pad" id="parcours">
+    <div class="wrap">
+      <div class="sec-head"><h2>Le chemin parcouru.</h2><p>Les étapes déjà franchies, avant celles qui ne sont pas encore&nbsp;tournées.</p></div>
+      <div class="stops">
+        <div class="stop"><span class="when">2025</span><b>Le bac</b><p>Puis direction la communication.</p></div>
+        <div class="stop"><span class="when">une saison</span><b>Le foot US en club</b><p>Le début d’une passion qui ne m’a plus quitté.</p></div>
+        <div class="stop"><span class="when">2025 à 2027</span><b>BTS et alternance</b><p>À Compiègne, et chef de projet événementiel à la Ville de Creil.</p></div>
+        <div class="stop"><span class="when">2026 et 2027</span><b>NEXT PLAY et Color’ Solidaire</b><p>Mon média, puis l’événement de la classe, le 4&nbsp;avril.</p></div>
+      </div>
+      <div class="tools">
+        <div><h4>Créer</h4><div class="tags"><span>InDesign</span><span>Photoshop</span><span>Illustrator</span><span>Canva</span></div></div>
+        <div><h4>Filmer et monter</h4><div class="tags"><span>PlayPlay</span><span>CapCut</span><span>After Effects</span><span>Mon téléphone</span></div></div>
+        <div><h4>Avec l’IA</h4><div class="tags"><span>Adobe Firefly</span><span>Kling</span><span>Claude</span></div><p class="todo" style="margin-top:12px">outils à vérifier</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="next" id="suite">
+    <div class="bgimg" id="nextbg"><img src="img/nz/mueller.webp" alt="Lever de soleil sur l’Aoraki, Mount Cook, en Nouvelle-Zélande" loading="lazy"></div>
+    <span class="credit">Aoraki, Mount Cook. Photo Unsplash</span>
+    <div class="wrap">
+      <h2>La suite, pas encore&nbsp;tournée.</h2>
+      <div class="future">
+        <div class="fut"><span class="when">sept. 2027</span><b>Une année de travail</b><p>Pour financer la suite, idéalement dans la communication.</p></div>
+        <div class="fut"><span class="when">2028</span><b>PVT en Nouvelle-Zélande</b><p>Travailler, voyager, progresser en anglais, et finir par un road trip en van du nord au sud. Le Canada si le tirage au sort le&nbsp;permet.</p></div>
+        <div class="fut"><span class="when">au retour</span><b>Des études en sport business</b><p>Un bachelor puis un master, idéalement en alternance.</p></div>
+        <div class="fut"><span class="when">l’objectif</span><b>La NFL</b><p>Le marketing international, de Paris à Londres, puis New&nbsp;York.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COULISSES -->
+  <section class="pad coulisses" id="coulisses">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>L’IA, je m’en sers comme d’un&nbsp;outil.</h2>
+        <p>On me demandera forcément comment j’utilise l’intelligence artificielle. Voici la réponse, avec les étapes réelles de ce portfolio&#8239;: ce que j’ai décidé, ce que les outils ont produit, ce que j’ai&nbsp;corrigé.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><img src="img/ia/sheet.webp" alt="Planche du personnage sous quatre angles" loading="lazy"><p class="n">Le personnage</p><b>Une planche de référence</b><p>J’ai décrit ma vraie tenue, puis généré une planche sous quatre angles avec Firefly, pour garder le même personnage partout.</p></div>
+        <div class="step"><img src="img/ia/edit.webp" alt="Une retouche du personnage, casque à la main" loading="lazy"><p class="n">Les corrections</p><b>Une retouche à la fois</b><p>Chaque image est corrigée par des consignes précises&#8239;: ajouter un accessoire, garder la lumière. Je trie et je rejette beaucoup.</p></div>
+        <div class="step"><img src="img/ia/scene.webp" alt="Scène du film dans un stade au coucher du soleil" loading="lazy"><p class="n">Les scènes</p><b>Des décors au service du récit</b><p>Le scénario et les cadrages sont les miens. Les décors sont générés, puis animés avec Kling, plan par plan.</p></div>
+        <div class="step"><img src="img/ia/cinema.webp" alt="Scène du cinéma où mes créations sont projetées" loading="lazy"><p class="n">L’intégration</p><b>Mes vraies créations dans le film</b><p>Mes supports réels sont intégrés tels quels, pas réinventés par l’IA. Le site et le film sont codés avec Claude, à partir de mes choix.</p></div>
+      </div>
+      <div class="who">
+        <div><h4>Ce que je décide</h4><ul><li>L’idée, le scénario et la direction artistique</li><li>Les cadrages et le choix des images</li><li>Ce qui est gardé, corrigé ou jeté</li><li>Les textes et ce qui est montré</li></ul></div>
+        <div><h4>Ce que l’IA produit</h4><ul><li>Des propositions d’images et des variantes</li><li>L’animation des décors</li><li>Du code, que je teste et fais corriger</li><li>Des pistes, jamais une version finale</li></ul></div>
+        <div><h4>Ce que je ne lui confie pas</h4><ul><li>Les visages de vraies personnes</li><li>Les chiffres et les faits, toujours vérifiés</li><li>La validation finale d’un support</li><li>Mes supports réels, qui restent tels quels</li></ul></div>
+      </div>
+      <table class="toolsai">
+        <thead><tr><th>Outil</th><th>À quoi il me sert</th><th>Où on le voit</th></tr></thead>
+        <tbody>
+          <tr><td>Adobe Firefly</td><td>Générer ou retoucher des éléments d’image, que je détoure et intègre ensuite dans mes compositions.</td><td>Le personnage, certaines illustrations des affiches rétro</td></tr>
+          <tr><td>Kling</td><td>Animer des images fixes en courts plans vidéo.</td><td>Les scènes du film Hors champ</td></tr>
+          <tr><td>Claude</td><td>Coder le site et le film, m’aider à structurer et à relire. Pour NEXT PLAY, le montage est fait avec lui, à partir de mon script et de ma voix.</td><td>Ce site, le film, les épisodes NEXT PLAY</td></tr>
+        </tbody>
+      </table>
+      <p class="todo" style="margin-top:14px">texte à relire ensemble avant publication</p>
+      <div class="rule">
+        <img src="img/nz/clouds.webp" alt="Mer de nuages au coucher du soleil, en Nouvelle-Zélande" loading="lazy">
+        <blockquote>Une image générée n’est qu’un brouillon. Le travail commence après.<small>ma règle</small></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="pad contact" id="contact">
+    <div class="wrap">
+      <p class="fin">Fin… pour l’instant.</p>
+      <h2>On en parle&#8239;?</h2>
+      <div class="contact-grid">
+        <div class="links">
+          <div>E-mail <span class="todo">à compléter</span></div>
+          <div>LinkedIn <span class="todo">à compléter</span></div>
+          <div>Instagram <span class="todo">à compléter</span></div>
+          <div>CV <span>bientôt</span></div>
+        </div>
+        <div>
+          <p class="lede">Vous préférez une autre façon de voir ce portfolio&#8239;? Le film <i>Hors champ</i> raconte les mêmes projets, au scroll, avec mon personnage.</p>
+          <div class="btns"><a class="btn gold" href="https://claude.ai/artifact/4W4683U2yzTW8eQ3yn8agm" target="_blank" rel="noopener"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Voir le film</a></div>
+        </div>
+      </div>
+      <div class="foot">
+        <div>
+          <p>Portfolio BTS Communication, session 2027. Site conçu et dirigé par Axel Frise, codé avec Claude.</p>
+          <p>Photos de Nouvelle-Zélande sur Unsplash&#8239;: JinHui Chen, Jasper van der Meij, Ziyao Xiong, Laura Smetsers, Tyler Lastovich, Will Turner, NIR HIMI, Antoine Barres. Photos de la cérémonie&#8239;: photographe de la Ville de Creil.</p>
+        </div>
+        <span class="sig">Axel Frise</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+/*PAGES_HTML*/
+
+<script src="js/lenis.min.js"></script>
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // ---------- défilement doux ----------
+  let lenis = null;
+  if (!reduce && window.Lenis) { lenis = new Lenis({ lerp: .1, smoothWheel: true }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+  const scrollToEl = el => { if (lenis) lenis.scrollTo(el, { offset: -60 }); else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
+  const scrollTop0 = () => { if (lenis) lenis.scrollTo(0, { immediate: true }); else scrollTo(0, 0); };
+
+  // ---------- menu ----------
+  const top = $('#top'), burger = $('.burger');
+  function menu(open) { top.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); if (lenis) open ? lenis.stop() : lenis.start(); }
+  burger.addEventListener('click', () => menu(!top.classList.contains('open')));
+
+/*JS_DATA*/
+
+  // ---------- cartes ----------
+  const cardsEl = $('#cards');
+  const pop = document.createElement('div'); pop.className = 'pop'; pop.setAttribute('role', 'tooltip'); document.body.appendChild(pop);
+  CARDS.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'card'; b.style.setProperty('--c', c.c);
+    b.innerHTML = `<span class="kind">${c.k}</span><h4>${c.t}</h4><p>${c.d}</p><span class="yr"><span>${c.y}</span><span class="more">En savoir plus</span></span>`;
+    const show = () => {
+      pop.innerHTML = `<h5>${c.t}</h5><p>${c.more}</p><ul>${c.s.map(x => '<li>' + x + '</li>').join('')}</ul>`;
+      frTypo(pop);
+      const r = b.getBoundingClientRect(), w = pop.offsetWidth;
+      let left = r.left + r.width / 2 - w / 2 + scrollX;
+      left = Math.max(scrollX + 12, Math.min(left, scrollX + innerWidth - w - 12));
+      pop.style.left = left + 'px'; pop.classList.add('show');
+      const ph = pop.offsetHeight, above = r.top > ph + 30;
+      pop.style.top = (above ? r.top + scrollY - ph - 14 : r.bottom + scrollY + 14) + 'px';
+    };
+    const hide = () => pop.classList.remove('show');
+    b.addEventListener('mouseenter', show); b.addEventListener('mouseleave', hide);
+    b.addEventListener('focus', show); b.addEventListener('blur', hide);
+    b.addEventListener('click', () => pop.classList.contains('show') ? hide() : show());
+    cardsEl.appendChild(b);
+  });
+  addEventListener('scroll', () => pop.classList.remove('show'), { passive: true });
+
+  // ---------- générique ----------
+  $('#roll').innerHTML = CORPUS.map(([cat, name, desc]) => `<div class="cr" style="--c:${CATS[cat][1] === '#3D5C42' ? '#8FB89A' : CATS[cat][1]}"><span class="cat">${CATS[cat][0]}</span><div><b>${name}</b><span>${desc}</span></div></div>`).join('');
+
+  // ---------- jours avant Color' Solidaire ----------
+  const jd = Math.ceil((new Date('2027-04-04T09:00:00+02:00') - new Date()) / 864e5);
+  $('#jday').textContent = jd > 0 ? 'J-' + jd : 'Fait';
+
+/*JS_PAGES*/
+
+  // ---------- scroll ----------
+  const hero = $('#accueil'), himg = $('.hero .img'), htxt = $('.hero .txt'), bars = $$('.hero .bar');
+  const boards = $$('.board');
+  const npPaths = $$('#npfield .draw');
+  npPaths.forEach(p => p.style.setProperty('--len', Math.ceil(p.getTotalLength())));
+  const nextbg = $('#nextbg');
+  function onScroll() {
+    const y = scrollY, vh = innerHeight;
+    top.classList.toggle('solid', $('#home').hidden || y > vh * .82);
+    if (!reduce && !$('#home').hidden) {
+      const k = Math.min(1, y / vh);
+      if (!hero.classList.contains('opening')) {
+        himg.style.transform = `translateY(${(k * 18).toFixed(1)}vh) scale(${(1 + k * .1).toFixed(3)})`;
+        htxt.style.transform = `translateY(${(-k * 10).toFixed(1)}vh)`; htxt.style.opacity = (1 - k * 1.5).toFixed(2);
+        bars.forEach(b => b.style.height = `calc(var(--bar) + ${(k * 22).toFixed(1)}vh)`);
+      }
+      const r = $('#npfield').getBoundingClientRect(), kk = Math.max(0, Math.min(1, (vh - r.top) / (vh * .75)));
+      npPaths.forEach((p, i) => p.style.setProperty('--k', Math.max(0, Math.min(1, kk * 1.3 - i * .15)).toFixed(3)));
+      const nr = nextbg.parentElement.getBoundingClientRect();
+      if (nr.top < vh && nr.bottom > 0) nextbg.style.transform = `translateY(${((nr.top / vh) * -6).toFixed(2)}%)`;
+    }
+    if (typeof kitScroll === 'function') kitScroll();
+    if (typeof schemaScroll === 'function') schemaScroll();
+  }
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
+
+  // collages : les supports se posent sur le tableau
+  if (reduce || !('IntersectionObserver' in window)) boards.forEach(b => b.classList.remove('pre'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const its = $$('.it', e.target); its.forEach((it, i) => it.style.transitionDelay = (i * .12) + 's'); e.target.classList.remove('pre'); io.unobserve(e.target); } }), { threshold: .25 });
+    boards.forEach(b => io.observe(b));
+  }
+
+  // ouverture de l'accueil
+  if (reduce || location.hash.length > 1) hero.classList.remove('opening');
+  else { const img = $('.hero .img img'); const open = () => setTimeout(() => { hero.classList.remove('opening'); setTimeout(() => { bars.forEach(b => b.style.transition = 'none'); }, 1600); }, 250); img.complete ? open() : (img.onload = open, setTimeout(open, 2500)); }
+
+/*JS_ROUTER*/
+
+/*FRTYPO*/
+  frTypo(document.body);
+  onScroll();
+}
+</script>
+</body>
+</html>

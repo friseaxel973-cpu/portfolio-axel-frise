@@ -23,3 +23,12 @@ Tout est dans le dépôt (polices, script de défilement), le site marche hors c
 - `sources/` : fichiers sources des projets et du site (sauvegarde, non servis)
 
 Pour régénérer le site : `sources/site-v3/build.py` assemble `template.html` et les morceaux de `parts/`.
+
+## Version 4 (18 décembre 2026) : « À l'affiche »
+
+- Accueil cinéma : une image du film Hors champ en plein cadre, avec des bandes noires qui s'ouvrent au chargement.
+- Les 3 projets détaillés sont présentés comme des films à l'affiche : une affiche, un collage des vrais supports avec des notes à la main, et les chiffres clés. Nouveaux Creillois, Color' Solidaire et My Worldwide Box.
+- NEXT PLAY passe en « Projet personnel », dans une bande à part (sa page détaillée existe toujours).
+- Nouvelle page projet : My Worldwide Box (démarche en 8 étapes, logo, charte, supports, packaging en illustration, fiche E6).
+- Corpus présenté comme un générique de fin, « La suite » en grande photo de Nouvelle-Zélande.
+- Sources : `sources/site-v4/` (`python3 build.py <dossier>` ; réutilise les parties de `sources/site-v3/parts`). Fichiers de la Box : `sources/box/`.

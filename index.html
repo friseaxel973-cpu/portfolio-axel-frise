@@ -1,354 +1,266 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Axel Frise · Portfolio</title>
-<meta name="claude:search" content="Portfolio de BTS Communication présenté comme un carnet de route en papier kraft : chaque projet est une escale, des croquis de paysages de Nouvelle-Zélande deviennent des photos au scroll et un van vintage suit la lecture. On y trouve trois projets détaillés avec leur fiche, d'autres réalisations, un parcours, une carte du voyage à venir et une section sur l'usage de l'IA.">
-<meta name="description" content="Portfolio d'Axel Frise, étudiant en BTS Communication et alternant à la Ville de Creil : projets détaillés, réalisations, parcours et coulisses.">
-<link rel="preload" href="fonts/unbounded-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/funnel-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="logo/signature-sapin.svg">
+<meta name="description" content="Portfolio d’Axel Frise, étudiant en BTS Communication et alternant au service communication de la Ville de Creil.">
 <style>
-/* VOICE carnet de route d'un étudiant en communication, chaleureux et précis
-   IDEA un carnet de voyage en kraft : chaque projet est une escale, chaque croquis devient photo
-   PICTURE croquis au crayon des paysages de Nouvelle-Zélande qui se développent en photos, un van en papier découpé
-   COLOUR kraft, vert sapin, jaune des panneaux de sentier, ambre
-   TYPE Unbounded Black pour les titres, Funnel Display pour le reste, Caveat pour les notes */
-@font-face { font-family: 'Unbounded'; src: url(fonts/unbounded-latin-900-normal.woff2) format('woff2'); font-weight: 900; font-display: swap; }
-@font-face { font-family: 'Unbounded'; src: url(fonts/unbounded-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'Funnel Display'; src: url(fonts/funnel-display-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Funnel Display'; src: url(fonts/funnel-display-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-display: swap; }
-@font-face { font-family: 'Funnel Display'; src: url(fonts/funnel-display-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'Funnel Display'; src: url(fonts/funnel-display-latin-800-normal.woff2) format('woff2'); font-weight: 800; font-display: swap; }
-@font-face { font-family: 'Caveat'; src: url(fonts/caveat-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-display: swap; }
-@font-face { font-family: 'Caveat'; src: url(fonts/caveat-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'Mona Sans'; src: url(fonts/mona-sans-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-display: swap; }
-@font-face { font-family: 'Mona Sans'; src: url(fonts/mona-sans-latin-800-normal.woff2) format('woff2'); font-weight: 800; font-display: swap; }
-@font-face { font-family: 'Instrument Serif'; src: url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
-:root {
-  color-scheme: light;
-  --kraft: #CDAE82; --kraft-l: #DCC6A2; --kraft-d: #B8966A; --paper: #F3EADA;
-  --sapin: #1F3828; --sapin-d: #14261A; --moss: #46603F;
-  --ink: #1C261E; --ink-2: #4B4231; --line: rgba(28, 38, 30, .2); --line-d: rgba(243, 234, 218, .2);
-  --sign: #E8B931; --amber: #C0862E; --amber-d: #8A5A12;
-  --f1: 'Unbounded', 'Arial Black', sans-serif; --f2: 'Funnel Display', 'Segoe UI', system-ui, sans-serif; --hand: 'Caveat', 'Segoe Print', cursive;
-  /* alias pour les pages projet reprises de la V2 */
-  --serif: var(--f2); --sans: var(--f2); --bone: var(--paper); --ink-soft: var(--ink-2);
-  --wrap: 1240px; --gut: clamp(16px, 4vw, 48px); --ease: cubic-bezier(.2, .8, .2, 1);
+@font-face{font-family:U;src:url(fonts/unbounded-latin-900-normal.woff2) format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:U;src:url(fonts/unbounded-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:F;src:url(fonts/funnel-display-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:F;src:url(fonts/funnel-display-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:F;src:url(fonts/funnel-display-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:F;src:url(fonts/funnel-display-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:H;src:url(fonts/caveat-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:H;src:url(fonts/caveat-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Mona Sans';src:url(fonts/mona-sans-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Mona Sans';src:url(fonts/mona-sans-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:IS;src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-style:italic;font-display:swap}
+
+:root{
+  --ink:#121714; --ink-soft:#4E5751; --mute:#5E6660; --paper:#F4F4F1; --line:rgba(18,23,20,.14);
+  --sapin:#1F3828; --deep:#0F1C14; --night:#0A120D; --gold:#E9A23B; --cream:#EDEBE4; --moss:#3E5B45;
+  --f1:U, 'Arial Black', sans-serif; --f2:F, system-ui, sans-serif; --hand:H, cursive;
+  --serif:var(--f1); --sans:var(--f2);
+  --wrap:1340px; --gut:clamp(20px,3.4vw,48px); --ease:cubic-bezier(.2,.7,.2,1); --bar:9vh;
 }
-* { box-sizing: border-box; min-width: 0; }
-html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-body { margin: 0; background: var(--kraft); color: var(--ink); font: 400 17.5px/1.6 var(--f2); overflow-x: clip; }
-body::before { content: ""; position: fixed; inset: 0; z-index: 300; pointer-events: none; background: url(img/paper/kraft-grain.png); opacity: .5; mix-blend-mode: overlay; }
-body.locked { overflow: hidden; }
-img { max-width: 100%; display: block; }
-a { color: inherit; }
-button { font: inherit; color: inherit; cursor: pointer; }
-[hidden] { display: none !important; }
-:focus-visible { outline: 2px solid var(--sapin); outline-offset: 3px; border-radius: 3px; }
-.wrap { width: min(var(--wrap), 100% - 2 * var(--gut)); margin-inline: auto; }
-h1, h2 { font-family: var(--f1); font-weight: 900; letter-spacing: -.025em; line-height: 1.02; margin: 0; text-wrap: balance; }
-h3, h4 { font-family: var(--f2); font-weight: 800; letter-spacing: -.01em; line-height: 1.08; margin: 0; text-wrap: balance; }
-h2 { font-size: clamp(30px, 4.4vw, 62px); }
-h3 { font-size: clamp(28px, 3.2vw, 44px); }
-p { margin: 0 0 1em; text-wrap: pretty; }
-.lede { font-size: clamp(18px, 1.55vw, 21px); line-height: 1.55; max-width: 58ch; }
-.hand { font-family: var(--hand); font-weight: 700; font-size: 25px; line-height: 1.1; }
-.todo { font-family: var(--hand); font-weight: 700; font-size: 20px; color: var(--amber-d); white-space: nowrap; }
-.on-dark .todo { color: var(--sign); }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;font-family:var(--f2);font-size:18px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--f1);font-weight:900;letter-spacing:-.035em;line-height:.95;margin:0;text-wrap:balance}
+p{margin:0 0 1em}
+:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px;border-radius:3px}
+.wrap{width:min(var(--wrap),100% - 2*var(--gut));margin-inline:auto}
+.pad{padding:clamp(90px,11vw,160px) 0}
+.lede{font-size:clamp(18px,1.45vw,21px);line-height:1.5;max-width:34em}
+.hand{font-family:var(--hand);font-weight:700;line-height:1.05}
+.todo{display:inline-block;font-family:var(--hand);font-weight:700;font-size:19px;color:#B0452B;background:rgba(233,162,59,.18);padding:0 8px;border-radius:4px;transform:rotate(-1deg)}
+.tape{position:absolute;width:118px;height:auto;z-index:3;pointer-events:none;opacity:.92}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.nw{white-space:nowrap}
 
-/* boutons */
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 22px; border-radius: 999px; border: 2px solid currentColor; background: transparent; text-decoration: none; font-weight: 700; font-size: 16px; line-height: 1; transition: transform .25s var(--ease), background .25s; }
-.btn:hover { transform: translateY(-2px); }
-.btn.solid { background: var(--sapin); border-color: var(--sapin); color: var(--paper); }
-.btn.sign { background: var(--sign); border-color: var(--sign); color: var(--sapin-d); }
-.btn svg { width: 14px; height: 14px; flex: none; }
+/* ---------- en-tête ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--bar);min-height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut);color:#fff;transition:background .4s,height .4s}
+.top.solid{background:rgba(10,18,13,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);height:64px}
+.top .brand{font-family:var(--f1);font-weight:900;font-size:17px;letter-spacing:-.02em;text-decoration:none;background:none;border:0;padding:0}
+.top nav{display:flex;gap:clamp(18px,2.4vw,34px);font-weight:500;font-size:15px}
+.top nav a{text-decoration:none;opacity:.86;transition:opacity .2s}
+.top nav a:hover{opacity:1}
+.top .burger{display:none;background:none;border:0;padding:8px;margin-right:-8px}
+.top .burger span{display:block;width:24px;height:2px;background:currentColor;margin:5px 0;transition:transform .3s}
 
-/* papier : ruban et bords */
-.tape { position: absolute; width: 110px; height: auto; z-index: 3; pointer-events: none; }
-.tear { position: absolute; left: 0; right: 0; height: clamp(46px, 5vw, 80px); background-repeat: no-repeat; background-size: max(100%, 1400px) 100%; background-position: center; pointer-events: none; z-index: 4; }
-.tear.up { top: calc(clamp(46px, 5vw, 80px) * -1 + 2px); }
-.tear.kraft { background-image: url(img/paper/edge-kraft.webp); }
-.tear.kraftl { background-image: url(img/paper/edge-kraftl.webp); }
-.tear.sapin { background-image: url(img/paper/edge-sapin.webp); }
+/* ---------- hero ---------- */
+.hero{position:relative;height:100vh;min-height:620px;background:#000;color:#fff;overflow:hidden}
+.hero .img{position:absolute;inset:0;transform-origin:42% 55%}
+.hero .img img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 30%,transparent 45%,rgba(0,0,0,.62) 88%)}
+.hero .bar{position:absolute;left:0;right:0;height:var(--bar);background:#000;z-index:3}
+.hero .bar.t{top:0}.hero .bar.b{bottom:0}
+.hero .txt{position:absolute;z-index:4;left:var(--gut);right:var(--gut);bottom:calc(var(--bar) + clamp(28px,4vh,48px));display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:48px}
+.hero h1{font-size:clamp(46px,5.4vw,92px);line-height:.92;letter-spacing:-.04em}
+.hero .side{max-width:430px}
+.hero .side .lede{font-size:18px;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:0;transition:transform .25s var(--ease),background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.line{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7);color:#fff}
+.btn svg{width:13px;height:13px}
+.hero .tc{position:absolute;z-index:4;left:var(--gut);bottom:calc(var(--bar)/2 - 9px);font-size:13px;opacity:.55}
+.hero .scrollcue{position:absolute;z-index:4;right:var(--gut);bottom:calc(var(--bar)/2 - 9px);font-size:13px;opacity:.55}
+.hero.opening .bar{height:50.5vh;transition:none}
+.hero .bar{transition:height 1.5s cubic-bezier(.7,0,.2,1)}
+.hero.opening .txt,.hero.opening .tc{opacity:0;transform:translateY(16px)}
+.hero .txt,.hero .tc{transition:opacity 1s .9s,transform 1s .9s var(--ease)}
 
-/* panneau de sentier néo-zélandais */
-.sign-post { display: inline-flex; flex-direction: column; align-items: flex-start; margin-bottom: 28px; }
-.sign-b { position: relative; display: flex; align-items: baseline; gap: 22px; background: var(--sapin); color: var(--sign); padding: 12px 22px 11px; border-radius: 6px; box-shadow: inset 0 0 0 2px var(--sapin), inset 0 0 0 4px var(--sign), 0 8px 14px -8px rgba(0, 0, 0, .5); font: 800 19px/1.1 var(--f2); letter-spacing: .01em; }
-.sign-b small { font: 500 15px/1 var(--f2); opacity: .9; white-space: nowrap; }
-.sign-b::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; border-radius: 50%; }
-.sign-post::after { content: ""; width: 12px; height: 22px; margin-left: 26px; background: linear-gradient(90deg, #5B4428, #7A5C37 50%, #5B4428); border-radius: 0 0 2px 2px; }
+/* ---------- À l'affiche ---------- */
+.affiche{background:radial-gradient(110% 50% at 50% 0%,#1C3324 0%,var(--deep) 55%,var(--night) 100%);color:var(--cream);position:relative;overflow:clip}
+.affiche::before{content:"";position:absolute;left:50%;top:-12%;width:80%;height:900px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(233,162,59,.16),transparent);pointer-events:none}
+.aff-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;position:relative;margin-bottom:clamp(60px,8vw,110px)}
+.aff-head h2{font-size:clamp(64px,9vw,150px);line-height:.86;letter-spacing:-.045em}
+.aff-head p{max-width:22em;font-size:18px;color:#C3C8BE;margin:0}
+.scene{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.5fr);gap:clamp(36px,5vw,80px);align-items:start;padding:clamp(40px,5vw,70px) 0 clamp(70px,9vw,130px);position:relative}
+.scene + .scene{border-top:1px solid rgba(237,235,228,.12)}
+.scene.flip{grid-template-columns:minmax(0,1.5fr) minmax(0,.78fr)}
+.scene.flip .poster-col{order:2}
+.poster-col{position:sticky;top:110px}
+.poster{display:block;text-decoration:none;aspect-ratio:707/1000;border-radius:3px;overflow:hidden;position:relative;box-shadow:0 34px 60px -22px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06);transition:transform .6s var(--ease),box-shadow .6s;background:#222}
+.poster:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 44px 80px -24px rgba(0,0,0,.85),0 0 90px -12px rgba(233,162,59,.5)}
+.poster>img{width:100%;height:100%;object-fit:cover}
+.billing{margin-top:24px;text-align:center;text-transform:uppercase;font-weight:500;font-size:11.5px;line-height:1.4;letter-spacing:.03em;color:#9FA69B}
+.billing b{display:block;font-family:var(--f1);font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--cream);margin-bottom:8px;text-transform:none}
+.ctx{font-size:14px;font-weight:500;color:#A9B0A5}
+.scene h3{font-size:clamp(44px,5.2vw,86px);line-height:.9;letter-spacing:-.045em;margin:14px 0 22px}
+.scene .desc{font-size:clamp(17px,1.3vw,19px);max-width:31em;color:#D9DCD3}
+.facts{display:flex;flex-wrap:wrap;gap:clamp(22px,3vw,44px);margin:28px 0 34px}
+.facts div{font-size:14px;line-height:1.35;color:#A9B0A5;max-width:10em}
+.facts strong{display:block;font-family:var(--f1);font-weight:900;font-size:clamp(30px,2.8vw,42px);letter-spacing:-.04em;color:var(--cream);margin-bottom:6px;line-height:1}
+.see{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:16px;text-decoration:none;color:var(--gold);padding-bottom:3px;border-bottom:2px solid currentColor;background:none;border-top:0;border-left:0;border-right:0}
+.see::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);transition:transform .25s}
+.see:hover::after{transform:translate(3px) rotate(45deg)}
 
-/* le van */
-.van { display: block; overflow: visible; }
-.van .wheel { transform-box: fill-box; transform-origin: center; }
+/* tableau de collage */
+.board{position:relative;height:clamp(400px,38vw,540px);margin-top:42px;border-radius:4px}
+.board .it{position:absolute;background:#fff;box-shadow:0 20px 34px -16px rgba(0,0,0,.55);transform:rotate(var(--r,0deg));transition:transform .9s var(--ease),opacity .9s}
+.board .it img{width:100%}
+.board .it.round{border-radius:50%;overflow:hidden;background:none;box-shadow:0 12px 20px -10px rgba(0,0,0,.5)}
+.board .it.phone{border-radius:14px;overflow:hidden}
+.board .it.clear{background:none;box-shadow:none}
+.board .it.clear img{filter:drop-shadow(0 14px 18px rgba(0,0,0,.3))}
+.board .it .tape{width:96px}
+.board .note{position:absolute;z-index:6;font-family:var(--hand);font-weight:700;font-size:clamp(21px,1.75vw,27px);line-height:1.02;color:var(--ink);transform:rotate(var(--r,-3deg))}
+.board .note svg{position:absolute;overflow:visible;width:70px;height:60px}
+.board .note path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.board.pre .it{opacity:0;transform:translateY(40px) rotate(calc(var(--r,0deg) * 4)) scale(.96)}
+.board.pre .note{opacity:0}
+.board .note{transition:opacity .8s 1s}
+.board-nc{background:#AFC0D6}
+.board-bx{background:#E2C48F}
+.board-cs{background:#fff}
 
-/* en-tête */
-.top { position: fixed; top: 0; left: 0; right: 0; z-index: 90; transition: background .3s, box-shadow .3s, transform .45s var(--ease); }
-.top .bar { display: flex; align-items: center; gap: 26px; height: 74px; }
-.top.scrolled { background: rgba(205, 174, 130, .94); box-shadow: 0 1px 0 var(--line); backdrop-filter: blur(6px); }
-.top.hide { transform: translateY(-100%); }
-.brand { width: 84px; flex: none; }
-.brand img { width: 100%; height: auto; }
-.nav { display: flex; gap: 24px; margin-left: auto; }
-.nav a { text-decoration: none; font-size: 15.5px; font-weight: 700; position: relative; padding: 6px 0; }
-.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px; background: var(--sapin); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
-.nav a:hover::after, .nav a.on::after { transform: scaleX(1); }
-.filmbtn { padding: 11px 18px; font-size: 14.5px; }
-.menubtn { display: none; margin-left: auto; background: none; border: 0; width: 44px; height: 44px; padding: 10px; }
-.menubtn i { display: block; height: 2.5px; background: var(--ink); margin: 6px 0; border-radius: 2px; }
-.drawer { position: fixed; inset: 0; z-index: 120; background: var(--sapin); color: var(--paper); padding: 96px var(--gut) 40px; display: flex; flex-direction: column; gap: 4px; transform: translateY(-100%); transition: transform .5s var(--ease); }
-.drawer.open { transform: none; }
-.drawer a { font-family: var(--f1); font-weight: 900; font-size: 30px; text-decoration: none; line-height: 1.5; }
-.drawer .close { position: absolute; top: 18px; right: var(--gut); background: none; border: 0; color: var(--paper); font-weight: 700; padding: 14px 6px; }
-.drawer .btn { margin-top: 26px; align-self: flex-start; font-family: var(--f2); font-size: 16px; line-height: 1; }
-body.darkpage .top { color: var(--paper); }
-body.darkpage .top.scrolled { background: rgba(16, 26, 19, .94); }
-body.darkpage .menubtn i { background: var(--paper); }
-body.darkpage .brand img { content: url(logo/signature-paper.svg); }
-body.darkpage .filmbtn { background: var(--sign); border-color: var(--sign); color: var(--sapin-d); }
+/* affiche Color */
+.p-color{background:#fff;color:#1b1b1b}
+.powder{position:absolute;inset:0;overflow:hidden}
+.powder i{position:absolute;aspect-ratio:1;border-radius:50%;filter:blur(24px);opacity:.92;mix-blend-mode:multiply}
+.p-color .t{display:block;position:absolute;z-index:2;left:9%;right:9%;bottom:21%;font-family:var(--f1);font-weight:900;font-size:clamp(30px,3vw,48px);line-height:.9;letter-spacing:-.045em}
+.p-color .d{position:absolute;z-index:2;left:9%;right:9%;bottom:7%;font-size:12.5px;line-height:1.35;font-weight:500;display:flex;justify-content:space-between;gap:12px}
+.p-color .d strong{font-weight:800}
+.stamp{position:absolute;z-index:2;top:7%;right:7%;transform:rotate(8deg);border:2px solid #1b1b1b;border-radius:999px;padding:6px 13px;font-family:var(--f1);font-weight:700;font-size:12px;background:#fff}
+/* affiche Box */
+.p-box{background:#E2C48F;color:#1b1b1b}
+.p-box::before{content:"";position:absolute;inset:4.5%;border:2.5px dashed rgba(255,255,255,.85);border-radius:4px}
+.p-box .lg{position:absolute;left:16%;width:68%;height:auto;top:9%;object-fit:contain}
+.p-box svg.valise{position:absolute;left:8%;right:8%;width:84%;top:38%}
+.p-box .tg{display:block;position:absolute;left:8%;right:8%;bottom:8.5%;text-align:center;font-family:var(--hand);font-weight:700;font-size:clamp(24px,2.3vw,36px);line-height:1;color:#2F7C7F}
+.p-box .tg small{display:block;font-family:var(--f2);font-weight:500;font-size:12.5px;color:#3a2f22;margin-top:8px}
+/* Color board */
+.cs-notes{position:absolute;inset:0;padding:6%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3%;align-items:center}
+.board .cs-card{position:relative;left:auto;top:auto;width:auto;background:#fff;color:var(--ink);padding:18px 16px 16px;box-shadow:0 18px 30px -16px rgba(0,0,0,.35);transform:rotate(var(--r));position:relative;border-top:8px solid var(--c);z-index:2}
+.cs-card i{display:block;font-style:normal;font-family:var(--hand);font-weight:700;font-size:20px;color:var(--c);line-height:1}
+.cs-card b{display:block;font-family:var(--f1);font-weight:900;font-size:18px;letter-spacing:-.03em;line-height:1.05;margin:6px 0}
+.cs-card span{font-size:13.5px;line-height:1.35;color:var(--ink-soft);display:block}
 
-/* intro du logo */
-.intro { position: fixed; inset: 0; z-index: 250; background: var(--kraft); display: grid; place-items: center; cursor: pointer; }
-.intro.out { opacity: 0; transition: opacity .7s ease; pointer-events: none; }
-.logo-anim { position: relative; width: min(78vw, 720px); aspect-ratio: 1247 / 212; }
-.logo-anim .lp { position: absolute; inset: 0; width: 100%; height: 100%; animation: land .9s cubic-bezier(.3, 1.5, .5, 1) both; }
-.logo-anim .deco { position: absolute; left: 4%; right: 4%; bottom: -14%; height: 7%; background: var(--sapin); border-radius: 99px; transform-origin: left; animation: slide .6s .7s var(--ease) both; }
-.logo-anim .ls { position: absolute; left: 31%; top: -38%; width: 44%; height: auto; clip-path: inset(0 100% 0 0); animation: trace 1.3s 1.05s cubic-bezier(.45, .05, .4, 1) forwards; }
-.intro.fade .lp, .intro.fade .deco { opacity: 0; transition: opacity .5s; }
-@keyframes land { from { transform: translateY(-40px) scale(.96); opacity: 0; } }
-@keyframes slide { from { transform: scaleX(0); } }
-@keyframes trace { to { clip-path: inset(0 0 0 0); } }
-.skiphint { position: absolute; bottom: 24px; left: 0; right: 0; text-align: center; font-size: 14px; color: var(--ink-2); }
+/* ---------- NEXT PLAY ---------- */
+.np-band{background:#1F3828;color:#F1EBDD;position:relative;overflow:hidden}
+.np-band .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(40px,6vw,90px);align-items:center}
+.np-band .kick{font-size:14px;font-weight:500;color:#C9C2AE;margin-bottom:18px}
+.np-band h2{font-family:'Mona Sans',var(--f2);font-weight:800;font-size:clamp(64px,9vw,148px);letter-spacing:-.045em;line-height:.84}
+.np-band h2 em{display:block;font-family:IS,serif;font-style:italic;font-weight:400;letter-spacing:0;font-size:.3em;line-height:1.05;color:var(--gold);margin-top:16px}
+.np-band p{color:#D8D1BE;max-width:30em}
+.np-band .facts div{color:#BDB6A1}
+.np-band .facts strong{color:#F1EBDD;font-family:'Mona Sans',var(--f2);font-weight:800}
+.np-band svg.field{width:100%;height:auto}
+.np-band svg.field *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.np-band .draw{stroke-dasharray:var(--len);stroke-dashoffset:calc(var(--len) * (1 - var(--k,0)))}
 
-/* ---------- croquis qui devient photo ---------- */
-.dev { position: relative; overflow: hidden; background: var(--kraft); }
-.dev img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.dev .ph { -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--r, 0) * 140% - 40%), transparent calc(var(--r, 0) * 140% - 8%)); mask-image: linear-gradient(100deg, #000 calc(var(--r, 0) * 140% - 40%), transparent calc(var(--r, 0) * 140% - 8%)); }
-.sheet { position: relative; background: var(--paper); padding: 12px 12px 14px; box-shadow: 0 1px 0 rgba(0, 0, 0, .05), 0 22px 30px -18px rgba(40, 28, 10, .6); }
-.sheet .cap { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 10px 4px 0; color: var(--ink-2); }
-.sheet .cap .hand { font-size: 22px; color: var(--ink); }
-.sheet .cap small { font-size: 12.5px; white-space: nowrap; }
+/* ---------- À propos ---------- */
+.about{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,6vw,90px);align-items:center}
+.about .ph{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/3.4}
+.about .ph img{width:100%;height:100%;object-fit:cover;object-position:46% 50%}
+.about .ph .note{position:absolute;left:6%;top:7%;font-family:var(--hand);font-weight:700;font-size:28px;line-height:1;color:#fff;transform:rotate(-4deg);text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.about h2{font-size:clamp(40px,4.4vw,68px);margin-bottom:28px}
+.about dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;margin:34px 0 0}
+.about dl div{border-top:2px solid var(--ink);padding-top:12px}
+.about dt{font-size:13.5px;color:var(--mute);margin-bottom:4px}
+.about dd{margin:0;font-weight:500;font-size:16.5px;line-height:1.4}
 
-/* ---------- ACCUEIL ---------- */
-.hero { position: relative; height: 230vh; }
-.hero-stage { position: sticky; top: 0; height: 100vh; min-height: 640px; overflow: hidden; display: flex; flex-direction: column; }
-.hero-grid { flex: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: center; padding-top: 84px; }
-.hero h1 { font-size: clamp(30px, 4.5vw, 70px); }
-.nw { white-space: nowrap; }
-.hero .kick { color: var(--moss); margin: 0 0 14px; }
-.hero .lede { margin-top: 22px; color: var(--ink-2); }
-.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.hero-sheet { transform: rotate(1.4deg); }
-.hero-sheet .dev { aspect-ratio: 3 / 2; }
-.hero-sheet .tape { top: -18px; left: 38%; transform: rotate(-4deg); }
-.capswap { position: relative; min-height: 1.2em; flex: 1; }
-.capswap span { position: absolute; left: 0; top: 0; transition: opacity .4s; }
-.capswap span + span { opacity: 0; }
-.hero.done .capswap span:first-child { opacity: 0; }
-.hero.done .capswap span + span { opacity: 1; }
-.roadline { position: relative; height: clamp(90px, 15vh, 140px); overflow: hidden; }
-.roadline svg.ground { position: absolute; left: 0; right: 0; bottom: 18px; width: 100%; height: 14px; }
-.roadline .van { position: absolute; bottom: 20px; left: 0; width: clamp(150px, 15vw, 230px); will-change: transform; }
-.hero .hint { position: absolute; right: var(--gut); bottom: 34px; color: var(--ink-2); font-size: 14px; display: flex; gap: 10px; align-items: center; }
-.hero.moved .hint { opacity: 0; }
-.hero .hint { transition: opacity .4s; }
-.hero .hint i { width: 1.5px; height: 26px; background: currentColor; animation: cue 2s infinite; transform-origin: top; }
-@keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+/* ---------- réalisations ---------- */
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:clamp(44px,5vw,70px)}
+.sec-head h2{font-size:clamp(40px,4.6vw,72px)}
+.sec-head p{max-width:25em;color:var(--mute);margin:0;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{position:relative;text-align:left;background:#fff;border:0;padding:24px 22px 20px;min-height:250px;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(0,0,0,.04),0 16px 30px -22px rgba(0,0,0,.4);border-top:6px solid var(--c);transition:transform .35s var(--ease),box-shadow .35s}
+.card:hover,.card:focus-visible{transform:translateY(-6px);box-shadow:0 26px 40px -24px rgba(0,0,0,.45)}
+.card .kind{font-size:13px;font-weight:700;color:var(--c)}
+.card h4{font-size:22px;letter-spacing:-.035em;line-height:1.02;margin:12px 0 10px}
+.card p{font-size:15px;line-height:1.45;color:var(--ink-soft);margin:0}
+.card .yr{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.card .yr .more{font-weight:700;color:var(--ink)}
+.pop{position:absolute;top:0;left:0;z-index:60;width:min(380px,86vw);background:var(--ink);color:var(--cream);padding:20px 22px;border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .2s,transform .2s}
+.pop.show{opacity:1;transform:none}
+.pop h5{font-family:var(--f1);font-weight:900;font-size:18px;letter-spacing:-.03em;margin:0 0 8px}
+.pop p{font-size:14.5px;line-height:1.5;margin:0 0 10px;color:#D5D8D0}
+.pop ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.pop li{font-size:12.5px;border:1px solid rgba(237,235,228,.3);border-radius:99px;padding:3px 10px}
 
-/* manifeste */
-.manifest { background: var(--sapin); color: var(--paper); padding: clamp(70px, 9vw, 120px) 0; position: relative; }
-.manifest p { font: 800 clamp(26px, 3.4vw, 48px)/1.18 var(--f2); letter-spacing: -.015em; max-width: 26ch; margin: 0; text-wrap: balance; }
-.manifest p em { font-style: normal; color: var(--sign); }
-.manifest .hand { color: var(--sign); margin-top: 26px; display: block; }
-.manifest-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: end; }
-.legend-route { display: grid; gap: 14px; font-size: 16px; color: rgba(243, 234, 218, .82); }
-.legend-route div { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; align-items: center; }
-.legend-route i { display: block; height: 30px; border-radius: 4px; }
+/* ---------- corpus : générique ---------- */
+.credits{background:var(--night);color:var(--cream);text-align:center}
+.credits h2{font-size:clamp(40px,4.6vw,72px)}
+.credits .intro{color:#A9B0A5;max-width:30em;margin:22px auto 0;font-size:17px}
+.roll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(40px,6vw,100px);max-width:1000px;margin:clamp(60px,7vw,90px) auto 0;text-align:left}
+.cr{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:20px;padding:16px 0;border-top:1px solid rgba(237,235,228,.12);align-items:baseline}
+.cr .cat{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--c);font-weight:700;text-align:right}
+.cr b{display:block;font-family:var(--f1);font-weight:700;font-size:17px;letter-spacing:-.02em;margin-bottom:3px}
+.cr span{font-size:14.5px;color:#AEB4AA;line-height:1.45}
 
-/* sections */
-section { position: relative; }
-.pad { padding: clamp(84px, 10vw, 140px) 0; }
-.light { background: var(--kraft-l); }
-.on-dark { background: var(--sapin); color: var(--paper); }
-.sec-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 60px; align-items: end; margin-bottom: clamp(44px, 6vw, 76px); }
-.sec-head p { margin: 0; color: var(--ink-2); max-width: 48ch; }
-.on-dark .sec-head p { color: rgba(243, 234, 218, .76); }
-.band { margin-bottom: clamp(50px, 6vw, 80px); }
-.band .dev { aspect-ratio: 21 / 8; }
+/* ---------- parcours ---------- */
+.stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.stop{padding:22px 24px 0 0;position:relative}
+.stop::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.stop .when{font-family:var(--hand);font-weight:700;font-size:23px;color:var(--moss)}
+.stop b{display:block;font-family:var(--f1);font-weight:900;letter-spacing:-.035em;font-size:22px;line-height:1.05;margin:6px 0 8px}
+.stop p{font-size:15.5px;color:var(--ink-soft);margin:0}
+.next{position:relative;color:#fff;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;background:#0d1712}
+.next .bgimg{position:absolute;inset:-6% 0;background-size:cover;background-position:50% 50%}
+.next .bgimg img{width:100%;height:100%;object-fit:cover}
+.next::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,10,.55),rgba(8,14,10,.05) 35%,rgba(8,14,10,.8) 80%)}
+.next .wrap{position:relative;z-index:2;padding:clamp(90px,10vw,140px) 0 clamp(60px,7vw,90px)}
+.next h2{font-size:clamp(48px,6.6vw,112px);line-height:.9;max-width:11em;margin-bottom:clamp(40px,5vw,70px)}
+.future{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.fut{border-top:2px solid rgba(255,255,255,.8);padding-top:14px}
+.fut .when{font-family:var(--hand);font-weight:700;font-size:23px;color:var(--gold)}
+.fut b{display:block;font-family:var(--f1);font-weight:900;font-size:21px;letter-spacing:-.03em;line-height:1.05;margin:6px 0 8px}
+.fut p{font-size:15px;color:rgba(255,255,255,.82);margin:0}
+.next .credit{position:absolute;z-index:2;right:var(--gut);top:24px;font-size:12px;opacity:.6}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:clamp(60px,7vw,90px)}
+.tools h4{font-size:18px;letter-spacing:-.03em;margin-bottom:14px}
+.tools .tags{display:flex;flex-wrap:wrap;gap:8px}
+.tools .tags span{border:1.5px solid var(--ink);border-radius:99px;padding:6px 14px;font-size:14.5px;font-weight:500}
 
-/* projets détaillés */
-.features { display: grid; gap: clamp(80px, 10vw, 140px); }
-.feature { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 24px; align-items: center; }
-.feature .pic { grid-column: 1 / 8; position: relative; text-decoration: none; display: block; transition: transform .5s var(--ease); }
-.feature .pic:hover { transform: rotate(-.6deg) translateY(-6px); }
-.feature .pic > img { width: 100%; filter: drop-shadow(0 18px 22px rgba(40, 28, 10, .4)); }
-.feature .txt { grid-column: 8 / 13; padding-left: clamp(0px, 2vw, 30px); }
-.feature.flip .pic { grid-column: 6 / 13; grid-row: 1; }
-.feature.flip .txt { grid-column: 1 / 6; grid-row: 1; padding: 0 clamp(0px, 2vw, 30px) 0 0; }
-.stop-n { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: var(--moss); }
-.stop-n b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--sapin); color: var(--sign); font: 900 15px/1 var(--f1); }
-.feature h3 { font-size: clamp(30px, 3.3vw, 46px); }
-.feature p { margin: 18px 0 0; color: var(--ink-2); }
-.facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 28px; margin: 24px 0 28px; padding-top: 16px; border-top: 1.5px solid var(--line); }
-.facts div { font-size: 14px; color: var(--ink-2); }
-.facts b { display: block; font-weight: 800; font-size: 16.5px; color: var(--ink); }
-.colorcomp { position: relative; aspect-ratio: 1.45; }
-.colorcomp .sheet2 { position: absolute; inset: 6% 4%; background: var(--paper); box-shadow: 0 18px 28px -10px rgba(40, 28, 10, .5); transform: rotate(-1.2deg); }
-.colorcomp .b { position: absolute; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .22)); transition: transform .8s var(--ease); }
-.colorcomp .b1 { left: 2%; top: 4%; width: 34%; } .colorcomp .b2 { right: 6%; top: -2%; width: 30%; } .colorcomp .b3 { left: 30%; bottom: 0; width: 28%; } .colorcomp .b4 { right: -2%; bottom: 8%; width: 24%; } .colorcomp .b5 { left: 9%; bottom: 8%; width: 15%; }
-.feature .pic:hover .colorcomp .b1 { transform: translate(-6px, -6px) rotate(-6deg); }
-.feature .pic:hover .colorcomp .b2 { transform: translate(8px, -6px) rotate(8deg); }
-.colorcomp .label { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-2deg); text-align: center; z-index: 3; width: 80%; }
-.colorcomp .label b { display: block; font: 900 clamp(24px, 3.2vw, 44px)/1 var(--f1); letter-spacing: -.02em; }
-.colorcomp .label span { font-family: var(--hand); font-size: clamp(20px, 2vw, 28px); font-weight: 700; color: var(--sapin); }
+/* ---------- coulisses ---------- */
+.coulisses{background:#E7E6E0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.step img{aspect-ratio:3/2;object-fit:cover;width:100%;border-radius:3px;margin-bottom:16px}
+.step .n{font-size:13px;color:var(--mute);margin:0 0 4px}
+.step b{display:block;font-family:var(--f1);font-weight:900;letter-spacing:-.03em;font-size:19px;line-height:1.08;margin-bottom:8px}
+.step p:last-child{font-size:15px;color:var(--ink-soft)}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:clamp(50px,6vw,80px)}
+.who > div{background:#fff;padding:24px}
+.who h4{font-size:19px;letter-spacing:-.03em;margin-bottom:12px}
+.who ul{margin:0;padding-left:18px;font-size:15.5px}
+.who li{margin-bottom:5px}
+.toolsai{width:100%;border-collapse:collapse;margin-top:clamp(40px,5vw,60px);font-size:15.5px}
+.toolsai th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:0 16px 10px 0}
+.toolsai td{border-top:1px solid var(--line);padding:16px 16px 16px 0;vertical-align:top}
+.toolsai td:first-child{font-weight:800;white-space:nowrap}
+.rule{margin-top:clamp(60px,7vw,100px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.rule img{border-radius:3px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.rule blockquote{margin:0;font-family:var(--f1);font-weight:900;letter-spacing:-.04em;font-size:clamp(30px,3.2vw,50px);line-height:1}
+.rule blockquote small{display:block;font-family:var(--hand);font-weight:700;letter-spacing:0;font-size:26px;color:var(--moss);margin-top:16px}
 
-/* à propos */
-.about { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 40px clamp(32px, 5vw, 80px); align-items: center; }
-.scene { position: relative; aspect-ratio: 5 / 4; }
-.scene .van { position: absolute; left: 0; bottom: 9%; width: 74%; }
-.scene .me { position: absolute; right: 4%; bottom: 7%; height: 70%; width: auto; filter: drop-shadow(0 10px 8px rgba(40, 28, 10, .3)); }
-.scene svg.ground { position: absolute; left: -4%; right: -4%; bottom: 7%; width: 108%; height: 16px; }
-.scene .note { position: absolute; color: var(--sapin); }
-.scene .note svg { position: absolute; width: 52px; height: 38px; overflow: visible; }
-.scene .n1 { right: -2%; top: 0; text-align: right; } .scene .n1 svg { right: 34%; top: 44px; transform: scaleX(-1) rotate(20deg); }
-.scene .n2 { left: 6%; top: 4%; } .scene .n2 svg { left: 60%; top: 40px; transform: rotate(30deg); }
-.about h2 { font-size: clamp(30px, 3.8vw, 54px); }
-.about .lede { margin-top: 22px; }
-.about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 30px 0 0; border-top: 1.5px solid var(--line); }
-.about-grid div { padding: 16px 0; border-bottom: 1.5px solid var(--line); }
-.about-grid dt { font-family: var(--hand); font-size: 22px; font-weight: 700; color: var(--moss); line-height: 1; margin-bottom: 6px; }
-.about-grid dd { margin: 0; font-size: 16px; }
+/* ---------- contact ---------- */
+.contact{background:#000;color:var(--cream);position:relative;overflow:hidden}
+.contact .fin{font-family:IS,serif;font-style:italic;font-size:clamp(30px,3vw,44px);color:var(--gold);margin:0 0 10px}
+.contact h2{font-size:clamp(64px,10vw,170px);line-height:.85;letter-spacing:-.05em}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,90px);margin-top:clamp(50px,6vw,80px);align-items:start}
+.links div{display:flex;justify-content:space-between;gap:20px;align-items:baseline;border-top:1px solid rgba(237,235,228,.2);padding:18px 0;font-family:var(--f1);font-weight:700;font-size:clamp(20px,2vw,28px);letter-spacing:-.03em}
+.links div span{font-family:var(--f2);font-size:14px;letter-spacing:0;color:#9FA69B;font-weight:500}
+.contact .lede{color:#C9CDC4}
+.foot{display:flex;gap:40px;justify-content:space-between;align-items:flex-end;margin-top:clamp(80px,10vw,140px);padding-top:30px;border-top:1px solid rgba(237,235,228,.15);font-size:13.5px;color:#8E958A}
+.foot p{margin:0 0 6px;max-width:60em}
+.foot .sig{font-family:var(--f1);font-weight:900;font-size:20px;color:var(--cream);letter-spacing:-.03em;white-space:nowrap}
 
-/* autres réalisations */
-.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 24px; }
-.card { position: relative; background: var(--paper); padding: 26px 22px 22px; box-shadow: 0 12px 22px -14px rgba(40, 28, 10, .55); transform: rotate(var(--r, 0deg)); transition: transform .45s var(--ease), box-shadow .45s; text-align: left; border: 0; width: 100%; display: flex; flex-direction: column; min-height: 268px; }
-.card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9px; background: var(--c, var(--moss)); }
-.card:hover, .card:focus-visible { transform: translateY(-10px) rotate(0deg); box-shadow: 0 28px 34px -18px rgba(40, 28, 10, .6); }
-.card .tape { width: 92px; top: -16px; left: 50%; transform: translateX(-50%) rotate(-3deg); }
-.card .kind { font-family: var(--hand); font-size: 21px; font-weight: 700; color: var(--c, var(--moss)); line-height: 1; }
-.card h4 { font-size: 24px; margin: 10px 0 12px; }
-.card p { font-size: 15px; color: var(--ink-2); margin: 0; }
-.card .yr { margin-top: auto; padding-top: 16px; font-size: 13.5px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 8px; }
-.card .more { font-weight: 800; color: var(--ink); }
-.pop { position: absolute; left: 0; top: 0; z-index: 60; width: min(380px, 86vw); background: var(--sapin); color: var(--paper); padding: 22px 22px 20px; box-shadow: 0 24px 40px -14px rgba(0, 0, 0, .5); opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .25s var(--ease); pointer-events: none; border-radius: 4px; }
-.pop.show { opacity: 1; transform: none; }
-.pop h5 { font: 800 22px/1.1 var(--f2); margin: 0 0 8px; color: var(--sign); }
-.pop p { font-size: 15px; color: rgba(243, 234, 218, .85); margin: 0 0 12px; }
-.pop ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
-.pop li { font-size: 12.5px; padding: 4px 10px; border: 1px solid var(--line-d); border-radius: 99px; }
-
-/* corpus */
-.corpus-wrap { position: relative; height: clamp(520px, 68vh, 680px); border-top: 1.5px dashed var(--line); border-bottom: 1.5px dashed var(--line); }
-.dot { position: absolute; left: 0; top: 0; border-radius: 50%; display: grid; place-items: center; text-align: center; color: var(--paper); font-weight: 700; font-size: 14px; line-height: 1.12; padding: 10px; border: 0; background: var(--c); box-shadow: inset 0 0 0 3px rgba(243, 234, 218, .9), 0 8px 16px -8px rgba(40, 28, 10, .6); will-change: transform; }
-.dot:hover, .dot:focus-visible { box-shadow: inset 0 0 0 3px rgba(243, 234, 218, .9), 0 0 0 4px var(--kraft), 0 0 0 6px var(--c); }
-.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 18px; font-size: 14.5px; color: var(--ink-2); }
-.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--c); margin-right: 8px; vertical-align: -1px; }
-.cinfo { position: absolute; right: 0; bottom: 18px; width: min(360px, 80%); background: var(--paper); padding: 16px 18px; z-index: 4; pointer-events: none; box-shadow: 0 10px 20px -12px rgba(40, 28, 10, .5); }
-.cinfo b { font: 800 21px/1.1 var(--f2); display: block; margin-bottom: 4px; }
-.cinfo span { font-size: 15px; color: var(--ink-2); }
-.cnote { position: absolute; z-index: 5; color: var(--amber-d); pointer-events: none; transition: opacity .3s; }
-.cnote svg { position: absolute; width: 64px; height: 44px; overflow: visible; }
-
-/* parcours */
-.stops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; position: relative; }
-.stops::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; border-top: 2px dashed rgba(232, 185, 49, .6); }
-.stop { position: relative; padding-top: 36px; }
-.stop::before { content: ""; position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--sign); box-shadow: 0 0 0 5px rgba(232, 185, 49, .2); }
-.stop .when { font-family: var(--hand); font-size: 22px; font-weight: 700; color: var(--sign); line-height: 1; }
-.stop b { display: block; font: 800 22px/1.1 var(--f2); margin: 8px 0 6px; }
-.stop p { font-size: 15px; color: rgba(243, 234, 218, .74); margin: 0; }
-.next-title { margin: clamp(80px, 9vw, 120px) 0 36px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 22px; }
-.next-title h3 { font-family: var(--f1); font-weight: 900; font-size: clamp(26px, 3vw, 42px); letter-spacing: -.02em; }
-.next-title .hand { color: var(--sign); }
-.trip { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(30px, 4vw, 60px); align-items: start; }
-.mapsheet { position: relative; background: var(--kraft); padding: clamp(14px, 2vw, 26px); box-shadow: 0 30px 40px -24px rgba(0, 0, 0, .7); transform: rotate(-.8deg); }
-.mapsheet .tape { top: -16px; left: 10%; transform: rotate(-6deg); }
-.mapsheet .tape.b { left: auto; right: 10%; transform: rotate(5deg); }
-.map { position: relative; aspect-ratio: 600 / 820; color: var(--ink); }
-.map svg.mapsvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.map .land { fill: rgba(243, 234, 218, .35); stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
-.map .route-bg { fill: none; stroke: rgba(28, 38, 30, .18); stroke-width: 3; stroke-dasharray: 2 8; stroke-linecap: round; }
-.map .route { fill: none; stroke: var(--amber-d); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 9 9; }
-.map .spot circle { fill: var(--sapin); stroke: var(--paper); stroke-width: 2.5; }
-.map .spot text { font-family: var(--hand); font-weight: 700; font-size: 24px; fill: var(--ink); paint-order: stroke; stroke: var(--kraft); stroke-width: 5px; stroke-linejoin: round; }
-.map .north { font-family: var(--hand); font-size: 22px; font-weight: 700; fill: var(--ink-2); }
-.polar { position: absolute; width: 27%; background: var(--paper); padding: 6px 6px 4px; box-shadow: 0 12px 18px -10px rgba(0, 0, 0, .5); transform: rotate(var(--rt, 0deg)); z-index: 2; }
-.polar .dev { aspect-ratio: 4 / 3; }
-.polar span { display: block; font: 700 16px/1.2 var(--hand); color: var(--ink); padding: 5px 2px 2px; }
-.mapvan { position: absolute; left: 0; top: 0; width: 15%; z-index: 3; will-change: transform; pointer-events: none; }
-.future { display: grid; gap: 0; }
-.fut { padding: 22px 0; border-top: 1.5px solid var(--line-d); display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 14px; }
-.fut::before { content: ""; width: 16px; height: 16px; margin-top: 6px; border: 2.5px dashed var(--sign); border-radius: 50%; }
-.fut .when { font-family: var(--hand); font-size: 22px; color: var(--sign); font-weight: 700; line-height: 1; }
-.fut b { display: block; font: 800 21px/1.15 var(--f2); margin: 6px 0 6px; }
-.fut p { margin: 0; font-size: 15px; color: rgba(243, 234, 218, .74); }
-.tools { margin-top: clamp(70px, 8vw, 110px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
-.tools h4 { font-family: var(--hand); font-weight: 700; font-size: 26px; color: var(--sign); margin: 0 0 12px; }
-.stamps { display: flex; flex-wrap: wrap; gap: 8px; }
-.stamps span { padding: 8px 14px; border: 1.5px solid rgba(243, 234, 218, .55); border-radius: 4px; font-size: 15px; transform: rotate(var(--r, 0deg)); }
-
-/* coulisses */
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; counter-reset: s; }
-.step { counter-increment: s; }
-.step img { width: 100%; filter: drop-shadow(0 12px 14px rgba(40, 28, 10, .3)); transform: rotate(var(--r, 0deg)); }
-.step .n { font-family: var(--hand); font-size: 25px; font-weight: 700; color: var(--amber-d); margin: 14px 0 2px; }
-.step .n::before { content: counter(s) ". "; }
-.step b { display: block; font: 800 21px/1.15 var(--f2); margin-bottom: 8px; }
-.step p { font-size: 15.5px; color: var(--ink-2); }
-.who { margin-top: clamp(60px, 7vw, 100px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 3px solid var(--ink); }
-.who > div { padding: 24px 26px 8px 0; }
-.who > div + div { padding-left: 26px; border-left: 1.5px solid var(--line); }
-.who h4 { font-size: 24px; margin: 0 0 14px; }
-.who ul { margin: 0; padding: 0 0 0 18px; }
-.who li { margin-bottom: 8px; font-size: 16px; }
-.toolsai { margin-top: clamp(50px, 6vw, 80px); width: 100%; border-collapse: collapse; font-size: 16px; }
-.toolsai th { text-align: left; font-family: var(--hand); font-size: 22px; font-weight: 700; color: var(--moss); padding: 0 16px 10px 0; border-bottom: 1.5px solid var(--line); }
-.toolsai td { padding: 16px 16px 16px 0; border-bottom: 1.5px solid var(--line); vertical-align: top; }
-.toolsai td:first-child { font-weight: 800; white-space: nowrap; }
-.quote { margin: clamp(70px, 8vw, 110px) 0 0; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 30px; align-items: center; }
-.quote .sheet { transform: rotate(-1.2deg); }
-.quote .dev { aspect-ratio: 16 / 10; }
-.quote blockquote { margin: 0; font: 900 clamp(26px, 3vw, 42px)/1.12 var(--f1); letter-spacing: -.02em; text-wrap: balance; }
-.quote blockquote small { display: block; margin-top: 16px; font: 700 24px/1 var(--hand); color: var(--moss); letter-spacing: 0; }
-
-/* contact */
-.contact { position: relative; color: var(--paper); overflow: hidden; }
-.contact .bg { position: absolute; inset: 0; }
-.contact .bg img { width: 100%; height: 100%; object-fit: cover; }
-.contact .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 16, 12, .72), rgba(10, 16, 12, .35) 45%, rgba(10, 16, 12, .85)); }
-.contact .wrap { position: relative; z-index: 2; }
-.contact h2 { font-size: clamp(40px, 7.4vw, 120px); }
-.contact-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 50px; align-items: end; margin-top: 44px; }
-.links { display: grid; border-top: 1.5px solid var(--line-d); }
-.links > div { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1.5px solid var(--line-d); font-size: 18px; }
-.links span { color: rgba(243, 234, 218, .66); font-size: 15px; }
-.park { position: relative; margin-top: 46px; padding-bottom: 10px; }
-.park .van { width: clamp(170px, 20vw, 270px); margin-left: auto; position: relative; z-index: 1; }
-.park .ground { position: absolute; left: 0; right: 0; bottom: 12px; width: 100%; height: 14px; }
-.foot { margin-top: 70px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 30px; align-items: end; font-size: 13.5px; color: rgba(243, 234, 218, .7); }
-.foot img { width: 150px; }
-.foot p { margin: 0 0 6px; }
-
-/* barre d'itinéraire */
-.trail { position: fixed; right: 16px; bottom: 16px; z-index: 80; width: min(440px, calc(100vw - 32px)); height: 48px; transform: translate(0, 140%); transition: transform .5s var(--ease); background: var(--sapin); border-radius: 99px; box-shadow: 0 12px 24px -10px rgba(0, 0, 0, .5); padding: 0 26px; }
-.trail.on { transform: none; }
-.trail .tr { position: absolute; left: 26px; right: 26px; top: 50%; border-top: 2px dashed rgba(232, 185, 49, .55); }
-.trail button { position: absolute; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 0; background: none; padding: 0; }
-.trail button i { display: block; width: 11px; height: 11px; margin: auto; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 3px var(--sapin); transition: background .3s, transform .3s; }
-.trail button.past i { background: var(--sign); }
-.trail button span { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 700; padding: 5px 9px; border-radius: 4px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s; }
-.trail button:hover span, .trail button:focus-visible span { opacity: 1; }
-.trail .tv { position: absolute; top: 3px; left: 26px; width: 58px; margin-left: -48px; pointer-events: none; will-change: transform; }
-
-/* transitions de page */
-.curtain { position: fixed; inset: 0; z-index: 240; pointer-events: none; background: var(--sapin); transform: translateY(100%); }
-.curtain.in { transition: transform .45s cubic-bezier(.7, 0, .3, 1); transform: translateY(0); }
-.curtain.out { transition: transform .5s cubic-bezier(.7, 0, .3, 1); transform: translateY(-100%); }
+/* rideau de transition */
+.curtain{position:fixed;inset:0;z-index:100;pointer-events:none}
+.curtain::before,.curtain::after{content:"";position:absolute;left:0;right:0;height:50.5%;background:#000;transform:scaleY(0);transition:transform .45s cubic-bezier(.7,0,.3,1)}
+.curtain::before{top:0;transform-origin:top}.curtain::after{bottom:0;transform-origin:bottom}
+.curtain.in::before,.curtain.in::after{transform:scaleY(1)}
 
 /* ---------- PAGES PROJET ---------- */
 .page { min-height: 100vh; }
@@ -362,7 +274,7 @@ section { position: relative; }
 .p-intro .lede { margin: 0; }
 .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .kpis div { border-top: 2px solid currentColor; padding-top: 12px; }
-.kpis b { display: block; font-family: var(--f2); font-weight: 800; letter-spacing: -.01em; font-size: clamp(38px, 4vw, 56px); line-height: 1; }
+.kpis b { display: block; font-family: var(--f1); font-weight: 900; letter-spacing: -.035em; font-size: clamp(38px, 4vw, 56px); line-height: 1; }
 .kpis span { font-size: 14px; opacity: .75; }
 
 /* fiche E6 */
@@ -387,7 +299,7 @@ section { position: relative; }
 .pnav { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 60px 0 90px; }
 .pnav a { text-decoration: none; padding: 22px 0; border-top: 2px solid currentColor; }
 .pnav a span { display: block; font-size: 14px; opacity: .7; }
-.pnav a b { font-family: var(--f2); font-weight: 800; letter-spacing: -.01em; font-size: clamp(28px, 3vw, 40px); }
+.pnav a b { font-family: var(--f1); font-weight: 900; letter-spacing: -.035em; font-size: clamp(28px, 3vw, 40px); }
 .pnav a:last-child { text-align: right; }
 
 /* Nouveaux Creillois */
@@ -415,7 +327,7 @@ section { position: relative; }
 .gallery .wide { grid-column: span 2; }
 .changes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .changes li { padding: 16px 0; border-top: 1px solid rgba(37, 50, 70, .2); display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; }
-.changes li::before { content: "+"; font-family: var(--f2); font-weight: 800; font-size: 26px; line-height: .9; color: var(--nc-terra); }
+.changes li::before { content: "+"; font-family: var(--serif); font-size: 26px; line-height: .9; color: var(--nc-terra); }
 .changes li.minus::before { content: "−"; }
 .onsite { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 30px; align-items: center; }
 .onsite .credit { font-size: 13px; opacity: .7; margin-top: 10px; }
@@ -425,7 +337,7 @@ section { position: relative; }
 .np { --np-bg: #101A13; --np-amber: #D9A040; --np-paper: #EDE7D7; background: var(--np-bg); color: var(--np-paper); }
 .np .mona { font-family: 'Mona Sans', var(--sans); font-weight: 800; letter-spacing: -.02em; }
 .np .p-hero h1 { font-family: 'Mona Sans', var(--sans); font-weight: 800; font-size: clamp(64px, 12vw, 188px); letter-spacing: -.04em; line-height: .85; }
-.np .p-hero h1 em { font-family: var(--f2); font-weight: 800; letter-spacing: -.01em; font-style: italic; color: var(--np-amber); letter-spacing: 0; font-size: .42em; display: block; margin-top: 12px; }
+.np .p-hero h1 em { font-family: var(--f1); font-weight: 900; letter-spacing: -.035em; font-style: italic; color: var(--np-amber); letter-spacing: 0; font-size: .42em; display: block; margin-top: 12px; }
 .np .back { color: var(--np-paper); }
 .ep1 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 50px; align-items: center; }
 .ep1 .ph { position: relative; }
@@ -454,104 +366,147 @@ section { position: relative; }
 .cs .burst { position: absolute; width: var(--s); filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .18)); z-index: 1; animation: pop .9s var(--ease) both; animation-delay: var(--dl); }
 @keyframes pop { from { transform: scale(.2) rotate(-30deg); opacity: 0; } }
 .count { display: flex; gap: 22px; margin-top: 30px; align-items: flex-end; flex-wrap: wrap; }
-.count div b { display: block; font-family: var(--f2); font-weight: 800; letter-spacing: -.01em; font-size: clamp(56px, 7vw, 100px); line-height: .9; font-variant-numeric: tabular-nums; }
+.count div b { display: block; font-family: var(--f1); font-weight: 900; letter-spacing: -.035em; font-size: clamp(56px, 7vw, 100px); line-height: .9; font-variant-numeric: tabular-nums; }
 .count div span { font-size: 14px; color: var(--ink-soft); }
 .plan-com { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .plan-com div { background: #fff; padding: 22px; border-top: 8px solid var(--c); box-shadow: 0 14px 24px -18px rgba(0, 0, 0, .4); }
-.plan-com b { display: block; font-family: var(--f2); font-weight: 800; letter-spacing: -.01em; font-size: 27px; margin-bottom: 6px; line-height: 1.05; }
+.plan-com b { display: block; font-family: var(--f1); font-weight: 900; letter-spacing: -.035em; font-size: 27px; margin-bottom: 6px; line-height: 1.05; }
 .plan-com p { margin: 0; font-size: 15px; color: var(--ink-soft); }
 .timeline-cs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
 .timeline-cs div { padding: 18px 18px 0 0; }
 .timeline-cs i { font-style: normal; font-family: var(--hand); font-size: 22px; font-weight: 700; color: var(--cs-pink); }
-.timeline-cs b { display: block; font-family: var(--f2); font-weight: 800; letter-spacing: -.01em; font-size: 25px; line-height: 1.05; margin: 4px 0 6px; }
+.timeline-cs b { display: block; font-family: var(--f1); font-weight: 900; letter-spacing: -.035em; font-size: 25px; line-height: 1.05; margin: 4px 0 6px; }
 .timeline-cs p { font-size: 14.5px; color: var(--ink-soft); margin: 0; }
 
 
+/* base des pages projet (V4) */
+.page .tape{width:110px}
+.p-hero h1{font-size:clamp(44px,6.6vw,104px)!important;line-height:.9;letter-spacing:-.045em}
+.kpis b{letter-spacing:-.04em}
+.pnav a b{letter-spacing:-.035em}
+.nc .p-hero h1{max-width:12ch}
 
-/* pages projet : ajustements V3 */
-.page { min-height: 100vh; }
-.p-hero h1 { font-size: clamp(36px, 6vw, 92px); max-width: 15ch; }
-.p-hero .esc { margin: 0 0 14px; display: block; }
-.cs { background: var(--kraft-l); }
-.np .p-hero h1 { font-family: 'Mona Sans', var(--f2); }
-.np .p-hero h1 em { font-family: 'Instrument Serif', serif; font-weight: 400; }
-.fiche-head h2 { font-size: clamp(28px, 3.4vw, 46px); }
-.rub > b { font-size: 24px; }
-.back { font-weight: 700; }
+/* My Worldwide Box */
+.bx{--bx-gold:#E2C48F;--bx-teal:#2F7C7F;--bx-brown:#6E3A22;background:#F6F1E6;color:var(--ink)}
+.bx .p-hero{background:var(--bx-gold);overflow:hidden}
+.bx .p-hero h1{max-width:9ch}
+.bx-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:40px;align-items:end}
+.bx-valise{width:100%;max-width:460px;justify-self:end;filter:drop-shadow(0 24px 24px rgba(60,30,10,.25))}
+.bx-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.bx-steps li{padding:22px 22px 30px 0;border-bottom:1px solid var(--line)}
+.bx-steps i{font-style:normal;font-family:var(--hand);font-weight:700;font-size:22px;color:var(--bx-teal)}
+.bx-steps b{display:block;font-family:var(--f1);font-weight:900;font-size:21px;letter-spacing:-.035em;line-height:1.05;margin:6px 0 8px}
+.bx-steps p{font-size:15px;color:var(--ink-soft);margin:0}
+.bx-sheet{position:relative;margin:0;background:#fff;padding:10px;box-shadow:0 18px 30px -18px rgba(40,25,10,.45);transform:rotate(var(--r,0deg))}
+.bx-sheet figcaption{font-size:13px;color:var(--mute);padding-top:8px}
+.bx-logo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,6vw,90px);align-items:center}
+.bx-logo h2{font-size:clamp(38px,4.2vw,64px)}
+.bx-final{margin-top:30px;background:#fff;padding:28px;box-shadow:0 18px 30px -20px rgba(40,25,10,.4);max-width:420px}
+.bx-charte{background:#EDE4D2}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.swatches div{background:var(--c);padding:22px 20px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;border-radius:3px}
+.swatches b{font-family:var(--f1);font-weight:900;font-size:22px;letter-spacing:-.03em}
+.swatches span{font-size:13.5px;line-height:1.45;opacity:.9}
+.bx-type{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.bx-type div{background:#fff;padding:20px}
+.bx-type b{display:block;font-family:var(--f1);font-weight:900;font-size:20px;letter-spacing:-.03em;margin-bottom:6px}
+.bx-type span{font-size:14.5px;color:var(--ink-soft)}
+.bx-gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
+.bx-gal .wide{grid-column:span 2}
+.bx-list ul{margin:0;padding-left:18px;font-size:15.5px;columns:1}
+.bx-list li{margin-bottom:5px}
+.bx-pack{background:#2B1A12;color:#F1E6CF}
+.bx-pack .sec-head p{color:#D6C6A8}
+.pack-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.3fr);gap:30px;align-items:center}
+.pack-ill svg{width:100%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))}
+.pack-ill .hand{font-size:25px;color:#E9C46A;margin-top:16px;text-align:center}
+.bx .fiche{background:#fff}
+@media (max-width:860px){
+  .bx-top,.bx-logo,.pack-grid{grid-template-columns:1fr}
+  .bx-valise{justify-self:start;max-width:320px}
+  .bx-steps,.swatches,.bx-type,.bx-gal{grid-template-columns:1fr 1fr}
+  .bx-gal .wide{grid-column:span 2}
+  .p-intro,.qqq,.rub,.cmp-grid,.onsite,.ep1,.plan-com,.timeline-cs{grid-template-columns:1fr!important}
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .series{grid-template-columns:1fr 1fr!important}
+  .week{grid-template-columns:repeat(7,minmax(0,1fr));font-size:11px}
+  .week div{padding:8px 4px;min-height:90px;font-size:11px}
+  .kit{height:auto!important}
+  .kit-stage{position:relative!important;height:auto!important;grid-template-columns:1fr!important}
+  .table{height:auto!important;display:grid;grid-template-columns:1fr 1fr;gap:12px;perspective:none}
+  .piece{position:relative!important;left:auto!important;top:auto!important;width:auto!important;transform:none!important}
+  .gallery{grid-template-columns:1fr 1fr!important}
+  .pnav{grid-template-columns:1fr}
+  .pnav a:last-child{text-align:left}
+}
+@media (max-width:520px){
+  .bx-steps,.swatches,.bx-type,.bx-gal{grid-template-columns:1fr}
+  .bx-gal .wide{grid-column:auto}
+}
 
-/* ---------- RESPONSIVE ---------- */
-@media (max-width: 1080px) {
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .series { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .stops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stops::before { display: none; }
+.cs .burst{display:block;aspect-ratio:1;border-radius:50%;filter:blur(20px);mix-blend-mode:multiply;opacity:.9}
+.ep1 .ph img{border-radius:3px}
+.np .p-hero h1 em{font-family:IS,serif!important;font-weight:400!important;letter-spacing:0!important;font-style:italic}
+.kpis b{font-size:clamp(30px,3vw,48px)!important}
+.bx-top{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr)}
+.bx .p-hero h1{max-width:none;font-size:clamp(44px,5.6vw,92px)!important}
+.count div b{font-size:clamp(48px,6vw,88px)!important}
+
+@media (max-width:860px){.bx-logo h2,.page h2{font-size:clamp(30px,8.5vw,44px)}.p-hero h1,.bx .p-hero h1{font-size:clamp(36px,11vw,56px)!important}.fiche-head h2{font-size:clamp(30px,8vw,40px)}.pnav a b{font-size:24px}}
+.page{overflow-x:clip}
+
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .future{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}
 }
-@media (max-width: 860px) {
-  .nav, .top .filmbtn { display: none; }
-  .menubtn { display: block; }
-  .hero { height: auto; }
-  .hero-stage { position: relative; height: auto; min-height: 0; }
-  .hero-grid { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 26px; padding-top: 80px; }
-  .hero-sheet { max-width: 560px; }
-  .hero .hint { display: none; }
-  .sec-head, .about, .contact-grid, .p-intro, .cmp-grid, .onsite, .ep1, .trip, .quote, .manifest-grid { grid-template-columns: minmax(0, 1fr); }
-  .feature .pic, .feature.flip .pic { grid-column: 1 / -1; grid-row: 1; }
-  .feature .txt, .feature.flip .txt { grid-column: 1 / -1; grid-row: 2; padding: 28px 0 0; }
-  .who { grid-template-columns: minmax(0, 1fr); }
-  .who > div + div { padding-left: 0; border-left: 0; border-top: 1.5px solid var(--line); }
-  .tools { grid-template-columns: minmax(0, 1fr); }
-  .rub { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .qqq { grid-template-columns: minmax(0, 1fr); }
-  .kit { height: auto; }
-  .kit-stage { position: relative; height: auto; grid-template-columns: minmax(0, 1fr); padding: 60px 0; }
-  .table { height: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; perspective: none; }
-  .piece { position: relative; left: auto; top: auto; width: auto; transform: none !important; opacity: 1 !important; }
-  .plan-com, .timeline-cs { grid-template-columns: minmax(0, 1fr); }
-  .timeline-cs div { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-  .week { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .week div { min-height: 0; border-bottom: 1px solid rgba(237, 231, 215, .12); }
-  .foot { grid-template-columns: minmax(0, 1fr); }
-  .scene { max-width: 560px; }
+@media (max-width:860px){
+  :root{--bar:7vh}
+  body{font-size:17px}
+  .top nav{position:fixed;inset:0;background:var(--night);flex-direction:column;justify-content:center;align-items:flex-start;padding:0 var(--gut);gap:10px;font-family:var(--f1);font-weight:900;font-size:36px;letter-spacing:-.03em;opacity:0;pointer-events:none;transition:opacity .3s}
+  .top.open nav{opacity:1;pointer-events:auto}
+  .top .burger{display:block;position:relative;z-index:2}
+  .top.open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}
+  .top.open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+  .hero{height:100svh;min-height:560px}
+  .hero .img img{object-position:36% 60%}
+  .hero .txt{grid-template-columns:1fr;gap:20px}
+  .hero h1{font-size:clamp(40px,11vw,64px)}
+  .hero .side .lede{font-size:16px}
+  .hero .scrollcue{display:none}
+  .aff-head,.sec-head{flex-direction:column;align-items:flex-start;gap:20px}
+  .aff-head h2{font-size:13.5vw}
+  .scene>div{min-width:0}
+  .scene h3{font-size:clamp(34px,10.5vw,56px)}
+  .sec-head h2,.credits h2,.about h2{font-size:clamp(32px,9vw,48px)}
+  .next h2{font-size:clamp(40px,11vw,64px)}
+  .contact h2{font-size:clamp(48px,14vw,80px)}
+  .np-band h2{font-size:clamp(56px,16vw,90px)}
+  .scene,.scene.flip{grid-template-columns:1fr;gap:34px}
+  .scene.flip .poster-col{order:0}
+  .poster-col{position:relative;top:0;max-width:340px}
+  .board{height:auto;aspect-ratio:1/1.05}
+  .cs-notes{grid-template-columns:repeat(2,minmax(0,1fr));align-content:center}
+  .board .note{display:none}
+  .board{aspect-ratio:1/1.1}
+  .np-band .grid,.about,.contact-grid,.rule{grid-template-columns:1fr}
+  .about dl{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .roll{grid-template-columns:1fr}
+  .cr{grid-template-columns:1fr;gap:4px}
+  .cr .cat{text-align:left}
+  .stops{grid-template-columns:1fr 1fr;row-gap:34px}
+  .future,.tools,.who,.steps{grid-template-columns:1fr}
+  .toolsai,.toolsai tbody,.toolsai tr,.toolsai td{display:block}
+  .toolsai thead{display:none}
+  .toolsai td{border:0;padding:4px 0}
+  .toolsai tr{border-top:1px solid var(--line);padding:14px 0}
+  .foot{flex-direction:column;align-items:flex-start}
 }
-@media (max-width: 600px) {
-  body { font-size: 16.5px; }
-  .sheet .cap { flex-direction: column; gap: 2px; }
-  .sheet .cap .hand { font-size: 20px; }
-  .capswap { min-height: 1.25em; width: 100%; }
-  .hero-stage { min-height: 0; }
-  .hero h1 { font-size: clamp(30px, 8.6vw, 40px); }
-  .hero .lede { font-size: 16.5px; margin-top: 14px; }
-  .ctas { margin-top: 18px; }
-  .ctas .btn { padding: 13px 18px; font-size: 15px; }
-  .roadline { height: 84px; }
-  .roadline .van { width: 120px; }
-  .cards { grid-template-columns: minmax(0, 1fr); }
-  .card { min-height: 0; }
-  .steps { grid-template-columns: minmax(0, 1fr); }
-  .stops { grid-template-columns: minmax(0, 1fr); }
-  .series { grid-template-columns: minmax(0, 1fr); }
-  .about-grid { grid-template-columns: minmax(0, 1fr); }
-  .facts { grid-template-columns: repeat(2, auto); }
-  .kpis { grid-template-columns: minmax(0, 1fr); }
-  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .corpus-wrap { height: 680px; }
-  .dot { font-size: 12.5px; padding: 6px; }
-  .cinfo { left: 0; right: 0; width: auto; bottom: 10px; }
-  .toolsai thead { display: none; }
-  .toolsai tr { display: grid; padding: 12px 0; border-bottom: 1.5px solid var(--line); }
-  .toolsai td { border: 0; padding: 3px 0; }
-  .toolsai td:first-child { white-space: normal; }
-  .pnav { grid-template-columns: minmax(0, 1fr); }
-  .pnav a:last-child { text-align: left; }
-  .band .dev { aspect-ratio: 4 / 3; }
-  .sign-b { font-size: 17px; gap: 14px; padding: 10px 16px 9px; }
-  .polar { width: 34%; }
-  .polar span { font-size: 14px; }
-  .trail { height: 44px; bottom: 10px; right: 10px; width: calc(100vw - 20px); padding: 0 20px; }
-  .trail .tr { left: 20px; right: 20px; }
-  .trail .tv { width: 50px; margin-left: -42px; top: 2px; }
-  .scene .note { display: none; }
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
 }
 </style>
 </head>
@@ -559,305 +514,271 @@ section { position: relative; }
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <filter id="cut" x="-5%" y="-10%" width="110%" height="125%">
-      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
-      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#1a140c" flood-opacity=".35"/>
-    </filter>
-    <clipPath id="winF"><path d="M300 62 h44 q14 0 20 14 l14 34 h-78z"/></clipPath>
-    <symbol id="van-body" viewBox="0 0 440 232">
-      <rect x="70" y="20" width="250" height="5" rx="2.5" fill="#3a2a18"/>
-      <rect x="100" y="25" width="6" height="13" fill="#3a2a18"/><rect x="290" y="25" width="6" height="13" fill="#3a2a18"/>
-      <path d="M58 18 Q60 6 110 6 L330 6 Q362 8 366 14 Q362 21 330 22 L110 22 Q62 22 58 18z" fill="#E7C37A" stroke="#F6EEDD" stroke-width="2"/>
-      <path d="M92 14 L338 14" stroke="#C0862E" stroke-width="3" stroke-linecap="round"/>
-      <path d="M40 120 L40 66 Q40 38 70 38 L330 38 Q368 38 382 70 L398 108 L398 120 Z" fill="#F1E5CC" stroke="#FBF6EA" stroke-width="2.5"/>
-      <path d="M40 116 L398 116 L398 170 Q398 182 386 182 L52 182 Q40 182 40 170 Z" fill="#1F3828" stroke="#FBF6EA" stroke-width="2.5"/>
-      <path d="M40 116 L398 116" stroke="#C0862E" stroke-width="7"/>
-      <g fill="#2b3a40"><rect x="62" y="56" width="62" height="44" rx="9"/><rect x="138" y="56" width="62" height="44" rx="9"/><rect x="218" y="56" width="62" height="44" rx="9"/></g>
-      <g fill="#E3D2AE"><rect x="64" y="58" width="12" height="40" rx="3"/><rect x="110" y="58" width="12" height="40" rx="3"/><rect x="140" y="58" width="12" height="40" rx="3"/><rect x="186" y="58" width="12" height="40" rx="3"/></g>
-      <g fill="none" stroke="#FBF6EA" stroke-width="3"><rect x="62" y="56" width="62" height="44" rx="9"/><rect x="138" y="56" width="62" height="44" rx="9"/><rect x="218" y="56" width="62" height="44" rx="9"/></g>
-      <path d="M214 50 L214 178 M286 50 L286 178" stroke="#D8C9A8" stroke-width="2"/>
-      <rect x="270" y="128" width="12" height="4" rx="2" fill="#D8C9A8"/>
-      <path d="M300 62 h44 q14 0 20 14 l14 34 h-78z" fill="#9fc3c9"/>
-      <circle cx="392" cy="140" r="9" fill="#F6EEDD" stroke="#C0862E" stroke-width="3"/>
-      <rect x="386" y="164" width="22" height="9" rx="4" fill="#cfc6b4"/>
-      <rect x="30" y="164" width="18" height="9" rx="4" fill="#cfc6b4"/>
-      <circle cx="250" cy="148" r="14" fill="#E8B931"/>
-      <path d="M241 153 l9 -12 l9 12z" fill="#1F3828"/>
+    <symbol id="valise" viewBox="0 0 420 330">
+      <!-- couvercle ouvert -->
+      <path d="M58 150 L92 26 Q95 16 106 16 L314 16 Q325 16 328 26 L362 150 Z" fill="#6E3A22"/>
+      <path d="M78 146 L106 40 Q108 32 117 32 L303 32 Q312 32 314 40 L342 146 Z" fill="#F1E6CF"/>
+      <g fill="none" stroke="#3B3B3B" stroke-width="2.2" opacity=".55">
+        <circle cx="160" cy="80" r="26"/><circle cx="160" cy="80" r="19" stroke-dasharray="3 4"/>
+        <rect x="222" y="56" width="58" height="44" rx="3" transform="rotate(8 251 78)"/>
+        <path d="M228 70h44M228 82h30" transform="rotate(8 251 78)"/>
+        <circle cx="290" cy="122" r="18" stroke="#2F7C7F"/><path d="M120 120 q20-10 40 0 t40 0" stroke="#2F7C7F"/>
+      </g>
+      <text x="139" y="86" font-family="Arial" font-weight="700" font-size="13" fill="#3B3B3B" opacity=".6">PARIS</text>
+      <!-- poignée -->
+      <path d="M178 16 L178 4 Q178 0 182 0 L238 0 Q242 0 242 4 L242 16" fill="none" stroke="#4A2615" stroke-width="7"/>
+      <!-- contenu -->
+      <rect x="92" y="132" width="70" height="44" rx="3" fill="#C9302C"/><rect x="96" y="138" width="62" height="12" rx="2" fill="#F1E6CF" opacity=".9"/>
+      <circle cx="104" cy="178" r="7" fill="#222"/><circle cx="150" cy="178" r="7" fill="#222"/>
+      <g transform="translate(176 78)">
+        <rect x="16" y="0" width="34" height="48" rx="12" fill="#1E1E1E"/>
+        <circle cx="33" cy="62" r="20" fill="#B9783C"/><circle cx="20" cy="46" r="7" fill="#B9783C"/><circle cx="46" cy="46" r="7" fill="#B9783C"/>
+        <circle cx="26" cy="60" r="2.4" fill="#222"/><circle cx="40" cy="60" r="2.4" fill="#222"/><ellipse cx="33" cy="70" rx="6" ry="4" fill="#E2C48F"/>
+        <rect x="9" y="78" width="48" height="40" rx="12" fill="#C9302C"/><path d="M33 82v32" stroke="#E9C46A" stroke-width="3" stroke-dasharray="3 6"/>
+      </g>
+      <rect x="262" y="110" width="58" height="72" rx="2" fill="#fff" transform="rotate(9 291 146)"/>
+      <path d="M272 126h36M272 138h30M272 150h34M272 162h22" stroke="#9A8F7A" stroke-width="3" transform="rotate(9 291 146)"/>
+      <circle cx="338" cy="168" r="17" fill="#2F7C7F"/><circle cx="338" cy="168" r="11" fill="#E2C48F"/>
+      <!-- corps -->
+      <path d="M36 166 Q36 150 52 150 L368 150 Q384 150 384 166 L384 300 Q384 316 368 316 L52 316 Q36 316 36 300 Z" fill="#8B4A2B"/>
+      <path d="M36 166 Q36 150 52 150 L368 150 Q384 150 384 166 L384 190 L36 190 Z" fill="#9E5733"/>
+      <rect x="96" y="150" width="16" height="166" fill="#6E3A22"/><rect x="308" y="150" width="16" height="166" fill="#6E3A22"/>
+      <rect x="92" y="226" width="24" height="18" rx="3" fill="#D9B26A"/><rect x="304" y="226" width="24" height="18" rx="3" fill="#D9B26A"/>
+      <path d="M36 300 Q36 316 52 316 L70 316 L36 282 Z M384 300 Q384 316 368 316 L350 316 L384 282 Z" fill="#4A2615"/>
+      <!-- étiquettes de voyage -->
+      <g transform="rotate(-8 176 250)"><rect x="140" y="222" width="76" height="52" rx="4" fill="#2F7C7F"/><text x="178" y="254" text-anchor="middle" font-family="Arial" font-weight="700" font-size="15" fill="#F1E6CF">TOKYO</text></g>
+      <g transform="rotate(7 262 262)"><circle cx="262" cy="262" r="28" fill="#F1E6CF"/><circle cx="262" cy="262" r="22" fill="none" stroke="#C9302C" stroke-width="3"/><text x="262" y="267" text-anchor="middle" font-family="Arial" font-weight="700" font-size="12" fill="#C9302C">RIO</text></g>
+      <g transform="rotate(-4 340 214)"><rect x="330" y="198" width="38" height="30" rx="3" fill="#E9A23B"/><path d="M335 208h28M335 216h18" stroke="#6E3A22" stroke-width="2.4"/></g>
+      <g transform="rotate(10 62 236)"><rect x="46" y="214" width="34" height="44" rx="3" fill="#F1E6CF"/><path d="M52 226h22M52 234h16M52 242h20" stroke="#2F7C7F" stroke-width="2.4"/></g>
     </symbol>
-    <symbol id="van-wheel" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#1b1b18"/><circle cx="28" cy="28" r="12" fill="#F1E5CC"/><path d="M28 16 v24 M16 28 h24" stroke="#1F3828" stroke-width="3"/></symbol>
   </defs>
 </svg>
-<template id="vanTpl"><svg class="van" viewBox="0 0 440 232" aria-hidden="true"><g filter="url(#cut)"><use href="#van-body"/><g class="drv"><image href="img/perso/axel-head.webp" x="300" y="62" width="80" height="76" clip-path="url(#winF)" preserveAspectRatio="xMidYMin slice"/><path d="M300 62 h44 q14 0 20 14 l14 34 h-78z" fill="none" stroke="#FBF6EA" stroke-width="3"/></g><g transform="translate(82 156)"><g class="wheel"><use href="#van-wheel" width="56" height="56"/></g></g><g transform="translate(302 156)"><g class="wheel"><use href="#van-wheel" width="56" height="56"/></g></g></g></svg></template>
-
-<div class="intro" id="intro" role="presentation">
-  <div class="logo-anim" aria-label="Portfolio, signé Axel Frise">
-    <img class="lp" src="logo/portfolio-sapin.svg" alt="">
-    <div class="deco"></div>
-    <img class="ls" src="logo/signature-sapin.svg" alt="">
-  </div>
-  <div class="skiphint">Cliquez pour passer</div>
-</div>
-<div class="curtain" id="curtain"></div>
 
 <header class="top" id="top">
-  <div class="wrap bar">
-    <a class="brand" href="#" data-home aria-label="Accueil"><img src="logo/signature-sapin.svg" alt="Axel Frise"></a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#" data-goto="projets">Projets</a>
-      <a href="#" data-goto="moi">À propos</a>
-      <a href="#" data-goto="parcours">Parcours</a>
-      <a href="#" data-goto="coulisses">Coulisses</a>
-      <a href="#" data-goto="contact">Contact</a>
-    </nav>
-    <a class="btn solid filmbtn" href="https://claude.ai/artifact/4W4683U2yzTW8eQ3yn8agm" target="_blank" rel="noopener"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Voir le film</a>
-    <button class="menubtn" id="menubtn" aria-label="Ouvrir le menu" aria-expanded="false"><i></i><i></i><i></i></button>
-  </div>
+  <button class="brand" type="button" data-home>Axel Frise</button>
+  <nav aria-label="Sections">
+    <a href="#" data-goto="projets">Projets</a>
+    <a href="#" data-goto="moi">À&nbsp;propos</a>
+    <a href="#" data-goto="parcours">Parcours</a>
+    <a href="#" data-goto="contact">Contact</a>
+  </nav>
+  <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
 </header>
-
-<div class="drawer" id="drawer" aria-hidden="true">
-  <button class="close" id="menuclose">Fermer</button>
-  <a href="#" data-goto="projets">Projets</a>
-  <a href="#" data-goto="moi">À propos</a>
-  <a href="#" data-goto="parcours">Parcours</a>
-  <a href="#" data-goto="coulisses">Coulisses</a>
-  <a href="#" data-goto="contact">Contact</a>
-  <a class="btn sign" href="https://claude.ai/artifact/4W4683U2yzTW8eQ3yn8agm" target="_blank" rel="noopener">Voir le film Hors champ</a>
-</div>
-
-<nav class="trail" id="trail" aria-label="Itinéraire de la page"><div class="tr"></div></nav>
+<div class="curtain" id="curtain" aria-hidden="true"></div>
 
 <main id="home">
-
   <!-- ACCUEIL -->
-  <section class="hero" id="accueil">
-    <div class="hero-stage">
-      <div class="wrap hero-grid">
+  <section class="hero opening" id="accueil">
+    <div class="img"><img src="img/film/hero.webp" alt="Mon personnage en figurine, clap à la main, traverse un stade vide au coucher du soleil. Image du film Hors champ." fetchpriority="high"></div>
+    <div class="shade"></div>
+    <div class="bar t"></div><div class="bar b"></div>
+    <div class="txt">
+      <h1><span class="nw">Je raconte</span><br><span class="nw">des histoires</span><br><span class="nw">en&nbsp;images.</span></h1>
+      <div class="side">
+        <p class="lede">Axel Frise, étudiant en BTS Communication et alternant au service communication de la <span class="nw">Ville de Creil.</span></p>
+        <div class="btns">
+          <a class="btn gold" href="https://claude.ai/artifact/4W4683U2yzTW8eQ3yn8agm" target="_blank" rel="noopener"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Voir le film Hors champ</a>
+          <a class="btn line" href="#" data-goto="projets">Voir les projets</a>
+        </div>
+      </div>
+    </div>
+    <div class="tc">Portfolio, BTS Communication, session 2027</div>
+    <div class="scrollcue">Faites défiler</div>
+  </section>
+
+  <!-- À L'AFFICHE -->
+  <section class="affiche pad" id="projets">
+    <div class="wrap">
+      <div class="aff-head">
+        <h2>À&nbsp;l’affiche</h2>
+        <p>Trois projets détaillés&#8239;: un en alternance, deux à l’école. Chacun raconté de la demande au&nbsp;résultat.</p>
+      </div>
+
+      <!-- Nouveaux Creillois -->
+      <article class="scene">
+        <div class="poster-col">
+          <a class="poster" href="#nouveaux-creillois" aria-label="Voir le projet Nouveaux Creillois"><img src="img/nc/story.webp" style="object-position:50% 0" alt="Visuel 2026 de la cérémonie d’accueil des Nouveaux Creillois"></a>
+          <div class="billing"><b>Nouveaux Creillois</b>Un projet d’alternance à la Ville de Creil<br>Identité visuelle et supports print<br>Éditions 2025 et 2026<br>Impression et façonnage en interne</div>
+        </div>
         <div>
-          <p class="kick hand">portfolio de BTS Communication, 2025 à 2027</p>
-          <h1><span class="nw">Je raconte</span> <span class="nw">des histoires</span> <span class="nw">en images.</span></h1>
-          <p class="lede">Axel Frise, 19 ans. Étudiant en BTS Communication à Compiègne et alternant chef de projet événementiel à la Ville de Creil. De l’idée à l’impression, de l’affiche à la vidéo.</p>
-          <div class="ctas">
-            <a class="btn solid" href="#" data-goto="projets">Voir mes projets</a>
-            <a class="btn" href="https://claude.ai/artifact/4W4683U2yzTW8eQ3yn8agm" target="_blank" rel="noopener"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Le portfolio en film</a>
+          <div class="ctx">Alternance, Ville de Creil, 2025 et 2026</div>
+          <h3>Nouveaux Creillois</h3>
+          <p class="desc">La cérémonie qui accueille les nouveaux habitants à l’Hôtel de Ville. J’en ai créé l’identité en 2025, puis une nouvelle direction artistique en 2026, déclinée sur tous les supports de la matinée.</p>
+          <div class="facts"><div><strong>2</strong>éditions, deux identités</div><div><strong>15</strong>supports conçus en 2026</div><div><strong>≈&nbsp;400</strong>invitations imprimées</div></div>
+          <a class="see" href="#nouveaux-creillois">Voir le projet</a>
+          <div class="board board-nc pre">
+            <div class="it" style="--r:-3deg;left:4%;top:7%;width:45%"><img src="img/nc/inv-cover.webp" alt="Invitation 2026"><img class="tape" src="img/paper/tape0.webp" alt="" style="left:36%;top:-14px;transform:rotate(4deg)"></div>
+            <div class="it phone" style="--r:4deg;left:53%;top:5%;width:19%"><img src="img/nc/story.webp" alt="Story 2026"></div>
+            <div class="it" style="--r:2deg;left:8%;top:56%;width:40%"><img src="img/nc/bcom.webp" alt="Bon de bienvenue des commerçants"><img class="tape" src="img/paper/tape1.webp" alt="" style="left:-34px;top:24%;transform:rotate(-70deg)"></div>
+            <div class="it" style="--r:-2deg;left:55%;top:54%;width:40%"><img src="img/nc/plan.webp" alt="Plan simplifié de la ville"></div>
+            <div class="note" style="--r:-4deg;left:75%;top:12%;width:24%">invitation bilingue, à la demande du&nbsp;service<svg style="left:-62px;top:20px"><path d="M60 8 C40 10 20 18 6 34 M6 34 l3-12 M6 34 l12-2"/></svg></div>
           </div>
         </div>
-        <figure class="sheet hero-sheet" style="margin:0">
-          <img class="tape" src="img/paper/tape0.webp" alt="">
-          <div class="dev" id="herodev">
-            <img class="sk" src="img/nz/glentanner-croquis.webp" alt="">
-            <img class="ph" src="img/nz/glentanner.webp" alt="La route de Glentanner vers l’Aoraki / Mount Cook, en Nouvelle-Zélande">
-          </div>
-          <figcaption class="cap"><span class="capswap hand"><span>Pour l’instant, c’est un croquis.</span><span>Bientôt, pour de vrai.</span></span><small>Aoraki / Mount Cook, Nouvelle-Zélande</small></figcaption>
-        </figure>
-      </div>
-      <div class="roadline" id="heroroad">
-        <svg class="ground" viewBox="0 0 1000 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 C 120 5, 240 9, 380 6 S 640 8, 760 6 S 920 8, 1000 7" fill="none" stroke="#1C261E" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-        <div class="vanslot" data-van="hero"></div>
-      </div>
-      <div class="hint" aria-hidden="true"><i></i>descendez pour développer la photo</div>
-    </div>
-  </section>
+      </article>
 
-  <!-- MANIFESTE -->
-  <section class="manifest">
-    <div class="tear sapin up"></div>
-    <div class="wrap manifest-grid">
-      <div>
-        <p>Ce portfolio est un carnet de route. Chaque projet est <em>une escale</em>, et la prochaine destination est déjà dessinée&#8239;: la Nouvelle-Zélande.</p>
-        <span class="hand">et c’est moi qui conduis le van.</span>
-      </div>
-      <div class="legend-route">
-        <div><i style="background:url(img/nz/roys-croquis.webp) center/cover"></i>Un croquis, c’est un projet qui n’existe pas encore.</div>
-        <div><i style="background:url(img/nz/roys.webp) center/cover"></i>Une photo, c’est un projet réalisé.</div>
-        <div><i style="background:var(--sign)"></i>Les panneaux annoncent chaque étape.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJETS DÉTAILLÉS -->
-  <section class="pad" id="projets">
-    <div class="tear kraft up"></div>
-    <div class="wrap">
-      <div class="sign-post"><div class="sign-b">Projets détaillés<small>3 escales</small></div></div>
-      <div class="sec-head">
-        <h2>Trois projets, de la demande au résultat.</h2>
-        <p>Une situation par contexte&#8239;: l’alternance, l’école et un projet personnel. Chacun a sa page, avec la fiche complète&#8239;: objectifs, cibles, supports, rôle, résultats et réflexion.</p>
-      </div>
-      <figure class="band sheet" style="margin-top:0;transform:rotate(-.6deg)">
-        <img class="tape" src="img/paper/tape1.webp" alt="" style="top:-16px;left:8%;transform:rotate(-5deg)">
-        <div class="dev"><img class="sk" src="img/nz/roys-croquis.webp" alt=""><img class="ph" src="img/nz/roys.webp" alt="Sommet de Roys Peak, au-dessus du lac Wānaka"></div>
-        <figcaption class="cap"><span class="hand">Arrivé au sommet&#8239;: un projet terminé ressemble à ça.</span><small>Roys Peak, Wānaka</small></figcaption>
-      </figure>
-      <div class="features">
-        <article class="feature">
-          <a class="pic" href="#nouveaux-creillois" aria-label="Ouvrir le projet Nouveaux Creillois"><img src="img/nc/t-inv.webp" alt="Invitation 2026 de la cérémonie d’accueil des nouveaux Creillois"></a>
-          <div class="txt">
-            <div class="stop-n"><b>1</b><span class="hand">en alternance, Ville de Creil</span></div>
-            <h3>Accueillir les nouveaux Creillois</h3>
-            <p>Le kit complet d’une cérémonie d’accueil&#8239;: invitation, bons, enveloppe, plan, signalétique. Créé de zéro en 2025, repensé avec une nouvelle identité en 2026.</p>
-            <div class="facts"><div><b>2025 et 2026</b>deux éditions</div><div><b>15 supports</b>en 2026</div><div><b>Conception</b>et impression</div></div>
-            <a class="btn" href="#nouveaux-creillois">Ouvrir le projet</a>
-          </div>
-        </article>
-        <article class="feature flip">
-          <a class="pic" href="#color-solidaire" aria-label="Ouvrir le projet Color’ Solidaire">
-            <div class="colorcomp"><div class="sheet2"></div>
-              <img class="b b1" src="img/color/blob-pink.webp" alt=""><img class="b b2" src="img/color/blob-yellow.webp" alt=""><img class="b b3" src="img/color/blob-blue.webp" alt=""><img class="b b4" src="img/color/blob-orange.webp" alt=""><img class="b b5" src="img/color/blob-violet.webp" alt="">
-              <div class="label"><b>Color’ Solidaire</b><span>dimanche 4 avril 2027</span></div>
-            </div>
+      <!-- Color' Solidaire -->
+      <article class="scene flip">
+        <div class="poster-col">
+          <a class="poster p-color" href="#color-solidaire" aria-label="Voir le projet Color’ Solidaire">
+            <div class="powder"><i style="left:-10%;top:4%;width:70%;background:#F2559B"></i><i style="left:34%;top:-6%;width:62%;background:#F7C531"></i><i style="left:8%;top:30%;width:56%;background:#3FA7E0"></i><i style="left:46%;top:28%;width:58%;background:#8C5BD6"></i><i style="left:30%;top:14%;width:34%;background:#FF8A3D"></i></div>
+            <span class="stamp">Prochainement</span>
+            <span class="t">Color’<br>Solidaire</span>
+            <span class="d"><span><strong>Dimanche 4&nbsp;avril 2027</strong><br>Clairière de la Folie</span><span style="text-align:right">Tracy-le-Mont<br>pour Les Petits&nbsp;Princes</span></span>
           </a>
-          <div class="txt">
-            <div class="stop-n"><b>2</b><span class="hand">à l’école, en équipe de 9</span></div>
-            <h3>Organiser une course colorée solidaire</h3>
-            <p>Un color run au profit de l’association Les Petits Princes, organisé par notre classe. Je suis au pôle communication&#8239;: identité, plan de com, réseaux.</p>
-            <div class="facts"><div><b>4 avril 2027</b>Tracy-le-Mont</div><div><b>100&#8239;%</b>des recettes reversées</div><div><b>En cours</b>de préparation</div></div>
-            <a class="btn" href="#color-solidaire">Ouvrir le projet</a>
+          <div class="billing"><b>Color’ Solidaire</b>Un projet d’école, BTS Communication<br>Course colorée caritative<br>Au profit de l’association Les Petits Princes<br>Communication sur le compte de classe COM’9</div>
+        </div>
+        <div>
+          <div class="ctx">École, BTS Communication, 2026 et 2027</div>
+          <h3>Color’ Solidaire</h3>
+          <p class="desc">Une course colorée caritative organisée par notre classe, au profit de l’association Les Petits Princes. Je suis au pôle communication&#8239;: identité, plan de communication et contenus.</p>
+          <div class="facts"><div><strong>9</strong>étudiants organisateurs</div><div><strong>100&nbsp;%</strong>des recettes reversées</div><div><strong id="jday">J-</strong>avant le départ</div></div>
+          <a class="see" href="#color-solidaire">Voir le projet</a>
+          <div class="board board-cs pre">
+            <div class="powder" style="opacity:.55"><i style="left:-8%;top:-20%;width:40%;background:#F2559B"></i><i style="left:70%;top:50%;width:40%;background:#3FA7E0"></i><i style="left:40%;top:70%;width:30%;background:#F7C531"></i></div>
+            <div class="cs-notes">
+              <div class="cs-card it" style="--r:-2deg;--c:#D9467E"><i>automne 2026</i><b>Cadrage</b><span>Le lieu, la date, l’association.</span></div>
+              <div class="cs-card it" style="--r:2deg;--c:#E0A814"><i>déc. 2026</i><b>Charte et plan de&nbsp;com</b><span>Identité, supports, calendrier.</span></div>
+              <div class="cs-card it" style="--r:-1deg;--c:#3B9CC4"><i>janv. à mars</i><b>Campagne</b><span>Réseaux, affichage, partenaires.</span></div>
+              <div class="cs-card it" style="--r:3deg;--c:#8C5BD6"><i>4 avril 2027</i><b>Le jour&nbsp;J</b><span>Puis le bilan et les résultats.</span></div>
+            </div>
+            <div class="note" style="--r:-3deg;left:6%;top:83%;width:60%">les visuels arrivent avec la campagne, en&nbsp;janvier</div>
           </div>
-        </article>
-        <article class="feature">
-          <a class="pic" href="#next-play" aria-label="Ouvrir le projet NEXT PLAY"><img src="img/np/t-stadium.webp" alt="Le personnage filme dans un stade au coucher du soleil"></a>
-          <div class="txt">
-            <div class="stop-n"><b>3</b><span class="hand">projet personnel</span></div>
-            <h3>NEXT PLAY, un média sur le football américain</h3>
-            <p>Un média que je lance seul pour expliquer la NFL en français&#8239;: épisodes vidéo, carrousels, schémas tactiques. Né de l’option sport du BTS.</p>
-            <div class="facts"><div><b>22 nov. 2026</b>lancement</div><div><b>3 plateformes</b>YouTube, TikTok, Instagram</div><div><b>5 séries</b>éditoriales</div></div>
-            <a class="btn" href="#next-play">Ouvrir le projet</a>
+        </div>
+      </article>
+
+      <!-- Box -->
+      <article class="scene">
+        <div class="poster-col">
+          <a class="poster p-box" href="#box" aria-label="Voir le projet My Worldwide Box">
+            <img class="lg" src="img/box/logo.webp" alt="Logo My Worldwide Box">
+            <svg class="valise" viewBox="0 0 420 330" aria-hidden="true"><use href="#valise"/></svg>
+            <span class="tg">«&#8239;Le monde livré chez&nbsp;vous&#8239;»<small>Une box voyage par mois, un pays à chaque&nbsp;fois</small></span>
+          </a>
+          <div class="billing"><b>My Worldwide Box</b>Un projet d’école, exercice de production<br>Concept, identité, supports et packaging<br>Projet mené seul<br>Prototype fabriqué à la main</div>
+        </div>
+        <div>
+          <div class="ctx">École, BTS Communication, 1re&nbsp;année</div>
+          <h3>My Worldwide Box</h3>
+          <p class="desc">Une box mensuelle sur le thème du voyage&#8239;: un pays par mois, ses saveurs et ses symboles. Mon premier gros projet de BTS, mené seul, du nom jusqu’au prototype.</p>
+          <div class="facts"><div><strong>8</strong>pistes de logo explorées</div><div><strong>11</strong>supports imaginés</div><div><strong>1</strong>prototype fabriqué</div></div>
+          <a class="see" href="#box">Voir le projet</a>
+          <div class="board board-bx pre">
+            <div class="it" style="--r:-3deg;left:4%;top:6%;width:44%"><img src="img/box/pistes.webp" alt="Pistes de recherche du logo"><img class="tape" src="img/paper/tape0.webp" alt="" style="left:38%;top:-14px;transform:rotate(-3deg)"></div>
+            <div class="it" style="--r:3deg;left:56%;top:4%;width:25%"><img src="img/box/exterieur.webp" alt="Gabarit à plat de la box, face extérieure"></div>
+            <div class="it clear" style="--r:-2deg;left:22%;top:50%;width:42%"><svg viewBox="0 0 420 330" aria-hidden="true"><use href="#valise"/></svg></div>
+            <div class="it" style="--r:4deg;left:70%;top:47%;width:24%"><img src="img/box/recette.webp" alt="Carte recette glissée dans la box"><img class="tape" src="img/paper/tape1.webp" alt="" style="right:-28px;top:-8px;transform:rotate(38deg)"></div>
+            <div class="note" style="--r:-4deg;left:2%;top:54%;width:19%">8&nbsp;pistes avant le logo final</div>
+            <div class="note" style="--r:3deg;left:78%;top:2%;width:21%;text-align:left">la box s’ouvre comme une&nbsp;valise</div>
+            <div class="note" style="--r:3deg;left:2%;top:76%;width:20%">un magnet par pays&#8239;: à la fin, un&nbsp;planisphère</div>
           </div>
-        </article>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- NEXT PLAY -->
+  <section class="np-band pad" id="perso">
+    <div class="wrap grid">
+      <div>
+        <p class="kick">Projet personnel</p>
+        <h2>NEXT PLAY<em>le football américain, expliqué en français</em></h2>
+        <p style="margin-top:30px">Un média que je lance seul depuis le 22&nbsp;novembre 2026, né du projet de l’option sport du BTS. Ce n’est pas une fiche de l’épreuve, mais c’est le projet qui dit le mieux où je veux aller&#8239;: la communication sportive.</p>
+        <div class="facts"><div><strong>5</strong>séries éditoriales</div><div><strong>3</strong>plateformes</div><div><strong>4</strong>publications par semaine</div></div>
+        <a class="see" href="#next-play">Découvrir NEXT PLAY</a>
       </div>
+      <svg class="field" id="npfield" viewBox="0 0 640 420" role="img" aria-label="Une action de football américain tracée au marqueur, signature visuelle de NEXT PLAY">
+        <line x1="20" y1="250" x2="620" y2="250" stroke="#F1EBDD" stroke-width="3" stroke-dasharray="2 14" opacity=".5"/>
+        <g stroke="#E9A23B" stroke-width="5"><circle cx="230" cy="292" r="16"/><circle cx="280" cy="292" r="16"/><circle cx="330" cy="292" r="16"/><circle cx="380" cy="292" r="16"/><circle cx="430" cy="292" r="16"/><circle cx="330" cy="356" r="16"/><circle cx="110" cy="296" r="16"/><circle cx="560" cy="300" r="16"/></g>
+        <g stroke="#F1EBDD" stroke-width="5"><path d="M220 210l20 20m0-20-20 20M320 210l20 20m0-20-20 20M420 210l20 20m0-20-20 20M140 160l20 20m0-20-20 20M520 150l20 20m0-20-20 20M320 110l20 20m0-20-20 20"/></g>
+        <path class="draw" d="M110 278 C 110 180, 140 120, 230 100 S 380 80, 430 64" stroke="#E9A23B" stroke-width="5"/>
+        <path class="draw" d="M560 282 C 562 200, 520 150, 488 96" stroke="#E9A23B" stroke-width="5"/>
+        <path class="draw" d="M330 372 C 300 400, 240 400, 200 384" stroke="#E9A23B" stroke-width="5" stroke-dasharray="10 12"/>
+      </svg>
     </div>
   </section>
 
   <!-- À PROPOS -->
-  <section class="pad light" id="moi">
-    <div class="tear kraftl up"></div>
-    <div class="wrap">
-      <div class="sign-post"><div class="sign-b">À propos<small>2 min</small></div></div>
-      <div class="about">
-        <div class="scene">
-          <span class="note n2 hand">le van du carnet,<br>toujours le même
-            <svg viewBox="0 0 52 38"><path d="M2 4 C 18 4, 34 12, 44 30 M44 30 L 34 28 M44 30 L 45 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-          <span class="note n1 hand">et lui, c’est moi
-            <svg viewBox="0 0 52 38"><path d="M2 4 C 18 4, 34 12, 44 30 M44 30 L 34 28 M44 30 L 45 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-          <div class="vanslot" data-van="about" data-driver="0"></div>
-          <img class="me" src="img/perso/axel.webp" alt="Mon personnage en figurine : casquette NY verte, lunettes, sweat vert et jean blanc">
-          <svg class="ground" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 C 160 6, 300 10, 480 7 S 820 9, 1000 8" fill="none" stroke="#1C261E" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-        </div>
-        <div>
-          <h2>Le football américain, la caméra et le voyage.</h2>
-          <p class="lede">Je suis Axel. En alternance au service communication de la Ville de Creil, je conçois les supports des événements de la ville&#8239;: affiches, invitations, signalétique, vidéos et contenus pour les réseaux. Ce que je préfère, c’est suivre un projet de la demande jusqu’à l’impression, puis le voir en vrai, sur place.</p>
-          <p>Ce personnage, c’est moi en figurine. Il conduit le van de ce carnet et il est le héros du film <i>Hors champ</i>, l’autre façon de découvrir ce portfolio.</p>
-          <dl class="about-grid">
-            <div><dt>Formation</dt><dd>BTS Communication, Compiègne, 2025 à 2027</dd></div>
-            <div><dt>Alternance</dt><dd>Chef de projet événementiel, Ville de Creil</dd></div>
-            <div><dt>Qualités</dt><dd>Organisé, exigeant sur les détails, curieux <span class="todo">à valider</span></dd></div>
-            <div><dt>Projet</dt><dd>La communication sportive, jusqu’au développement international de la NFL</dd></div>
-          </dl>
-        </div>
+  <section class="pad" id="moi">
+    <div class="wrap about">
+      <div class="ph"><img src="img/film/about.webp" alt="Mon personnage en figurine filme avec une petite caméra, dans le stade du film" loading="lazy"><span class="note">lui, c’est moi</span></div>
+      <div>
+        <h2>Le football américain, la caméra et le&nbsp;voyage.</h2>
+        <p class="lede">Je suis Axel. En alternance au service communication de la Ville de Creil, je conçois les supports des événements de la ville&#8239;: affiches, invitations, signalétique, vidéos et contenus pour les réseaux. Ce que je préfère, c’est suivre un projet de la demande jusqu’à l’impression, puis le voir en vrai, sur&nbsp;place.</p>
+        <p>Ce personnage, c’est moi en figurine. C’est le héros du film <i>Hors champ</i>, l’autre façon de découvrir ce portfolio.</p>
+        <dl>
+          <div><dt>Formation</dt><dd>BTS Communication, Compiègne, 2025 à 2027</dd></div>
+          <div><dt>Alternance</dt><dd>Chef de projet événementiel, Ville de Creil</dd></div>
+          <div><dt>Qualités</dt><dd>Organisé, exigeant sur les détails, curieux <span class="todo">à valider</span></dd></div>
+          <div><dt>Projet</dt><dd>La communication sportive, jusqu’au développement international de la NFL</dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <!-- AUTRES RÉALISATIONS -->
-  <section class="pad" id="realisations">
-    <div class="tear kraft up"></div>
+  <!-- RÉALISATIONS -->
+  <section class="pad" id="realisations" style="padding-top:0">
     <div class="wrap">
-      <div class="sign-post"><div class="sign-b">Autres réalisations<small>8 arrêts</small></div></div>
       <div class="sec-head">
-        <h2>D’autres projets, en bref.</h2>
+        <h2>D’autres projets, en&nbsp;bref.</h2>
         <p>Des réalisations plus courtes, qui montrent chacune une facette du métier. Survolez une carte pour en savoir plus. <span class="todo">projets d’école à ajouter</span></p>
       </div>
-      <figure class="band sheet" style="margin-top:0;transform:rotate(.5deg)">
-        <img class="tape" src="img/paper/tape0.webp" alt="" style="top:-16px;right:10%;transform:rotate(4deg)">
-        <div class="dev"><img class="sk" src="img/nz/hooker-croquis.webp" alt=""><img class="ph" src="img/nz/hooker.webp" alt="La vallée de Hooker et l’Aoraki / Mount Cook"></div>
-        <figcaption class="cap"><span class="hand">Sur la route, plein de petits arrêts.</span><small>Hooker Valley, Aoraki / Mount Cook</small></figcaption>
-      </figure>
       <div class="cards" id="cards"></div>
     </div>
   </section>
 
   <!-- CORPUS -->
-  <section class="pad light" id="corpus">
-    <div class="tear kraftl up"></div>
+  <section class="credits pad" id="corpus">
     <div class="wrap">
-      <div class="sign-post"><div class="sign-b">Le corpus<small>14 arrêts</small></div></div>
-      <div class="sec-head">
-        <h2>Et tout le reste.</h2>
-        <p>Les petites missions et les déclinaisons du quotidien, comme des autocollants collés sur le van. Chaque pastille est une réalisation, sa couleur indique le type de support.</p>
-      </div>
-      <div class="legend" id="legend"></div>
-      <div class="corpus-wrap" id="corpusbox">
-        <span class="cnote hand" id="cnote">commencez par celle-ci
-          <svg viewBox="0 0 64 44"><path d="M2 8 C 22 4, 44 14, 58 36 M58 36 L 47 35 M58 36 L 58 25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-        <div class="cinfo" id="cinfo"><b>Survolez une pastille</b><span>La description de la réalisation s’affiche ici.</span></div>
-      </div>
+      <h2>Et tout le&nbsp;reste.</h2>
+      <p class="intro">Les petites missions et les déclinaisons du quotidien, présentées comme un générique de&nbsp;fin.</p>
+      <div class="roll" id="roll"></div>
     </div>
   </section>
 
   <!-- PARCOURS -->
-  <section class="pad on-dark" id="parcours">
-    <div class="tear sapin up"></div>
+  <section class="pad" id="parcours">
     <div class="wrap">
-      <div class="sign-post"><div class="sign-b" style="box-shadow: inset 0 0 0 2px var(--sapin), inset 0 0 0 4px var(--sign), 0 0 0 2px rgba(243,234,218,.25)">Parcours<small>de 2025 à la NFL</small></div></div>
-      <div class="sec-head">
-        <h2>Le chemin parcouru, et la suite.</h2>
-        <p>Les étapes déjà franchies, puis celles qui ne sont encore qu’un croquis&#8239;: une année de travail, la Nouvelle-Zélande, les études en sport business.</p>
-      </div>
+      <div class="sec-head"><h2>Le chemin parcouru.</h2><p>Les étapes déjà franchies, avant celles qui ne sont pas encore&nbsp;tournées.</p></div>
       <div class="stops">
         <div class="stop"><span class="when">2025</span><b>Le bac</b><p>Puis direction la communication.</p></div>
         <div class="stop"><span class="when">une saison</span><b>Le foot US en club</b><p>Le début d’une passion qui ne m’a plus quitté.</p></div>
         <div class="stop"><span class="when">2025 à 2027</span><b>BTS et alternance</b><p>À Compiègne, et chef de projet événementiel à la Ville de Creil.</p></div>
-        <div class="stop"><span class="when">2026 et 2027</span><b>NEXT PLAY et Color’ Solidaire</b><p>Mon média, puis l’événement de la classe, le 4 avril.</p></div>
-      </div>
-      <div class="next-title"><h3>La suite, pas encore tournée.</h3><span class="hand">l’itinéraire est prêt</span></div>
-      <div class="trip">
-        <div class="mapsheet">
-          <img class="tape" src="img/paper/tape0.webp" alt=""><img class="tape b" src="img/paper/tape1.webp" alt="">
-          <div class="map" id="map">
-            <svg class="mapsvg" viewBox="0 0 600 820" role="img" aria-label="Carte de la Nouvelle-Zélande avec mon itinéraire en van, d’Auckland à Milford Sound">
-              <g><path class="land" d="M322.2,436.8 L327.4,437.1 L332.3,432.7 L337.2,429.1 L342.4,426.1 L350.4,419.3 L352.5,418.3 L357.6,417.0 L359.9,415.4 L362.4,415.1 L360.1,419.1 L357.3,420.4 L356.8,421.9 L358.4,424.2 L355.9,427.5 L356.0,431.5 L353.1,436.3 L357.6,434.4 L359.2,431.2 L358.4,429.5 L360.3,426.0 L363.3,424.3 L362.2,421.7 L362.2,419.6 L365.9,420.4 L367.7,420.3 L369.2,419.5 L371.9,419.1 L372.4,421.5 L376.0,421.2 L374.7,424.1 L371.9,427.5 L371.3,429.6 L366.9,433.0 L364.0,434.5 L368.5,434.9 L375.1,430.3 L379.0,426.2 L378.9,431.3 L375.7,435.9 L373.0,438.7 L369.9,439.6 L366.9,442.0 L365.4,445.8 L365.6,448.3 L366.4,450.3 L369.6,453.7 L366.1,460.2 L370.0,459.4 L372.1,460.7 L375.1,464.4 L373.3,468.8 L372.0,471.0 L364.4,480.2 L361.1,484.8 L357.2,487.8 L357.2,492.7 L355.0,496.3 L343.7,508.4 L341.7,511.1 L332.7,530.4 L327.0,538.6 L323.7,541.4 L320.3,543.6 L311.9,547.5 L308.3,551.9 L304.2,555.5 L300.0,556.3 L300.1,558.0 L302.8,558.9 L305.0,561.3 L303.4,564.0 L300.3,565.7 L297.2,566.2 L295.5,567.9 L303.1,566.7 L305.2,568.1 L305.6,571.0 L306.4,573.7 L308.2,577.3 L314.6,579.5 L320.3,580.6 L321.4,582.2 L322.3,587.9 L321.2,590.6 L319.9,592.5 L318.0,593.1 L313.4,593.5 L308.7,592.2 L305.6,588.8 L296.8,589.9 L294.5,590.6 L293.2,590.0 L298.1,586.4 L295.6,584.4 L293.4,583.6 L291.2,584.8 L289.6,586.7 L289.1,589.8 L287.6,591.6 L285.1,592.1 L281.7,589.5 L278.3,585.8 L273.3,582.1 L274.1,584.4 L277.9,590.0 L279.8,593.8 L275.4,596.7 L270.7,599.1 L266.7,600.4 L263.0,602.5 L258.7,605.8 L256.3,607.0 L249.9,607.1 L246.5,608.2 L245.3,612.5 L242.9,615.3 L237.3,615.8 L239.3,616.7 L240.6,618.1 L236.9,631.3 L236.1,636.7 L235.4,646.1 L233.0,654.7 L226.4,654.7 L227.4,656.2 L232.5,658.7 L231.5,662.4 L226.0,669.1 L223.7,673.0 L221.4,682.4 L218.0,691.1 L212.9,701.1 L212.8,702.8 L214.6,705.4 L216.8,707.5 L217.0,710.6 L216.3,712.3 L213.8,712.7 L211.7,713.7 L200.1,716.5 L196.3,719.5 L193.2,725.0 L189.6,729.7 L177.4,740.1 L170.3,748.8 L168.9,751.3 L166.9,753.1 L151.3,757.2 L140.3,757.8 L134.3,756.8 L128.5,754.7 L125.3,754.0 L119.2,755.3 L116.5,756.7 L111.7,755.3 L107.9,756.3 L106.7,755.3 L105.3,752.7 L106.1,749.3 L105.0,746.8 L102.6,745.1 L101.0,743.1 L99.1,741.7 L94.1,741.2 L86.1,742.1 L83.4,742.0 L78.0,733.6 L76.2,731.6 L69.7,728.9 L67.5,729.3 L64.0,733.7 L62.0,734.5 L49.8,735.0 L37.6,733.5 L33.1,731.9 L32.2,728.0 L41.5,717.4 L38.8,718.9 L33.1,723.2 L29.4,722.5 L32.9,717.8 L33.2,715.7 L32.5,713.4 L27.7,717.3 L22.3,717.8 L21.6,714.2 L22.1,709.9 L23.2,708.7 L37.9,706.5 L43.1,705.0 L45.4,702.7 L36.7,701.9 L36.1,698.7 L37.4,696.2 L44.9,691.9 L39.4,693.0 L33.2,692.6 L33.6,688.1 L35.2,684.6 L41.7,684.5 L39.6,682.1 L39.4,678.7 L41.1,678.4 L47.6,683.0 L52.3,684.7 L50.4,681.2 L50.6,679.1 L51.9,678.1 L55.7,677.4 L54.6,676.8 L51.0,675.9 L46.8,673.3 L46.3,670.6 L46.5,667.4 L51.1,663.0 L53.8,665.6 L57.0,664.9 L54.6,662.9 L53.1,659.8 L54.1,657.8 L63.9,649.7 L66.4,657.5 L67.0,654.9 L67.1,652.4 L65.9,650.3 L66.1,648.1 L67.2,646.3 L71.4,644.4 L76.9,638.5 L80.9,635.7 L84.2,637.5 L86.4,639.9 L86.1,637.5 L84.5,635.5 L84.1,630.0 L91.4,621.5 L99.4,613.4 L107.2,604.9 L111.3,601.8 L120.0,598.3 L125.7,599.8 L127.1,599.5 L135.4,593.4 L138.9,591.8 L142.0,594.0 L143.9,594.8 L142.0,589.2 L143.5,586.6 L150.5,582.1 L159.2,577.4 L165.8,575.5 L170.7,572.3 L173.6,572.2 L173.2,569.8 L173.7,567.5 L176.2,567.7 L177.0,566.8 L174.7,565.6 L181.9,561.0 L185.8,555.9 L187.9,554.9 L189.7,553.3 L192.0,549.8 L194.7,548.7 L197.2,549.2 L199.1,550.9 L198.1,548.1 L194.8,546.5 L198.3,544.0 L201.9,542.3 L205.4,543.5 L208.8,545.5 L205.4,542.4 L204.8,540.5 L209.0,538.3 L211.3,537.7 L214.4,541.8 L214.0,538.5 L214.7,535.6 L219.2,530.9 L225.1,523.1 L226.9,525.8 L227.2,529.1 L226.9,533.1 L228.2,531.7 L228.6,528.1 L227.7,521.8 L235.0,510.0 L236.4,508.7 L238.1,507.9 L240.6,507.6 L239.8,505.8 L237.8,504.1 L239.8,498.2 L241.0,491.3 L242.7,484.8 L245.5,478.4 L248.4,467.7 L250.7,465.5 L256.9,464.7 L259.5,463.2 L264.0,459.3 L269.3,452.3 L272.2,446.7 L275.9,432.1 L278.0,416.8 L284.0,405.5 L292.9,397.3 L300.7,391.1 L303.9,389.8 L309.3,389.4 L314.4,391.1 L304.9,392.6 L303.9,396.3 L303.6,400.1 L304.7,403.4 L306.4,406.4 L311.1,409.2 L316.5,410.9 L318.9,417.2 L319.3,424.7 L320.1,431.2 L322.2,436.8Z"/><path class="land" d="M33.8,699.4 L33.6,702.3 L33.0,703.8 L31.5,703.8 L29.1,703.5 L26.8,702.1 L25.3,702.5 L24.1,702.0 L25.7,698.7 L31.0,696.9 L33.1,698.3 L33.8,699.4Z"/><path class="land" d="M97.1,771.7 L97.1,774.1 L92.4,773.3 L92.5,776.0 L96.2,777.4 L97.6,779.3 L101.5,778.7 L102.4,781.6 L101.5,784.2 L98.9,786.1 L91.2,787.0 L86.3,790.8 L82.0,790.2 L80.8,790.6 L75.9,794.6 L70.4,795.8 L68.9,795.5 L69.7,791.9 L73.8,788.5 L73.9,785.3 L74.9,782.7 L78.8,780.8 L78.9,777.4 L81.5,774.4 L79.9,767.9 L80.8,762.0 L88.6,761.7 L97.1,771.7Z"/><path class="land" d="M432.1,136.8 L432.5,140.0 L429.0,138.9 L427.7,136.4 L423.8,133.8 L423.2,133.1 L422.8,128.1 L424.8,125.7 L425.2,124.7 L426.1,124.3 L427.7,126.9 L430.8,130.6 L432.1,136.8Z"/><path class="land" d="M329.2,56.1 L329.9,58.8 L332.4,56.9 L334.2,53.8 L337.3,50.7 L336.8,55.7 L338.4,56.8 L348.4,60.3 L350.5,63.3 L352.6,64.1 L353.8,62.5 L355.2,61.6 L358.8,63.4 L367.0,68.6 L367.6,70.3 L367.2,73.0 L367.6,75.8 L368.7,78.0 L371.5,78.5 L375.1,75.2 L376.8,74.8 L379.2,79.5 L380.1,82.1 L379.7,82.0 L381.2,84.6 L383.3,87.2 L386.9,94.9 L386.3,97.6 L385.3,100.0 L388.6,107.1 L386.4,107.6 L380.0,106.4 L380.2,107.8 L383.9,113.0 L387.1,120.4 L389.7,124.8 L398.6,138.6 L397.2,143.5 L397.4,146.7 L396.3,149.4 L399.4,156.7 L397.5,159.0 L396.2,166.4 L394.8,167.7 L395.0,170.5 L398.6,171.2 L400.7,172.4 L402.6,174.6 L403.8,171.9 L405.4,171.2 L409.7,174.7 L418.6,178.3 L421.1,179.6 L422.3,182.5 L423.2,189.4 L425.0,192.4 L428.4,193.0 L432.1,192.1 L433.3,189.6 L432.5,182.8 L429.9,171.9 L429.9,168.4 L430.2,164.9 L429.6,161.4 L428.3,158.1 L426.9,155.5 L425.0,153.4 L425.6,150.0 L428.4,148.5 L430.1,151.4 L431.5,154.8 L438.4,164.8 L442.5,164.1 L442.9,168.3 L445.7,172.5 L447.2,177.5 L449.3,192.3 L452.4,206.2 L458.0,212.3 L458.7,215.2 L455.2,213.7 L454.2,214.6 L454.5,216.0 L457.7,218.7 L461.5,220.0 L463.8,219.8 L466.0,220.8 L480.7,229.9 L487.7,233.4 L505.4,239.1 L510.5,239.6 L513.3,239.4 L518.6,237.4 L523.4,233.8 L527.5,228.5 L531.0,222.3 L534.9,219.4 L539.3,217.0 L541.5,214.8 L543.8,213.3 L555.7,214.0 L559.7,217.1 L564.9,219.6 L567.7,221.5 L566.8,225.5 L563.6,231.3 L561.2,237.6 L559.1,252.1 L557.7,266.6 L555.5,273.1 L551.6,278.0 L547.2,281.6 L542.3,283.3 L540.3,291.6 L539.3,301.3 L539.6,303.7 L541.2,305.7 L541.8,308.5 L539.3,314.4 L537.8,313.5 L535.6,308.7 L533.7,306.7 L527.8,305.1 L521.8,304.4 L516.6,304.9 L511.5,306.9 L503.9,311.2 L501.6,313.3 L499.5,316.0 L496.0,322.1 L495.2,329.4 L495.4,333.3 L496.6,336.3 L503.1,340.4 L496.7,354.6 L491.0,369.5 L487.7,373.7 L484.0,377.6 L480.5,386.5 L474.4,394.2 L470.3,400.1 L467.0,406.1 L464.2,412.6 L458.2,421.7 L455.5,427.8 L452.1,432.8 L445.6,439.2 L438.7,444.7 L427.8,452.3 L424.8,454.8 L421.6,456.6 L417.6,454.5 L416.8,452.1 L415.9,446.9 L415.0,445.0 L410.0,443.5 L403.3,446.0 L402.2,445.4 L401.9,444.3 L401.9,436.7 L403.0,434.6 L401.5,433.4 L399.9,433.8 L399.4,435.8 L400.4,437.4 L396.5,439.5 L392.6,439.6 L391.4,438.8 L391.0,437.4 L392.0,435.1 L393.3,433.1 L400.6,423.5 L408.3,410.9 L414.9,397.3 L416.6,390.3 L419.0,377.4 L417.1,372.0 L414.6,366.9 L408.0,357.1 L399.1,351.6 L393.4,350.8 L388.0,348.8 L382.9,344.1 L378.2,338.6 L369.0,334.1 L359.3,330.5 L353.8,325.5 L352.4,322.6 L351.6,319.1 L351.7,315.9 L352.4,312.7 L353.5,310.2 L355.2,308.4 L365.5,301.9 L376.4,298.3 L378.4,298.3 L380.3,297.8 L383.0,295.5 L387.9,290.5 L389.3,287.1 L390.3,276.3 L391.8,265.7 L394.7,253.5 L398.9,246.0 L400.3,241.4 L398.6,233.7 L400.2,230.9 L402.1,229.2 L404.3,228.3 L400.6,221.1 L396.2,210.3 L395.3,206.9 L395.9,203.6 L397.0,200.3 L394.3,199.5 L392.7,196.4 L388.8,185.9 L389.9,184.2 L392.1,185.3 L395.5,192.9 L396.1,189.0 L398.7,186.6 L401.4,185.4 L404.3,185.1 L397.7,176.6 L395.4,177.0 L392.5,178.3 L389.5,179.1 L386.6,178.4 L383.8,176.5 L382.4,173.0 L380.6,166.1 L379.6,163.6 L370.8,149.5 L373.4,149.1 L380.4,156.1 L381.8,153.9 L382.8,150.6 L382.5,147.1 L380.8,144.3 L378.3,142.6 L378.3,139.4 L380.2,136.4 L380.0,134.4 L376.0,130.2 L374.4,129.8 L373.7,131.7 L374.8,134.6 L373.7,134.9 L363.9,127.3 L360.9,121.2 L358.4,114.5 L358.1,117.3 L358.5,121.1 L362.4,128.8 L368.7,137.4 L369.8,139.7 L368.9,142.6 L366.7,143.5 L364.7,141.6 L361.9,134.2 L359.8,130.6 L335.6,92.6 L338.7,87.5 L343.5,83.3 L344.6,81.4 L345.3,79.1 L343.3,78.8 L341.5,79.8 L339.4,81.7 L337.5,84.0 L335.2,88.9 L334.0,90.0 L331.2,86.6 L330.1,84.5 L330.2,82.0 L329.4,80.4 L327.3,79.9 L324.2,74.9 L322.3,72.3 L325.5,67.4 L325.6,61.0 L322.3,54.2 L318.3,48.0 L310.7,37.9 L303.7,27.3 L311.3,26.0 L319.0,25.7 L315.3,32.1 L317.0,35.8 L319.4,38.9 L324.7,48.4 L325.2,51.2 L327.9,53.9 L329.2,56.1Z"/></g>
-              <path class="route-bg" d="M396.7,171.0 C399.3,185.1 405.4,232.6 412.1,255.6 C418.8,278.6 439.4,278.7 437.0,309.0 C434.6,339.3 420.9,423.9 397.6,437.4 C374.4,450.9 321.8,373.5 297.5,390.0 C273.2,406.5 270.4,504.1 251.8,536.4 C233.2,568.7 204.0,566.2 185.7,583.8 C167.3,601.4 152.6,629.0 141.7,642.0 C130.8,655.0 129.6,662.1 120.5,661.8 C111.5,661.5 92.9,643.8 87.4,640.2"/>
-              <path class="route" id="route" d="M396.7,171.0 C399.3,185.1 405.4,232.6 412.1,255.6 C418.8,278.6 439.4,278.7 437.0,309.0 C434.6,339.3 420.9,423.9 397.6,437.4 C374.4,450.9 321.8,373.5 297.5,390.0 C273.2,406.5 270.4,504.1 251.8,536.4 C233.2,568.7 204.0,566.2 185.7,583.8 C167.3,601.4 152.6,629.0 141.7,642.0 C130.8,655.0 129.6,662.1 120.5,661.8 C111.5,661.5 92.9,643.8 87.4,640.2"/>
-              <g id="spots"><g class="spot" data-x="396.7" data-y="171.0"><circle cx="396.7" cy="171.0" r="6.5"/><text x="408.7" y="176.0" text-anchor="start">Auckland</text></g><g class="spot" data-x="412.1" data-y="255.6"><circle cx="412.1" cy="255.6" r="6.5"/><text x="400.1" y="261.6" text-anchor="end">Waitomo</text></g><g class="spot" data-x="437.0" data-y="309.0"><circle cx="437.0" cy="309.0" r="6.5"/></g><g class="spot" data-x="397.6" data-y="437.4"><circle cx="397.6" cy="437.4" r="6.5"/><text x="409.6" y="445.4" text-anchor="start">Wellington</text></g><g class="spot" data-x="297.5" data-y="390.0"><circle cx="297.5" cy="390.0" r="6.5"/></g><g class="spot" data-x="251.8" data-y="536.4"><circle cx="251.8" cy="536.4" r="6.5"/><text x="239.8" y="540.4" text-anchor="end">Arthur’s Pass</text></g><g class="spot" data-x="185.7" data-y="583.8"><circle cx="185.7" cy="583.8" r="6.5"/></g><g class="spot" data-x="141.7" data-y="642.0"><circle cx="141.7" cy="642.0" r="6.5"/><text x="129.7" y="638.0" text-anchor="end">Wānaka</text></g><g class="spot" data-x="120.5" data-y="661.8"><circle cx="120.5" cy="661.8" r="6.5"/><text x="108.5" y="681.8" text-anchor="end">Queenstown</text></g><g class="spot" data-x="87.4" data-y="640.2"><circle cx="87.4" cy="640.2" r="6.5"/></g></g>
-              <text class="north" x="540" y="70">N</text><path d="M548 40 l0 -22 m-6 8 l6 -8 l6 8" stroke="#4B4231" stroke-width="2" fill="none" stroke-linecap="round"/>
-            </svg>
-            <figure class="polar" style="left:70%;top:14%;--rt:4deg;margin:0"><div class="dev"><img class="sk" src="img/nz/tongariro-croquis.webp" alt=""><img class="ph" src="img/nz/tongariro.webp" alt="Les lacs émeraude du Tongariro"></div><span>Tongariro</span></figure>
-            <figure class="polar" style="left:12%;top:22%;--rt:-5deg;margin:0"><div class="dev"><img class="sk" src="img/nz/wharariki-croquis.webp" alt=""><img class="ph" src="img/nz/wharariki.webp" alt="La plage de Wharariki"></div><span>Wharariki Beach</span></figure>
-            <figure class="polar" style="left:52%;top:56%;--rt:3deg;margin:0"><div class="dev"><img class="sk" src="img/nz/mueller-croquis.webp" alt=""><img class="ph" src="img/nz/mueller.webp" alt="Lever de soleil depuis Mueller Hut"></div><span>Mount Cook</span></figure>
-            <figure class="polar" style="left:40%;top:80%;--rt:-3deg;margin:0"><div class="dev"><img class="sk" src="img/nz/milford-croquis.webp" alt=""><img class="ph" src="img/nz/milford.webp" alt="Milford Sound sous les nuages"></div><span>Milford Sound</span></figure>
-            <div class="mapvan vanslot" data-van="map"></div>
-          </div>
-        </div>
-        <div class="future">
-          <div class="fut"><div><span class="when">sept. 2027</span><b>Une année de travail</b><p>Pour financer la suite, idéalement dans la communication.</p></div></div>
-          <div class="fut"><div><span class="when">2028</span><b>PVT en Nouvelle-Zélande</b><p>Travailler, voyager, progresser en anglais, et finir par un road trip du nord au sud en van. Le Canada si le tirage au sort le permet.</p></div></div>
-          <div class="fut"><div><span class="when">au retour</span><b>Des études en sport business</b><p>Un bachelor puis un master, idéalement en alternance.</p></div></div>
-          <div class="fut"><div><span class="when">l’objectif</span><b>La NFL</b><p>Le marketing international, de Paris à Londres, puis New York.</p></div></div>
-        </div>
+        <div class="stop"><span class="when">2026 et 2027</span><b>NEXT PLAY et Color’ Solidaire</b><p>Mon média, puis l’événement de la classe, le 4&nbsp;avril.</p></div>
       </div>
       <div class="tools">
-        <div><h4>Créer</h4><div class="stamps"><span style="--r:-1deg">InDesign</span><span style="--r:1deg">Photoshop</span><span style="--r:-.5deg">Illustrator</span><span style="--r:1.5deg">Canva</span></div></div>
-        <div><h4>Filmer et monter</h4><div class="stamps"><span style="--r:1deg">PlayPlay</span><span style="--r:-1deg">CapCut</span><span style="--r:.5deg">After Effects</span><span style="--r:-1.5deg">mon téléphone</span></div></div>
-        <div><h4>Avec l’IA</h4><div class="stamps"><span style="--r:-1deg">Adobe Firefly</span><span style="--r:1deg">Kling</span><span style="--r:-.5deg">Claude</span></div><p class="todo" style="margin-top:12px">outils à vérifier</p></div>
+        <div><h4>Créer</h4><div class="tags"><span>InDesign</span><span>Photoshop</span><span>Illustrator</span><span>Canva</span></div></div>
+        <div><h4>Filmer et monter</h4><div class="tags"><span>PlayPlay</span><span>CapCut</span><span>After Effects</span><span>Mon téléphone</span></div></div>
+        <div><h4>Avec l’IA</h4><div class="tags"><span>Adobe Firefly</span><span>Kling</span><span>Claude</span></div><p class="todo" style="margin-top:12px">outils à vérifier</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="next" id="suite">
+    <div class="bgimg" id="nextbg"><img src="img/nz/mueller.webp" alt="Lever de soleil sur l’Aoraki, Mount Cook, en Nouvelle-Zélande" loading="lazy"></div>
+    <span class="credit">Aoraki, Mount Cook. Photo Unsplash</span>
+    <div class="wrap">
+      <h2>La suite, pas encore&nbsp;tournée.</h2>
+      <div class="future">
+        <div class="fut"><span class="when">sept. 2027</span><b>Une année de travail</b><p>Pour financer la suite, idéalement dans la communication.</p></div>
+        <div class="fut"><span class="when">2028</span><b>PVT en Nouvelle-Zélande</b><p>Travailler, voyager, progresser en anglais, et finir par un road trip en van du nord au sud. Le Canada si le tirage au sort le&nbsp;permet.</p></div>
+        <div class="fut"><span class="when">au retour</span><b>Des études en sport business</b><p>Un bachelor puis un master, idéalement en alternance.</p></div>
+        <div class="fut"><span class="when">l’objectif</span><b>La NFL</b><p>Le marketing international, de Paris à Londres, puis New&nbsp;York.</p></div>
       </div>
     </div>
   </section>
 
   <!-- COULISSES -->
-  <section class="pad" id="coulisses">
-    <div class="tear kraft up"></div>
+  <section class="pad coulisses" id="coulisses">
     <div class="wrap">
-      <div class="sign-post"><div class="sign-b">Coulisses<small>l’IA, en vrai</small></div></div>
       <div class="sec-head">
-        <h2>L’IA, je m’en sers comme d’un outil.</h2>
-        <p>On me demandera forcément comment j’utilise l’intelligence artificielle. Voici la réponse, avec les étapes réelles de la création de ce portfolio&#8239;: ce que j’ai décidé, ce que les outils ont produit, et ce que j’ai corrigé.</p>
+        <h2>L’IA, je m’en sers comme d’un&nbsp;outil.</h2>
+        <p>On me demandera forcément comment j’utilise l’intelligence artificielle. Voici la réponse, avec les étapes réelles de ce portfolio&#8239;: ce que j’ai décidé, ce que les outils ont produit, ce que j’ai&nbsp;corrigé.</p>
       </div>
       <div class="steps">
-        <div class="step" style="--r:-1deg"><img src="img/ia/t-sheet.webp" alt="Planche du personnage sous quatre angles"><p class="n">Le personnage</p><b>Une planche de référence</b><p>J’ai décrit ma vraie tenue (sweat, casquette NY, bracelet œil de tigre), puis généré une planche sous quatre angles avec Firefly, pour garder le même personnage partout.</p></div>
-        <div class="step" style="--r:1deg"><img src="img/ia/t-edit.webp" alt="Retouche : ajout d’une caméra dans la main du personnage"><p class="n">Les corrections</p><b>Une retouche à la fois</b><p>Chaque image est corrigée par des consignes précises&#8239;: ajouter la caméra, garder la lumière, corriger un accessoire. Je trie et je rejette beaucoup.</p></div>
-        <div class="step" style="--r:-.5deg"><img src="img/ia/t-scene.webp" alt="Scène du film dans un stade"><p class="n">Les scènes</p><b>Des décors au service du récit</b><p>Le scénario et les cadrages sont les miens. Les décors sont générés, puis animés avec Kling, plan par plan.</p></div>
-        <div class="step" style="--r:1deg"><img src="img/ia/t-cinema.webp" alt="Scène du cinéma où mes créations sont projetées"><p class="n">L’intégration</p><b>Mes vraies créations dans le film</b><p>Mes supports réels sont intégrés par le code, pas réinventés par l’IA. Le site et le film sont codés avec Claude, à partir de mes choix.</p></div>
+        <div class="step"><img src="img/ia/sheet.webp" alt="Planche du personnage sous quatre angles" loading="lazy"><p class="n">Le personnage</p><b>Une planche de référence</b><p>J’ai décrit ma vraie tenue, puis généré une planche sous quatre angles avec Firefly, pour garder le même personnage partout.</p></div>
+        <div class="step"><img src="img/ia/edit.webp" alt="Une retouche du personnage, casque à la main" loading="lazy"><p class="n">Les corrections</p><b>Une retouche à la fois</b><p>Chaque image est corrigée par des consignes précises&#8239;: ajouter un accessoire, garder la lumière. Je trie et je rejette beaucoup.</p></div>
+        <div class="step"><img src="img/ia/scene.webp" alt="Scène du film dans un stade au coucher du soleil" loading="lazy"><p class="n">Les scènes</p><b>Des décors au service du récit</b><p>Le scénario et les cadrages sont les miens. Les décors sont générés, puis animés avec Kling, plan par plan.</p></div>
+        <div class="step"><img src="img/ia/cinema.webp" alt="Scène du cinéma où mes créations sont projetées" loading="lazy"><p class="n">L’intégration</p><b>Mes vraies créations dans le film</b><p>Mes supports réels sont intégrés tels quels, pas réinventés par l’IA. Le site et le film sont codés avec Claude, à partir de mes choix.</p></div>
       </div>
       <div class="who">
         <div><h4>Ce que je décide</h4><ul><li>L’idée, le scénario et la direction artistique</li><li>Les cadrages et le choix des images</li><li>Ce qui est gardé, corrigé ou jeté</li><li>Les textes et ce qui est montré</li></ul></div>
@@ -873,8 +794,8 @@ section { position: relative; }
         </tbody>
       </table>
       <p class="todo" style="margin-top:14px">texte à relire ensemble avant publication</p>
-      <div class="quote">
-        <figure class="sheet" style="margin:0"><img class="tape" src="img/paper/tape1.webp" alt="" style="top:-16px;left:40%"><div class="dev"><img class="sk" src="img/nz/clouds-croquis.webp" alt=""><img class="ph" src="img/nz/clouds.webp" alt="Mer de nuages au coucher du soleil, depuis Roys Peak"></div></figure>
+      <div class="rule">
+        <img src="img/nz/clouds.webp" alt="Mer de nuages au coucher du soleil, en Nouvelle-Zélande" loading="lazy">
         <blockquote>Une image générée n’est qu’un brouillon. Le travail commence après.<small>ma règle</small></blockquote>
       </div>
     </div>
@@ -882,28 +803,27 @@ section { position: relative; }
 
   <!-- CONTACT -->
   <section class="pad contact" id="contact">
-    <div class="bg"><img src="img/nz/milford.webp" alt=""></div>
     <div class="wrap">
+      <p class="fin">Fin… pour l’instant.</p>
       <h2>On en parle&#8239;?</h2>
       <div class="contact-grid">
         <div class="links">
           <div>E-mail <span class="todo">à compléter</span></div>
           <div>LinkedIn <span class="todo">à compléter</span></div>
           <div>Instagram <span class="todo">à compléter</span></div>
-          <div>CV visuel <span>bientôt</span></div>
+          <div>CV <span>bientôt</span></div>
         </div>
         <div>
-          <p class="lede" style="color:rgba(243,234,218,.88)">Vous préférez une autre façon de voir ce portfolio&#8239;? Le film Hors champ raconte les mêmes projets, au scroll, avec mon personnage.</p>
-          <a class="btn sign" href="https://claude.ai/artifact/4W4683U2yzTW8eQ3yn8agm" target="_blank" rel="noopener"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Voir le film</a>
-          <div class="park"><div class="vanslot" data-van="end"></div><svg class="ground" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 C 160 6, 300 10, 480 7 S 820 9, 1000 8" fill="none" stroke="#F3EADA" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div>
+          <p class="lede">Vous préférez une autre façon de voir ce portfolio&#8239;? Le film <i>Hors champ</i> raconte les mêmes projets, au scroll, avec mon personnage.</p>
+          <div class="btns"><a class="btn gold" href="https://claude.ai/artifact/4W4683U2yzTW8eQ3yn8agm" target="_blank" rel="noopener"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Voir le film</a></div>
         </div>
       </div>
       <div class="foot">
-        <img src="logo/signature-paper.svg" alt="Axel Frise">
         <div>
           <p>Portfolio BTS Communication, session 2027. Site conçu et dirigé par Axel Frise, codé avec Claude.</p>
-          <p>Photos de Nouvelle-Zélande sur Unsplash&#8239;: JinHui Chen, Jasper van der Meij, Ziyao Xiong, Laura Smetsers, Tyler Lastovich, Will Turner, NIR HIMI, Antoine Barres. Croquis tirés de ces photos.</p>
+          <p>Photos de Nouvelle-Zélande sur Unsplash&#8239;: JinHui Chen, Jasper van der Meij, Ziyao Xiong, Laura Smetsers, Tyler Lastovich, Will Turner, NIR HIMI, Antoine Barres. Photos de la cérémonie&#8239;: photographe de la Ville de Creil.</p>
         </div>
+        <span class="sig">Axel Frise</span>
       </div>
     </div>
   </section>
@@ -914,7 +834,6 @@ section { position: relative; }
   <header class="p-hero">
     <div class="wrap">
       <a class="back" href="#" data-goto="projets"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tous les projets</a>
-      <span class="esc hand">escale 1, en alternance</span>
       <h1>Accueillir les <em>nouveaux</em> Creillois</h1>
       <div class="chips"><span>Alternance</span><span>Ville de Creil</span><span>Décembre 2025 et novembre 2026</span><span>Print et réseaux sociaux</span></div>
       <div class="p-intro">
@@ -1000,11 +919,11 @@ section { position: relative; }
 
   <section class="pad" style="padding-top:0">
     <div class="wrap onsite">
-      <div><img src="img/nc/t-kit.webp" alt="Le kit remis aux nouveaux habitants en 2025 : enveloppe, carnet, stylo, post-it" style="filter:drop-shadow(0 18px 24px rgba(20,30,45,.3))"></div>
+      <div><img src="img/nc/kit-photo.webp" alt="Le kit remis aux nouveaux habitants en 2025 : enveloppe, carnet, stylo, post-it" style="border-radius:3px"></div>
       <div>
         <h2>Sur place, en 2025.</h2>
         <p class="lede" style="margin-top:18px">L'enveloppe de bienvenue posée avec les cadeaux de la Ville, prête à être remise. En 2025, j'étais présent le jour de la cérémonie.</p>
-        <img src="img/nc/t-pupitre.webp" alt="Le pupitre avec l'affiche creil.fr" style="margin-top:20px;filter:drop-shadow(0 14px 20px rgba(20,30,45,.3))">
+        <img src="img/nc/pupitre-photo.webp" alt="Le pupitre avec l'affiche creil.fr" style="margin-top:20px;border-radius:3px">
         <p class="credit">Photos : photographe de la Ville de Creil.</p>
       </div>
     </div>
@@ -1012,20 +931,19 @@ section { position: relative; }
 
   <section class="pad" style="padding-top:0">
     <div class="wrap" id="fiche-nc"></div>
-    <nav class="wrap pnav" aria-label="Autres projets"><a href="#next-play"><span>Projet précédent</span><b>NEXT PLAY</b></a><a href="#color-solidaire"><span>Projet suivant</span><b>Color' Solidaire</b></a></nav>
+    <nav class="wrap pnav" aria-label="Autres projets"><a href="#box"><span>Projet précédent</span><b>My Worldwide Box</b></a><a href="#color-solidaire"><span>Projet suivant</span><b>Color’ Solidaire</b></a></nav>
   </section>
 </article>
 
 <!-- ============ PAGE : COLOR' SOLIDAIRE ============ -->
 <article class="page cs" id="p-color-solidaire" hidden>
   <header class="p-hero">
-    <img class="burst" src="img/color/blob-pink.webp" alt="" style="--s:clamp(160px,22vw,320px);right:-4%;top:12%;--dl:.1s">
-    <img class="burst" src="img/color/blob-yellow.webp" alt="" style="--s:clamp(110px,13vw,200px);right:13%;top:34%;--dl:.25s">
-    <img class="burst" src="img/color/blob-blue.webp" alt="" style="--s:clamp(90px,10vw,160px);right:5%;top:62%;--dl:.4s">
-    <img class="burst" src="img/color/blob-violet.webp" alt="" style="--s:clamp(60px,7vw,110px);right:24%;top:11%;--dl:.55s">
+    <i class="burst" aria-hidden="true" style="--s:clamp(160px,22vw,320px);right:-4%;top:12%;--dl:.1s;background:#F2559B"></i>
+    <i class="burst" aria-hidden="true" style="--s:clamp(110px,13vw,200px);right:13%;top:34%;--dl:.25s;background:#F7C531"></i>
+    <i class="burst" aria-hidden="true" style="--s:clamp(90px,10vw,160px);right:31%;top:30%;--dl:.4s;background:#3FA7E0"></i>
+    <i class="burst" aria-hidden="true" style="--s:clamp(60px,7vw,110px);right:24%;top:11%;--dl:.55s;background:#8C5BD6"></i>
     <div class="wrap">
       <a class="back" href="#" data-goto="projets"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tous les projets</a>
-      <span class="esc hand">escale 2, à l’école</span>
       <h1>Color’ Solidaire</h1>
       <div class="chips"><span>École</span><span>BTS Communication</span><span>Équipe de 9</span><span>Événementiel</span></div>
       <div class="count" id="count" aria-live="polite"></div>
@@ -1059,7 +977,7 @@ section { position: relative; }
   </section>
   <section class="pad" style="padding-top:0">
     <div class="wrap" id="fiche-cs"></div>
-    <nav class="wrap pnav" aria-label="Autres projets"><a href="#nouveaux-creillois"><span>Projet précédent</span><b>Nouveaux Creillois</b></a><a href="#next-play"><span>Projet suivant</span><b>NEXT PLAY</b></a></nav>
+    <nav class="wrap pnav" aria-label="Autres projets"><a href="#nouveaux-creillois"><span>Projet précédent</span><b>Nouveaux Creillois</b></a><a href="#box"><span>Projet suivant</span><b>My Worldwide Box</b></a></nav>
   </section>
 </article>
 
@@ -1067,10 +985,9 @@ section { position: relative; }
 <article class="page np" id="p-next-play" hidden>
   <header class="p-hero">
     <div class="wrap">
-      <a class="back" href="#" data-goto="projets"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tous les projets</a>
-      <span class="esc hand" style="color:var(--np-amber)">escale 3, projet personnel</span>
+      <a class="back" href="#" data-goto="perso"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Retour à l’accueil</a>
       <h1>NEXT PLAY<em>le football américain, expliqué en français</em></h1>
-      <div class="chips"><span>Projet personnel</span><span>Né de l'option sport du BTS</span><span>Lancé le 22 novembre 2026</span><span>@nextplay_fr</span></div>
+      <div class="chips"><span>Projet personnel</span><span>Né de l'option sport du BTS</span><span>Lancé le 22&nbsp;novembre 2026</span><span>@nextplay_fr</span></div>
       <div class="p-intro">
         <p class="lede">En France, le football américain se suit surtout en anglais. NEXT PLAY explique la NFL simplement : des épisodes analysés comme en salle vidéo, des schémas tracés au marqueur, l'actu de la semaine en carrousel. Je le lance seul, de la ligne éditoriale à la publication.</p>
         <div class="kpis">
@@ -1083,7 +1000,7 @@ section { position: relative; }
   </header>
   <section class="pad" style="padding-top:10px">
     <div class="wrap ep1">
-      <div class="ph"><img src="img/np/t-stadium.webp" alt="Image de la scène NEXT PLAY du film"><div class="sub">ok pause, là, regardez la ligne de scrimmage…</div></div>
+      <div class="ph"><img src="img/ia/scene.webp" alt="Image de la scène NEXT PLAY du film"><div class="sub">ok pause, là, regardez la ligne de scrimmage…</div></div>
       <div>
         <p class="hand marker" style="margin:0 0 8px">épisode 1, série DECODE</p>
         <h2 class="mona" style="font-size:clamp(34px,4vw,54px);line-height:1">La NFL va revenir à Paris : voici pourquoi</h2>
@@ -1133,10 +1050,112 @@ section { position: relative; }
   </section>
   <section class="pad" style="padding-top:0">
     <div class="wrap" id="fiche-np"></div>
-    <nav class="wrap pnav" aria-label="Autres projets"><a href="#color-solidaire"><span>Projet précédent</span><b>Color' Solidaire</b></a><a href="#nouveaux-creillois"><span>Projet suivant</span><b>Nouveaux Creillois</b></a></nav>
+    <nav class="wrap pnav" aria-label="Autres projets"><a href="#" data-goto="perso"><span>Retour</span><b>L’accueil</b></a><a href="#nouveaux-creillois"><span>Les projets détaillés</span><b>Nouveaux Creillois</b></a></nav>
   </section>
 </article>
 
+
+<!-- ============ PAGE : MY WORLDWIDE BOX ============ -->
+<article class="page bx" id="p-box" hidden>
+  <header class="p-hero">
+    <div class="wrap">
+      <a class="back" href="#" data-goto="projets"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tous les projets</a>
+      <div class="bx-top">
+        <div>
+          <h1>My Worldwide Box</h1>
+          <div class="chips"><span>École</span><span>BTS Communication, 1re&nbsp;année</span><span>Projet mené seul</span><span>Exercice de production</span></div>
+        </div>
+        <svg class="bx-valise" viewBox="0 0 420 330" role="img" aria-label="Illustration de la box en forme de valise, ouverte"><use href="#valise"/></svg>
+      </div>
+      <div class="p-intro">
+        <p class="lede">Une box mensuelle sur le thème du voyage&#8239;: chaque mois, un pays, ses saveurs, ses symboles et ses petites habitudes, livrés à domicile. Mon premier gros projet de BTS, mené seul, du nom de la marque jusqu’au prototype fabriqué à la&nbsp;main.</p>
+        <div class="kpis">
+          <div><b>8</b><span>pistes de logo</span></div>
+          <div><b>11</b><span>supports imaginés</span></div>
+          <div><b>1</b><span>prototype fabriqué</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="pad" style="padding-top:clamp(60px,7vw,100px)">
+    <div class="wrap">
+      <div class="sec-head"><h2>La démarche, en huit étapes.</h2><p>Les étapes de mon dossier de création, dans l’ordre où je les ai&nbsp;menées.</p></div>
+      <ol class="bx-steps">
+        <li><i>Étape 1</i><b>Le concept</b><p>Une box par mois, un pays par box&#8239;: produits du monde, spécialités, infos sur le pays, mini-objet typique. Et une édition limitée par an.</p></li>
+        <li><i>Étape 2</i><b>La veille</b><p>Les box voyage existantes&#8239;: leurs contenus, leurs prix, leur design et les pays déjà explorés.</p></li>
+        <li><i>Étape 3</i><b>Le nom</b><p>Travel Box, Globe Box, Passeport Box… J’ai retenu My Worldwide Box et la signature «&#8239;Le monde livré chez vous&#8239;».</p></li>
+        <li><i>Étape 4</i><b>Le logo</b><p>Huit pistes&#8239;: l’avion, le globe, le planisphère, les panneaux, les tampons, les stickers.</p></li>
+        <li><i>Étape 5</i><b>Le choix final</b><p>Le planisphère doré, le trajet en pointillés et l’avion&#8239;: le voyage se lit en un coup d’œil.</p></li>
+        <li><i>Étape 6</i><b>La charte</b><p>Deux couleurs, deux typographies, les fonds autorisés, les tailles minimales et les interdits.</p></li>
+        <li><i>Étape 7</i><b>L’identité et les supports</b><p>Un motif de tampons, des goodies, des affiches, des posts, une carte de visite, des cartes glissées dans la box.</p></li>
+        <li><i>Étape 8</i><b>Le packaging</b><p>Une box qui s’ouvre comme une valise, avec un compartiment pour chaque objet. Du gabarit à plat au prototype.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="pad" style="padding-top:0">
+    <div class="wrap bx-logo">
+      <figure class="bx-sheet" style="--r:-1deg"><img class="tape" src="img/paper/tape0.webp" alt="" style="left:40%;top:-16px;transform:rotate(3deg)"><img src="img/box/pistes.webp" alt="Quatre variantes de la quatrième piste du logo, autour du planisphère" loading="lazy"><figcaption>La 4e piste, déclinée avant le choix final</figcaption></figure>
+      <div>
+        <h2>Du brouillon au logo.</h2>
+        <p class="lede" style="margin-top:22px">Après huit pistes, j’ai gardé celle qui raconte le mieux le voyage&#8239;: le planisphère, l’avion et le trajet en pointillés qui en fait le tour.</p>
+        <div class="bx-final"><img src="img/box/logo.webp" alt="Logo final My Worldwide Box" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad bx-charte">
+    <div class="wrap">
+      <div class="sec-head"><h2>La charte graphique.</h2><p>Une palette courte, pensée pour rester reconnaissable quel que soit le pays du&nbsp;mois.</p></div>
+      <div class="swatches">
+        <div style="--c:#398C8F;color:#fff"><b>Bleu canard</b><span>HEX #398C8F<br>RVB 57, 140, 143<br>CMJN 60, 2, 0, 44</span></div>
+        <div style="--c:#CB984D"><b>Or</b><span>HEX #CB984D<br>RVB 203, 152, 77<br>CMJN 0, 25, 62, 20</span></div>
+        <div style="--c:#000;color:#fff"><b>Noir</b><span>HEX #000000<br>RVB 0, 0, 0</span></div>
+        <div style="--c:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)"><b>Blanc</b><span>HEX #FFFFFF<br>RVB 255, 255, 255</span></div>
+      </div>
+      <div class="bx-type">
+        <div><b>Holla</b><span>Le titre, une écriture au pinceau pour le côté carnet de voyage</span></div>
+        <div><b>Seattle</b><span>Les textes courts, une capitale étroite et légère</span></div>
+        <div><b>Tailles minimales</b><span>5&nbsp;cm avec le planisphère, 3&nbsp;cm sans</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad">
+    <div class="wrap">
+      <div class="sec-head"><h2>Les supports.</h2><p>Onze supports imaginés pour le lancement, de la carte glissée dans la box à l’affiche&nbsp;abribus.</p></div>
+      <div class="bx-gal">
+        <figure class="bx-sheet wide" style="--r:-.6deg"><img src="img/box/goodies.webp" alt="Magnets, stickers et pins aux couleurs de la box" loading="lazy"><figcaption>Magnets, stickers et pins</figcaption></figure>
+        <figure class="bx-sheet" style="--r:.8deg"><img class="tape" src="img/paper/tape1.webp" alt="" style="right:-20px;top:-10px;transform:rotate(30deg)"><img src="img/box/recette.webp" alt="Carte recette des scones anglais" loading="lazy"><figcaption>La carte recette du mois</figcaption></figure>
+        <figure class="bx-sheet" style="--r:-.5deg"><img src="img/box/cdv.webp" alt="Carte de visite, recto" loading="lazy"><figcaption>La carte de visite</figcaption></figure>
+        <div class="bx-list">
+          <p class="hand" style="font-size:26px;color:#2F7C7F;margin:0 0 10px">le plan des supports</p>
+          <ul><li>Goodies&#8239;: stickers, magnets, pins</li><li>Affiches&#8239;: abribus, écrans, cinéma</li><li>Carte de visite</li><li>Réseaux sociaux</li><li>Site web</li><li>Presse</li><li>Carte pays et recette</li><li>Partenariats influenceurs</li><li>Teaser vidéo</li><li>Lettre de remerciement</li><li>Flyers, chez les commerçants et dans la box</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad bx-pack">
+    <div class="wrap">
+      <div class="sec-head"><h2>Une box qui s’ouvre comme une valise.</h2><p>L’idée&#8239;: que l’ouverture fasse déjà voyager. Chaque objet a son compartiment, sur plusieurs étages, et un magnet par pays forme peu à peu un&nbsp;planisphère.</p></div>
+      <div class="pack-grid">
+        <figure class="bx-sheet" style="--r:-1deg"><img src="img/box/interieur.webp" alt="Gabarit à plat, face intérieure avec le motif de tampons" loading="lazy"><figcaption>Gabarit, face intérieure</figcaption></figure>
+        <figure class="bx-sheet" style="--r:1deg"><img src="img/box/exterieur.webp" alt="Gabarit à plat, face extérieure façon valise de cuir" loading="lazy"><figcaption>Gabarit, face extérieure</figcaption></figure>
+        <div class="pack-ill">
+          <svg viewBox="0 0 420 330" role="img" aria-label="Le prototype en illustration : la box valise ouverte, avec un ourson de la garde royale, un bus londonien et la carte recette"><use href="#valise"/></svg>
+          <p class="hand">le prototype, fabriqué à la main pour un premier pays&#8239;: l’Angleterre</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" style="padding-top:0">
+    <div class="wrap" id="fiche-bx"></div>
+    <nav class="wrap pnav" aria-label="Autres projets"><a href="#color-solidaire"><span>Projet précédent</span><b>Color’ Solidaire</b></a><a href="#nouveaux-creillois"><span>Projet suivant</span><b>Nouveaux Creillois</b></a></nav>
+  </section>
+</article>
 
 
 <script src="js/lenis.min.js"></script>
@@ -1145,19 +1164,17 @@ section { position: relative; }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
-  // ---------- le van : un seul dessin, réutilisé partout ----------
-  const vanTpl = $('#vanTpl');
-  const vans = {};
-  $$('.vanslot').forEach(slot => {
-    const v = vanTpl.content.firstElementChild.cloneNode(true);
-    if (slot.dataset.driver === '0') v.querySelector('.drv').remove();
-    slot.replaceWith(v);
-    if (slot.className.includes('mapvan')) v.classList.add('mapvan');
-    vans[slot.dataset.van] = v;
-  });
-  function wheels(v, dist) { v.querySelectorAll('.wheel').forEach(w => w.style.transform = `rotate(${dist}deg)`); }
+  // ---------- défilement doux ----------
+  let lenis = null;
+  if (!reduce && window.Lenis) { lenis = new Lenis({ lerp: .1, smoothWheel: true }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+  const scrollToEl = el => { if (lenis) lenis.scrollTo(el, { offset: -60 }); else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
+  const scrollTop0 = () => { if (lenis) lenis.scrollTo(0, { immediate: true }); else scrollTo(0, 0); };
+
+  // ---------- menu ----------
+  const top = $('#top'), burger = $('.burger');
+  function menu(open) { top.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); if (lenis) open ? lenis.stop() : lenis.start(); }
+  burger.addEventListener('click', () => menu(!top.classList.contains('open')));
 
   // ---------- données ----------
   const CARDS = [
@@ -1215,6 +1232,19 @@ section { position: relative; }
       refl: 'À rédiger après l’événement.',
       todo: true
     },
+    bx: {
+      title: 'La fiche du projet', who: ['Qui', 'Moi, seul, pour un exercice de production du BTS'], what: ['Quoi', 'Une box voyage créée de A à Z : nom, identité, supports et packaging'], when: ['Quand', 'Début de la 1re année de BTS, en 2025'],
+      obj: ['Imaginer une marque de box mensuelle crédible', 'Lui donner une identité reconnaissable et déclinable', 'Concevoir un packaging qui fasse voyager dès l’ouverture'],
+      cible: 'Les amateurs de voyage qui veulent découvrir un pays depuis chez eux. <span class="todo">cible et prix à préciser</span>',
+      sup: 'Logo et charte, motif de tampons, goodies (magnets, stickers, pins), affiches A4 et abribus, publications pour les réseaux sociaux, carte de visite, carte pays et recette, lettre de remerciement, flyers, packaging.',
+      outils: 'Canva', todoOutils: true,
+      role: 'Tout, seul : le concept, la veille, le nom, le logo, la charte, les supports, le gabarit du packaging et la fabrication du prototype.',
+      res: ['Un prototype fabriqué à la main, rempli pour un premier pays : l’Angleterre', 'Une charte complète et onze supports pensés pour le lancement', 'Une offre de lancement : un cadeau pour les 100 premières commandes'],
+      skills: [[1, 'Veille des box voyage existantes : contenus, prix, design'], [1, 'Nom, logo, charte et supports'], [1, 'Gabarit à plat et prototype fabriqué'], [0, 'Pas d’achat réel : prix et fournisseurs à chiffrer'], [0, 'Pas de test auprès de la cible']],
+      choix: "La valise, pour que l'ouverture de la box fasse déjà voyager. Un magnet par pays, qui forme un planisphère au fil des mois, pour donner envie de rester abonné. Les tampons de passeport comme motif, pour un univers reconnaissable sans changer de charte à chaque pays.",
+      refl: "Mon premier gros projet : beaucoup d'énergie sur le visuel, moins sur la cible et le prix. Aujourd'hui, je commencerais par la cible et le positionnement face aux box existantes, et je ferais relire tous les textes avant impression.",
+      todo: true
+    },
     np: {
       title: 'La fiche du projet', who: ['Qui', "Moi, seul, à partir du projet de l'option sport du BTS"], what: ['Quoi', 'Un média sur le football américain, en français'], when: ['Quand', 'Lancé le 22 novembre 2026, en cours'],
       obj: ['Expliquer la NFL simplement à un public francophone', 'Construire une communauté autour d’un format reconnaissable', 'Tester les plateformes pour savoir où concentrer l’effort'],
@@ -1250,24 +1280,25 @@ section { position: relative; }
   $('#fiche-nc').innerHTML = fiche(FICHES.nc);
   $('#fiche-cs').innerHTML = fiche(FICHES.cs);
   $('#fiche-np').innerHTML = fiche(FICHES.np);
+  $('#fiche-bx').innerHTML = fiche(FICHES.bx);
 
-  // ---------- cartes + encart ----------
+
+
+  // ---------- cartes ----------
   const cardsEl = $('#cards');
   const pop = document.createElement('div'); pop.className = 'pop'; pop.setAttribute('role', 'tooltip'); document.body.appendChild(pop);
-  CARDS.forEach((c, i) => {
+  CARDS.forEach(c => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'card'; b.style.setProperty('--c', c.c); b.style.setProperty('--r', ([-1.2, .8, -.4, 1.1, .5, -.9, 1.3, -.6][i]) + 'deg');
-    b.innerHTML = `<img class="tape" src="img/paper/tape${i % 2}.webp" alt=""><span class="kind">${c.k}</span><h4>${c.t}</h4><p>${c.d}</p><span class="yr"><span>${c.y}</span><span class="more">En savoir plus</span></span>`;
+    b.type = 'button'; b.className = 'card'; b.style.setProperty('--c', c.c);
+    b.innerHTML = `<span class="kind">${c.k}</span><h4>${c.t}</h4><p>${c.d}</p><span class="yr"><span>${c.y}</span><span class="more">En savoir plus</span></span>`;
     const show = () => {
       pop.innerHTML = `<h5>${c.t}</h5><p>${c.more}</p><ul>${c.s.map(x => '<li>' + x + '</li>').join('')}</ul>`;
-      const r = b.getBoundingClientRect();
-      const w = Math.min(380, innerWidth * .86);
+      frTypo(pop);
+      const r = b.getBoundingClientRect(), w = pop.offsetWidth;
       let left = r.left + r.width / 2 - w / 2 + scrollX;
       left = Math.max(scrollX + 12, Math.min(left, scrollX + innerWidth - w - 12));
-      pop.style.left = left + 'px';
-      pop.classList.add('show');
-      const ph = pop.offsetHeight;
-      const above = r.top > ph + 30;
+      pop.style.left = left + 'px'; pop.classList.add('show');
+      const ph = pop.offsetHeight, above = r.top > ph + 30;
       pop.style.top = (above ? r.top + scrollY - ph - 14 : r.bottom + scrollY + 14) + 'px';
     };
     const hide = () => pop.classList.remove('show');
@@ -1278,48 +1309,12 @@ section { position: relative; }
   });
   addEventListener('scroll', () => pop.classList.remove('show'), { passive: true });
 
-  // ---------- corpus ----------
-  const box = $('#corpusbox'), cinfo = $('#cinfo'), cnote = $('#cnote');
-  $('#legend').innerHTML = Object.values(CATS).map(([n, c]) => `<span><i style="--c:${c}"></i>${n}</span>`).join('');
-  const dots = CORPUS.map(([cat, name, desc], i) => {
-    const el = document.createElement('button');
-    el.type = 'button'; el.className = 'dot'; el.style.setProperty('--c', CATS[cat][1]);
-    el.textContent = name; el.setAttribute('aria-label', name + ' : ' + desc);
-    const sz = (innerWidth < 600 ? 74 : 96) + ((i * 37) % 4) * (innerWidth < 600 ? 8 : 12);
-    el.style.width = el.style.height = sz + 'px';
-    const info = () => { cinfo.innerHTML = `<b>${name}</b><span>${desc}</span>`; cnote.style.opacity = 0; };
-    el.addEventListener('mouseenter', info); el.addEventListener('focus', info); el.addEventListener('click', info);
-    box.appendChild(el);
-    return { el, sz, x: 0, y: 0, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22 };
-  });
-  function placeDots() {
-    const W = box.clientWidth, H = box.clientHeight;
-    const cols = W < 600 ? 3 : 5, rows = Math.ceil(dots.length / cols);
-    dots.forEach((d, i) => {
-      const c = i % cols, r = Math.floor(i / cols);
-      d.x = (c + .5) * W / cols - d.sz / 2 + (r % 2 ? W / cols / 4 : -W / cols / 6);
-      d.y = (r + .5) * (H - 70) / rows - d.sz / 2 + 10;
-      d.x = Math.max(0, Math.min(W - d.sz, d.x)); d.y = Math.max(0, Math.min(H - d.sz - 60, d.y));
-      d.el.style.transform = `translate(${d.x}px, ${d.y}px)`;
-    });
-    const t = dots[0]; cnote.style.left = Math.max(0, t.x - 150) + 'px'; cnote.style.top = Math.max(0, t.y - 40) + 'px';
-  }
-  let corpusOn = false;
-  function drift() {
-    if (!corpusOn) return;
-    const W = box.clientWidth, H = box.clientHeight - 60;
-    dots.forEach(d => {
-      d.x += d.vx; d.y += d.vy;
-      if (d.x < 0 || d.x > W - d.sz) d.vx *= -1;
-      if (d.y < 0 || d.y > H - d.sz) d.vy *= -1;
-      d.el.style.transform = `translate(${d.x}px, ${d.y}px)`;
-    });
-    requestAnimationFrame(drift);
-  }
-  placeDots(); addEventListener('resize', placeDots);
-  if (!reduce) new IntersectionObserver(es => es.forEach(e => { const was = corpusOn; corpusOn = e.isIntersecting; if (corpusOn && !was) requestAnimationFrame(drift); })).observe(box);
+  // ---------- générique ----------
+  $('#roll').innerHTML = CORPUS.map(([cat, name, desc]) => `<div class="cr" style="--c:${CATS[cat][1] === '#3D5C42' ? '#8FB89A' : CATS[cat][1]}"><span class="cat">${CATS[cat][0]}</span><div><b>${name}</b><span>${desc}</span></div></div>`).join('');
 
-
+  // ---------- jours avant Color' Solidaire ----------
+  const jd = Math.ceil((new Date('2027-04-04T09:00:00+02:00') - new Date()) / 864e5);
+  $('#jday').textContent = jd > 0 ? 'J-' + jd : 'Fait';
 
   // ---------- kit 3D des Nouveaux Creillois ----------
   const pieces = $$('#table .piece'), kitItems = $$('#kitlist li');
@@ -1371,7 +1366,80 @@ section { position: relative; }
 
 
 
-  // ---------- typographie française ----------
+  // ---------- scroll ----------
+  const hero = $('#accueil'), himg = $('.hero .img'), htxt = $('.hero .txt'), bars = $$('.hero .bar');
+  const boards = $$('.board');
+  const npPaths = $$('#npfield .draw');
+  npPaths.forEach(p => p.style.setProperty('--len', Math.ceil(p.getTotalLength())));
+  const nextbg = $('#nextbg');
+  function onScroll() {
+    const y = scrollY, vh = innerHeight;
+    top.classList.toggle('solid', $('#home').hidden || y > vh * .82);
+    if (!reduce && !$('#home').hidden) {
+      const k = Math.min(1, y / vh);
+      if (!hero.classList.contains('opening')) {
+        himg.style.transform = `translateY(${(k * 18).toFixed(1)}vh) scale(${(1 + k * .1).toFixed(3)})`;
+        htxt.style.transform = `translateY(${(-k * 10).toFixed(1)}vh)`; htxt.style.opacity = (1 - k * 1.5).toFixed(2);
+        bars.forEach(b => b.style.height = `calc(var(--bar) + ${(k * 22).toFixed(1)}vh)`);
+      }
+      const r = $('#npfield').getBoundingClientRect(), kk = Math.max(0, Math.min(1, (vh - r.top) / (vh * .75)));
+      npPaths.forEach((p, i) => p.style.setProperty('--k', Math.max(0, Math.min(1, kk * 1.3 - i * .15)).toFixed(3)));
+      const nr = nextbg.parentElement.getBoundingClientRect();
+      if (nr.top < vh && nr.bottom > 0) nextbg.style.transform = `translateY(${((nr.top / vh) * -6).toFixed(2)}%)`;
+    }
+    if (typeof kitScroll === 'function') kitScroll();
+    if (typeof schemaScroll === 'function') schemaScroll();
+  }
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
+
+  // collages : les supports se posent sur le tableau
+  if (reduce || !('IntersectionObserver' in window)) boards.forEach(b => b.classList.remove('pre'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const its = $$('.it', e.target); its.forEach((it, i) => it.style.transitionDelay = (i * .12) + 's'); e.target.classList.remove('pre'); io.unobserve(e.target); } }), { threshold: .25 });
+    boards.forEach(b => io.observe(b));
+  }
+
+  // ouverture de l'accueil
+  if (reduce || location.hash.length > 1) hero.classList.remove('opening');
+  else { const img = $('.hero .img img'); const open = () => setTimeout(() => { hero.classList.remove('opening'); setTimeout(() => { bars.forEach(b => b.style.transition = 'none'); }, 1600); }, 250); img.complete ? open() : (img.onload = open, setTimeout(open, 2500)); }
+
+  // ---------- routeur ----------
+  const ROUTES = { 'nouveaux-creillois': 'Nouveaux Creillois', 'color-solidaire': 'Color’ Solidaire', 'box': 'My Worldwide Box', 'next-play': 'NEXT PLAY' };
+  const curtain = $('#curtain');
+  let pendingGoto = null;
+  function show() {
+    const id = location.hash.slice(1);
+    const page = id in ROUTES ? id : null;
+    $('#home').hidden = !!page;
+    Object.keys(ROUTES).forEach(r => { document.getElementById('p-' + r).hidden = r !== page; });
+    document.title = page ? ROUTES[page] + ' · Axel Frise' : 'Axel Frise · Portfolio';
+    if (lenis) lenis.resize();
+    if (pendingGoto) { const t = document.getElementById(pendingGoto); pendingGoto = null; if (t) { if (lenis) lenis.scrollTo(t, { immediate: true, offset: -60 }); else t.scrollIntoView(); onScroll(); return; } }
+    scrollTop0(); onScroll();
+  }
+  function go(fn) {
+    if (reduce) { fn(); return; }
+    curtain.className = 'curtain in';
+    setTimeout(() => { fn(); curtain.className = 'curtain'; }, 470);
+  }
+  addEventListener('hashchange', () => go(show));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-goto]'), h = e.target.closest('[data-home]');
+    if (a) {
+      e.preventDefault(); menu(false);
+      const id = a.dataset.goto;
+      if ($('#home').hidden) { pendingGoto = id; history.pushState(null, '', location.pathname + location.search); go(show); }
+      else { const t = document.getElementById(id); if (t) scrollToEl(t); }
+    } else if (h) {
+      e.preventDefault(); menu(false);
+      if ($('#home').hidden) { history.pushState(null, '', location.pathname + location.search); go(show); }
+      else if (lenis) lenis.scrollTo(0); else scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    }
+  });
+  addEventListener('popstate', () => go(show));
+  show();
+
+
   function frTypo(root) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('script,style,svg,textarea') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
     const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -1384,187 +1452,12 @@ section { position: relative; }
     });
     root.querySelectorAll('h1,h2,h3,h4,h5,p,li,dd,figcaption .hand,blockquote,.facts div,.cinfo span').forEach(el => {
       const last = [...el.childNodes].reverse().find(c => c.nodeType === 3 && /\S \S+\s*$/.test(c.nodeValue));
-      if (last) last.nodeValue = last.nodeValue.replace(/ (\S{1,12}\s*)$/, ' $1');
+      if (last) { const v = last.nodeValue, m = v.match(/ (\S{1,12}\s*)$/); if (m && (v.slice(0, m.index).split(' ').pop() + m[1]).trim().length <= 12) last.nodeValue = v.slice(0, m.index) + ' ' + m[1]; }
     });
   }
+
   frTypo(document.body);
-
-  // ---------- défilement doux ----------
-  let lenis = null;
-  if (!reduce && window.Lenis) {
-    lenis = new Lenis({ duration: 1.1, smoothWheel: true });
-    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
-    requestAnimationFrame(raf);
-  }
-  function scrollToEl(el, instant) {
-    if (!el) return;
-    if (lenis && !instant) lenis.scrollTo(el, { offset: -10 });
-    else el.scrollIntoView({ behavior: 'auto' });
-  }
-
-  // ---------- accueil : la photo se développe, le van avance ----------
-  const hero = $('#accueil'), heroDev = $('#herodev'), heroRoad = $('#heroroad');
-  function heroScroll() {
-    const mob = innerWidth <= 860;
-    const r = hero.getBoundingClientRect(), total = hero.offsetHeight - innerHeight;
-    const p = mob ? clamp((innerHeight * .9 - heroDev.getBoundingClientRect().top) / (innerHeight * .75)) : clamp(-r.top / total);
-    heroDev.style.setProperty('--r', (0.06 + p * 1.05).toFixed(4));
-    hero.classList.toggle('done', p > .6);
-    hero.classList.toggle('moved', p > .05);
-    const v = vans.hero; if (!v) return;
-    const W = heroRoad.clientWidth, vw = v.getBoundingClientRect().width;
-    const x = W * .04 + p * (W * .96 + vw * .2);
-    v.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
-    wheels(v, x * 1.4);
-  }
-
-  // ---------- croquis qui deviennent photos ----------
-  const devs = $$('main .dev').filter(d => d !== heroDev);
-  function devScroll() {
-    const vh = innerHeight;
-    devs.forEach(d => {
-      const r = d.getBoundingClientRect();
-      if (r.bottom < -50 || r.top > vh + 50) return;
-      const p = clamp((vh * .92 - r.top) / (vh * .62));
-      d.style.setProperty('--r', (reduce ? 1.1 : p * 1.1).toFixed(4));
-    });
-  }
-
-  // ---------- carte : le van suit l’itinéraire ----------
-  const route = $('#route'), map = $('#map');
-  const routeLen = route.getTotalLength();
-  route.style.strokeDasharray = `9 9`;
-  const routeMask = route.cloneNode(); routeMask.removeAttribute('id');
-  (() => {
-    const N = 600, pts = [];
-    for (let i = 0; i <= N; i++) { const p = route.getPointAtLength(routeLen * i / N); pts.push([p.x, p.y, routeLen * i / N]); }
-    $$('#spots .spot').forEach(g => { const x = +g.dataset.x, y = +g.dataset.y; let best = 0, bd = 1e9; pts.forEach(p => { const d = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (d < bd) { bd = d; best = p[2]; } }); g.dataset.at = best; });
-  })();
-  function mapScroll() {
-    const r = map.getBoundingClientRect(), vh = innerHeight;
-    if (r.bottom < -100 || r.top > vh + 100) return;
-    const p = reduce ? 1 : clamp((vh * .8 - r.top) / (r.height * .95));
-    route.style.clipPath = 'none';
-    route.setAttribute('stroke-dasharray', `9 9`);
-    route.style.strokeDashoffset = 0;
-    const L = routeLen * p;
-    route.style.strokeDasharray = `${L} ${routeLen}`;
-    const pt = route.getPointAtLength(L), v = vans.map;
-    if (v) {
-      const s = map.clientWidth / 600, vw = v.getBoundingClientRect().width;
-      v.style.transform = `translate3d(${(pt.x * s - vw * .5).toFixed(1)}px, ${(pt.y * s - vw * .55).toFixed(1)}px, 0)`;
-      wheels(v, L * 2);
-    }
-    $$('#spots .spot').forEach(g => g.style.opacity = (+g.dataset.at <= L + 4 ? 1 : .35));
-  }
-
-  // ---------- barre d’itinéraire ----------
-  const trail = $('#trail');
-  const STOPS = [['accueil', 'Départ'], ['projets', 'Projets détaillés'], ['moi', 'À propos'], ['realisations', 'Autres réalisations'], ['corpus', 'Le corpus'], ['parcours', 'Parcours'], ['coulisses', 'Coulisses'], ['contact', 'Contact']];
-  const tv = document.createElement('div'); tv.className = 'tv'; trail.appendChild(tv);
-  const tvan = vanTpl.content.firstElementChild.cloneNode(true); tvan.querySelector('.drv').remove(); tvan.querySelector('[filter]').removeAttribute('filter'); tv.appendChild(tvan);
-  const stopBtns = STOPS.map(([id, label]) => {
-    const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<i></i><span>${label}</span>`; b.setAttribute('aria-label', label);
-    b.addEventListener('click', () => scrollToEl(document.getElementById(id)));
-    trail.appendChild(b); return b;
-  });
-  function stopPos() {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    return STOPS.map(([id]) => clamp(document.getElementById(id).offsetTop / max));
-  }
-  let SP = [];
-  function layoutTrail() {
-    SP = stopPos();
-    const w = trail.clientWidth - 52 * (innerWidth < 600 ? .77 : 1);
-    stopBtns.forEach((b, i) => b.style.left = `calc(${innerWidth < 600 ? 20 : 26}px + ${(SP[i] * 100).toFixed(2)}% - ${(SP[i] * (innerWidth < 600 ? 40 : 52)).toFixed(1)}px)`);
-  }
-  function trailScroll() {
-    const max = document.documentElement.scrollHeight - innerHeight, p = clamp(scrollY / max);
-    trail.classList.toggle('on', !$('#home').hidden && scrollY > innerHeight * .9);
-    const inner = trail.clientWidth - (innerWidth < 600 ? 40 : 52);
-    tv.style.transform = `translate3d(${(p * inner).toFixed(1)}px,0,0)`;
-    wheels(tvan, p * 3000);
-    stopBtns.forEach((b, i) => b.classList.toggle('past', p >= SP[i] - .002));
-  }
-
-  // ---------- en-tête et navigation ----------
-  const top = $('#top');
-  const secIds = ['projets', 'moi', 'parcours', 'coulisses', 'contact'];
-  let lastY = scrollY;
-  function onScroll() {
-    const y = scrollY;
-    top.classList.toggle('scrolled', y > 10);
-    top.classList.toggle('hide', y > 500 && y > lastY + 2 && !document.body.classList.contains('menu'));
-    if (y < lastY - 2) top.classList.remove('hide');
-    lastY = y;
-    if (!$('#home').hidden) {
-      heroScroll(); devScroll(); mapScroll(); trailScroll();
-      let cur = '';
-      secIds.forEach(id => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * .4) cur = id; });
-      $$('.nav a').forEach(a => a.classList.toggle('on', a.dataset.goto === cur));
-    } else trail.classList.remove('on');
-    kitScroll(); schemaScroll();
-  }
-  let ticking = false;
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); } }, { passive: true });
-  addEventListener('resize', () => { layoutTrail(); onScroll(); });
-  addEventListener('load', () => { layoutTrail(); onScroll(); });
-
-  const drawer = $('#drawer'), menubtn = $('#menubtn');
-  function menu(open) { drawer.classList.toggle('open', open); document.body.classList.toggle('menu', open); drawer.setAttribute('aria-hidden', !open); menubtn.setAttribute('aria-expanded', open); }
-  menubtn.addEventListener('click', () => menu(true));
-  $('#menuclose').addEventListener('click', () => menu(false));
-
-  // ---------- routeur ----------
-  const ROUTES = ['nouveaux-creillois', 'color-solidaire', 'next-play'];
-  const curtain = $('#curtain');
-  let pendingGoto = null;
-  function show() {
-    const id = location.hash.slice(1);
-    const page = ROUTES.includes(id) ? id : null;
-    $('#home').hidden = !!page;
-    document.body.classList.toggle('darkpage', page === 'next-play');
-    ROUTES.forEach(r => { document.getElementById('p-' + r).hidden = r !== page; });
-    document.title = page ? ({ 'nouveaux-creillois': 'Nouveaux Creillois', 'color-solidaire': "Color' Solidaire", 'next-play': 'NEXT PLAY' })[page] + ' · Axel Frise' : 'Axel Frise · Portfolio';
-    if (pendingGoto) { const t = document.getElementById(pendingGoto); pendingGoto = null; if (t) { layoutTrail(); scrollToEl(t, true); onScroll(); return; } }
-    if (lenis) lenis.scrollTo(0, { immediate: true }); else scrollTo(0, 0); layoutTrail(); onScroll();
-  }
-  function go(fn) {
-    if (reduce) { fn(); return; }
-    curtain.className = 'curtain in';
-    setTimeout(() => { fn(); curtain.className = 'curtain out'; setTimeout(() => { curtain.className = 'curtain'; }, 520); }, 460);
-  }
-  addEventListener('hashchange', () => go(show));
-  document.addEventListener('click', e => {
-    const a = e.target.closest('[data-goto]'); const h = e.target.closest('[data-home]');
-    if (a) {
-      e.preventDefault(); menu(false);
-      const id = a.dataset.goto;
-      if ($('#home').hidden) { pendingGoto = id; history.pushState(null, '', location.pathname + location.search); go(show); }
-      else scrollToEl(document.getElementById(id));
-    } else if (h) {
-      e.preventDefault(); menu(false);
-      if ($('#home').hidden) { history.pushState(null, '', location.pathname + location.search); go(show); }
-      else if (lenis) lenis.scrollTo(0); else scrollTo(0, 0);
-    }
-  });
-  show();
-
-  // ---------- intro du logo ----------
-  const intro = $('#intro');
-  let seen = false; try { seen = sessionStorage.getItem('af-intro3') === '1'; } catch (e) {}
-  function endIntro() { if (!intro || intro.classList.contains('out')) return; intro.classList.add('out'); document.body.classList.remove('locked'); setTimeout(() => intro.remove(), 800); try { sessionStorage.setItem('af-intro3', '1'); } catch (e) {} }
-  if (seen || reduce || location.hash.length > 1) intro.remove();
-  else {
-    document.body.classList.add('locked');
-    intro.addEventListener('click', endIntro);
-    addEventListener('keydown', endIntro, { once: true });
-    setTimeout(() => intro.classList.add('fade'), 2700);
-    setTimeout(endIntro, 3500);
-  }
-
-
-  layoutTrail(); onScroll();
+  onScroll();
 }
 </script>
 </body>
