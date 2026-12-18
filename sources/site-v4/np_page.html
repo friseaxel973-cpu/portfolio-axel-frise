@@ -4,8 +4,9 @@
       <a class="back" href="#" data-goto="perso"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Retour à l’accueil</a>
       <div class="np-top">
         <div>
-          <h1>NEXT PLAY<em>le football américain, expliqué en français</em></h1>
-          <div class="chips"><span>Projet personnel</span><span>Né de l’option sport du BTS</span><span>Lancé le 22&nbsp;novembre 2026</span><span>@nextplay_fr</span></div>
+          <h1 class="np-word" aria-label="NEXT PLAY">NE<svg class="np-xi" aria-hidden="true"><use href="#np-x"/></svg>T PLAY</h1>
+          <p class="np-tagline">le foot US décodé, en français</p>
+          <div class="np-chips"><span>Projet personnel</span><span>Né de l’option sport du BTS</span><span>Lancé le 22.11.2026</span><span>@nextplay_fr</span></div>
         </div>
         <figure class="np-intro">
           <video id="npvid" src="img/np/intro.mp4" poster="img/np/intro-poster.webp" muted loop playsinline preload="metadata" aria-label="L’intro animée des vidéos NEXT PLAY"></video>
@@ -26,7 +27,7 @@
 
   <section class="pad np-why">
     <div class="wrap np-2col">
-      <div><p class="np-k">Le constat</p><h2 class="mona">Un sport qui attire, mais qu’on explique peu en&nbsp;français.</h2></div>
+      <div><p class="np-k">le constat</p><h2 class="np-h">Un sport qui attire, mais qu’on explique peu en&nbsp;français.</h2></div>
       <div>
         <p>Le 25&nbsp;octobre 2026, 78&nbsp;488 personnes ont rempli le Stade de France pour le premier match officiel de NFL en France. Le foot US intéresse, mais en français, rares sont les vidéos qui l’expliquent vraiment.</p>
         <p><b>Ma réponse&#8239;:</b> partir de zéro et tout rendre visuel. Pas de visage à l’écran&#8239;: ma voix, des schémas tracés au marqueur et des chiffres vérifiés. Le public visé, ce sont autant les curieux qui n’ont jamais vu un match que les fans qui veulent comprendre ce qui se&nbsp;joue.</p>
@@ -34,66 +35,148 @@
     </div>
   </section>
 
+  <!-- IDENTITÉ -->
   <section class="pad" style="padding-top:0">
     <div class="wrap">
-      <div class="np-head"><p class="np-k">L’identité</p><h2 class="mona">La salle vidéo du&nbsp;coach.</h2><p>Un fond vert, des annotations au marqueur, et un X ambré dans le logo&#8239;: le X de la défense sur le tableau du coach. Les couleurs viennent de ma tenue dans le film <i>Hors champ</i>&#8239;: le sweat vert, le jean blanc et mon bracelet œil de&nbsp;tigre.</p></div>
-      <div class="np-duo">
-        <figure class="np-fig"><img src="img/np/logo.webp" alt="Planche du logo NEXT PLAY : logo principal, avatar, version empilée et version sur image" loading="lazy"><figcaption>Le logo et ses déclinaisons</figcaption></figure>
-        <figure class="np-fig"><img src="img/np/palette.webp" alt="Palette œil de tigre : sapin nuit, vert chasseur, mousse, os, œil de tigre, sauge, brique, jaune sous-titre" loading="lazy"><figcaption>La palette «&#8239;œil de tigre&#8239;»&#8239;: une couleur, un rôle</figcaption></figure>
+      <div class="np-head"><p class="np-k">l’identité</p><h2 class="np-h">La salle vidéo du&nbsp;coach.</h2><p>Un fond vert comme un tableau, des annotations au marqueur, et un X ambré dans le logo&#8239;: le X de la défense, tel que le coach le dessine. Les couleurs viennent de ma tenue dans le film <i>Hors champ</i>&#8239;: le sweat vert, le jean blanc et un bracelet couleur&nbsp;ambre.</p></div>
+
+      <div class="np-logos">
+        <div class="lg lg-main">
+          <span class="np-meta">logo principal</span>
+          <span class="np-word lg-w">NE<svg class="np-xi" aria-hidden="true"><use href="#np-x"/></svg>T PLAY</span>
+          <span class="np-tagline">le foot US décodé, en français</span>
+        </div>
+        <div class="lg lg-av">
+          <span class="np-meta">avatar&#8239;: le X du coach</span>
+          <div class="avs">
+            <div><i class="av" style="--d:132px"><svg aria-hidden="true"><use href="#np-x"/></svg></i><span>profil</span></div>
+            <div><i class="av" style="--d:58px"><svg aria-hidden="true"><use href="#np-x"/></svg></i><span>commentaire</span></div>
+            <div><i class="av" style="--d:28px"><svg aria-hidden="true"><use href="#np-x"/></svg></i><span>onglet</span></div>
+          </div>
+        </div>
+        <div class="lg lg-stack">
+          <span class="np-meta">version empilée</span>
+          <span class="np-word">NE<svg class="np-xi" aria-hidden="true"><use href="#np-x"/></svg>T<br>PLAY</span>
+          <span class="np-tagline">pour les formats carrés</span>
+        </div>
+        <div class="lg lg-photo">
+          <img src="img/np/ph/1ce8b7cc.webp" alt="Quarterback qui arme sa passe, de nuit" loading="lazy">
+          <span class="np-meta">sur une photo</span>
+          <span class="np-word">NE<svg class="np-xi" aria-hidden="true"><use href="#np-x"/></svg>T PLAY</span>
+        </div>
+      </div>
+
+      <h3 class="np-h3">Les couleurs</h3>
+      <div class="np-pal">
+        <div style="--c:#121A14;--t:#ECE6DA" class="ring"><b>#121A14</b><span>le fond</span></div>
+        <div style="--c:#24402F;--t:#ECE6DA"><b>#24402F</b><span>la couleur de marque</span></div>
+        <div style="--c:#5C6B4E;--t:#ECE6DA"><b>#5C6B4E</b><span>lignes et bordures</span></div>
+        <div style="--c:#ECE6DA;--t:#121A14"><b>#ECE6DA</b><span>texte, logo, LE SCHÉMA</span></div>
+        <div style="--c:#D4892A;--t:#2A1A0C"><b>#D4892A</b><span>le X, le trait clé, DECODE</span></div>
+        <div style="--c:#9DB08A;--t:#121A14"><b>#9DB08A</b><span>ROOKIE, textes secondaires</span></div>
+        <div style="--c:#E0603F;--t:#121A14"><b>#E0603F</b><span>MADE IN FRANCE, la défense</span></div>
+        <div style="--c:#FFD23F;--t:#121A14"><b>#FFD23F</b><span>les sous-titres, uniquement</span></div>
+      </div>
+
+      <h3 class="np-h3">Les typographies</h3>
+      <div class="np-type">
+        <div><span class="np-meta">Mona Sans Black, largeur 125&nbsp;%</span><p class="ty-mona">POURQUOI PARIS&#8239;?</p><span class="ty-role">les titres et le logo</span></div>
+        <div><span class="np-meta">Instrument Serif italique</span><p class="ty-is">Chapitre 1</p><span class="ty-role">les accroches et les chapitres</span></div>
+        <div><span class="np-meta">Martian Mono</span><p class="ty-mono">DECODE · CH.1 · 00:03:41</p><span class="ty-role">les infos techniques et les timecodes</span></div>
+        <div><span class="np-meta">Caveat Brush</span><p class="ty-brush">le snap&#8239;!</p><span class="ty-role">les annotations au marqueur</span></div>
+        <div class="ty-subwrap"><span class="np-meta">les sous-titres</span><p class="ty-sub">ok pause, là, regardez la ligne de scrimmage…</p><span class="ty-role">en jaune et en italique, comme au cinéma</span></div>
       </div>
     </div>
   </section>
 
+  <!-- SÉRIES -->
   <section class="pad" style="padding-top:0">
     <div class="wrap">
-      <div class="np-head"><p class="np-k">La ligne éditoriale</p><h2 class="mona">Cinq séries, une couleur&nbsp;chacune.</h2><p>Chaque série a son geste au marqueur et sa couleur, pour qu’on reconnaisse un format d’un coup d’œil, même en&nbsp;miniature.</p></div>
-      <figure class="np-fig"><img src="img/np/series.webp" alt="Planche des séries : DECODE, LE SCHÉMA, ROOKIE, MADE IN FRANCE" loading="lazy"></figure>
-      <div class="series" style="margin-top:22px">
-        <div class="serie" style="--c:#D4892A"><b>DECODE</b><p>Le grand format en chapitres&#8239;: comprendre un sujet de fond.</p><span>YouTube et TikTok, une fois par mois</span></div>
-        <div class="serie" style="--c:#ECE6DA"><b>LE SCHÉMA</b><p>Une action de la semaine, redessinée au marqueur.</p><span>chaque jeudi</span></div>
-        <div class="serie" style="--c:#9DB08A"><b>ROOKIE</b><p>Les bases, pour ceux qui débarquent.</p><span>chaque dimanche</span></div>
-        <div class="serie" style="--c:#E0603F"><b>MADE IN FRANCE</b><p>Les Français du foot US, en interviews.</p><span>en préparation</span></div>
-        <div class="serie" style="--c:#7FA88A"><b>LE BRIEF</b><p>L’actu de la semaine en quelques slides.</p><span>chaque mardi</span></div>
+      <div class="np-head"><p class="np-k">la ligne éditoriale</p><h2 class="np-h">Cinq séries, un geste du marqueur chacune.</h2><p>Chaque série a sa couleur et son symbole, pour qu’on reconnaisse un format d’un coup d’œil, même en&nbsp;miniature.</p></div>
+      <div class="np-series">
+        <article style="--c:#D4892A">
+          <svg viewBox="0 0 100 60" aria-hidden="true"><path d="M8 38 C 4 10, 92 2, 96 28 C 99 52, 50 60, 18 54 C 4 50, 2 34, 18 20" fill="none" stroke="#D4892A" stroke-width="6" stroke-linecap="round"/></svg>
+          <h4>DECODE</h4><p>le grand format, en chapitres</p>
+          <span class="np-meta">16:9 · 15 à 25 min<br>une fois par mois</span><i class="tag" style="background:#D4892A;color:#3A2414">DECODE · CH.1</i>
+        </article>
+        <article style="--c:#ECE6DA">
+          <svg viewBox="0 0 100 60" aria-hidden="true"><circle cx="16" cy="42" r="10" fill="none" stroke="#ECE6DA" stroke-width="5"/><path d="M30 34 C 48 22, 62 18, 78 16" fill="none" stroke="#D4892A" stroke-width="5" stroke-linecap="round"/><path d="M70 8 L80 16 L70 24" fill="none" stroke="#D4892A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 36 L96 48 M96 36 L84 48" fill="none" stroke="#E0603F" stroke-width="5" stroke-linecap="round"/></svg>
+          <h4>LE SCHÉMA</h4><p>l’action de la semaine, redessinée au marqueur</p>
+          <span class="np-meta">9:16 · 60 s et carrousel<br>chaque jeudi</span><i class="tag" style="background:#ECE6DA;color:#121A14">LE SCHÉMA · ÉP.&nbsp;03</i>
+        </article>
+        <article style="--c:#9DB08A">
+          <svg viewBox="0 0 100 60" aria-hidden="true"><path d="M6 44 C 30 40, 56 40, 86 36" fill="none" stroke="#9DB08A" stroke-width="6" stroke-linecap="round"/><path d="M76 26 L88 36 L76 46" fill="none" stroke="#9DB08A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h4>ROOKIE</h4><p>les bases du foot US, pour ceux qui débarquent</p>
+          <span class="np-meta">carrousel 4:5 et vidéo courte<br>chaque dimanche</span><i class="tag" style="background:#9DB08A;color:#121A14">ROOKIE · ÉP.&nbsp;01</i>
+        </article>
+        <article style="--c:#5C6B4E">
+          <svg viewBox="0 0 100 60" aria-hidden="true"><path d="M8 16 H 70 M8 32 H 88 M8 48 H 56" fill="none" stroke="#9DB08A" stroke-width="6" stroke-linecap="round"/></svg>
+          <h4>LE BRIEF</h4><p>l’actu de la semaine, décryptée</p>
+          <span class="np-meta">carrousel 4:5 · 3 infos max<br>chaque mardi</span><i class="tag" style="background:#24402F;color:#ECE6DA;box-shadow:inset 0 0 0 1px #9DB08A">LE BRIEF</i>
+        </article>
+        <article style="--c:#E0603F">
+          <svg viewBox="0 0 100 60" aria-hidden="true"><path d="M6 30 C 34 26, 64 27, 94 24" fill="none" stroke="#E0603F" stroke-width="6" stroke-linecap="round"/><path d="M10 44 C 38 40, 66 41, 90 38" fill="none" stroke="#E0603F" stroke-width="6" stroke-linecap="round"/></svg>
+          <h4>MADE IN FRANCE</h4><p>les Français du foot US, en portrait et en interview</p>
+          <span class="np-meta">portrait en carrousel<br>interview 16:9 · en préparation</span><i class="tag" style="background:#E0603F;color:#121A14">MADE IN FRANCE</i>
+        </article>
       </div>
     </div>
   </section>
 
+  <!-- ÉPISODE 1 -->
   <section class="pad np-ep">
     <div class="wrap">
-      <div class="np-head"><p class="np-k">Épisode 1, série DECODE</p><h2 class="mona">La NFL va revenir à Paris&#8239;: voici&nbsp;pourquoi.</h2><p>Un premier épisode soigné plutôt qu’une vidéo rapide sur l’actu&#8239;: 5&nbsp;chapitres (la carte, les fans, l’équipe, le stade, la suite), en voix off, avec des schémas animés. Publié le 22&nbsp;novembre 2026 sur YouTube et TikTok en même temps, pour comparer les deux plateformes, puis décliné en 3&nbsp;Shorts et 2&nbsp;carrousels&nbsp;Instagram.</p></div>
+      <div class="np-head"><p class="np-k">épisode 1, série DECODE</p><h2 class="np-h">La NFL va revenir à Paris&#8239;: voici&nbsp;pourquoi.</h2><p>Un premier épisode soigné plutôt qu’une vidéo rapide sur l’actu&#8239;: 5&nbsp;chapitres (la carte, les fans, l’équipe, le stade, la suite), en voix off, avec des schémas animés. Publié le 22&nbsp;novembre 2026 sur YouTube et TikTok en même temps, pour comparer les deux plateformes, puis décliné en 3&nbsp;Shorts et 2&nbsp;carrousels&nbsp;Instagram.</p></div>
+      <figure class="np-fig">{{MINIATURE}}<figcaption>la miniature</figcaption></figure>
       <div class="np-ep-grid">
-        <figure class="np-fig big"><img src="img/np/miniature.webp" alt="Miniature de l’épisode : POURQUOI PARIS ?, la tour Eiffel entourée au marqueur" loading="lazy"><figcaption>La miniature</figcaption></figure>
-        <figure class="np-fig"><img src="img/np/ouverture.webp" alt="Écran d’ouverture du chapitre 1, le Stade de France plein, sous-titre jaune" loading="lazy"><figcaption>L’ouverture du chapitre 1</figcaption></figure>
-        <figure class="np-fig"><img src="img/np/decryptage.webp" alt="Une ligne de scrimmage annotée au marqueur : le snap, le centre, les défenseurs" loading="lazy"><figcaption>Le décryptage au marqueur</figcaption></figure>
+        <figure class="np-fig">{{OUVERTURE}}<figcaption>l’ouverture du chapitre&nbsp;1</figcaption></figure>
+        <figure class="np-fig">{{DECRYPTAGE}}<figcaption>le décryptage au marqueur</figcaption></figure>
       </div>
       <a class="btn np-yt" href="https://youtu.be/HaTpo0lvJD4" target="_blank" rel="noopener"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Voir l’épisode sur YouTube</a>
     </div>
   </section>
 
-  <section class="pad" style="padding-top:0">
+  <!-- FORMATS COURTS -->
+  <section class="pad">
     <div class="wrap np-short">
-      <figure class="np-fig vert"><img src="img/np/schema.webp" alt="LE SCHÉMA en vidéo verticale : le play-action dessiné sur un terrain vu du ciel" loading="lazy"></figure>
+      <figure class="np-fig vert">{{SCHEMA}}<figcaption>LE SCHÉMA en vertical, pour TikTok et les&nbsp;Reels</figcaption></figure>
       <div>
-        <div class="np-head" style="margin-bottom:26px"><p class="np-k">Les formats courts</p><h2 class="mona">Le même sujet, adapté à chaque&nbsp;réseau.</h2><p>LE SCHÉMA en vertical pour TikTok et les Reels, des carrousels au format 4:5 pour Instagram. Un sujet, plusieurs formats, sans copier-coller.</p></div>
-        <figure class="np-fig"><img src="img/np/posts.webp" alt="Trois posts Instagram au format 4:5, un par série" loading="lazy"><figcaption>Un post par série, au format 4:5</figcaption></figure>
+        <div class="np-head" style="margin-bottom:26px"><p class="np-k">les formats courts</p><h2 class="np-h">Le même sujet, adapté à chaque&nbsp;réseau.</h2><p>En vertical pour TikTok et les Reels, en carrousels 4:5 pour Instagram. Un sujet, plusieurs formats, sans copier-coller.</p></div>
+        <div class="np-car" id="npcar">
+          <div class="np-track">
+            <figure>{{POST0}}<figcaption>le chiffre clé d’un épisode</figcaption></figure>
+            <figure>{{POST1}}<figcaption>les bases, pour ceux qui débarquent</figcaption></figure>
+            <figure>{{POST2}}<figcaption>le teaser d’une interview</figcaption></figure>
+          </div>
+          <div class="np-car-nav"><button type="button" data-dir="-1" aria-label="Post précédent">‹</button><span class="np-dots"></span><button type="button" data-dir="1" aria-label="Post suivant">›</button></div>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- ORGANISATION -->
   <section class="pad" style="padding-top:0">
     <div class="wrap">
-      <div class="np-head"><p class="np-k">L’organisation</p><h2 class="mona">Une production, trois&nbsp;réseaux.</h2><p>Un épisode DECODE nourrit une quinzaine de formats courts. Chaque semaine suit le même rythme, préparé le&nbsp;lundi.</p></div>
-      <figure class="np-fig"><img src="img/np/ecosysteme.webp" alt="Tableau de l’écosystème : chaque série, son format sur YouTube, TikTok et Instagram, et son rythme" loading="lazy"><figcaption>La planche de départ&#8239;: quel format sur quel réseau. Le rythme a été ajusté depuis, voici la semaine actuelle&#8239;:</figcaption></figure>
-      <div class="week" style="margin-top:22px">
+      <div class="np-head"><p class="np-k">l’organisation</p><h2 class="np-h">Une production, trois&nbsp;réseaux.</h2><p>Chaque réseau a son rôle&#8239;: YouTube pour la référence, TikTok pour la découverte, Instagram pour la vitrine. Un épisode DECODE nourrit à lui seul une quinzaine de formats&nbsp;courts.</p></div>
+      <div class="np-eco-top"><span class="np-word eco-n">1&nbsp;DECODE = <em>17</em> VIDÉOS</span><span class="np-meta">1 YouTube + 1 TikTok + 5 extraits TikTok + 5 Reels + 5 Shorts</span></div>
+      <div class="np-eco" role="table" aria-label="Formats par série et par réseau">
+        <div class="r h" role="row"><span role="columnheader"></span><span role="columnheader">YouTube<i>la référence</i></span><span role="columnheader">TikTok<i>la découverte</i></span><span role="columnheader">Instagram<i>la vitrine</i></span><span role="columnheader">Rythme</span></div>
+        <div class="r" role="row"><span role="rowheader"><i class="tag" style="background:#D4892A;color:#3A2414">DECODE</i></span><span>L’épisode, 16:9<small>+ 5 Shorts</small></span><span>L’épisode complet<small>+ 5 extraits</small></span><span>5 Reels<small>+ 1 ou 2 carrousels</small></span><span>1 par mois<small>le dimanche, 18&nbsp;h</small></span></div>
+        <div class="r" role="row"><span role="rowheader"><i class="tag" style="background:#ECE6DA;color:#121A14">LE SCHÉMA</i></span><span>Short 9:16, 60 s</span><span>Vidéo 9:16, 60 s</span><span>Reel et carrousel</span><span>chaque jeudi</span></div>
+        <div class="r" role="row"><span role="rowheader"><i class="tag" style="background:#24402F;color:#ECE6DA;box-shadow:inset 0 0 0 1px #9DB08A">LE BRIEF</i></span><span class="no">—</span><span>Carrousel photo</span><span>Carrousel 4:5<small>3 infos max, angle France</small></span><span>chaque mardi</span></div>
+        <div class="r" role="row"><span role="rowheader"><i class="tag" style="background:#9DB08A;color:#121A14">ROOKIE</i></span><span class="no">—</span><span>Vidéo courte</span><span>Carrousel 4:5<small>une notion par carrousel</small></span><span>chaque dimanche</span></div>
+        <div class="r" role="row"><span role="rowheader"><i class="tag" style="background:#E0603F;color:#121A14">MADE IN FRANCE</i></span><span>L’interview, 16:9<small>+ Shorts</small></span><span>Extraits</span><span>Portrait en carrousel<small>+ Reels</small></span><span>en préparation</span></div>
+      </div>
+      <div class="week" style="margin-top:30px">
         <div><i>lundi</i><b>Préparation</b>actu, choix des actions</div>
-        <div style="--c:#7FA88A"><i>mardi</i><b>LE BRIEF</b>carrousel</div>
+        <div style="--c:#9DB08A"><i>mardi</i><b>LE BRIEF</b>carrousel</div>
         <div><i>mercredi</i></div>
-        <div style="--c:#ECE6DA"><i>jeudi</i><b>LE SCHÉMA</b>carrousel</div>
+        <div style="--c:#ECE6DA"><i>jeudi</i><b>LE SCHÉMA</b>vidéo et carrousel</div>
         <div><i>vendredi</i></div>
         <div><i>samedi</i></div>
-        <div style="--c:#9DB08A"><i>dimanche</i><b>ROOKIE</b></div>
+        <div style="--c:#9DB08A"><i>dimanche</i><b>ROOKIE</b>et DECODE une fois par mois</div>
       </div>
-      <p class="np-credit">Visuels&#8239;: planches de la direction artistique. Photos de joueurs et de stades&#8239;: Unsplash, libres de droits.</p>
+      <p class="np-credit">Photos de joueurs et de stades&#8239;: Unsplash, libres de droits.</p>
     </div>
   </section>
 

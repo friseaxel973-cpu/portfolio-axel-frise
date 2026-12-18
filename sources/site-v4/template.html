@@ -14,8 +14,11 @@
 @font-face{font-family:F;src:url(fonts/funnel-display-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
 @font-face{font-family:H;src:url(fonts/caveat-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:H;src:url(fonts/caveat-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'Mona Sans';src:url(fonts/mona-sans-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
-@font-face{font-family:'Mona Sans';src:url(fonts/mona-sans-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Mona Sans';src:url(fonts/mona-sans-variable.woff2) format('woff2');font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:'Martian Mono';src:url(fonts/martian-mono-variable.woff2) format('woff2');font-weight:100 800;font-stretch:75% 112.5%;font-display:swap}
+@font-face{font-family:'Caveat Brush';src:url(fonts/caveat-brush-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-style:italic;font-display:swap}
+
 @font-face{font-family:IS;src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-style:italic;font-display:swap}
 
 :root{
@@ -150,11 +153,11 @@ p{margin:0 0 1em}
 .np-band{background:#1F3828;color:#F1EBDD;position:relative;overflow:hidden}
 .np-band .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(40px,6vw,90px);align-items:center}
 .np-band .kick{font-size:14px;font-weight:500;color:#C9C2AE;margin-bottom:18px}
-.np-band h2{font-family:'Mona Sans',var(--f2);font-weight:800;font-size:clamp(64px,9vw,148px);letter-spacing:-.045em;line-height:.84}
+.np-band h2{font-family:'Mona Sans',var(--f2);font-weight:900;font-stretch:125%;white-space:nowrap;font-size:clamp(40px,5.8vw,96px);letter-spacing:-.01em;line-height:.9}
 .np-band h2 em{display:block;font-family:IS,serif;font-style:italic;font-weight:400;letter-spacing:0;font-size:.3em;line-height:1.05;color:var(--gold);margin-top:16px}
 .np-band p{color:#D8D1BE;max-width:30em}
 .np-band .facts div{color:#BDB6A1}
-.np-band .facts strong{color:#F1EBDD;font-family:'Mona Sans',var(--f2);font-weight:800}
+.np-band .facts strong{color:#F1EBDD;font-family:'Mona Sans',var(--f2);font-weight:900;font-stretch:125%}
 .np-band svg.field{width:100%;height:auto}
 .np-band svg.field *{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .np-band .draw{stroke-dasharray:var(--len);stroke-dashoffset:calc(var(--len) * (1 - var(--k,0)))}
@@ -386,7 +389,7 @@ p{margin:0 0 1em}
   .sec-head h2,.credits h2,.about h2{font-size:clamp(32px,9vw,48px)}
   .next h2{font-size:clamp(40px,11vw,64px)}
   .contact h2{font-size:clamp(48px,14vw,80px)}
-  .np-band h2{font-size:clamp(56px,16vw,90px)}
+  .np-band h2{font-size:clamp(34px,11.5vw,80px)}
   .scene,.scene.flip{grid-template-columns:1fr;gap:34px}
   .scene.flip .poster-col{order:0}
   .poster-col{position:relative;top:0;max-width:340px}
@@ -431,6 +434,7 @@ p{margin:0 0 1em}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <symbol id="np-x" viewBox="0 0 60 54"><path d="M6 6 C 20 20, 38 34, 54 48" fill="none" stroke="#D4892A" stroke-width="10" stroke-linecap="round"/><path d="M53 5 C 38 20, 22 34, 7 49" fill="none" stroke="#D4892A" stroke-width="10" stroke-linecap="round"/></symbol>
     <symbol id="valise" viewBox="0 0 420 330">
       <!-- couvercle ouvert -->
       <path d="M58 150 L92 26 Q95 16 106 16 L314 16 Q325 16 328 26 L362 150 Z" fill="#6E3A22"/>
@@ -624,13 +628,13 @@ p{margin:0 0 1em}
     </div>
     <div class="wrap grid">
       <div>
-        <h2>NEXT PLAY<em>le football américain, expliqué en français</em></h2>
+        <h2 aria-label="NEXT PLAY">NE<svg class="np-xi" aria-hidden="true"><use href="#np-x"/></svg>T PLAY<em>le foot US décodé, en français</em></h2>
         <p style="margin-top:30px">Un média que je lance seul depuis le 22&nbsp;novembre 2026, né du projet de l’option sport du BTS. Ce n’est pas une fiche de l’épreuve, mais c’est le projet qui dit le mieux où je veux aller&#8239;: la communication sportive.</p>
         <div class="facts"><div><strong>5</strong>séries éditoriales</div><div><strong>3</strong>plateformes</div><div><strong>3</strong>rendez-vous par semaine</div></div>
         <a class="see" href="#next-play">Découvrir NEXT PLAY</a>
       </div>
       <div>
-        <a class="np-thumb" href="#next-play" aria-label="Voir le projet NEXT PLAY"><img src="img/np/miniature.webp" alt="Miniature de l’épisode 1 de DECODE : POURQUOI PARIS ?, la tour Eiffel entourée au marqueur" loading="lazy"><span class="np-play"><svg viewBox="0 0 14 14" width="11" height="11" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Épisode 1</span></a>
+        <a class="np-thumb" href="#next-play" aria-label="Voir le projet NEXT PLAY"><!--NP_MINI--><span class="np-play"><svg viewBox="0 0 14 14" width="11" height="11" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Épisode 1</span></a>
         <p class="np-thumb-cap">DECODE, épisode 1&#8239;: la NFL va revenir à Paris, voici pourquoi.</p>
       </div>
     </div>
@@ -925,6 +929,23 @@ p{margin:0 0 1em}
   // ouverture de l'accueil
   if (reduce || location.hash.length > 1) hero.classList.remove('opening');
   else { const img = $('.hero .img img'); const open = () => setTimeout(() => { hero.classList.remove('opening'); setTimeout(() => { bars.forEach(b => b.style.transition = 'none'); }, 1600); }, 250); img.complete ? open() : (img.onload = open, setTimeout(open, 2500)); }
+
+  // compositions NEXT PLAY : mises à l'échelle de leur cadre
+  const npxs = $$('.npx');
+  const fitNpx = () => npxs.forEach(el => { const w = +getComputedStyle(el).getPropertyValue('--w'); if (el.clientWidth) el.style.setProperty('--s', (el.clientWidth / w).toFixed(4)); });
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(fitNpx); npxs.forEach(el => ro.observe(el)); }
+  addEventListener('resize', fitNpx); fitNpx();
+  // carrousel des posts
+  const car = $('#npcar');
+  if (car) {
+    const tr = $('.np-track', car), figs = $$('figure', tr), dots = $('.np-dots', car);
+    dots.innerHTML = figs.map((_, i) => `<i data-i="${i}"></i>`).join('');
+    const cur = () => Math.round(tr.scrollLeft / (figs[0].offsetWidth + 18));
+    const mark = () => $$('i', dots).forEach((d, i) => d.classList.toggle('on', i === cur()));
+    tr.addEventListener('scroll', mark, { passive: true }); mark();
+    $$('button', car).forEach(b => b.addEventListener('click', () => tr.scrollBy({ left: +b.dataset.dir * (figs[0].offsetWidth + 18), behavior: reduce ? 'auto' : 'smooth' })));
+    $$('i', dots).forEach(d => d.addEventListener('click', () => tr.scrollTo({ left: d.dataset.i * (figs[0].offsetWidth + 18), behavior: reduce ? 'auto' : 'smooth' })));
+  }
 
   // vidéo de l'intro NEXT PLAY
   const npv = $('#npvid'), nps = $('.np-sound');
