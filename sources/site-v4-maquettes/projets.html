@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projets, options</title>
+<style>
+@font-face{font-family:U;src:url(fonts/unbounded-latin-900-normal.woff2)format('woff2');font-weight:900}
+@font-face{font-family:U;src:url(fonts/unbounded-latin-700-normal.woff2)format('woff2');font-weight:700}
+@font-face{font-family:F;src:url(fonts/funnel-display-latin-400-normal.woff2)format('woff2');font-weight:400}
+@font-face{font-family:F;src:url(fonts/funnel-display-latin-500-normal.woff2)format('woff2');font-weight:500}
+@font-face{font-family:F;src:url(fonts/funnel-display-latin-800-normal.woff2)format('woff2');font-weight:800}
+@font-face{font-family:M;src:url(fonts/mona-sans-latin-800-normal.woff2)format('woff2');font-weight:800}
+@font-face{font-family:I;src:url(fonts/instrument-serif-latin-400-italic.woff2)format('woff2');font-style:italic}
+@font-face{font-family:H;src:url(fonts/caveat-latin-700-normal.woff2)format('woff2');font-weight:700}
+:root{--ink:#121714;--paper:#F4F4F1;--sapin:#1F3828;--deep:#0F1C14;--gold:#E9A23B;--mute:#5E6660}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:F;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+section{display:none}
+body.P1 #p1,body.P2 #p2{display:block}
+
+/* ========== P1 : À l'affiche ========== */
+#p1{background:radial-gradient(120% 70% at 50% 0%,#1d3326 0%,var(--deep) 60%);color:#EDEBE4;padding:120px 48px 140px;position:relative;overflow:hidden}
+#p1:before{content:"";position:absolute;left:50%;top:-30%;width:70%;height:90%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(233,162,59,.18),transparent);pointer-events:none}
+#p1 .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:84px;position:relative}
+#p1 h2{font-family:U;font-weight:900;font-size:clamp(64px,8.6vw,140px);letter-spacing:-.04em;line-height:.88}
+#p1 .head p{max-width:22em;font-size:18px;line-height:1.5;color:#C9CCC3}
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;position:relative;align-items:start}
+.wall article:nth-child(2){margin-top:72px}
+.poster{aspect-ratio:707/1000;border-radius:3px;overflow:hidden;position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.poster:hover{transform:translateY(-10px);box-shadow:0 40px 80px -20px rgba(0,0,0,.8),0 0 80px -10px rgba(233,162,59,.45)}
+.poster>img{width:100%;height:100%;object-fit:cover;display:block}
+.billing{margin-top:26px;text-align:center;text-transform:uppercase;font-weight:500;font-size:11.5px;line-height:1.35;letter-spacing:.02em;color:#AEB3A8}
+.billing b{display:block;font-family:U;font-weight:700;font-size:15px;letter-spacing:0;color:#EDEBE4;margin-bottom:8px;text-transform:none}
+.see{display:block;margin:20px auto 0;width:max-content;font-weight:800;font-size:15px;color:var(--gold);border-bottom:1.5px solid currentColor;padding-bottom:2px}
+/* affiche Color */
+.p-color{background:#fff;color:#1b1b1b;padding:9% 9%}
+
+.p-color .t{z-index:2;position:absolute;left:9%;right:9%;bottom:20%;font-family:U;font-weight:900;font-size:clamp(28px,3.1vw,50px);line-height:.9;letter-spacing:-.04em}
+.p-color .d{z-index:2;position:absolute;left:9%;right:9%;bottom:7%;font-size:13px;line-height:1.35;font-weight:500;display:flex;justify-content:space-between;gap:12px}
+.p-color .d strong{font-weight:800}
+.powder{position:absolute;inset:0}.powder i{position:absolute;aspect-ratio:1;border-radius:50%;filter:blur(26px);opacity:.92;mix-blend-mode:multiply}
+.stamp{z-index:2;position:absolute;top:7%;right:7%;transform:rotate(8deg);border:2px solid #1b1b1b;border-radius:999px;padding:7px 14px;font-family:U;font-weight:700;font-size:12px;background:#fff}
+/* affiche NEXT PLAY */
+.p-np{background:#1F3828;color:#F1EBDD}
+.p-np svg{position:absolute;inset:0;width:100%;height:100%}
+.p-np .t{position:absolute;left:8%;top:7%;font-family:M;font-weight:800;font-size:clamp(34px,3.6vw,58px);line-height:.86;letter-spacing:-.03em}
+.p-np .s{position:absolute;left:8%;right:8%;bottom:8%;font-family:I;font-style:italic;font-size:clamp(20px,1.9vw,30px);line-height:1.05}
+.p-np .s small{display:block;font-family:F;font-style:normal;font-weight:800;font-size:12px;letter-spacing:.04em;color:var(--gold);margin-bottom:8px}
+
+/* ========== P2 : Collage éditorial ========== */
+#p2{padding:110px 48px 120px}
+#p2 .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+#p2 h2{font-family:U;font-weight:900;font-size:clamp(44px,5vw,80px);letter-spacing:-.035em;line-height:.92}
+#p2 .head p{max-width:24em;font-size:17px;line-height:1.5;color:var(--mute)}
+.spread{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center;min-height:760px;border-top:1.5px solid var(--ink);padding-top:56px}
+.spread .ctx{font-size:14px;font-weight:500;color:var(--mute)}
+.spread h3{font-family:U;font-weight:900;font-size:clamp(48px,5.4vw,88px);letter-spacing:-.04em;line-height:.9;margin:16px 0 24px;color:#C4572F}
+.spread p{font-size:18px;line-height:1.55;max-width:26em}
+.facts{display:flex;gap:36px;margin-top:34px}
+.facts div{font-size:14px;line-height:1.35;color:var(--mute);max-width:9em}
+.facts strong{display:block;font-family:U;font-weight:900;font-size:38px;letter-spacing:-.03em;color:var(--ink);margin-bottom:4px}
+.spread .see{color:var(--ink);border-color:#C4572F;margin:34px 0 0}
+.board{position:relative;height:720px}
+.board .bg{position:absolute;inset:6% 0 4% 10%;background:#9DB0C8;border-radius:4px}
+.it{position:absolute;box-shadow:0 18px 34px -14px rgba(20,25,22,.45);background:#fff}
+.it img{display:block;width:100%}
+.tape{position:absolute;width:120px;height:36px;background:url(img/paper/tape0.webp) center/100% 100%;opacity:.92}
+.note{position:absolute;font-family:H;font-weight:700;font-size:27px;line-height:1.05;color:#14251B}
+.note svg{position:absolute;overflow:visible}
+</style></head>
+<body>
+
+<section id="p1">
+  <div class="head"><h2>À&nbsp;l’affiche</h2><p>Trois projets détaillés&#8239;: un d’alternance, un d’école, un personnel. Chacun raconté de la demande au&nbsp;résultat.</p></div>
+  <div class="wall">
+    <article>
+      <div class="poster"><img src="img/nc/story.webp" style="object-position:50% 0%" alt="Visuel de la cérémonie d’accueil des Nouveaux Creillois 2026"></div>
+      <div class="billing"><b>Nouveaux Creillois</b>Un projet d’alternance à la Ville de Creil<br>Identité visuelle et supports print Axel Frise<br>Éditions 2025 et 2026<br>400 invitations imprimées en interne</div>
+      <a class="see">Voir le projet</a>
+    </article>
+    <article>
+      <div class="poster p-color">
+        <div class="powder"><i style="left:-10%;top:4%;width:70%;background:#F2559B"></i><i style="left:34%;top:-6%;width:62%;background:#F7C531"></i><i style="left:8%;top:30%;width:56%;background:#3FA7E0"></i><i style="left:46%;top:28%;width:58%;background:#8C5BD6"></i><i style="left:30%;top:14%;width:34%;background:#FF8A3D"></i></div>
+        <div class="stamp">Prochainement</div>
+        <div class="t">Color’<br>Solidaire</div>
+        <div class="d"><span><strong>Dimanche 4&nbsp;avril 2027</strong><br>Clairière de la Folie</span><span style="text-align:right">Tracy-le-Mont<br>au profit des Petits&nbsp;Princes</span></div>
+      </div>
+      <div class="billing"><b>Color’ Solidaire</b>Un projet d’école, BTS Communication<br>Course colorée caritative<br>au profit de l’association Les Petits Princes<br>Communication par la classe COM’9</div>
+      <a class="see">Voir le projet</a>
+    </article>
+    <article>
+      <div class="poster p-np">
+        <svg viewBox="0 0 707 1000" fill="none" stroke="#F1EBDD" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="50" y1="560" x2="657" y2="560" stroke-dasharray="2 14" opacity=".5"/>
+          <g stroke="#E9A23B" stroke-width="6"><circle cx="300" cy="610" r="20"/><circle cx="360" cy="610" r="20"/><circle cx="420" cy="610" r="20"/><circle cx="240" cy="612" r="20"/><circle cx="480" cy="612" r="20"/><circle cx="360" cy="690" r="20"/><circle cx="130" cy="615" r="20"/><circle cx="600" cy="625" r="20"/></g>
+          <g stroke-width="6"><path d="M285 520l26-26M311 520l-26-26"/><path d="M345 520l26-26M371 520l-26-26"/><path d="M405 520l26-26M431 520l-26-26"/><path d="M200 470l26-26M226 470l-26-26"/><path d="M500 470l26-26M526 470l-26-26"/><path d="M350 380l26-26M376 380l-26-26"/></g>
+          <path d="M600 600 C610 470 590 380 640 300" stroke="#E9A23B" stroke-width="6"/><path d="M622 318l18-20 4 26" stroke="#E9A23B" stroke-width="6"/>
+          <path d="M130 595 C150 500 230 430 300 330" stroke="#E9A23B" stroke-width="6" stroke-dasharray="14 12"/>
+          <path d="M360 710 C300 760 230 760 190 740" stroke="#E9A23B" stroke-width="6"/>
+        </svg>
+        <div class="t">NEXT<br>PLAY</div>
+        <div class="s"><small>DECODE, épisode 1</small>La NFL va revenir à&nbsp;Paris&#8239;: voici&nbsp;pourquoi</div>
+      </div>
+      <div class="billing"><b>NEXT PLAY</b>Un projet personnel<br>Média NFL écrit, monté et réalisé par Axel Frise<br>YouTube, TikTok et Instagram<br>Depuis le 22&nbsp;novembre 2026</div>
+      <a class="see">Voir le projet</a>
+    </article>
+  </div>
+</section>
+
+<section id="p2">
+  <div class="head"><h2>Trois projets<br>en détail</h2><p>Un projet d’alternance, un d’école, un personnel. Pour chacun&#8239;: la demande, mes choix, le&nbsp;résultat.</p></div>
+  <div class="spread">
+    <div>
+      <div class="ctx">Alternance, Ville de Creil, 2025-2026</div>
+      <h3>Nouveaux Creillois</h3>
+      <p>La cérémonie qui accueille les nouveaux habitants. J’en ai créé l’identité en 2025, puis une nouvelle direction artistique en 2026, déclinée sur tous les supports de la&nbsp;matinée.</p>
+      <div class="facts"><div><strong>2</strong>éditions, deux identités</div><div><strong>12</strong>supports en 2026</div><div><strong>400</strong>invitations imprimées</div></div>
+      <a class="see">Voir le projet</a>
+    </div>
+    <div class="board">
+      <div class="bg"></div>
+      <div class="it" style="left:16%;top:0;width:36%;transform:rotate(-3deg)"><img src="img/nc/aff.webp" alt=""><div class="tape" style="left:34%;top:-16px;transform:rotate(4deg)"></div></div>
+      <div class="it" style="left:50%;top:12%;width:46%;transform:rotate(3deg)"><img src="img/nc/inv-cover.webp" alt=""><div class="tape" style="right:-30px;top:-10px;transform:rotate(35deg)"></div></div>
+      <div class="it" style="left:58%;top:52%;width:22%;border-radius:14px;overflow:hidden;transform:rotate(-4deg)"><img src="img/nc/story.webp" alt=""></div>
+      <div class="it" style="left:12%;top:63%;width:42%;transform:rotate(2deg)"><img src="img/nc/bcom.webp" alt=""><div class="tape" style="left:-36px;top:30%;transform:rotate(-70deg)"></div></div>
+      <div class="note" style="left:83%;top:47%;width:170px;transform:rotate(-3deg)">invitation bilingue, à la demande du service
+        <svg width="80" height="70" style="left:-30px;top:-70px"><path d="M40 66 C30 40 20 22 2 6" stroke="#14251B" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M2 6l14 2M2 6l2 14" stroke="#14251B" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div class="note" style="left:-2%;top:44%;width:150px;transform:rotate(-5deg)">nouvelle DA 2026
+        <svg width="70" height="60" style="left:96px;top:-64px"><path d="M4 56 C20 40 36 22 60 6" stroke="#14251B" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M60 6l-14 2M60 6l-3 14" stroke="#14251B" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+    </div>
+  </div>
+</section>
+<script>document.body.className=(location.hash||'#P1').slice(1)</script>
+</body></html>
