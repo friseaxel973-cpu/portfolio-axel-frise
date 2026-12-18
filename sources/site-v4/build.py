@@ -32,12 +32,26 @@ COL = {'pink': '#F2559B', 'yellow': '#F7C531', 'blue': '#3FA7E0', 'violet': '#8C
 pg = re.sub(r'<img class="burst" src="img/color/blob-(\w+)\.webp" alt="" style="([^"]*)">', lambda m: f'<i class="burst" aria-hidden="true" style="{m.group(2)};background:{COL[m.group(1)]}"></i>', pg)
 i0 = pg.index('<article class="page np" id="p-next-play"'); i1 = pg.index('</article>', i0) + len('</article>')
 import json
-NPC = json.load(open(H.parent / 'next-play' / 'np_components.json'))
+NPC = json.load(open(''+str(H.parent/'next-play'/'np_components.json')+''))
 npp = (H / 'np_page.html').read_text()
-for k in ['miniature', 'ouverture', 'decryptage', 'schema']:
+for k in ['miniature', 'ouverture', 'decryptage']:
     npp = npp.replace('{{' + k.upper() + '}}', NPC[k])
-for i, p in enumerate(NPC['posts']):
-    npp = npp.replace('{{POST%d}}' % i, p)
+CAR = json.load(open('/home/claude/np/carrousels.json'))
+SER = [('brief', 'mardi', 'LE BRIEF', 'background:#24402F;color:#ECE6DA;box-shadow:inset 0 0 0 1px #9DB08A', 'Semaine 14&#8239;: l’actu NFL en 5&nbsp;infos'),
+       ('schema', 'jeudi', 'LE SCHÉMA', 'background:#ECE6DA;color:#121A14', 'Semaine 14&#8239;: la dernière action de Buccaneers –&nbsp;Ravens'),
+       ('rookie', 'dimanche', 'ROOKIE', 'background:#9DB08A;color:#121A14', 'Pourquoi un match de foot US s’arrête tout le&nbsp;temps')]
+tabs = ''.join(f'<button type="button" role="tab" id="t-{k}" aria-controls="c-{k}" aria-selected="{str(k == "schema").lower()}" tabindex="{0 if k == "schema" else -1}"><span>{d}</span><i class="tag" style="{st}">{n}</i></button>' for k, d, n, st, c in SER)
+pans = ''
+for k, d, n, st, c in SER:
+    sl = CAR[k]
+    figs = ''.join(f'<figure aria-label="Slide {i} sur {len(sl)}">{x}</figure>' for i, x in enumerate(sl, 1))
+    pans += (f'<div class="np-car" id="c-{k}" role="tabpanel" aria-labelledby="t-{k}"{"" if k == "schema" else " hidden"}>'
+             f'<p class="np-car-cap">{c}</p><div class="np-track" tabindex="0" aria-label="Carrousel {n}">{figs}</div>'
+             f'<div class="np-car-nav"><button type="button" data-dir="-1" aria-label="Slide précédente">‹</button>'
+             f'<span class="np-pos" aria-live="polite">1&#8202;/&#8202;{len(sl)}</span>'
+             f'<button type="button" data-dir="1" aria-label="Slide suivante">›</button></div></div>')
+npp = npp.replace('{{CARROUSELS}}', f'<div class="np-tabs" role="tablist" aria-label="Les carrousels par série">{tabs}</div>{pans}')
+npp = npp.replace('img/np/brief/', 'img/np/brief/')
 assert '{{' not in npp
 pg = pg[:i0] + npp + pg[i1:]
 pg += (H / 'box_page.html').read_text()

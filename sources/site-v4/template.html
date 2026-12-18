@@ -936,16 +936,21 @@ p{margin:0 0 1em}
   if ('ResizeObserver' in window) { const ro = new ResizeObserver(fitNpx); npxs.forEach(el => ro.observe(el)); }
   addEventListener('resize', fitNpx); fitNpx();
   // carrousel des posts
-  const car = $('#npcar');
-  if (car) {
-    const tr = $('.np-track', car), figs = $$('figure', tr), dots = $('.np-dots', car);
-    dots.innerHTML = figs.map((_, i) => `<i data-i="${i}"></i>`).join('');
-    const cur = () => Math.round(tr.scrollLeft / (figs[0].offsetWidth + 18));
-    const mark = () => $$('i', dots).forEach((d, i) => d.classList.toggle('on', i === cur()));
-    tr.addEventListener('scroll', mark, { passive: true }); mark();
-    $$('button', car).forEach(b => b.addEventListener('click', () => tr.scrollBy({ left: +b.dataset.dir * (figs[0].offsetWidth + 18), behavior: reduce ? 'auto' : 'smooth' })));
-    $$('i', dots).forEach(d => d.addEventListener('click', () => tr.scrollTo({ left: d.dataset.i * (figs[0].offsetWidth + 18), behavior: reduce ? 'auto' : 'smooth' })));
-  }
+  // carrousels NEXT PLAY : onglets + défilement
+  const tabs = $$('.np-tabs [role=tab]');
+  const pick = (b, focus) => { tabs.forEach(t => { const on = t === b; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; $('#' + t.getAttribute('aria-controls')).hidden = !on; }); if (focus) b.focus(); window.dispatchEvent(new Event('resize')); };
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => pick(b));
+    b.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); } });
+  });
+  $$('.np-car').forEach(car => {
+    const tr = $('.np-track', car), figs = $$('figure', tr), pos = $('.np-pos', car), [bp, bn] = $$('.np-car-nav button', car);
+    const step = () => figs[0].offsetWidth + 18;
+    const upd = () => { const i = Math.round(tr.scrollLeft / step()); pos.textContent = (i + 1) + '\u200A/\u200A' + figs.length; bp.disabled = tr.scrollLeft < 4; bn.disabled = tr.scrollLeft > tr.scrollWidth - tr.clientWidth - 4; };
+    tr.addEventListener('scroll', upd, { passive: true });
+    [bp, bn].forEach(b => b.addEventListener('click', () => tr.scrollBy({ left: +b.dataset.dir * step(), behavior: reduce ? 'auto' : 'smooth' })));
+    new ResizeObserver(upd).observe(tr); upd();
+  });
 
   // vidéo de l'intro NEXT PLAY
   const npv = $('#npvid'), nps = $('.np-sound');

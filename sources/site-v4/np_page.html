@@ -112,7 +112,7 @@
         <article style="--c:#5C6B4E">
           <svg viewBox="0 0 100 60" aria-hidden="true"><path d="M8 16 H 70 M8 32 H 88 M8 48 H 56" fill="none" stroke="#9DB08A" stroke-width="6" stroke-linecap="round"/></svg>
           <h4>LE BRIEF</h4><p>l’actu de la semaine, décryptée</p>
-          <span class="np-meta">carrousel 4:5 · 3 infos max<br>chaque mardi</span><i class="tag" style="background:#24402F;color:#ECE6DA;box-shadow:inset 0 0 0 1px #9DB08A">LE BRIEF</i>
+          <span class="np-meta">carrousel 4:5 · 5 infos<br>chaque mardi</span><i class="tag" style="background:#24402F;color:#ECE6DA;box-shadow:inset 0 0 0 1px #9DB08A">LE BRIEF</i>
         </article>
         <article style="--c:#E0603F">
           <svg viewBox="0 0 100 60" aria-hidden="true"><path d="M6 30 C 34 26, 64 27, 94 24" fill="none" stroke="#E0603F" stroke-width="6" stroke-linecap="round"/><path d="M10 44 C 38 40, 66 41, 90 38" fill="none" stroke="#E0603F" stroke-width="6" stroke-linecap="round"/></svg>
@@ -136,21 +136,11 @@
     </div>
   </section>
 
-  <!-- FORMATS COURTS -->
-  <section class="pad">
-    <div class="wrap np-short">
-      <figure class="np-fig vert">{{SCHEMA}}<figcaption>LE SCHÉMA en vertical, pour TikTok et les&nbsp;Reels</figcaption></figure>
-      <div>
-        <div class="np-head" style="margin-bottom:26px"><p class="np-k">les formats courts</p><h2 class="np-h">Le même sujet, adapté à chaque&nbsp;réseau.</h2><p>En vertical pour TikTok et les Reels, en carrousels 4:5 pour Instagram. Un sujet, plusieurs formats, sans copier-coller.</p></div>
-        <div class="np-car" id="npcar">
-          <div class="np-track">
-            <figure>{{POST0}}<figcaption>le chiffre clé d’un épisode</figcaption></figure>
-            <figure>{{POST1}}<figcaption>les bases, pour ceux qui débarquent</figcaption></figure>
-            <figure>{{POST2}}<figcaption>le teaser d’une interview</figcaption></figure>
-          </div>
-          <div class="np-car-nav"><button type="button" data-dir="-1" aria-label="Post précédent">‹</button><span class="np-dots"></span><button type="button" data-dir="1" aria-label="Post suivant">›</button></div>
-        </div>
-      </div>
+  <!-- CARROUSELS -->
+  <section class="pad np-weeks">
+    <div class="wrap">
+      <div class="np-head"><p class="np-k">les rendez-vous de la semaine</p><h2 class="np-h">Trois carrousels, trois&nbsp;rendez-vous.</h2><p>Le mardi, LE BRIEF résume l’actu NFL. Le jeudi, LE SCHÉMA redessine une action au marqueur. Le dimanche, ROOKIE explique les bases à ceux qui&nbsp;débarquent.</p></div>
+      {{CARROUSELS}}
     </div>
   </section>
 
