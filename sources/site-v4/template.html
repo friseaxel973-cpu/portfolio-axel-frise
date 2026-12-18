@@ -626,17 +626,13 @@ p{margin:0 0 1em}
       <div>
         <h2>NEXT PLAY<em>le football américain, expliqué en français</em></h2>
         <p style="margin-top:30px">Un média que je lance seul depuis le 22&nbsp;novembre 2026, né du projet de l’option sport du BTS. Ce n’est pas une fiche de l’épreuve, mais c’est le projet qui dit le mieux où je veux aller&#8239;: la communication sportive.</p>
-        <div class="facts"><div><strong>5</strong>séries éditoriales</div><div><strong>3</strong>plateformes</div><div><strong>4</strong>publications par semaine</div></div>
+        <div class="facts"><div><strong>5</strong>séries éditoriales</div><div><strong>3</strong>plateformes</div><div><strong>3</strong>rendez-vous par semaine</div></div>
         <a class="see" href="#next-play">Découvrir NEXT PLAY</a>
       </div>
-      <svg class="field" id="npfield" viewBox="0 0 640 420" role="img" aria-label="Une action de football américain tracée au marqueur, signature visuelle de NEXT PLAY">
-        <line x1="20" y1="250" x2="620" y2="250" stroke="#F1EBDD" stroke-width="3" stroke-dasharray="2 14" opacity=".5"/>
-        <g stroke="#E9A23B" stroke-width="5"><circle cx="230" cy="292" r="16"/><circle cx="280" cy="292" r="16"/><circle cx="330" cy="292" r="16"/><circle cx="380" cy="292" r="16"/><circle cx="430" cy="292" r="16"/><circle cx="330" cy="356" r="16"/><circle cx="110" cy="296" r="16"/><circle cx="560" cy="300" r="16"/></g>
-        <g stroke="#F1EBDD" stroke-width="5"><path d="M220 210l20 20m0-20-20 20M320 210l20 20m0-20-20 20M420 210l20 20m0-20-20 20M140 160l20 20m0-20-20 20M520 150l20 20m0-20-20 20M320 110l20 20m0-20-20 20"/></g>
-        <path class="draw" d="M110 278 C 110 180, 140 120, 230 100 S 380 80, 430 64" stroke="#E9A23B" stroke-width="5"/>
-        <path class="draw" d="M560 282 C 562 200, 520 150, 488 96" stroke="#E9A23B" stroke-width="5"/>
-        <path class="draw" d="M330 372 C 300 400, 240 400, 200 384" stroke="#E9A23B" stroke-width="5" stroke-dasharray="10 12"/>
-      </svg>
+      <div>
+        <a class="np-thumb" href="#next-play" aria-label="Voir le projet NEXT PLAY"><img src="img/np/miniature.webp" alt="Miniature de l’épisode 1 de DECODE : POURQUOI PARIS ?, la tour Eiffel entourée au marqueur" loading="lazy"><span class="np-play"><svg viewBox="0 0 14 14" width="11" height="11" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Épisode 1</span></a>
+        <p class="np-thumb-cap">DECODE, épisode 1&#8239;: la NFL va revenir à Paris, voici pourquoi.</p>
+      </div>
     </div>
       <div class="wrap perso-more">
       <article class="pm">
@@ -880,8 +876,6 @@ p{margin:0 0 1em}
   // ---------- scroll ----------
   const hero = $('#accueil'), himg = $('.hero .img'), htxt = $('.hero .txt'), bars = $$('.hero .bar');
   const boards = $$('.board');
-  const npPaths = $$('#npfield .draw');
-  npPaths.forEach(p => p.style.setProperty('--len', Math.ceil(p.getTotalLength())));
   const pano = $('#pano'), suite = $('#suite'), sBg1 = $('.s-bg .b1'), sBg2 = $('.s-bg .b2'), sSteps = $$('#ssteps .s-step'), segs = $$('#tl .seg'), playhead = $('#playhead'), tc = $('#tc'), tcode = $('.tcode');
   let lastStep = -1;
   function onScroll() {
@@ -894,8 +888,6 @@ p{margin:0 0 1em}
         htxt.style.transform = `translateY(${(-k * 10).toFixed(1)}vh)`; htxt.style.opacity = (1 - k * 1.5).toFixed(2);
         bars.forEach(b => b.style.height = `calc(var(--bar) + ${(k * 22).toFixed(1)}vh)`);
       }
-      const r = $('#npfield').getBoundingClientRect(), kk = Math.max(0, Math.min(1, (vh - r.top) / (vh * .75)));
-      npPaths.forEach((p, i) => p.style.setProperty('--k', Math.max(0, Math.min(1, kk * 1.3 - i * .15)).toFixed(3)));
       const pr = pano ? pano.parentElement.getBoundingClientRect() : { top: 1e9, bottom: -1 };
       if (pr.top < vh && pr.bottom > 0) { const k2 = 1 - (pr.bottom / (vh + pr.height)); pano.style.transform = `translateX(${(-k2 * 15).toFixed(2)}%)`; }
     }
@@ -933,6 +925,13 @@ p{margin:0 0 1em}
   // ouverture de l'accueil
   if (reduce || location.hash.length > 1) hero.classList.remove('opening');
   else { const img = $('.hero .img img'); const open = () => setTimeout(() => { hero.classList.remove('opening'); setTimeout(() => { bars.forEach(b => b.style.transition = 'none'); }, 1600); }, 250); img.complete ? open() : (img.onload = open, setTimeout(open, 2500)); }
+
+  // vidéo de l'intro NEXT PLAY
+  const npv = $('#npvid'), nps = $('.np-sound');
+  if (npv) {
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !reduce) npv.play().catch(() => {}); else npv.pause(); }), { threshold: .4 }).observe(npv);
+    nps.addEventListener('click', () => { npv.muted = !npv.muted; nps.setAttribute('aria-pressed', String(!npv.muted)); nps.textContent = npv.muted ? 'Activer le son' : 'Couper le son'; if (!npv.muted) npv.play().catch(() => {}); });
+  }
 
 /*JS_ROUTER*/
 

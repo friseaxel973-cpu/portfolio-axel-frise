@@ -550,6 +550,39 @@ p{margin:0 0 1em}
 @media (max-width:860px){.bx-logo h2,.page h2{font-size:clamp(30px,8.5vw,44px)}.p-hero h1,.bx .p-hero h1{font-size:clamp(36px,11vw,56px)!important}.fiche-head h2{font-size:clamp(30px,8vw,40px)}.pnav a b{font-size:24px}}
 .page{overflow-x:clip}
 
+/* NEXT PLAY v4.2 */
+.np{--np-bg:#121A14;--np-amber:#D4892A;--np-paper:#ECE6DA}
+.np-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,4vw,60px);align-items:end}
+.np-intro{margin:0;position:relative}
+.np-intro video{width:100%;aspect-ratio:16/9;border-radius:6px;background:#000;box-shadow:0 30px 60px -25px rgba(0,0,0,.8);display:block}
+.np-intro figcaption,.np-fig figcaption{font-size:13px;color:rgba(236,230,218,.6);padding-top:10px}
+.np-sound{position:absolute;right:12px;top:12px;border:0;border-radius:99px;background:rgba(18,26,20,.8);color:var(--np-paper);font-weight:700;font-size:13px;padding:7px 14px;backdrop-filter:blur(6px)}
+.np-sound[aria-pressed="true"]{background:var(--np-amber);color:#1b120a}
+.np-k{font-family:var(--hand);font-weight:700;font-size:24px;color:var(--np-amber);margin:0 0 8px}
+.np .mona{font-size:clamp(32px,3.8vw,58px);line-height:1}
+.np-2col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.np-2col p{color:rgba(236,230,218,.82)}
+.np-2col b{color:var(--np-paper)}
+.np-why{padding-top:clamp(50px,6vw,90px)}
+.np-head{max-width:820px;margin-bottom:34px}
+.np-head p:not(.np-k){color:rgba(236,230,218,.75);margin-top:16px}
+.np-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.np-fig{margin:0}
+.np-fig img{width:100%;border-radius:6px;box-shadow:0 24px 50px -28px rgba(0,0,0,.85)}
+.np-ep{background:#0D140F}
+.np-ep-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.np-ep-grid .big{grid-column:1/-1}
+.np-yt{margin-top:28px;background:var(--np-amber);color:#1b120a}
+.np-short{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:clamp(30px,4vw,60px);align-items:center}
+.np-fig.vert img{max-height:86vh;width:auto;max-width:100%;margin-inline:auto}
+.np-credit{font-size:12.5px;color:rgba(236,230,218,.5);margin-top:24px}
+.np-thumb{position:relative;display:block;border-radius:6px;overflow:hidden;box-shadow:0 34px 60px -26px rgba(0,0,0,.8);transform:rotate(1.2deg);transition:transform .5s var(--ease)}
+.np-thumb:hover{transform:rotate(0) translateY(-6px)}
+.np-thumb img{width:100%;display:block}
+.np-thumb .np-play{position:absolute;right:18px;top:18px;display:flex;align-items:center;gap:8px;background:#D4892A;color:#1b120a;font-weight:800;font-size:14px;padding:9px 16px;border-radius:99px}
+.np-thumb-cap{font-size:13px;color:#BDB6A1;margin-top:12px}
+@media (max-width:860px){.np-top,.np-2col,.np-duo,.np-ep-grid,.np-short{grid-template-columns:1fr}.np-fig.vert img{max-height:70vh}}
+
 
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
@@ -818,17 +851,13 @@ p{margin:0 0 1em}
       <div>
         <h2>NEXT PLAY<em>le football américain, expliqué en français</em></h2>
         <p style="margin-top:30px">Un média que je lance seul depuis le 22&nbsp;novembre 2026, né du projet de l’option sport du BTS. Ce n’est pas une fiche de l’épreuve, mais c’est le projet qui dit le mieux où je veux aller&#8239;: la communication sportive.</p>
-        <div class="facts"><div><strong>5</strong>séries éditoriales</div><div><strong>3</strong>plateformes</div><div><strong>4</strong>publications par semaine</div></div>
+        <div class="facts"><div><strong>5</strong>séries éditoriales</div><div><strong>3</strong>plateformes</div><div><strong>3</strong>rendez-vous par semaine</div></div>
         <a class="see" href="#next-play">Découvrir NEXT PLAY</a>
       </div>
-      <svg class="field" id="npfield" viewBox="0 0 640 420" role="img" aria-label="Une action de football américain tracée au marqueur, signature visuelle de NEXT PLAY">
-        <line x1="20" y1="250" x2="620" y2="250" stroke="#F1EBDD" stroke-width="3" stroke-dasharray="2 14" opacity=".5"/>
-        <g stroke="#E9A23B" stroke-width="5"><circle cx="230" cy="292" r="16"/><circle cx="280" cy="292" r="16"/><circle cx="330" cy="292" r="16"/><circle cx="380" cy="292" r="16"/><circle cx="430" cy="292" r="16"/><circle cx="330" cy="356" r="16"/><circle cx="110" cy="296" r="16"/><circle cx="560" cy="300" r="16"/></g>
-        <g stroke="#F1EBDD" stroke-width="5"><path d="M220 210l20 20m0-20-20 20M320 210l20 20m0-20-20 20M420 210l20 20m0-20-20 20M140 160l20 20m0-20-20 20M520 150l20 20m0-20-20 20M320 110l20 20m0-20-20 20"/></g>
-        <path class="draw" d="M110 278 C 110 180, 140 120, 230 100 S 380 80, 430 64" stroke="#E9A23B" stroke-width="5"/>
-        <path class="draw" d="M560 282 C 562 200, 520 150, 488 96" stroke="#E9A23B" stroke-width="5"/>
-        <path class="draw" d="M330 372 C 300 400, 240 400, 200 384" stroke="#E9A23B" stroke-width="5" stroke-dasharray="10 12"/>
-      </svg>
+      <div>
+        <a class="np-thumb" href="#next-play" aria-label="Voir le projet NEXT PLAY"><img src="img/np/miniature.webp" alt="Miniature de l’épisode 1 de DECODE : POURQUOI PARIS ?, la tour Eiffel entourée au marqueur" loading="lazy"><span class="np-play"><svg viewBox="0 0 14 14" width="11" height="11" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Épisode 1</span></a>
+        <p class="np-thumb-cap">DECODE, épisode 1&#8239;: la NFL va revenir à Paris, voici pourquoi.</p>
+      </div>
     </div>
       <div class="wrap perso-more">
       <article class="pm">
@@ -1149,73 +1178,107 @@ p{margin:0 0 1em}
   <header class="p-hero">
     <div class="wrap">
       <a class="back" href="#" data-goto="perso"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Retour à l’accueil</a>
-      <h1>NEXT PLAY<em>le football américain, expliqué en français</em></h1>
-      <div class="chips"><span>Projet personnel</span><span>Né de l'option sport du BTS</span><span>Lancé le 22&nbsp;novembre 2026</span><span>@nextplay_fr</span></div>
+      <div class="np-top">
+        <div>
+          <h1>NEXT PLAY<em>le football américain, expliqué en français</em></h1>
+          <div class="chips"><span>Projet personnel</span><span>Né de l’option sport du BTS</span><span>Lancé le 22&nbsp;novembre 2026</span><span>@nextplay_fr</span></div>
+        </div>
+        <figure class="np-intro">
+          <video id="npvid" src="img/np/intro.mp4" poster="img/np/intro-poster.webp" muted loop playsinline preload="metadata" aria-label="L’intro animée des vidéos NEXT PLAY"></video>
+          <button class="np-sound" type="button" aria-pressed="false">Activer le son</button>
+          <figcaption>L’intro des vidéos&#8239;: 5&nbsp;secondes, jingle compris.</figcaption>
+        </figure>
+      </div>
       <div class="p-intro">
-        <p class="lede">En France, le football américain se suit surtout en anglais. NEXT PLAY explique la NFL simplement : des épisodes analysés comme en salle vidéo, des schémas tracés au marqueur, l'actu de la semaine en carrousel. Je le lance seul, de la ligne éditoriale à la publication.</p>
+        <p class="lede">Un média que je lance seul, de la ligne éditoriale à la publication. NEXT PLAY explique la NFL comme dans la salle vidéo d’un coach&#8239;: on met pause, on dessine au marqueur, et l’action devient&nbsp;évidente.</p>
         <div class="kpis">
           <div><b>5</b><span>séries éditoriales</span></div>
           <div><b>3</b><span>plateformes</span></div>
-          <div><b>4</b><span>publications par semaine</span></div>
+          <div><b>3</b><span>rendez-vous par semaine</span></div>
         </div>
       </div>
     </div>
   </header>
-  <section class="pad" style="padding-top:10px">
-    <div class="wrap ep1">
-      <div class="ph"><img src="img/ia/scene.webp" alt="Image de la scène NEXT PLAY du film"><div class="sub">ok pause, là, regardez la ligne de scrimmage…</div></div>
+
+  <section class="pad np-why">
+    <div class="wrap np-2col">
+      <div><p class="np-k">Le constat</p><h2 class="mona">Un sport qui attire, mais qu’on explique peu en&nbsp;français.</h2></div>
       <div>
-        <p class="hand marker" style="margin:0 0 8px">épisode 1, série DECODE</p>
-        <h2 class="mona" style="font-size:clamp(34px,4vw,54px);line-height:1">La NFL va revenir à Paris : voici pourquoi</h2>
-        <p style="margin-top:18px;color:rgba(237,231,215,.78)">Un premier épisode soigné plutôt qu'une vidéo rapide sur l'actu : format horizontal, voix off, schémas animés. Publié le même jour sur YouTube et TikTok, pour comparer les deux plateformes.</p>
-        <p class="todo">capture ou lien de l'épisode à intégrer</p>
+        <p>Le 25&nbsp;octobre 2026, 78&nbsp;488 personnes ont rempli le Stade de France pour le premier match officiel de NFL en France. Le foot US intéresse, mais en français, rares sont les vidéos qui l’expliquent vraiment.</p>
+        <p><b>Ma réponse&#8239;:</b> partir de zéro et tout rendre visuel. Pas de visage à l’écran&#8239;: ma voix, des schémas tracés au marqueur et des chiffres vérifiés. Le public visé, ce sont autant les curieux qui n’ont jamais vu un match que les fans qui veulent comprendre ce qui se&nbsp;joue.</p>
       </div>
     </div>
   </section>
+
   <section class="pad" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head" style="margin-bottom:40px">
-        <h2 class="mona" style="font-size:clamp(36px,4.6vw,64px);line-height:1">LE SCHÉMA</h2>
-        <p style="color:rgba(237,231,215,.72)">Une action de match redessinée au marqueur, comme sur le tableau du coach. C'est la signature visuelle du média, la « Film Room ».</p>
+      <div class="np-head"><p class="np-k">L’identité</p><h2 class="mona">La salle vidéo du&nbsp;coach.</h2><p>Un fond vert, des annotations au marqueur, et un X ambré dans le logo&#8239;: le X de la défense sur le tableau du coach. Les couleurs viennent de ma tenue dans le film <i>Hors champ</i>&#8239;: le sweat vert, le jean blanc et mon bracelet œil de&nbsp;tigre.</p></div>
+      <div class="np-duo">
+        <figure class="np-fig"><img src="img/np/logo.webp" alt="Planche du logo NEXT PLAY : logo principal, avatar, version empilée et version sur image" loading="lazy"><figcaption>Le logo et ses déclinaisons</figcaption></figure>
+        <figure class="np-fig"><img src="img/np/palette.webp" alt="Palette œil de tigre : sapin nuit, vert chasseur, mousse, os, œil de tigre, sauge, brique, jaune sous-titre" loading="lazy"><figcaption>La palette «&#8239;œil de tigre&#8239;»&#8239;: une couleur, un rôle</figcaption></figure>
       </div>
-      <svg class="schema marker" id="schema" viewBox="0 0 900 360" role="img" aria-label="Schéma d'une action tracé au marqueur">
-        <line x1="40" y1="200" x2="860" y2="200" style="stroke-dasharray:10 10;opacity:.5"/>
-        <g class="o"><circle cx="300" cy="225" r="14"/><circle cx="350" cy="225" r="14"/><circle cx="400" cy="225" r="14"/><circle cx="450" cy="225" r="14"/><circle cx="500" cy="225" r="14"/><circle cx="400" cy="290" r="14"/><circle cx="150" cy="230" r="14"/><circle cx="700" cy="230" r="14"/><circle cx="560" cy="250" r="14"/></g>
-        <g class="x"><path d="M290 160l20 20m0-20-20 20M390 160l20 20m0-20-20 20M490 160l20 20m0-20-20 20M140 130l20 20m0-20-20 20M690 120l20 20m0-20-20 20M440 90l20 20m0-20-20 20"/></g>
-        <path class="draw" d="M150 216 C 150 120, 170 70, 260 60 S 420 50, 470 40" />
-        <path class="draw" d="M700 216 C 700 140, 640 110, 600 70" />
-        <path class="draw" d="M560 236 C 600 200, 700 190, 790 170" />
-        <path class="draw" d="M400 276 C 380 250, 330 250, 300 262" style="stroke-dasharray:6 8"/>
-      </svg>
     </div>
   </section>
+
   <section class="pad" style="padding-top:0">
     <div class="wrap">
-      <h2 class="mona" style="font-size:clamp(34px,4vw,54px);line-height:1;margin-bottom:30px">Cinq séries, une couleur chacune.</h2>
-      <div class="series">
-        <div class="serie" style="--c:#D9A040"><b>DECODE</b><p>Le grand format en chapitres : comprendre un sujet de fond.</p><span>YouTube, TikTok</span></div>
-        <div class="serie" style="--c:#8FB07A"><b>LE SCHÉMA</b><p>Une action redessinée au marqueur.</p><span>carrousel, chaque jeudi</span></div>
-        <div class="serie" style="--c:#E07B4F"><b>ROOKIE</b><p>Les règles de base, pour débuter.</p><span>chaque dimanche</span></div>
-        <div class="serie" style="--c:#6FA6B8"><b>MADE IN FRANCE</b><p>Les Français du foot US, en interviews.</p><span>à partir de décembre</span></div>
-        <div class="serie" style="--c:#D8CBAA"><b>LE BRIEF</b><p>L'actu de la semaine en quelques slides.</p><span>carrousel, chaque mardi</span></div>
+      <div class="np-head"><p class="np-k">La ligne éditoriale</p><h2 class="mona">Cinq séries, une couleur&nbsp;chacune.</h2><p>Chaque série a son geste au marqueur et sa couleur, pour qu’on reconnaisse un format d’un coup d’œil, même en&nbsp;miniature.</p></div>
+      <figure class="np-fig"><img src="img/np/series.webp" alt="Planche des séries : DECODE, LE SCHÉMA, ROOKIE, MADE IN FRANCE" loading="lazy"></figure>
+      <div class="series" style="margin-top:22px">
+        <div class="serie" style="--c:#D4892A"><b>DECODE</b><p>Le grand format en chapitres&#8239;: comprendre un sujet de fond.</p><span>YouTube et TikTok, une fois par mois</span></div>
+        <div class="serie" style="--c:#ECE6DA"><b>LE SCHÉMA</b><p>Une action de la semaine, redessinée au marqueur.</p><span>chaque jeudi</span></div>
+        <div class="serie" style="--c:#9DB08A"><b>ROOKIE</b><p>Les bases, pour ceux qui débarquent.</p><span>chaque dimanche</span></div>
+        <div class="serie" style="--c:#E0603F"><b>MADE IN FRANCE</b><p>Les Français du foot US, en interviews.</p><span>en préparation</span></div>
+        <div class="serie" style="--c:#7FA88A"><b>LE BRIEF</b><p>L’actu de la semaine en quelques slides.</p><span>chaque mardi</span></div>
       </div>
-      <h2 class="mona" style="font-size:clamp(28px,3vw,40px);line-height:1;margin:clamp(60px,7vw,90px) 0 22px">Une semaine de publication.</h2>
-      <div class="week">
+    </div>
+  </section>
+
+  <section class="pad np-ep">
+    <div class="wrap">
+      <div class="np-head"><p class="np-k">Épisode 1, série DECODE</p><h2 class="mona">La NFL va revenir à Paris&#8239;: voici&nbsp;pourquoi.</h2><p>Un premier épisode soigné plutôt qu’une vidéo rapide sur l’actu&#8239;: 5&nbsp;chapitres (la carte, les fans, l’équipe, le stade, la suite), en voix off, avec des schémas animés. Publié le 22&nbsp;novembre 2026 sur YouTube et TikTok en même temps, pour comparer les deux plateformes, puis décliné en 3&nbsp;Shorts et 2&nbsp;carrousels&nbsp;Instagram.</p></div>
+      <div class="np-ep-grid">
+        <figure class="np-fig big"><img src="img/np/miniature.webp" alt="Miniature de l’épisode : POURQUOI PARIS ?, la tour Eiffel entourée au marqueur" loading="lazy"><figcaption>La miniature</figcaption></figure>
+        <figure class="np-fig"><img src="img/np/ouverture.webp" alt="Écran d’ouverture du chapitre 1, le Stade de France plein, sous-titre jaune" loading="lazy"><figcaption>L’ouverture du chapitre 1</figcaption></figure>
+        <figure class="np-fig"><img src="img/np/decryptage.webp" alt="Une ligne de scrimmage annotée au marqueur : le snap, le centre, les défenseurs" loading="lazy"><figcaption>Le décryptage au marqueur</figcaption></figure>
+      </div>
+      <a class="btn np-yt" href="https://youtu.be/HaTpo0lvJD4" target="_blank" rel="noopener"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Voir l’épisode sur YouTube</a>
+    </div>
+  </section>
+
+  <section class="pad" style="padding-top:0">
+    <div class="wrap np-short">
+      <figure class="np-fig vert"><img src="img/np/schema.webp" alt="LE SCHÉMA en vidéo verticale : le play-action dessiné sur un terrain vu du ciel" loading="lazy"></figure>
+      <div>
+        <div class="np-head" style="margin-bottom:26px"><p class="np-k">Les formats courts</p><h2 class="mona">Le même sujet, adapté à chaque&nbsp;réseau.</h2><p>LE SCHÉMA en vertical pour TikTok et les Reels, des carrousels au format 4:5 pour Instagram. Un sujet, plusieurs formats, sans copier-coller.</p></div>
+        <figure class="np-fig"><img src="img/np/posts.webp" alt="Trois posts Instagram au format 4:5, un par série" loading="lazy"><figcaption>Un post par série, au format 4:5</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" style="padding-top:0">
+    <div class="wrap">
+      <div class="np-head"><p class="np-k">L’organisation</p><h2 class="mona">Une production, trois&nbsp;réseaux.</h2><p>Un épisode DECODE nourrit une quinzaine de formats courts. Chaque semaine suit le même rythme, préparé le&nbsp;lundi.</p></div>
+      <figure class="np-fig"><img src="img/np/ecosysteme.webp" alt="Tableau de l’écosystème : chaque série, son format sur YouTube, TikTok et Instagram, et son rythme" loading="lazy"><figcaption>La planche de départ&#8239;: quel format sur quel réseau. Le rythme a été ajusté depuis, voici la semaine actuelle&#8239;:</figcaption></figure>
+      <div class="week" style="margin-top:22px">
         <div><i>lundi</i><b>Préparation</b>actu, choix des actions</div>
-        <div style="--c:#D8CBAA"><i>mardi</i><b>LE BRIEF</b></div>
+        <div style="--c:#7FA88A"><i>mardi</i><b>LE BRIEF</b>carrousel</div>
         <div><i>mercredi</i></div>
-        <div style="--c:#8FB07A"><i>jeudi</i><b>LE SCHÉMA</b></div>
+        <div style="--c:#ECE6DA"><i>jeudi</i><b>LE SCHÉMA</b>carrousel</div>
         <div><i>vendredi</i></div>
         <div><i>samedi</i></div>
-        <div style="--c:#E07B4F"><i>dimanche</i><b>ROOKIE</b></div>
+        <div style="--c:#9DB08A"><i>dimanche</i><b>ROOKIE</b></div>
       </div>
+      <p class="np-credit">Visuels&#8239;: planches de la direction artistique. Photos de joueurs et de stades&#8239;: Unsplash, libres de droits.</p>
     </div>
   </section>
+
   <section class="pad" style="padding-top:0">
     <div class="wrap" id="fiche-np"></div>
     <nav class="wrap pnav" aria-label="Autres projets"><a href="#" data-goto="perso"><span>Retour</span><b>L’accueil</b></a><a href="#nouveaux-creillois"><span>Les projets détaillés</span><b>Nouveaux Creillois</b></a></nav>
   </section>
 </article>
+
 
 
 <!-- ============ PAGE : MY WORLDWIDE BOX ============ -->
@@ -1415,7 +1478,7 @@ p{margin:0 0 1em}
       sup: 'Épisodes vidéo DECODE, carrousels LE BRIEF et LE SCHÉMA, vidéos ROOKIE, interviews MADE IN FRANCE.',
       outils: 'YouTube, TikTok, Instagram. Montage réalisé avec Claude, à partir de mes scripts et de ma voix',
       role: "Tout : ligne éditoriale, direction artistique, scripts, voix off, choix des actions, publication et suivi.",
-      res: ['Statistiques à intégrer : vues, abonnés, rétention', 'Test YouTube contre TikTok sur l’épisode 1 : conclusion attendue en février'],
+      res: ['Épisode 1 publié le 22 novembre 2026 sur YouTube et TikTok, puis 3 Shorts et 2 carrousels', 'Comptes créés et habillés sur les trois réseaux : logo, bannières, bios', 'Statistiques à intégrer : vues, abonnés, rétention'],
       skills: [[1, 'Étude de ce qui existe et de comment se démarquer'], [1, 'DA « Film Room », séries, scripts'], [1, 'Publication sur trois plateformes, rythme hebdomadaire'], [0, 'Pas d’achat de prestation pour l’instant'], [1, 'Suivi des statistiques et test entre plateformes']],
       choix: "La « Film Room » : des schémas au marqueur comme sur le tableau du coach, pour expliquer plutôt que commenter. Une couleur par série pour qu'on reconnaisse un format d'un coup d'œil. Pas de visage : la voix et le schéma suffisent.",
       refl: 'À rédiger avec les premiers résultats.',
@@ -1553,8 +1616,6 @@ p{margin:0 0 1em}
   // ---------- scroll ----------
   const hero = $('#accueil'), himg = $('.hero .img'), htxt = $('.hero .txt'), bars = $$('.hero .bar');
   const boards = $$('.board');
-  const npPaths = $$('#npfield .draw');
-  npPaths.forEach(p => p.style.setProperty('--len', Math.ceil(p.getTotalLength())));
   const pano = $('#pano'), suite = $('#suite'), sBg1 = $('.s-bg .b1'), sBg2 = $('.s-bg .b2'), sSteps = $$('#ssteps .s-step'), segs = $$('#tl .seg'), playhead = $('#playhead'), tc = $('#tc'), tcode = $('.tcode');
   let lastStep = -1;
   function onScroll() {
@@ -1567,8 +1628,6 @@ p{margin:0 0 1em}
         htxt.style.transform = `translateY(${(-k * 10).toFixed(1)}vh)`; htxt.style.opacity = (1 - k * 1.5).toFixed(2);
         bars.forEach(b => b.style.height = `calc(var(--bar) + ${(k * 22).toFixed(1)}vh)`);
       }
-      const r = $('#npfield').getBoundingClientRect(), kk = Math.max(0, Math.min(1, (vh - r.top) / (vh * .75)));
-      npPaths.forEach((p, i) => p.style.setProperty('--k', Math.max(0, Math.min(1, kk * 1.3 - i * .15)).toFixed(3)));
       const pr = pano ? pano.parentElement.getBoundingClientRect() : { top: 1e9, bottom: -1 };
       if (pr.top < vh && pr.bottom > 0) { const k2 = 1 - (pr.bottom / (vh + pr.height)); pano.style.transform = `translateX(${(-k2 * 15).toFixed(2)}%)`; }
     }
@@ -1606,6 +1665,13 @@ p{margin:0 0 1em}
   // ouverture de l'accueil
   if (reduce || location.hash.length > 1) hero.classList.remove('opening');
   else { const img = $('.hero .img img'); const open = () => setTimeout(() => { hero.classList.remove('opening'); setTimeout(() => { bars.forEach(b => b.style.transition = 'none'); }, 1600); }, 250); img.complete ? open() : (img.onload = open, setTimeout(open, 2500)); }
+
+  // vidéo de l'intro NEXT PLAY
+  const npv = $('#npvid'), nps = $('.np-sound');
+  if (npv) {
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !reduce) npv.play().catch(() => {}); else npv.pause(); }), { threshold: .4 }).observe(npv);
+    nps.addEventListener('click', () => { npv.muted = !npv.muted; nps.setAttribute('aria-pressed', String(!npv.muted)); nps.textContent = npv.muted ? 'Activer le son' : 'Couper le son'; if (!npv.muted) npv.play().catch(() => {}); });
+  }
 
   // ---------- routeur ----------
   const ROUTES = { 'nouveaux-creillois': 'Nouveaux Creillois', 'color-solidaire': 'Color’ Solidaire', 'box': 'My Worldwide Box', 'next-play': 'NEXT PLAY' };

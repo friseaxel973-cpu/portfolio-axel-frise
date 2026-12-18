@@ -30,6 +30,8 @@ pg = a + 'id="p-next-play"' + b
 pg = pg.replace('img/np/t-stadium.webp', 'img/ia/scene.webp')
 COL = {'pink': '#F2559B', 'yellow': '#F7C531', 'blue': '#3FA7E0', 'violet': '#8C5BD6'}
 pg = re.sub(r'<img class="burst" src="img/color/blob-(\w+)\.webp" alt="" style="([^"]*)">', lambda m: f'<i class="burst" aria-hidden="true" style="{m.group(2)};background:{COL[m.group(1)]}"></i>', pg)
+i0 = pg.index('<article class="page np" id="p-next-play"'); i1 = pg.index('</article>', i0) + len('</article>')
+pg = pg[:i0] + (H / 'np_page.html').read_text() + pg[i1:]
 pg += (H / 'box_page.html').read_text()
 
 # --- JS ---
@@ -51,6 +53,8 @@ bx = '''    bx: {
 '''
 data = data.replace("    np: {", bx + "    np: {")
 data = data.replace("$('#fiche-np').innerHTML = fiche(FICHES.np);", "$('#fiche-np').innerHTML = fiche(FICHES.np);\n  $('#fiche-bx').innerHTML = fiche(FICHES.bx);")
+data = data.replace("res: ['Statistiques à intégrer : vues, abonnés, rétention', 'Test YouTube contre TikTok sur l’épisode 1 : conclusion attendue en février']", "res: ['Épisode 1 publié le 22 novembre 2026 sur YouTube et TikTok, puis 3 Shorts et 2 carrousels', 'Comptes créés et habillés sur les trois réseaux : logo, bannières, bios', 'Statistiques à intégrer : vues, abonnés, rétention']")
+assert "Épisode 1 publié le 22 novembre" in data
 assert "fiche(FICHES.bx)" in data and "bx: {" in data
 jsp = (V3 / 'js_pages.js').read_text()
 
