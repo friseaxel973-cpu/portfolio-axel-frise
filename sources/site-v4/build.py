@@ -32,9 +32,11 @@ COL = {'pink': '#F2559B', 'yellow': '#F7C531', 'blue': '#3FA7E0', 'violet': '#8C
 pg = re.sub(r'<img class="burst" src="img/color/blob-(\w+)\.webp" alt="" style="([^"]*)">', lambda m: f'<i class="burst" aria-hidden="true" style="{m.group(2)};background:{COL[m.group(1)]}"></i>', pg)
 i0 = pg.index('<article class="page np" id="p-next-play"'); i1 = pg.index('</article>', i0) + len('</article>')
 import json
-NPC = json.load(open(''+str(H.parent/'next-play'/'np_components.json')+''))
+NPC = json.load(open('/home/claude/np/np_components.json'))
+MINI = '<img class="np-mini" src="img/np/miniature.webp" alt="Miniature de DECODE, épisode 1 : NFL × Paris, 78 488 fans au Stade de France, saison 2 ?" width="1280" height="720" loading="lazy">'
 npp = (H / 'np_page.html').read_text()
-for k in ['miniature', 'ouverture', 'decryptage']:
+npp = npp.replace('{{MINIATURE}}', MINI)
+for k in ['ouverture', 'decryptage']:
     npp = npp.replace('{{' + k.upper() + '}}', NPC[k])
 CAR = json.load(open('/home/claude/np/carrousels.json'))
 SER = [('brief', 'mardi', 'LE BRIEF', 'background:#24402F;color:#ECE6DA;box-shadow:inset 0 0 0 1px #9DB08A', 'Semaine 14&#8239;: l’actu NFL en 5&nbsp;infos'),
@@ -80,7 +82,7 @@ assert "Épisode 1 publié le 22 novembre" in data
 assert "fiche(FICHES.bx)" in data and "bx: {" in data
 jsp = (V3 / 'js_pages.js').read_text()
 
-t = t.replace('<!--NP_MINI-->', NPC['miniature'].replace('id="miniature-', 'id="hm-miniature-').replace('url(#miniature-', 'url(#hm-miniature-'))
+t = t.replace('<!--NP_MINI-->', MINI)
 t = t.replace('/*PAGES_CSS*/', css).replace('/*PAGES_HTML*/', pg)
 t = t.replace('/*JS_DATA*/', data).replace('/*JS_PAGES*/', jsp)
 t = t.replace('/*JS_ROUTER*/', (H / 'router.js').read_text()).replace('/*FRTYPO*/', (H / 'frtypo.js').read_text())

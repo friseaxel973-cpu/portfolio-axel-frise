@@ -679,8 +679,9 @@ p{margin:0 0 1em}
 /* accueil : miniature */
 .np-thumb{position:relative;display:block;border-radius:6px;transform:rotate(1.2deg);transition:transform .5s var(--ease);text-decoration:none}
 .np-thumb:hover{transform:rotate(0) translateY(-6px)}
-.np-thumb .npx{box-shadow:0 34px 60px -26px rgba(0,0,0,.8)}
-.np-thumb .np-play{position:absolute;right:16px;top:16px;z-index:3;display:flex;align-items:center;gap:8px;background:#D4892A;color:#2A1A0C;font-family:'Martian Mono',monospace;font-weight:800;font-size:12px;padding:8px 13px;border-radius:3px}
+.np-mini{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:4px}
+.np-thumb .np-mini{box-shadow:0 34px 60px -26px rgba(0,0,0,.8)}
+.np-thumb .np-play{position:absolute;right:16px;bottom:16px;z-index:3;display:flex;align-items:center;gap:8px;background:#D4892A;color:#2A1A0C;font-family:'Martian Mono',monospace;font-weight:800;font-size:12px;padding:8px 13px;border-radius:3px}
 .np-thumb-cap{font-family:'Martian Mono',monospace;font-size:11.5px;text-transform:uppercase;color:#BDB6A1;margin-top:12px}
 @media (max-width:1100px){.np-pal{grid-template-columns:repeat(4,minmax(0,1fr))}.np-series{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){
@@ -1037,32 +1038,8 @@ p{margin:0 0 1em}
         <a class="see" href="#next-play">Découvrir NEXT PLAY</a>
       </div>
       <div>
-        <a class="np-thumb" href="#next-play" aria-label="Voir le projet NEXT PLAY"><div class="npx" style="--w:1280;--h:720"><div class="npx-stage"><div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #121A14; color: #ECE6DA; font-family: 'Mona Sans', sans-serif">
-  <img src="img/np/ph/fb7818ff.webp" alt="La tour Eiffel illuminée de nuit au-dessus de Paris" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: contrast(1.12) saturate(1.1)">
-  <div style="position: absolute; inset: 0; background: #24402F; mix-blend-mode: color; opacity: 0.35"></div>
-  <div style="position: absolute; inset: 0; background: #D4892A; mix-blend-mode: soft-light; opacity: 0.3"></div>
-  <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,26,20,0.75) 0%, rgba(18,26,20,0.25) 55%, rgba(18,26,20,0) 75%)"></div>
-
-  <svg viewBox="0 0 1280 720" style="position: absolute; inset: 0; width: 1280px; height: 720px" aria-hidden="true">
-    <defs><filter id="hm-miniature-mkTMi" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap><feDropShadow in="d" dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.6"></feDropShadow></filter></defs>
-    <g filter="url(#hm-miniature-mkTMi)" fill="none" stroke="#D4892A" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M928 162 C 1040 170, 1060 420, 1036 560 C 1018 668, 840 690, 818 560 C 796 430, 812 180, 940 150 C 980 142, 1010 160, 1020 176" stroke-width="10"></path>
-      <path d="M690 352 C 730 360, 772 400, 806 470" stroke-width="10"></path>
-      <path d="M780 462 L808 476 L814 446" stroke-width="10"></path>
-    </g>
-  </svg>
-
-  <div style="position: absolute; left: 64px; top: 150px; display: flex; flex-direction: column; align-items: flex-start">
-    <span style="background: #D4892A; color: #3A2414; font-family: 'Martian Mono', monospace; font-weight: 800; font-size: 20px; letter-spacing: 0.04em; padding: 6px 12px; margin-bottom: 22px">DECODE · CH.1</span>
-    <span style="font-weight: 900; font-stretch: 125%; font-size: 108px; line-height: 0.9; letter-spacing: -0.01em; text-shadow: 0 6px 30px rgba(0,0,0,0.6)">POURQUOI</span>
-    <span style="font-weight: 900; font-stretch: 125%; font-size: 150px; line-height: 0.9; letter-spacing: -0.01em; color: #D4892A; text-shadow: 0 6px 30px rgba(0,0,0,0.6)">PARIS ?</span>
-  </div>
-
-  <span style="position: absolute; left: 1060px; top: 600px; font-family: 'Caveat Brush', cursive; font-size: 46px; line-height: 1; color: #ECE6DA; transform: rotate(-6deg); text-shadow: 0 2px 8px rgba(0,0,0,0.8)">la NFL<br>débarque</span>
-
-  <div style="position: absolute; left: 64px; bottom: 44px; white-space: nowrap; font-weight: 900; font-stretch: 125%; font-size: 26px; line-height: 1; color: #ECE6DA">NE<svg viewBox="0 0 60 54" aria-hidden="true" style="display: inline-block; vertical-align: baseline; width: 0.78em; height: 0.72em; margin: 0 0.02em; overflow: visible"><path d="M6 6 C 20 20, 38 34, 54 48" fill="none" stroke="#D4892A" stroke-width="10" stroke-linecap="round"></path><path d="M53 5 C 38 20, 22 34, 7 49" fill="none" stroke="#D4892A" stroke-width="10" stroke-linecap="round"></path></svg>T PLAY</div>
-</div></div></div><span class="np-play"><svg viewBox="0 0 14 14" width="11" height="11" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Épisode 1</span></a>
-        <p class="np-thumb-cap">DECODE, épisode 1&#8239;: la NFL va revenir à Paris, voici pourquoi.</p>
+        <a class="np-thumb" href="#next-play" aria-label="Voir le projet NEXT PLAY"><img class="np-mini" src="img/np/miniature.webp" alt="Miniature de DECODE, épisode 1 : NFL × Paris, 78 488 fans au Stade de France, saison 2 ?" width="1280" height="720" loading="lazy"><span class="np-play"><svg viewBox="0 0 14 14" width="11" height="11" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Épisode 1</span></a>
+        <p class="np-thumb-cap">DECODE, épisode 1&#8239;: NFL × Paris, saison&nbsp;2&#8239;?</p>
       </div>
     </div>
       <div class="wrap perso-more">
@@ -1509,31 +1486,7 @@ p{margin:0 0 1em}
   <section class="pad np-ep">
     <div class="wrap">
       <div class="np-head"><p class="np-k">épisode 1, série DECODE</p><h2 class="np-h">La NFL va revenir à Paris&#8239;: voici&nbsp;pourquoi.</h2><p>Un premier épisode soigné plutôt qu’une vidéo rapide sur l’actu&#8239;: 5&nbsp;chapitres (la carte, les fans, l’équipe, le stade, la suite), en voix off, avec des schémas animés. Publié le 22&nbsp;novembre 2026 sur YouTube et TikTok en même temps, pour comparer les deux plateformes, puis décliné en 3&nbsp;Shorts et 2&nbsp;carrousels&nbsp;Instagram.</p></div>
-      <figure class="np-fig"><div class="npx" style="--w:1280;--h:720"><div class="npx-stage"><div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #121A14; color: #ECE6DA; font-family: 'Mona Sans', sans-serif">
-  <img src="img/np/ph/fb7818ff.webp" alt="La tour Eiffel illuminée de nuit au-dessus de Paris" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: contrast(1.12) saturate(1.1)">
-  <div style="position: absolute; inset: 0; background: #24402F; mix-blend-mode: color; opacity: 0.35"></div>
-  <div style="position: absolute; inset: 0; background: #D4892A; mix-blend-mode: soft-light; opacity: 0.3"></div>
-  <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,26,20,0.75) 0%, rgba(18,26,20,0.25) 55%, rgba(18,26,20,0) 75%)"></div>
-
-  <svg viewBox="0 0 1280 720" style="position: absolute; inset: 0; width: 1280px; height: 720px" aria-hidden="true">
-    <defs><filter id="miniature-mkTMi" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap><feDropShadow in="d" dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.6"></feDropShadow></filter></defs>
-    <g filter="url(#miniature-mkTMi)" fill="none" stroke="#D4892A" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M928 162 C 1040 170, 1060 420, 1036 560 C 1018 668, 840 690, 818 560 C 796 430, 812 180, 940 150 C 980 142, 1010 160, 1020 176" stroke-width="10"></path>
-      <path d="M690 352 C 730 360, 772 400, 806 470" stroke-width="10"></path>
-      <path d="M780 462 L808 476 L814 446" stroke-width="10"></path>
-    </g>
-  </svg>
-
-  <div style="position: absolute; left: 64px; top: 150px; display: flex; flex-direction: column; align-items: flex-start">
-    <span style="background: #D4892A; color: #3A2414; font-family: 'Martian Mono', monospace; font-weight: 800; font-size: 20px; letter-spacing: 0.04em; padding: 6px 12px; margin-bottom: 22px">DECODE · CH.1</span>
-    <span style="font-weight: 900; font-stretch: 125%; font-size: 108px; line-height: 0.9; letter-spacing: -0.01em; text-shadow: 0 6px 30px rgba(0,0,0,0.6)">POURQUOI</span>
-    <span style="font-weight: 900; font-stretch: 125%; font-size: 150px; line-height: 0.9; letter-spacing: -0.01em; color: #D4892A; text-shadow: 0 6px 30px rgba(0,0,0,0.6)">PARIS ?</span>
-  </div>
-
-  <span style="position: absolute; left: 1060px; top: 600px; font-family: 'Caveat Brush', cursive; font-size: 46px; line-height: 1; color: #ECE6DA; transform: rotate(-6deg); text-shadow: 0 2px 8px rgba(0,0,0,0.8)">la NFL<br>débarque</span>
-
-  <div style="position: absolute; left: 64px; bottom: 44px; white-space: nowrap; font-weight: 900; font-stretch: 125%; font-size: 26px; line-height: 1; color: #ECE6DA">NE<svg viewBox="0 0 60 54" aria-hidden="true" style="display: inline-block; vertical-align: baseline; width: 0.78em; height: 0.72em; margin: 0 0.02em; overflow: visible"><path d="M6 6 C 20 20, 38 34, 54 48" fill="none" stroke="#D4892A" stroke-width="10" stroke-linecap="round"></path><path d="M53 5 C 38 20, 22 34, 7 49" fill="none" stroke="#D4892A" stroke-width="10" stroke-linecap="round"></path></svg>T PLAY</div>
-</div></div></div><figcaption>la miniature</figcaption></figure>
+      <figure class="np-fig"><img class="np-mini" src="img/np/miniature.webp" alt="Miniature de DECODE, épisode 1 : NFL × Paris, 78 488 fans au Stade de France, saison 2 ?" width="1280" height="720" loading="lazy"><figcaption>la miniature</figcaption></figure>
       <div class="np-ep-grid">
         <figure class="np-fig"><div class="npx" style="--w:1280;--h:720"><div class="npx-stage"><div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #121A14; color: #ECE6DA; font-family: 'Mona Sans', sans-serif">
   <img src="img/np/ph/94f3c9e8.webp" alt="Le Stade de France plein, de nuit, téléphones allumés dans les tribunes" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; filter: brightness(0.74) contrast(1.12) saturate(0.95)">
