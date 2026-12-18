@@ -274,7 +274,7 @@ p{margin:0 0 1em}
 .panorama{position:relative;margin:clamp(50px,6vw,80px) 0;height:clamp(220px,30vw,420px);overflow:hidden;background:#cfd6dc}
 .panorama img{position:absolute;top:0;left:0;height:100%;width:118%;max-width:none;object-fit:cover;will-change:transform}
 .panorama .credit{position:absolute;right:var(--gut);bottom:12px;font-size:12px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
-.missions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.missions{margin-top:clamp(60px,7vw,90px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
 .missions div{padding:20px 26px 0 0}
 .missions b{display:block;font-family:var(--f1);font-weight:900;font-size:21px;letter-spacing:-.035em;margin-bottom:8px}
 .missions p{font-size:15.5px;color:var(--ink-soft);margin:0}
@@ -703,13 +703,13 @@ p{margin:0 0 1em}
   <!-- LE TERRAIN : CREIL -->
   <section class="creil" id="creil">
     <div class="wrap ic-grid">
-      <h2>Mon terrain&#8239;: la Ville de&nbsp;Creil.</h2>
+      <h2>En alternance à la Ville de&nbsp;Creil.</h2>
       <div>
         <p class="lede">Depuis 2025, je suis alternant au service communication de la Ville de Creil, dans l’Oise. Environ 36&nbsp;000 habitants, et des événements toute l’année&#8239;: cérémonies, marchés, fêtes, salons. Mon travail&#8239;: les faire connaître et donner envie d’y&nbsp;venir.</p>
         <div class="rythme"><div><strong>3&nbsp;jours</strong>par semaine à la mairie</div><div><strong>2&nbsp;jours</strong>en BTS, à Compiègne</div><div><strong>2&nbsp;ans</strong>d’alternance, de 2025 à 2027</div></div>
       </div>
     </div>
-    <div class="panorama"><img id="pano" src="img/creil/panorama.webp" alt="Vue panoramique de Creil, ses toits, son église et ses collines boisées" loading="lazy"><span class="credit">Creil. Photo&#8239;: Ville de Creil</span></div>
+    <!-- PANORAMA : à remettre avec une photo HD de Creil -->
     <div class="wrap missions">
       <div><b>Événementiel</b><p>Les supports des cérémonies, des fêtes et des marchés, de l’invitation au fléchage.</p></div>
       <div><b>Print</b><p>Affiches, bons, programmes, tickets, imprimés et façonnés en interne.</p></div>
@@ -1569,7 +1569,7 @@ p{margin:0 0 1em}
       }
       const r = $('#npfield').getBoundingClientRect(), kk = Math.max(0, Math.min(1, (vh - r.top) / (vh * .75)));
       npPaths.forEach((p, i) => p.style.setProperty('--k', Math.max(0, Math.min(1, kk * 1.3 - i * .15)).toFixed(3)));
-      const pr = pano.parentElement.getBoundingClientRect();
+      const pr = pano ? pano.parentElement.getBoundingClientRect() : { top: 1e9, bottom: -1 };
       if (pr.top < vh && pr.bottom > 0) { const k2 = 1 - (pr.bottom / (vh + pr.height)); pano.style.transform = `translateX(${(-k2 * 15).toFixed(2)}%)`; }
     }
     if (!$('#home').hidden) suiteScroll();
