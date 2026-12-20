@@ -54,6 +54,7 @@ b,strong,blockquote{text-wrap:balance}
 /* ---------- en-tête ---------- */
 .top{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--bar);min-height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut);color:#fff;transition:background .4s,height .4s}
 .top.solid{background:rgba(10,18,13,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);height:64px}
+.top.open{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .top .brand{font-family:var(--f1);font-weight:900;font-size:17px;letter-spacing:-.02em;text-decoration:none;background:none;border:0;padding:0}
 .top nav{display:flex;gap:clamp(18px,2.4vw,34px);font-weight:500;font-size:15px}
 .top nav a{text-decoration:none;opacity:.86;transition:opacity .2s}
@@ -268,7 +269,7 @@ b,strong,blockquote{text-wrap:balance}
 .curtain::before{top:0;transform-origin:top}.curtain::after{bottom:0;transform-origin:bottom}
 .curtain.in::before,.curtain.in::after{transform:scaleY(1)}
 .ct-card{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;opacity:0;transition:opacity .15s}
-.curtain.in.card .ct-card{opacity:1;transition:opacity .25s .28s}
+.curtain.in.titled .ct-card{opacity:1;transition:opacity .25s .28s}
 .ct-card small{font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.24em;color:var(--gold)}
 .ct-card b{font-family:var(--f1);font-weight:900;letter-spacing:-.04em;font-size:clamp(40px,6vw,88px);line-height:1}
 
@@ -846,6 +847,39 @@ b,strong,blockquote{text-wrap:balance}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
+/* ===== micro-interactions ===== */
+/* onglet glissant : l'avant part en premier, l'arrière rattrape */
+.slide-ind{position:absolute;top:0;bottom:0;left:0;border-radius:999px;pointer-events:none;z-index:0;opacity:0;transition:opacity .25s}
+.slide-ind.on{opacity:1}
+@media (min-width:861px){.top nav{position:relative}}
+.top nav .slide-ind{top:-8px;bottom:-8px;margin:0 -14px;background:rgba(255,255,255,.12)}
+.top nav a{position:relative;z-index:1}
+.top nav a[aria-current=true]{opacity:1}
+.compare .switch{position:relative}
+.compare .switch .slide-ind{top:4px;bottom:4px;background:var(--nc-navy)}
+.compare .switch button{position:relative;z-index:1;transition:color .3s}
+.compare .switch.has-ind button[aria-pressed=true]{background:none}
+/* bouton magnétique */
+.mag{transition:transform .55s cubic-bezier(.2,1.4,.4,1)}
+.mag.pull{transition:transform .12s linear}
+.mag-in{display:inline-flex;align-items:center;gap:inherit;transition:transform .55s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+.mag.pull .mag-in{transition:transform .12s linear}
+/* bulle qui s'incline selon la vitesse */
+.cur-tag{position:fixed;left:0;top:0;z-index:80;pointer-events:none;padding:11px 18px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:800;font-size:14px;white-space:nowrap;opacity:0;transform:translate3d(-100px,-100px,0) scale(.6);transition:opacity .2s,scale .25s;box-shadow:0 10px 30px -10px rgba(0,0,0,.45)}
+.cur-tag.on{opacity:1}
+/* chargement qui passe le relais : la lumière fait apparaître l'image */
+.relay{-webkit-mask-image:linear-gradient(100deg,#000 42%,rgba(0,0,0,.15) 50%,transparent 58%);mask-image:linear-gradient(100deg,#000 42%,rgba(0,0,0,.15) 50%,transparent 58%);-webkit-mask-size:320% 100%;mask-size:320% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;filter:brightness(1.7) saturate(.6)}
+.relay.go{-webkit-mask-position:0 0;mask-position:0 0;filter:none;transition:-webkit-mask-position 1.3s cubic-bezier(.6,0,.2,1),mask-position 1.3s cubic-bezier(.6,0,.2,1),filter 1.6s cubic-bezier(.4,0,.2,1) .2s}
+/* menu mobile qui sait d'où il vient */
+@media (max-width:860px){
+  .top nav{opacity:1!important;clip-path:circle(0 at var(--mx,90%) var(--my,30px));transition:clip-path .6s cubic-bezier(.7,0,.2,1)!important}
+  .top.open nav{clip-path:circle(150% at var(--mx,90%) var(--my,30px))}
+  .top nav a{opacity:0;transform:translateY(14px);transition:opacity .3s,transform .4s var(--ease)}
+  .top.open nav a{opacity:1;transform:none}
+  .top.open nav a:nth-child(2){transition-delay:.04s}.top.open nav a:nth-child(3){transition-delay:.08s}.top.open nav a:nth-child(4){transition-delay:.12s}.top.open nav a:nth-child(5){transition-delay:.16s}.top.open nav a:nth-child(6){transition-delay:.2s}
+  .top nav .slide-ind{display:none}
+}
+@media (prefers-reduced-motion:reduce){.relay{-webkit-mask-image:none;mask-image:none;filter:none}.top nav{transition:none!important}}
 </style>
 </head>
 <body>
@@ -2022,6 +2056,65 @@ b,strong,blockquote{text-wrap:balance}
     nps.addEventListener('click', () => { npv.muted = !npv.muted; nps.setAttribute('aria-pressed', String(!npv.muted)); nps.textContent = npv.muted ? 'Activer le son' : 'Couper le son'; if (!npv.muted) npv.play().catch(() => {}); });
   }
 
+  // ===== micro-interactions =====
+  const finePtr = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  // onglet glissant : l'avant part en premier, l'arrière rattrape
+  function slider(box, items, getActive) {
+    const ind = document.createElement('i'); ind.className = 'slide-ind'; ind.setAttribute('aria-hidden', 'true'); box.prepend(ind);
+    let L = null, R = null;
+    const to = (el, instant) => {
+      if (!el) { ind.classList.remove('on'); return; }
+      const b = box.getBoundingClientRect(), r = el.getBoundingClientRect();
+      const nl = r.left - b.left, nr = b.right - r.right;
+      const fwd = L === null ? 0 : (nl > L ? 1 : nl < L ? -1 : 0);
+      const fast = '.28s cubic-bezier(.3,.7,.2,1)', slow = '.52s cubic-bezier(.5,0,.2,1)';
+      ind.style.transition = instant || reduce || L === null ? 'opacity .25s' : `left ${fwd > 0 ? slow : fast}, right ${fwd > 0 ? fast : slow}, opacity .25s`;
+      ind.style.left = nl + 'px'; ind.style.right = nr + 'px'; L = nl; R = nr; ind.classList.add('on');
+    };
+    if (finePtr) items.forEach(it => it.addEventListener('pointerenter', () => to(it)));
+    box.addEventListener('pointerleave', () => to(getActive()));
+    addEventListener('resize', () => to(getActive(), true));
+    return to;
+  }
+  // menu du haut : survol + section en cours
+  const navBox = $('.top nav'), navLinks = $$('.top nav a');
+  let curSec = null;
+  const navTo = slider(navBox, navLinks, () => curSec);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) { const a = navLinks.find(l => l.dataset.goto === e.target.id); navLinks.forEach(l => l.removeAttribute('aria-current')); curSec = a || null; if (a) a.setAttribute('aria-current', 'true'); if (!navBox.matches(':hover')) navTo(curSec); } });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['creil', 'projets', 'perso', 'moi', 'realisations', 'corpus', 'parcours', 'suite', 'coulisses', 'contact'].forEach(id => { const s = document.getElementById(id); if (s) io.observe(s); });
+  }
+  // 2025 / 2026 (Nouveaux Creillois)
+  $$('.compare .switch').forEach(sw => { sw.classList.add('has-ind'); const bs = $$('button', sw); const t = slider(sw, bs, () => bs.find(x => x.getAttribute('aria-pressed') === 'true')); bs.forEach(x => x.addEventListener('click', () => setTimeout(() => t(x), 0))); requestAnimationFrame(() => t(bs.find(x => x.getAttribute('aria-pressed') === 'true'), true)); new MutationObserver(() => t(bs.find(x => x.getAttribute('aria-pressed') === 'true'), true)).observe(document.getElementById('p-nouveaux-creillois'), { attributes: true, attributeFilter: ['hidden'] }); });
+  // bouton magnétique : il se penche vers la souris, et le texte aussi
+  if (finePtr && !reduce) $$('.btn').forEach(b => {
+    b.classList.add('mag'); const inn = document.createElement('span'); inn.className = 'mag-in'; while (b.firstChild) inn.appendChild(b.firstChild); b.appendChild(inn);
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2); b.classList.add('pull'); b.style.transform = `translate(${dx * .28}px,${dy * .38}px)`; inn.style.transform = `translate(${dx * .14}px,${dy * .18}px)`; });
+    b.addEventListener('pointerleave', () => { b.classList.remove('pull'); b.style.transform = ''; inn.style.transform = ''; });
+  });
+  // bulle qui suit la souris et s'incline selon la vitesse
+  if (finePtr && !reduce) {
+    const tag = document.createElement('div'); tag.className = 'cur-tag'; tag.setAttribute('aria-hidden', 'true'); document.body.appendChild(tag);
+    let x = -200, y = -200, tx = -200, ty = -200, vx = 0, rot = 0, on = false, raf = 0;
+    const loop = () => { const px = x; x += (tx - x) * .2; y += (ty - y) * .2; vx = vx * .8 + (x - px) * .2; rot += (Math.max(-20, Math.min(20, vx * 1.6)) - rot) * .25; tag.style.transform = `translate3d(${x + 18}px,${y + 18}px,0) rotate(${rot.toFixed(2)}deg)`; raf = (on || Math.abs(vx) > .05 || Math.abs(rot) > .1) ? requestAnimationFrame(loop) : 0; };
+    addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(loop); }, { passive: true });
+    const label = el => el.closest('.poster') ? 'Voir le projet' : el.closest('.np-thumb') ? 'Découvrir NEXT PLAY' : el.closest('.card') ? 'Ouvrir la fiche' : el.closest('.pm-img') ? (el.closest('.pm').querySelector('a') ? 'En savoir plus' : null) : el.closest('.npx, .np-track figure') ? null : null;
+    document.addEventListener('pointerover', e => { const l = label(e.target); if (l) { tag.textContent = l; if (!on) { x = tx; y = ty; } on = true; tag.classList.add('on'); if (!raf) raf = requestAnimationFrame(loop); } else if (on) { on = false; tag.classList.remove('on'); } });
+    document.addEventListener('pointerleave', () => { on = false; tag.classList.remove('on'); });
+  }
+  // chargement qui passe le relais : la lumière fait apparaître les images
+  if (!reduce && 'IntersectionObserver' in window) {
+    const imgs = $$('.pm-img img, #moi .ph img, .steps .step img, .rule img, .np-thumb img');
+    imgs.forEach(i => i.classList.add('relay'));
+    const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = e.target; const go = () => i.classList.add('go'); i.complete ? go() : i.addEventListener('load', go, { once: true }); io2.unobserve(i); } }), { threshold: .25 });
+    imgs.forEach(i => io2.observe(i));
+  }
+  // le menu mobile s'ouvre depuis le bouton
+  const burgerEl = $('.burger');
+  if (burgerEl) burgerEl.addEventListener('pointerdown', () => { const r = burgerEl.getBoundingClientRect(); navBox.style.setProperty('--mx', (r.left + r.width / 2) + 'px'); navBox.style.setProperty('--my', (r.top + r.height / 2) + 'px'); });
+
   // ---------- routeur ----------
   const ROUTES = { 'nouveaux-creillois': 'Nouveaux Creillois', 'color-solidaire': 'Color’ Solidaire', 'box': 'My Worldwide Box', 'next-play': 'NEXT PLAY' };
   const curtain = $('#curtain');
@@ -2038,27 +2131,28 @@ b,strong,blockquote{text-wrap:balance}
   }
   const SCENES = { projets: ['Scène 1', 'Projets'], perso: ['Scène 2', 'Projets perso'], moi: ['Scène 3', 'À propos'], parcours: ['Scène 4', 'Parcours'], contact: ['Scène 5', 'Contact'], top: ['Scène 0', 'Accueil'] };
   let busy = false;
+  const menuNow = () => { const n = $('.top nav'); n.style.transition = 'none'; menu(false); n.offsetHeight; requestAnimationFrame(() => requestAnimationFrame(() => { n.style.transition = ''; })); };
   function go(fn, card) {
     if (reduce) { fn(); return; }
     if (busy) return; busy = true;
     if (card) { $('.ct-card small', curtain).textContent = card[0]; $('.ct-card b', curtain).textContent = card[1]; }
-    curtain.className = 'curtain in' + (card ? ' card' : '');
+    curtain.className = 'curtain in' + (card ? ' titled' : '');
     setTimeout(() => { fn(); }, card ? 760 : 470);
     setTimeout(() => { curtain.className = 'curtain'; busy = false; }, card ? 820 : 470);
   }
   // un « cut » de montage : les bandes noires se ferment, carton de la scène, on rouvre sur la section
-  const cutTo = (id) => go(() => { const t = id === 'top' ? null : document.getElementById(id); if (lenis) lenis.scrollTo(t || 0, { immediate: true, offset: t ? -60 : 0, force: true }); else if (t) t.scrollIntoView(); else scrollTo(0, 0); onScroll(); }, SCENES[id]);
+  const cutTo = (id) => go(() => { menuNow(); const t = id === 'top' ? null : document.getElementById(id); if (lenis) lenis.scrollTo(t || 0, { immediate: true, offset: t ? -60 : 0, force: true }); else if (t) t.scrollIntoView(); else scrollTo(0, 0); onScroll(); }, SCENES[id]);
   addEventListener('hashchange', () => go(show));
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-goto]'), h = e.target.closest('[data-home]');
     if (a) {
-      e.preventDefault(); menu(false);
+      e.preventDefault();
       const id = a.dataset.goto;
-      if ($('#home').hidden) { pendingGoto = id; history.pushState(null, '', location.pathname + location.search); go(show, SCENES[id]); }
+      if ($('#home').hidden) { pendingGoto = id; history.pushState(null, '', location.pathname + location.search); go(() => { menuNow(); show(); }, SCENES[id]); }
       else if (document.getElementById(id)) cutTo(id);
     } else if (h) {
-      e.preventDefault(); menu(false);
-      if ($('#home').hidden) { history.pushState(null, '', location.pathname + location.search); go(show); }
+      e.preventDefault();
+      if ($('#home').hidden) { history.pushState(null, '', location.pathname + location.search); go(() => { menuNow(); show(); }); }
       else cutTo('top');
     }
   });
