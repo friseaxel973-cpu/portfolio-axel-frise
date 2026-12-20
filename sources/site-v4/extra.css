@@ -49,8 +49,11 @@
   .p-intro,.qqq,.rub,.cmp-grid,.onsite,.ep1,.plan-com,.timeline-cs{grid-template-columns:1fr!important}
   .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
   .series{grid-template-columns:1fr 1fr!important}
-  .week{grid-template-columns:repeat(7,minmax(0,1fr));font-size:11px}
-  .week div{padding:8px 4px;min-height:90px;font-size:11px}
+  .week{grid-template-columns:1fr!important;font-size:14px}
+  .week div{padding:12px 14px;min-height:0!important;display:grid;grid-template-columns:92px 1fr;column-gap:12px;align-items:baseline}
+  .week div b{grid-column:2}
+  .week div:not(:has(b)){display:none}
+  .week div i{grid-row:span 2}
   .kit{height:auto!important}
   .kit-stage{position:relative!important;height:auto!important;grid-template-columns:1fr!important}
   .table{height:auto!important;display:grid;grid-template-columns:1fr 1fr;gap:12px;perspective:none}
@@ -72,7 +75,7 @@
 .bx .p-hero h1{max-width:none;font-size:clamp(44px,5.6vw,92px)!important}
 .count div b{font-size:clamp(48px,6vw,88px)!important}
 
-@media (max-width:860px){.bx-logo h2,.page h2{font-size:clamp(30px,8.5vw,44px)}.p-hero h1,.bx .p-hero h1{font-size:clamp(36px,11vw,56px)!important}.fiche-head h2{font-size:clamp(30px,8vw,40px)}.pnav a b{font-size:24px}}
+@media (max-width:860px){.bx-logo h2,.page h2{font-size:clamp(30px,8.5vw,44px)}.p-hero h1,.bx .p-hero h1{font-size:clamp(34px,10vw,56px)!important}.bx .p-hero h1{font-size:clamp(32px,9.4vw,56px)!important}.fiche-head h2{font-size:clamp(30px,8vw,40px)}.pnav a b{font-size:24px}}
 .page{overflow-x:clip}
 
 
