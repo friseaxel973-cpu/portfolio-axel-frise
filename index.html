@@ -267,12 +267,16 @@ b,strong,blockquote{text-wrap:balance}
 .curtain::before,.curtain::after{content:"";position:absolute;left:0;right:0;height:50.5%;background:#000;transform:scaleY(0);transition:transform .45s cubic-bezier(.7,0,.3,1)}
 .curtain::before{top:0;transform-origin:top}.curtain::after{bottom:0;transform-origin:bottom}
 .curtain.in::before,.curtain.in::after{transform:scaleY(1)}
+.ct-card{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;opacity:0;transition:opacity .15s}
+.curtain.in.card .ct-card{opacity:1;transition:opacity .25s .28s}
+.ct-card small{font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.24em;color:var(--gold)}
+.ct-card b{font-family:var(--f1);font-weight:900;letter-spacing:-.04em;font-size:clamp(40px,6vw,88px);line-height:1}
 
 
 /* ---------- terrain : Creil ---------- */
 .creil{background:var(--paper);padding:clamp(90px,10vw,150px) 0 clamp(80px,9vw,130px)}
-.ic-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
-.ic-grid h2{font-size:clamp(40px,4.2vw,70px);line-height:.92}
+.ic-grid{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.ic-grid h2{font-size:clamp(30px,4.3cqi,70px);line-height:.92}
 .ic-grid .lede{margin:0}
 .rythme{display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,44px);margin-top:34px}
 .rythme div{font-size:14px;color:var(--mute);line-height:1.35;max-width:10em}
@@ -337,7 +341,7 @@ b,strong,blockquote{text-wrap:balance}
 .suite-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column}
 .s-bg,.s-bg img{position:absolute;inset:0;width:100%;height:100%}
 .s-bg img{object-fit:cover;will-change:transform,filter,opacity}
-.s-bg .b2{opacity:0;object-position:50% 70%}
+.s-bg .b2{opacity:0;object-position:100% 30%;transform-origin:100% 30%}
 .s-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.08) 32%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.82))}
 .s-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:30px;padding-top:calc(64px + clamp(30px,5vh,60px))}
 .s-top h2{font-size:clamp(44px,5vw,84px);line-height:.9;max-width:12em}
@@ -357,7 +361,7 @@ b,strong,blockquote{text-wrap:balance}
 .seg{position:relative;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
 .seg::before{content:"";position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(var(--f,0))}
 .seg>span{position:relative;display:block;padding:14px 14px 0;font-size:13.5px;font-weight:700;color:#fff;mix-blend-mode:normal}
-.seg.cur>span{color:var(--ink)}
+.seg>.ink{position:absolute;inset:0;color:var(--ink);clip-path:inset(0 calc((1 - var(--f,0)) * 100%) 0 0)}
 .playhead{position:absolute;top:-10px;bottom:-10px;width:2px;background:#fff;left:0;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
 .playhead::before{content:"";position:absolute;top:-6px;left:-6px;width:14px;height:10px;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%)}
 .seg .sm-l{display:none}
@@ -831,7 +835,7 @@ b,strong,blockquote{text-wrap:balance}
   .stop{padding:0}
   .stop::before{top:6px;left:-32px}
   .np-band h2 em{font-size:clamp(18px,5vw,24px)}
-  .ic-grid h2{font-size:clamp(30px,8.3vw,48px)}
+  .ic-grid h2{font-size:clamp(28px,9cqi,52px)}
   .future,.tools,.who,.steps{grid-template-columns:1fr}
   .toolsai,.toolsai tbody,.toolsai tr,.toolsai td{display:block}
   .toolsai thead{display:none}
@@ -900,7 +904,7 @@ b,strong,blockquote{text-wrap:balance}
   </nav>
   <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
 </header>
-<div class="curtain" id="curtain" aria-hidden="true"></div>
+<div class="curtain" id="curtain" aria-hidden="true"><div class="ct-card"><small></small><b></b></div></div>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-title" aria-hidden="true">
   <div class="dr-back" data-close></div>
   <div class="dr-panel" tabindex="-1"><button class="dr-x" type="button" data-close aria-label="Fermer la fiche">×</button><div id="dr-body"></div></div>
@@ -929,10 +933,10 @@ b,strong,blockquote{text-wrap:balance}
   <!-- LE TERRAIN : CREIL -->
   <section class="creil" id="creil">
     <div class="wrap ic-grid">
-      <h2>Mon alternance <span class="nw">à Creil.</span></h2>
+      <h2><span class="nw">Mon alternance</span> <span class="nw">à Creil.</span></h2>
       <div>
         <p class="lede">Depuis 2025, je suis alternant au service communication de la Ville de Creil, dans l’Oise. Environ 36&nbsp;000 habitants, et des événements toute l’année&#8239;: cérémonies, marchés, fêtes, salons. Mon travail&#8239;: les faire connaître et donner envie d’y&nbsp;venir.</p>
-        <div class="rythme"><div><strong>3&nbsp;jours</strong>par semaine à la mairie</div><div><strong>2&nbsp;jours</strong>en BTS, à Compiègne</div><div><strong>2&nbsp;ans</strong>d’alternance, de 2025 à 2027</div></div>
+        <div class="rythme"><div><strong>3&nbsp;jours</strong>par semaine<br>à la mairie</div><div><strong>2&nbsp;jours</strong>en BTS, à Compiègne</div><div><strong>2&nbsp;ans</strong>d’alternance, de 2025 à 2027</div></div>
       </div>
     </div>
     <!-- PANORAMA : à remettre avec une photo HD de Creil -->
@@ -1133,7 +1137,7 @@ b,strong,blockquote{text-wrap:balance}
 
   <section class="suite" id="suite">
     <div class="suite-stick">
-      <div class="s-bg"><img class="b1" src="img/nz/mueller.webp" alt="" loading="lazy"><img class="b2" src="img/film/nfl-paris.webp" alt=""></div>
+      <div class="s-bg"><img class="b1" src="img/nz/mueller.webp" alt="" loading="lazy"><img class="b2" src="img/film/nfl.webp" alt=""></div>
       <div class="s-shade"></div>
       <div class="wrap s-top">
         <h2>La suite, <span class="nw-d">pas encore tournée.</span></h2>
@@ -1147,7 +1151,7 @@ b,strong,blockquote{text-wrap:balance}
       </div>
       <div class="wrap s-line">
         <div class="tl" id="tl"><div class="seg"><span>Travail</span></div><div class="seg"><span><span class="lg-l">Nouvelle-Zélande</span><span class="sm-l">NZ</span></span></div><div class="seg"><span>Études</span></div><div class="seg"><span>NFL</span></div><i class="playhead" id="playhead"></i></div>
-        <div class="s-foot"><span>Faites défiler pour dérouler la suite</span><span class="credit">Photos&#8239;: Aoraki, Mount Cook (Unsplash) et NFL au Stade de France&nbsp;(NFL)</span></div>
+        <div class="s-foot"><span>Faites défiler pour dérouler la suite</span><span class="credit">Photos&#8239;: Aoraki, Mount Cook (Unsplash) et mur de ballons&nbsp;NFL</span></div>
       </div>
     </div>
   </section>
@@ -1206,7 +1210,7 @@ b,strong,blockquote{text-wrap:balance}
       <div class="foot">
         <div>
           <p>Portfolio BTS Communication, session 2027. Site conçu et dirigé par Axel Frise, codé avec Claude.</p>
-          <p>Photos de Nouvelle-Zélande sur Unsplash&#8239;: JinHui Chen, Jasper van der Meij, Ziyao Xiong, Laura Smetsers, Tyler Lastovich, Will Turner, NIR HIMI, Antoine Barres. Photo du Stade de France&#8239;: NFL. Photos de la cérémonie&#8239;: photographe de la Ville de Creil.</p>
+          <p>Photos de Nouvelle-Zélande sur Unsplash&#8239;: JinHui Chen, Jasper van der Meij, Ziyao Xiong, Laura Smetsers, Tyler Lastovich, Will Turner, NIR HIMI, Antoine Barres. Photo du mur de ballons NFL&#8239;: <span class="todo">source à préciser</span>. Photos de la cérémonie&#8239;: photographe de la Ville de Creil.</p>
         </div>
         <span class="sig">Axel Frise</span>
       </div>
@@ -1969,12 +1973,13 @@ b,strong,blockquote{text-wrap:balance}
     sBg2.style.transform = `scale(${(1.08 - Math.max(0, p - .72) * .25).toFixed(4)})`;
     const step = Math.min(3, Math.floor(p * 4));
     if (step !== lastStep) { sSteps.forEach((el, i) => el.classList.toggle('on', i === step)); lastStep = step; }
-    segs.forEach((sg, i) => { const f = Math.max(0, Math.min(1, p * 4 - i)); sg.style.setProperty('--f', f.toFixed(3)); sg.classList.toggle('cur', f > .35); });
+    segs.forEach((sg, i) => { const f = Math.max(0, Math.min(1, p * 4 - i)); sg.style.setProperty('--f', f.toFixed(4)); });
     playhead.style.left = `calc(${(p * 100).toFixed(2)}% - 1px)`;
     const fr = Math.round(p * 92 * 25), ss = Math.floor(fr / 25), pad = n => String(n).padStart(2, '0');
     tc.textContent = `00:${pad(Math.floor(ss / 60))}:${pad(ss % 60)}:${pad(fr % 25)}`;
     tcode.classList.toggle('live', p > .02 && p < .999);
   }
+  segs.forEach(sg => { const s = sg.querySelector(':scope>span'); const c = s.cloneNode(true); c.className = 'ink'; c.setAttribute('aria-hidden', 'true'); sg.appendChild(c); });
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
 
   // collages : les supports se posent sur le tableau
@@ -2031,23 +2036,30 @@ b,strong,blockquote{text-wrap:balance}
     if (pendingGoto) { const t = document.getElementById(pendingGoto); pendingGoto = null; if (t) { if (lenis) lenis.scrollTo(t, { immediate: true, offset: -60 }); else t.scrollIntoView(); onScroll(); return; } }
     scrollTop0(); onScroll();
   }
-  function go(fn) {
+  const SCENES = { projets: ['Scène 1', 'Projets'], perso: ['Scène 2', 'Projets perso'], moi: ['Scène 3', 'À propos'], parcours: ['Scène 4', 'Parcours'], contact: ['Scène 5', 'Contact'], top: ['Scène 0', 'Accueil'] };
+  let busy = false;
+  function go(fn, card) {
     if (reduce) { fn(); return; }
-    curtain.className = 'curtain in';
-    setTimeout(() => { fn(); curtain.className = 'curtain'; }, 470);
+    if (busy) return; busy = true;
+    if (card) { $('.ct-card small', curtain).textContent = card[0]; $('.ct-card b', curtain).textContent = card[1]; }
+    curtain.className = 'curtain in' + (card ? ' card' : '');
+    setTimeout(() => { fn(); }, card ? 760 : 470);
+    setTimeout(() => { curtain.className = 'curtain'; busy = false; }, card ? 820 : 470);
   }
+  // un « cut » de montage : les bandes noires se ferment, carton de la scène, on rouvre sur la section
+  const cutTo = (id) => go(() => { const t = id === 'top' ? null : document.getElementById(id); if (lenis) lenis.scrollTo(t || 0, { immediate: true, offset: t ? -60 : 0, force: true }); else if (t) t.scrollIntoView(); else scrollTo(0, 0); onScroll(); }, SCENES[id]);
   addEventListener('hashchange', () => go(show));
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-goto]'), h = e.target.closest('[data-home]');
     if (a) {
       e.preventDefault(); menu(false);
       const id = a.dataset.goto;
-      if ($('#home').hidden) { pendingGoto = id; history.pushState(null, '', location.pathname + location.search); go(show); }
-      else { const t = document.getElementById(id); if (t) scrollToEl(t); }
+      if ($('#home').hidden) { pendingGoto = id; history.pushState(null, '', location.pathname + location.search); go(show, SCENES[id]); }
+      else if (document.getElementById(id)) cutTo(id);
     } else if (h) {
       e.preventDefault(); menu(false);
       if ($('#home').hidden) { history.pushState(null, '', location.pathname + location.search); go(show); }
-      else if (lenis) lenis.scrollTo(0); else scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      else cutTo('top');
     }
   });
   addEventListener('popstate', () => go(show));
