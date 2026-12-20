@@ -32,7 +32,7 @@ COL = {'pink': '#F2559B', 'yellow': '#F7C531', 'blue': '#3FA7E0', 'violet': '#8C
 pg = re.sub(r'<img class="burst" src="img/color/blob-(\w+)\.webp" alt="" style="([^"]*)">', lambda m: f'<i class="burst" aria-hidden="true" style="{m.group(2)};background:{COL[m.group(1)]}"></i>', pg)
 i0 = pg.index('<article class="page np" id="p-next-play"'); i1 = pg.index('</article>', i0) + len('</article>')
 import json
-NPC = json.load(open('/home/claude/np/np_components.json'))
+NPC = json.load(open(''+str(H.parent/'next-play'/'np_components.json')+''))
 MINI = '<img class="np-mini" src="img/np/miniature.webp" alt="Miniature de DECODE, épisode 1 : NFL × Paris, 78 488 fans au Stade de France, saison 2 ?" width="1280" height="720" loading="lazy">'
 npp = (H / 'np_page.html').read_text()
 npp = npp.replace('{{MINIATURE}}', MINI)
@@ -80,7 +80,7 @@ data = data.replace("$('#fiche-np').innerHTML = fiche(FICHES.np);", "$('#fiche-n
 data = data.replace("res: ['Statistiques à intégrer : vues, abonnés, rétention', 'Test YouTube contre TikTok sur l’épisode 1 : conclusion attendue en février']", "res: ['Épisode 1 publié le 22 novembre 2026 sur YouTube et TikTok, puis 3 Shorts et 2 carrousels', 'Comptes créés et habillés sur les trois réseaux : logo, bannières, bios', 'Statistiques à intégrer : vues, abonnés, rétention']")
 assert "Épisode 1 publié le 22 novembre" in data
 assert "fiche(FICHES.bx)" in data and "bx: {" in data
-jsp = (V3 / 'js_pages.js').read_text()
+jsp = (V3 / 'js_pages.js').read_text().replace('countdown(); setInterval(countdown, 60000);', '')
 
 t = t.replace('<!--NP_MINI-->', MINI)
 t = t.replace('/*PAGES_CSS*/', css).replace('/*PAGES_HTML*/', pg)
@@ -89,5 +89,6 @@ t = t.replace('/*JS_ROUTER*/', (H / 'router.js').read_text()).replace('/*FRTYPO*
 for ph in ['/*PAGES_CSS*/', '/*PAGES_HTML*/', '/*JS_DATA*/', '/*JS_PAGES*/', '/*JS_ROUTER*/', '/*FRTYPO*/']:
     assert ph not in t, ph
 out.mkdir(parents=True, exist_ok=True)
+t = t.replace('<div class="count" id="count" aria-live="polite"></div>', '')
 (out / 'index.html').write_text(t)
 print('ok', len(t))

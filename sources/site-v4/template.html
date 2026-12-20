@@ -620,7 +620,7 @@ b,strong,blockquote{text-wrap:balance}
           <div class="ctx">École, BTS Communication, 2026 et 2027</div>
           <h3>Color’ Solidaire</h3>
           <p class="desc">Une course colorée caritative organisée par notre classe, au profit de l’association Les Petits Princes. Je suis au pôle communication&#8239;: identité, plan de communication et contenus.</p>
-          <div class="facts"><div><strong>9</strong>étudiants organisateurs</div><div><strong>100&nbsp;%</strong>des recettes reversées</div><div><strong id="jday">J-</strong>avant le départ</div></div>
+          <div class="facts"><div><strong>9</strong>étudiants organisateurs</div><div><strong>100&nbsp;%</strong>des recettes reversées</div><div><strong>2027</strong>le 4&nbsp;avril,<br><span class="nw">à Tracy-le-Mont</span></div></div>
           <a class="see" href="#color-solidaire">Voir le projet</a>
           <div class="board board-cs pre">
             <div class="powder" style="opacity:.55"><i style="left:-8%;top:-20%;width:40%;background:#F2559B"></i><i style="left:70%;top:50%;width:40%;background:#3FA7E0"></i><i style="left:40%;top:70%;width:30%;background:#F7C531"></i></div>
@@ -917,8 +917,6 @@ b,strong,blockquote{text-wrap:balance}
   });
 
   // ---------- jours avant Color' Solidaire ----------
-  const jd = Math.ceil((new Date('2027-04-04T09:00:00+02:00') - new Date()) / 864e5);
-  $('#jday').textContent = jd > 0 ? 'J-' + jd : 'Fait';
 
 /*JS_PAGES*/
 
@@ -1057,7 +1055,7 @@ b,strong,blockquote{text-wrap:balance}
   if (!reduce && 'IntersectionObserver' in window) {
     const imgs = $$('.pm-img img, #moi .ph img, .steps .step img, .rule img, .np-thumb img');
     imgs.forEach(i => i.classList.add('relay'));
-    const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = e.target; const go = () => i.classList.add('go'); i.complete ? go() : i.addEventListener('load', go, { once: true }); io2.unobserve(i); } }), { threshold: .25 });
+    const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = e.target; const go = () => { i.classList.add('go'); setTimeout(() => i.classList.remove('relay', 'go'), 1900); }; i.complete ? go() : i.addEventListener('load', go, { once: true }); io2.unobserve(i); } }), { threshold: .25 });
     imgs.forEach(i => io2.observe(i));
   }
   // le menu mobile s'ouvre depuis le bouton
