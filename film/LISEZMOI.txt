@@ -1,0 +1,1 @@
+Les images du film (f3a/, f3b/, 272 images) sont dans l'artifact « Hors champ » et copiées dans l'artifact du portfolio (film/f3a, film/f3b).
