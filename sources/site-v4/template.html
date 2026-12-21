@@ -207,9 +207,35 @@ b,strong,blockquote{text-wrap:balance}
 .cr span{font-size:14.5px;color:#AEB4AA;line-height:1.45}
 
 /* ---------- parcours ---------- */
-.stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.stops{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.pc-pin{position:relative}
+@media (min-width:861px){.pc-pin{height:270vh}.pc-stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}}
+.pc-rail{position:absolute;left:0;right:0;top:0;height:2px;background:rgba(18,22,18,.14)}
+.pc-rail b{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(var(--p,0))}
+.pc-rail b::after{content:"";position:absolute;right:-6px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(201,162,39,.22);transform:scaleX(calc(1 / max(var(--p,0),.001)));transform-origin:center}
+.pc-walker{position:absolute;left:0;bottom:100%;width:40px;margin-left:-20px;transform:translateX(calc(var(--p,0) * var(--rw,1000px)));pointer-events:none}
+.pc-walker img{display:block;width:100%;height:auto;margin-bottom:2px;filter:drop-shadow(0 6px 4px rgba(0,0,0,.18));transform-origin:50% 100%}
+.pc-walker.walk img{animation:pcwalk .36s ease-in-out infinite alternate}
+@keyframes pcwalk{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-5px) rotate(2deg)}}
+@media (min-width:861px){.stops{margin-top:clamp(150px,19vh,190px)}}
+.stop b{font-size:clamp(22px,2.1vw,32px)!important}
+.stop p{font-size:16.5px!important;max-width:19em}
+.pc-big{position:absolute;right:clamp(20px,4vw,60px);bottom:-.08em;font-family:var(--f1);font-weight:900;letter-spacing:-.06em;line-height:.8;font-size:clamp(160px,24vw,380px);color:rgba(18,22,18,.06);pointer-events:none;user-select:none;display:flex;align-items:flex-end}
+.pc-big small{font-size:.22em;letter-spacing:-.02em;margin:0 0 .5em .1em}
+.pc-big span{display:inline-block}
+.pc-big span.roll{animation:pcroll .6s cubic-bezier(.2,.9,.2,1)}
+@keyframes pcroll{from{transform:translateY(35%);opacity:0}to{transform:none;opacity:1}}
+.stop>*{opacity:0;transform:translateY(26px);transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.2,1)}
+.stop.on>*{opacity:1;transform:none}
+.stop.on>b{transition-delay:.08s}.stop.on>p{transition-delay:.16s}
+.stop.on.past>*{opacity:.55}
+.stop::after{content:"";position:absolute;top:-15px;left:-7px;width:28px;height:28px;border-radius:50%;border:2px solid var(--gold);opacity:0;pointer-events:none}
+.stop.on::after{animation:pcring 1s ease-out}
+@keyframes pcring{from{transform:scale(.4);opacity:1}to{transform:scale(2.2);opacity:0}}
 .stop{padding:22px 24px 0 0;position:relative}
-.stop::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.stop::before{content:"";position:absolute;top:-6px;left:0;width:14px;height:14px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+.stop.on::before{transform:scale(1)}
+.stop.cur::before{background:var(--gold)}
 .stop .when{font-family:var(--hand);font-weight:700;font-size:23px;color:var(--moss)}
 .stop b{display:block;font-family:var(--f1);font-weight:900;letter-spacing:-.035em;font-size:22px;line-height:1.05;margin:6px 0 8px}
 .stop p{font-size:15.5px;color:var(--ink-soft);margin:0}
@@ -256,8 +282,10 @@ b,strong,blockquote{text-wrap:balance}
 .contact .fin{font-family:IS,serif;font-style:italic;font-size:clamp(30px,3vw,44px);color:var(--gold);margin:0 0 10px}
 .contact h2{font-size:clamp(64px,10vw,170px);line-height:.85;letter-spacing:-.05em}
 .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,90px);margin-top:clamp(50px,6vw,80px);align-items:start}
-.links div{display:flex;justify-content:space-between;gap:20px;align-items:baseline;border-top:1px solid rgba(237,235,228,.2);padding:18px 0;font-family:var(--f1);font-weight:700;font-size:clamp(20px,2vw,28px);letter-spacing:-.03em}
-.links div span{font-family:var(--f2);font-size:14px;letter-spacing:0;color:#9FA69B;font-weight:500}
+.links>*{color:inherit;text-decoration:none;display:flex;justify-content:space-between;gap:20px;align-items:baseline;border-top:1px solid rgba(237,235,228,.2);padding:18px 0;font-family:var(--f1);font-weight:700;font-size:clamp(20px,2vw,28px);letter-spacing:-.03em}
+.links>a:hover{color:var(--gold)}
+.links>a:hover span{color:inherit}
+.links>* span{font-family:var(--f2);font-size:14px;letter-spacing:0;color:#9FA69B;font-weight:500}
 .contact .lede{color:#C9CDC4}
 .foot{display:flex;gap:40px;justify-content:space-between;align-items:flex-end;margin-top:clamp(80px,10vw,140px);padding-top:30px;border-top:1px solid rgba(237,235,228,.15);font-size:13.5px;color:#8E958A}
 .foot p{margin:0 0 6px;max-width:60em}
@@ -340,9 +368,17 @@ b,strong,blockquote{text-wrap:balance}
 /* ---------- la suite : séquence ---------- */
 .suite{position:relative;height:430vh;background:#000;color:#fff}
 .suite-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column}
-.s-bg,.s-bg img{position:absolute;inset:0;width:100%;height:100%}
+.s-bg,.s-bg>*{position:absolute;inset:0;width:100%;height:100%}
 .s-bg img{object-fit:cover;will-change:transform,filter,opacity}
-.s-bg .b2{opacity:0;object-position:100% 30%;transform-origin:100% 30%}
+.s-bg .bx{opacity:0}
+.s-bg .b2{object-position:100% 0%;transform-origin:100% 20%}
+.s-bg [data-i="2"]{filter:brightness(.72) saturate(.9)}
+.pm-open{all:unset;cursor:pointer;font:inherit;color:inherit}
+.pm-open:hover{color:var(--gold)}
+.pm-open:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.pm[data-fiche] .pm-img{cursor:pointer}
+.pm[data-fiche] .pm-img:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+#bg-canada{background:radial-gradient(120% 90% at 70% 20%,#3a2320 0,#1a1312 55%,#0b0a0a 100%)}
 .s-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.08) 32%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.82))}
 .s-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:30px;padding-top:calc(64px + clamp(30px,5vh,60px))}
 .s-top h2{font-size:clamp(44px,5vw,84px);line-height:.9;max-width:12em}
@@ -425,9 +461,15 @@ b,strong,blockquote{text-wrap:balance}
   .cr{grid-template-columns:1fr 24px;gap:4px}
   .cr .cat{text-align:left}
   .cr .plus{grid-column:2;grid-row:1/span 2;align-self:center}
-  .stops{grid-template-columns:1fr;row-gap:30px;border-top:0;border-left:2px solid var(--ink);padding-left:24px;margin-left:6px}
+  .stops{grid-template-columns:1fr;row-gap:30px;padding-left:24px;margin-left:6px}
+  .pc-rail{right:auto;bottom:0;width:2px;height:auto}
+  .pc-rail b{transform-origin:top;transform:scaleY(var(--p,0))}
+  .pc-rail b::after{right:-5px;top:auto;bottom:-6px;transform:scaleY(calc(1 / max(var(--p,0),.001)))}
   .stop{padding:0}
-  .stop::before{top:6px;left:-32px}
+  .stop::before{top:6px;left:-30px}
+  .stop::after{top:-1px;left:-37px}
+  .pc-big{display:none}
+  .pc-walker{display:none}
   .np-band h2 em{font-size:clamp(18px,5vw,24px)}
   .ic-grid h2{font-size:clamp(28px,9cqi,52px)}
   .future,.tools,.who,.steps{grid-template-columns:1fr}
@@ -684,10 +726,10 @@ b,strong,blockquote{text-wrap:balance}
       </div>
     </div>
       <div class="wrap perso-more">
-      <article class="pm">
-        <div class="pm-img"><img src="img/ia/cinema.webp" alt="Mon personnage dans une salle de cinéma, devant un écran" loading="lazy"></div>
+      <article class="pm" data-fiche="hc">
+        <div class="pm-img" role="button" tabindex="0" aria-label="Ouvrir la fiche du film Hors champ"><img src="img/ia/cinema.webp" alt="Mon personnage dans une salle de cinéma, devant un écran" loading="lazy"></div>
         <span class="pm-when">Depuis octobre 2026</span>
-        <h3>Hors champ, le film de ce&nbsp;portfolio</h3>
+        <h3><button type="button" class="pm-open">Hors champ, le film de ce&nbsp;portfolio</button></h3>
         <p>Mon personnage traverse mes projets, au scroll. Le scénario, la direction artistique et le choix des plans sont les miens&#8239;; les images sont générées avec Firefly et animées avec&nbsp;Kling.</p>
         <a class="see" href="https://claude.ai/artifact/4W4683U2yzTW8eQ3yn8agm" target="_blank" rel="noopener">Voir le film</a>
       </article>
@@ -716,7 +758,7 @@ b,strong,blockquote{text-wrap:balance}
         <p>Ce personnage, c’est moi en figurine. C’est le héros du film <i>Hors champ</i>, l’autre façon de découvrir ce portfolio.</p>
         <dl>
           <div><dt>Formation</dt><dd>BTS Communication, Compiègne, 2025 à 2027</dd></div>
-          <div><dt>Alternance</dt><dd>Chef de projet événementiel, Ville de Creil</dd></div>
+          <div><dt>Alternance</dt><dd>Service communication, mairie de&nbsp;Creil</dd></div>
           <div><dt>Qualités</dt><dd>Organisé, exigeant sur les détails, curieux <span class="todo">à valider</span></dd></div>
           <div><dt>Projet</dt><dd>La communication sportive, jusqu’au développement international de la NFL</dd></div>
         </dl>
@@ -747,13 +789,23 @@ b,strong,blockquote{text-wrap:balance}
   <!-- PARCOURS -->
   <section class="pad" id="parcours">
     <div class="wrap">
-      <div class="sec-head"><h2>Le chemin parcouru.</h2><p>Les étapes déjà franchies, avant celles qui ne sont pas encore&nbsp;tournées.</p></div>
-      <div class="stops">
-        <div class="stop"><span class="when">2025</span><b>Le bac</b><p>Puis direction la communication.</p></div>
-        <div class="stop"><span class="when">une saison</span><b>Le foot US en club</b><p>Le début d’une passion qui ne m’a plus quitté.</p></div>
-        <div class="stop"><span class="when">2025 à 2027</span><b>BTS et alternance</b><p>À Compiègne, et chef de projet événementiel à la Ville de Creil.</p></div>
-        <div class="stop"><span class="when">2026 et 2027</span><b>NEXT PLAY et <span class="nw">Color’ Solidaire</span></b><p>Mon média, puis l’événement de la classe, le 4&nbsp;avril.</p></div>
+    </div>
+    <div class="pc-pin" id="pcpin">
+      <div class="pc-stage">
+        <div class="wrap">
+          <div class="sec-head"><h2>Le chemin parcouru.</h2><p>Les étapes déjà franchies, avant celles qui ne sont pas encore&nbsp;tournées.</p></div>
+          <div class="pc-big" aria-hidden="true"><span id="pcn">01</span><small>/04</small></div>
+          <div class="stops" id="stops">
+            <i class="pc-rail" aria-hidden="true"><b></b></i><span class="pc-walker" aria-hidden="true"><img src="img/film/fig-side.webp" alt=""></span>
+            <div class="stop"><span class="when">2025</span><b>Le bac</b><p>Puis direction la communication.</p></div>
+            <div class="stop"><span class="when">une saison</span><b><span class="nw">Le foot US</span> en&nbsp;club</b><p>Le début d’une passion qui ne m’a plus quitté.</p></div>
+            <div class="stop"><span class="when">2025 à 2027</span><b><span class="nw">BTS et</span> alternance</b><p>Le BTS à Compiègne, et l’alternance au service communication de la mairie de&nbsp;Creil.</p></div>
+            <div class="stop"><span class="when">depuis 2026</span><b>NEXT PLAY</b><p>Mon média sur le foot US, lancé seul, avec un premier épisode en&nbsp;novembre.</p></div>
+          </div>
+        </div>
       </div>
+    </div>
+    <div class="wrap">
       <div class="tools">
         <div><h4>Créer</h4><div class="tags"><span>InDesign</span><span>Photoshop</span><span>Illustrator</span><span>Canva</span></div></div>
         <div><h4>Filmer et monter</h4><div class="tags"><span>PlayPlay</span><span>CapCut</span><span>After Effects</span><span>Mon téléphone</span></div></div>
@@ -764,21 +816,21 @@ b,strong,blockquote{text-wrap:balance}
 
   <section class="suite" id="suite">
     <div class="suite-stick">
-      <div class="s-bg"><img class="b1" src="img/nz/mueller.webp" alt="" loading="lazy"><img class="b2" src="img/film/nfl.webp" alt=""></div>
+      <div class="s-bg"><img class="b1" data-i="0" src="img/nz/mueller.webp" alt="" loading="lazy"><div class="bx" data-i="1" id="bg-canada"></div><img class="bx" data-i="2" src="img/film/etudes.webp" alt="" loading="lazy"><img class="b2 bx" data-i="3" src="img/film/nfl.webp" alt="" loading="lazy"></div>
       <div class="s-shade"></div>
       <div class="wrap s-top">
         <h2>La suite, <span class="nw-d">pas encore tournée.</span></h2>
         <div class="tcode" aria-hidden="true"><span class="rec">REC</span><span id="tc">00:00:00:00</span></div>
       </div>
       <div class="wrap s-steps" id="ssteps">
-        <div class="s-step on"><span class="when">sept. 2027</span><b>Une année de travail</b><p>Pour financer la suite, idéalement dans la communication.</p></div>
-        <div class="s-step"><span class="when">2028</span><b>PVT en <span class="nw">Nouvelle-Zélande</span></b><p>Travailler, voyager, progresser en anglais, et finir par un road trip en van du nord au sud. Le Canada si le tirage au sort le&nbsp;permet.</p></div>
+        <div class="s-step on"><span class="when">2028</span><b>PVT en <span class="nw">Nouvelle-Zélande</span></b><p>Travailler, voyager, progresser en anglais, et finir par un road trip en van du nord au&nbsp;sud.</p></div>
+        <div class="s-step"><span class="when">puis, si le tirage au sort le permet</span><b>PVT au Canada</b><p>Toronto, à deux pas des États-Unis et de la culture sport américaine&#8239;: le foot US, le hockey, les&nbsp;stades.</p></div>
         <div class="s-step"><span class="when">au retour</span><b>Des études en sport business</b><p>Un bachelor puis un master, idéalement en alternance.</p></div>
         <div class="s-step"><span class="when">l’objectif</span><b>La NFL</b><p>Le marketing international, de Paris à Londres, puis New&nbsp;York.</p></div>
       </div>
       <div class="wrap s-line">
-        <div class="tl" id="tl"><div class="seg"><span>Travail</span></div><div class="seg"><span><span class="lg-l">Nouvelle-Zélande</span><span class="sm-l">NZ</span></span></div><div class="seg"><span>Études</span></div><div class="seg"><span>NFL</span></div><i class="playhead" id="playhead"></i></div>
-        <div class="s-foot"><span>Faites défiler pour dérouler la suite</span><span class="credit">Photos&#8239;: Aoraki, Mount Cook (Unsplash) et mur de ballons&nbsp;NFL</span></div>
+        <div class="tl" id="tl"><div class="seg"><span><span class="lg-l">Nouvelle-Zélande</span><span class="sm-l">NZ</span></span></div><div class="seg"><span>Canada</span></div><div class="seg"><span>Études</span></div><div class="seg"><span>NFL</span></div><i class="playhead" id="playhead"></i></div>
+        <div class="s-foot"><span>Faites défiler pour dérouler la suite</span><span class="credit">Photos&#8239;: Aoraki, Mount Cook et stade (Unsplash), mur de ballons&nbsp;NFL</span></div>
       </div>
     </div>
   </section>
@@ -824,9 +876,10 @@ b,strong,blockquote{text-wrap:balance}
       <h2>On en parle&#8239;?</h2>
       <div class="contact-grid">
         <div class="links">
-          <div>E-mail <span class="todo">à compléter</span></div>
+          <a href="mailto:axel.frise973@sfr.fr">E-mail <span>axel.frise973@sfr.fr</span></a>
+          <a href="https://www.instagram.com/axel_frise/" target="_blank" rel="noopener">Instagram <span>@axel_frise</span></a>
+          <a href="https://www.instagram.com/nextplay_fr/" target="_blank" rel="noopener">NEXT PLAY <span>@nextplay_fr</span></a>
           <div>LinkedIn <span class="todo">à compléter</span></div>
-          <div>Instagram <span class="todo">à compléter</span></div>
           <div>CV <span>bientôt</span></div>
         </div>
         <div>
@@ -879,7 +932,8 @@ b,strong,blockquote{text-wrap:balance}
     drBody.innerHTML = `<div class="dr-kind" style="--c:${d.c}">${d.k}</div><h3 id="dr-title">${d.t}</h3><div class="dr-yr">${d.y || ''}</div><p>${d.more}</p>`
       + (d.s && d.s.length ? `<h4>Ce que j’ai fait</h4><div class="dr-chips">${d.s.map(x => '<span>' + x + '</span>').join('')}</div>` : '')
       + `<h4>Les visuels</h4><div class="dr-gal">${gallery(d.imgs, d.s && d.s.length ? 3 : 2)}</div>`
-      + (d.imgs && d.imgs.length ? '' : '<p class="todo" style="margin-top:16px">visuels à intégrer</p>');
+      + (d.imgs && d.imgs.length ? '' : '<p class="todo" style="margin-top:16px">visuels à intégrer</p>')
+      + (d.link ? `<div class="btns" style="margin-top:26px"><a class="btn gold" href="${d.link[1]}" target="_blank" rel="noopener"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>${d.link[0]}</a></div>` : '');
     frTypo(drBody);
     drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
     if (lenis) lenis.stop(); document.documentElement.style.overflow = 'hidden';
@@ -892,6 +946,15 @@ b,strong,blockquote{text-wrap:balance}
     if (lastFocus) lastFocus.focus();
   }
   drawer.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeDrawer(); });
+  const HC = { c: '#C9A227', k: 'Projet perso · film', t: 'Hors champ', y: 'Depuis octobre 2026',
+    more: 'Le film de ce portfolio. On suit mon personnage, une figurine à mon image habillée comme moi, qui traverse mes projets au fil du scroll. J’ai écrit le scénario, choisi la direction artistique et chaque plan&#8239;; les images sont générées avec Firefly, animées avec Kling, et le film est codé avec Claude. Mes vrais supports y sont intégrés tels quels.',
+    s: ['Scénario et découpage', 'Direction artistique', 'Planche du personnage', 'Génération et retouche d’images', 'Animation des plans', 'Montage au scroll'],
+    imgs: [['img/ia/sheet.webp', 'La planche du personnage, sous quatre angles'], ['img/ia/edit.webp', 'Une retouche à la fois'], ['img/ia/scene.webp', 'Une scène du film'], ['img/ia/cinema.webp', 'La salle de cinéma, où mes créations sont projetées']],
+    link: ['Voir le film', 'https://claude.ai/artifact/4W4683U2yzTW8eQ3yn8agm'] };
+  $$('.pm[data-fiche=hc] .pm-img, .pm[data-fiche=hc] .pm-open').forEach(el => {
+    el.addEventListener('click', () => openDrawer(HC));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(HC); } });
+  });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
 
   // ---------- cartes ----------
@@ -923,7 +986,7 @@ b,strong,blockquote{text-wrap:balance}
   // ---------- scroll ----------
   const hero = $('#accueil'), himg = $('.hero .img'), htxt = $('.hero .txt'), bars = $$('.hero .bar');
   const boards = $$('.board');
-  const pano = $('#pano'), suite = $('#suite'), sBg1 = $('.s-bg .b1'), sBg2 = $('.s-bg .b2'), sSteps = $$('#ssteps .s-step'), segs = $$('#tl .seg'), playhead = $('#playhead'), tc = $('#tc'), tcode = $('.tcode');
+  const pano = $('#pano'), suite = $('#suite'), sBg1 = $('.s-bg .b1'), sBg2 = $('.s-bg .b2'), sBgx = $$('.s-bg .bx'), sSteps = $$('#ssteps .s-step'), segs = $$('#tl .seg'), playhead = $('#playhead'), tc = $('#tc'), tcode = $('.tcode');
   let lastStep = -1;
   function onScroll() {
     const y = scrollY, vh = innerHeight;
@@ -938,20 +1001,37 @@ b,strong,blockquote{text-wrap:balance}
       const pr = pano ? pano.parentElement.getBoundingClientRect() : { top: 1e9, bottom: -1 };
       if (pr.top < vh && pr.bottom > 0) { const k2 = 1 - (pr.bottom / (vh + pr.height)); pano.style.transform = `translateX(${(-k2 * 15).toFixed(2)}%)`; }
     }
-    if (!$('#home').hidden) suiteScroll();
+    if (!$('#home').hidden) { suiteScroll(); pcScroll(); }
     if (typeof kitScroll === 'function') kitScroll();
     if (typeof schemaScroll === 'function') schemaScroll();
+  }
+  const pcPin = $('#pcpin'), stopsEl = $('#stops'), stopEls = $$('#stops .stop'), pcn = $('#pcn'), wideMq = matchMedia('(min-width:861px)');
+  let pcCur = -2, walkT = 0; const walker = $('.pc-walker');
+  function pcScroll() {
+    const vh = innerHeight; let p;
+    if (reduce) p = 1;
+    else if (wideMq.matches) { const r = pcPin.getBoundingClientRect(); p = -r.top / (pcPin.offsetHeight - vh); }
+    else { const r = stopsEl.getBoundingClientRect(); p = (vh * .78 - r.top) / r.height; }
+    p = Math.max(0, Math.min(1, p));
+    const n = stopEls.length, fill = Math.min(1, p * 1.12);
+    stopsEl.style.setProperty('--p', (wideMq.matches ? fill : Math.min(1, p)).toFixed(4));
+    stopsEl.style.setProperty('--rw', stopsEl.clientWidth + 'px');
+    if (walker && !reduce) { walker.classList.add('walk'); clearTimeout(walkT); walkT = setTimeout(() => walker.classList.remove('walk'), 160); }
+    let cur = -1;
+    stopEls.forEach((s, i) => { const on = p >= .03 + i * (.82 / n); s.classList.toggle('on', on); if (on) cur = i; });
+    stopEls.forEach((s, i) => { s.classList.toggle('cur', i === cur); s.classList.toggle('past', wideMq.matches && i < cur); });
+    if (cur !== pcCur && pcn) { pcCur = cur; pcn.textContent = String(Math.max(1, cur + 1)).padStart(2, '0'); pcn.classList.remove('roll'); void pcn.offsetWidth; pcn.classList.add('roll'); }
   }
   function suiteScroll() {
     const r = suite.getBoundingClientRect(), vh = innerHeight;
     const p = Math.max(0, Math.min(1, -r.top / (suite.offsetHeight - vh)));
     const dev = Math.min(1, p * 1.25);
     if (!reduce) {
-      sBg1.style.filter = `grayscale(${(1 - dev).toFixed(3)}) brightness(${(.5 + dev * .38).toFixed(3)}) contrast(${(1.15 - dev * .15).toFixed(3)})`;
-      sBg1.style.transform = `scale(${(1.14 - p * .14).toFixed(4)})`;
+      const d1 = Math.min(1, p * 4.4);
+      sBg1.style.filter = `grayscale(${(1 - d1).toFixed(3)}) brightness(${(.5 + d1 * .38).toFixed(3)}) contrast(${(1.15 - d1 * .15).toFixed(3)})`;
+      sBg1.style.transform = `scale(${(1.14 - Math.min(1, p * 4) * .1).toFixed(4)})`;
     } else sBg1.style.filter = 'none';
-    sBg2.style.opacity = Math.max(0, Math.min(1, (p - .72) / .1)).toFixed(3);
-    sBg2.style.transform = `scale(${(1.08 - Math.max(0, p - .72) * .25).toFixed(4)})`;
+    sBgx.forEach(el => { const i = +el.dataset.i, a = i / 4; const o = Math.max(0, Math.min(1, (p - a + .035) / .07)); el.style.opacity = o.toFixed(3); if (!reduce) el.style.transform = `scale(${(1.12 - Math.max(0, Math.min(1, (p - a) * 4)) * .1).toFixed(4)})`; });
     const step = Math.min(3, Math.floor(p * 4));
     if (step !== lastStep) { sSteps.forEach((el, i) => el.classList.toggle('on', i === step)); lastStep = step; }
     segs.forEach((sg, i) => { const f = Math.max(0, Math.min(1, p * 4 - i)); sg.style.setProperty('--f', f.toFixed(4)); });
@@ -1047,7 +1127,7 @@ b,strong,blockquote{text-wrap:balance}
     let x = -200, y = -200, tx = -200, ty = -200, vx = 0, rot = 0, on = false, raf = 0;
     const loop = () => { const px = x; x += (tx - x) * .2; y += (ty - y) * .2; vx = vx * .8 + (x - px) * .2; rot += (Math.max(-20, Math.min(20, vx * 1.6)) - rot) * .25; tag.style.transform = `translate3d(${x + 18}px,${y + 18}px,0) rotate(${rot.toFixed(2)}deg)`; raf = (on || Math.abs(vx) > .05 || Math.abs(rot) > .1) ? requestAnimationFrame(loop) : 0; };
     addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(loop); }, { passive: true });
-    const label = el => el.closest('.poster') ? 'Voir le projet' : el.closest('.np-thumb') ? 'Découvrir NEXT PLAY' : el.closest('.card') ? 'Ouvrir la fiche' : el.closest('.pm-img') ? (el.closest('.pm').querySelector('a') ? 'En savoir plus' : null) : el.closest('.npx, .np-track figure') ? null : null;
+    const label = el => el.closest('.poster') ? 'Voir le projet' : el.closest('.np-thumb') ? 'Découvrir NEXT PLAY' : el.closest('.card') ? 'Ouvrir la fiche' : el.closest('.pm[data-fiche] .pm-img') ? 'Ouvrir la fiche' : el.closest('.npx, .np-track figure') ? null : null;
     document.addEventListener('pointerover', e => { const l = label(e.target); if (l) { tag.textContent = l; if (!on) { x = tx; y = ty; } on = true; tag.classList.add('on'); if (!raf) raf = requestAnimationFrame(loop); } else if (on) { on = false; tag.classList.remove('on'); } });
     document.addEventListener('pointerleave', () => { on = false; tag.classList.remove('on'); });
   }
