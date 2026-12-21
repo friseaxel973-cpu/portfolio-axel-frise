@@ -516,24 +516,21 @@ b,strong,blockquote{text-wrap:balance}
   .top nav .slide-ind{display:none}
 }
 @media (prefers-reduced-motion:reduce){.relay{-webkit-mask-image:none;mask-image:none;filter:none}.top nav{transition:none!important}}
-/* ===== entrée dans le film : le perso interrompt le vrai site ===== */
-.hc-stage{position:fixed;inset:0;z-index:96;pointer-events:none}
-.hc-stage.on{pointer-events:auto;cursor:pointer}
-.hc-fig{position:absolute;bottom:0;height:min(38vh,320px);width:auto;transform:translateY(105%);filter:drop-shadow(0 14px 12px rgba(0,0,0,.35));will-change:transform}
-.hc-slate{position:absolute;width:168px;opacity:0;transform:scale(.7) rotate(-8deg);transition:opacity .25s,transform .3s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
-.hc-slate.on{opacity:1;transform:scale(1) rotate(-8deg)}
-.hc-slate .arm{height:26px;background:repeating-linear-gradient(135deg,#141814 0 15px,#F1EDE3 15px 30px);border:2px solid #141814;border-radius:3px 3px 0 0;transform-origin:3px 24px;transform:rotate(-30deg);transition:transform .14s cubic-bezier(.6,0,.9,.4)}
-.hc-slate.snap .arm{transform:rotate(0)}
-.hc-slate .bd{background:#141814;color:#F1EDE3;border:2px solid #141814;padding:10px 12px 12px;font:600 11px/1.55 ui-monospace,Menlo,monospace;letter-spacing:.14em}
-.hc-slate .bd b{display:block;font-family:var(--f1);font-weight:900;font-size:15px;letter-spacing:-.01em;margin-bottom:6px;color:var(--gold)}
-.hc-sub{position:absolute;left:50%;bottom:calc(min(38vh,320px) + 40px);transform:translate(-50%,10px);max-width:min(90vw,620px);text-align:center;font-family:var(--f2);font-weight:600;font-size:clamp(18px,2vw,26px);color:#fff;background:rgba(11,13,10,.82);padding:12px 20px;border-radius:6px;opacity:0;transition:opacity .3s,transform .4s var(--ease)}
-.hc-sub.on{opacity:1;transform:translate(-50%,0)}
-.hc-skip{position:absolute;right:20px;top:80px;font:600 13px var(--f2);color:#fff;background:rgba(11,13,10,.7);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;opacity:0;transition:opacity .3s}
+/* ===== entrée dans le film : le perso claque son clap sur le vrai site ===== */
+.hc-stage{position:fixed;inset:0;z-index:96;cursor:pointer}
+.hc-dim{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 58%,rgba(10,18,13,.38),rgba(6,10,8,.9));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .4s var(--ease)}
+.hc-stage.on .hc-dim{opacity:1}
+.hc-cv{position:absolute;opacity:0;transform:translateY(22px) scale(.985);transition:opacity .35s var(--ease),transform .6s var(--ease)}
+.hc-stage.on .hc-cv{opacity:1;transform:none}
+.hc-floor{position:absolute;height:38px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));opacity:0;transition:opacity .5s}
+.hc-stage.on .hc-floor{opacity:1}
+.hc-black{position:absolute;inset:0;background:#000;opacity:0}
+.hc-stage.cut .hc-black{opacity:1}
+.hc-skip{position:absolute;right:20px;top:80px;font:600 13px var(--f2);color:#fff;background:rgba(11,13,10,.6);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;opacity:0;transition:opacity .3s .6s}
 .hc-stage.on .hc-skip{opacity:1}
-body.hc-shake #home,body.hc-shake .top{animation:hcshake .45s cubic-bezier(.36,.07,.19,.97)}
-@keyframes hcshake{10%,90%{transform:translate(-1px,1px)}20%,80%{transform:translate(3px,-2px)}30%,50%,70%{transform:translate(-5px,2px)}40%,60%{transform:translate(5px,-1px)}}
-.hc-film{position:fixed;inset:0;z-index:94;border:0;width:100%;height:100%;background:#0B0D0A;visibility:hidden}
-.hc-film.show{visibility:visible}
+.hc-stage.cut .hc-skip{opacity:0;transition:none}
+.hc-film{position:fixed;inset:0;z-index:94;border:0;width:100%;height:100%;background:#000;visibility:hidden}
+.hc-film.show{visibility:visible;z-index:97}
 </style>
 </head>
 <body>
@@ -749,7 +746,7 @@ body.hc-shake #home,body.hc-shake .top{animation:hcshake .45s cubic-bezier(.36,.
         <div class="pm-img" role="button" tabindex="0" aria-label="Ouvrir la fiche du film Hors champ"><img src="img/ia/cinema.webp" alt="Mon personnage dans une salle de cinéma, devant un écran" loading="lazy"></div>
         <span class="pm-when">Depuis octobre 2026</span>
         <h3><button type="button" class="pm-open">Hors champ, le film de ce&nbsp;portfolio</button></h3>
-        <p>Mon personnage traverse mes projets, au scroll. Le scénario, la direction artistique et le choix des plans sont les miens&#8239;; les images sont générées avec Firefly et animées avec&nbsp;Kling.</p>
+        <p>Mon personnage traverse mes projets, au scroll. Le scénario, la direction artistique et le choix des plans sont les miens&#8239;; le personnage est né dans Firefly, les plans sont générés et animés avec&nbsp;Kling.</p>
         <a class="see" href="film/index.html" data-film>Voir le film</a>
       </article>
       <article class="pm">
@@ -966,7 +963,7 @@ body.hc-shake #home,body.hc-shake .top{animation:hcshake .45s cubic-bezier(.36,.
   }
   drawer.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeDrawer(); });
   const HC = { c: '#C9A227', k: 'Projet perso · film', t: 'Hors champ', y: 'Depuis octobre 2026',
-    more: 'Le film de ce portfolio. On suit mon personnage, une figurine à mon image habillée comme moi, qui traverse mes projets au fil du scroll. J’ai écrit le scénario, choisi la direction artistique et chaque plan&#8239;; les images sont générées avec Firefly, animées avec Kling, et le film est codé avec Claude. Mes vrais supports y sont intégrés tels quels.',
+    more: 'Le film de ce portfolio. On suit mon personnage, une figurine à mon image habillée comme moi, qui traverse mes projets au fil du scroll. J’ai écrit le scénario, choisi la direction artistique et chaque plan&#8239;; le personnage est né dans Firefly, les plans sont générés et animés avec Kling, et le film est codé avec Claude. Mes vrais supports y sont intégrés tels quels.',
     s: ['Scénario et découpage', 'Direction artistique', 'Planche du personnage', 'Génération et retouche d’images', 'Animation des plans', 'Montage au scroll'],
     imgs: [['img/ia/sheet.webp', 'La planche du personnage, sous quatre angles'], ['img/ia/edit.webp', 'Une retouche à la fois'], ['img/ia/scene.webp', 'Une scène du film'], ['img/ia/cinema.webp', 'La salle de cinéma, où mes créations sont projetées']],
     link: ['Voir le film', 'film/index.html'] };
@@ -1162,57 +1159,89 @@ body.hc-shake #home,body.hc-shake .top{animation:hcshake .45s cubic-bezier(.36,.
   if (burgerEl) burgerEl.addEventListener('pointerdown', () => { const r = burgerEl.getBoundingClientRect(); navBox.style.setProperty('--mx', (r.left + r.width / 2) + 'px'); navBox.style.setProperty('--my', (r.top + r.height / 2) + 'px'); });
 
 /*JS_ROUTER*/
-  // ===== le film Hors champ : le perso interrompt le vrai site, clap, puis on entre dans le film =====
-  
-  const FILM_FROM = {
-    hero: { slate: ['Hors champ', 'SC. 1 · PRISE 1'], sub: '« Bon. On va le faire autrement. »', start: 'titre' },
-    perso: { slate: ['Hors champ', 'PROJET PERSO · PRISE 1'], sub: '« Le film, c’est par ici. »', start: 'titre' },
-    fiche: { slate: ['Hors champ', 'LES COULISSES'], sub: '« Je vous montre comment je l’ai fait. »', start: 'coulisses' },
-    contact: { slate: ['Hors champ', 'PRISE 2'], sub: '« On reprend depuis le début&#8239;? »', start: 'titre' }
+  // ===== le film Hors champ : le perso claque son propre clap sur le vrai site, puis on coupe dans le film =====
+  const FILM_FROM = { hero: 'titre', perso: 'titre', fiche: 'coulisses', contact: 'titre' };
+  // la vraie prise : 54 images détourées d'une vidéo Kling, et le son du clap de cette même prise
+  const CLAP_N = 54, CLAP_FPS = 24, CLAP_SNAP = 35, CLAP_W = 388, CLAP_H = 894;
+  let clapImgs = null, clapAudio = null;
+  const clapLoad = () => {
+    if (clapImgs) return;
+    clapImgs = Array.from({ length: CLAP_N }, (_, i) => { const im = new Image(); im.decoding = 'async'; im.src = `img/film/clap/${String(i + 1).padStart(2, '0')}.webp`; return im; });
+    clapAudio = new Audio('img/film/clap/clap.mp3'); clapAudio.preload = 'auto';
   };
-  let hcBusy = false, hcAudio = null, hcFrame = null, hcScroll = 0;
-  const hcNoise = (dur, f0, gain) => { try { hcAudio = hcAudio || new (window.AudioContext || window.webkitAudioContext)(); const a = hcAudio, n = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); const s = a.createBufferSource(); s.buffer = buf; const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = f0; f.Q.value = .8; const g = a.createGain(); g.gain.value = gain; s.connect(f).connect(g).connect(a.destination); s.start(); } catch (e) {} };
+  addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || setTimeout)(clapLoad), 2500));
+  document.addEventListener('pointerover', e => { if (e.target.closest && e.target.closest('a[data-film]')) clapLoad(); });
+  document.addEventListener('focusin', e => { if (e.target.closest('a[data-film]')) clapLoad(); });
+  let hcBusy = false, hcFrame = null, hcReady = false;
   function filmOpen(src, from) {
-    if (hcBusy) return; hcBusy = true;
-    const cfg = FILM_FROM[from] || FILM_FROM.hero;
-    const url = `film/index.html#from=${from}&start=${cfg.start}`;
-    // le film charge derrière pendant que le perso entre en scène
-    hcFrame = document.createElement('iframe'); hcFrame.className = 'hc-film'; hcFrame.title = 'Le film Hors champ'; hcFrame.src = url; hcFrame.setAttribute('allow', 'autoplay');
+    if (hcBusy) return; hcBusy = true; hcReady = false; clapLoad();
+    const url = `film/index.html#start=${FILM_FROM[from] || 'titre'}&from=${from}`;
+    // le film charge derrière pendant la prise
+    hcFrame = document.createElement('iframe'); hcFrame.className = 'hc-film'; hcFrame.title = 'Le film Hors champ'; hcFrame.src = url;
+    hcFrame.setAttribute('allow', 'autoplay; fullscreen'); hcFrame.setAttribute('allowfullscreen', '');
     document.body.appendChild(hcFrame);
     const st = document.createElement('div'); st.className = 'hc-stage';
-    st.innerHTML = `<img class="hc-fig" src="img/film/fig-front.webp" alt=""><div class="hc-slate"><div class="arm"></div><div class="bd"><b>${cfg.slate[0]}</b>${cfg.slate[1]}<br>AXEL FRISE</div></div><p class="hc-sub">${cfg.sub}</p><button type="button" class="hc-skip">Passer ›</button>`;
+    st.innerHTML = '<div class="hc-dim"></div><div class="hc-floor"></div><canvas class="hc-cv" aria-hidden="true"></canvas><div class="hc-black"></div><button type="button" class="hc-skip">Passer ›</button>';
     document.body.appendChild(st);
-    const fig = $('.hc-fig', st), slate = $('.hc-slate', st), sub = $('.hc-sub', st);
     if (lenis) lenis.stop();
-    // le perso sort de sous l'écran, là où on a cliqué
-    const r = src.getBoundingClientRect(), fh = Math.min(innerHeight * .38, 320), fw = fh * 282 / 760;
-    const cx = Math.max(fw / 2 + 16, Math.min(innerWidth - fw / 2 - 16, r.left + r.width / 2));
-    fig.style.left = (cx - fw / 2) + 'px';
-    const slateLeft = cx - fw / 2 - 190 > 12 ? cx - fw / 2 - 190 : cx + fw / 2 + 20;
-    const timers = [], later = (ms, fn) => timers.push(setTimeout(fn, ms));
-    let done = false;
-    const enter = () => {
-      if (done) return; done = true; timers.forEach(clearTimeout);
-      st.classList.remove('on');
-      fig.style.transition = 'transform .7s cubic-bezier(.5,0,.9,.5), opacity .6s'; fig.style.transform = 'translateY(40vh) scale(1.6)'; fig.style.opacity = '0';
-      slate.classList.remove('on'); sub.classList.remove('on');
-      go(() => { st.remove(); hcFrame.classList.add('show'); hcScroll = scrollY; document.documentElement.style.overflow = 'hidden'; try { hcFrame.contentWindow.focus(); } catch (e) {} }, ['Hors champ', 'Le film']);
+    document.documentElement.style.overflow = 'hidden';
+    const cv = $('.hc-cv', st), floor = $('.hc-floor', st), ctx = cv.getContext('2d');
+    const h = Math.min(innerHeight * .74, 680), w = h * CLAP_W / CLAP_H, dpr = Math.min(2, devicePixelRatio || 1);
+    const left = (innerWidth - w) / 2, top = Math.max(60, (innerHeight - h) / 2 + innerHeight * .03);
+    Object.assign(cv.style, { left: left + 'px', top: top + 'px', width: w + 'px', height: h + 'px' });
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    Object.assign(floor.style, { left: (left + w * .08) + 'px', width: (w * .84) + 'px', top: (top + h * .955) + 'px' });
+    let done = false, rafId = 0, t0 = 0, last = -1;
+    const draw = f => { const im = clapImgs[f]; if (im && im.complete && im.naturalWidth) { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height); last = f; } };
+    const reveal = () => {
+      // le noir du site devient le noir du film
+      hcFrame.classList.add('show'); st.remove();
+      try { hcFrame.contentWindow.postMessage({ hc: 'go' }, '*'); hcFrame.contentWindow.focus(); } catch (e) {}
     };
-    if (reduce) { enter(); return; }
-    requestAnimationFrame(() => { st.classList.add('on');
-      fig.style.transition = 'transform 1.1s cubic-bezier(.2,.8,.2,1)'; fig.style.transform = 'translateY(20%)'; hcNoise(.5, 600, .08); });
-    later(1150, () => { fig.style.transition = 'transform .35s cubic-bezier(.3,1.6,.5,1)'; fig.style.transform = 'translateY(0)'; });
-    later(1600, () => { const fr = fig.getBoundingClientRect(); slate.style.left = slateLeft + 'px'; slate.style.top = (fr.top + fr.height * .18) + 'px'; slate.classList.add('on'); });
-    later(2350, () => { slate.classList.add('snap'); hcNoise(.18, 2500, .9); document.body.classList.add('hc-shake'); setTimeout(() => document.body.classList.remove('hc-shake'), 500); });
-    later(2700, () => sub.classList.add('on'));
-    later(4400, enter);
-    st.addEventListener('click', enter);
+    const cutToFilm = () => {
+      if (done) return; done = true; cancelAnimationFrame(rafId);
+      st.classList.add('cut');
+      const wait = () => hcReady ? setTimeout(reveal, 140) : setTimeout(wait, 60);
+      setTimeout(wait, 60); setTimeout(() => { if (st.isConnected) reveal(); }, 5000);
+    };
+    st.addEventListener('click', () => { if (clapAudio && !clapAudio.paused) clapAudio.pause(); cutToFilm(); });
+    if (reduce) { cutToFilm(); return; }
+    const run = () => {
+      st.classList.add('on'); draw(0);
+      let aOk = false;
+      try { clapAudio.currentTime = 0; clapAudio.volume = .9; const p = clapAudio.play(); aOk = true; if (p) p.catch(() => { aOk = false; }); } catch (e) {}
+      t0 = performance.now();
+      const loop = () => {
+        // l'image suit le son de la prise : le clap tombe pile sur le bruit
+        const sec = aOk && clapAudio.currentTime > 0 ? clapAudio.currentTime : (performance.now() - t0) / 1000;
+        const f = Math.min(CLAP_N - 1, Math.floor(sec * CLAP_FPS));
+        if (f !== last) draw(f);
+        if (f >= CLAP_SNAP + 4) { cutToFilm(); return; }
+        rafId = requestAnimationFrame(loop);
+      };
+      rafId = requestAnimationFrame(loop);
+    };
+    // on attend que la prise soit chargée (sans jamais bloquer plus d'une seconde)
+    const first = clapImgs.slice(0, CLAP_SNAP + 5);
+    Promise.race([Promise.all(first.map(im => im.decode ? im.decode().catch(() => {}) : null)), new Promise(r => setTimeout(r, 1000))]).then(() => requestAnimationFrame(run));
   }
-  function filmClose() {
+  function filmClose(to) {
     if (!hcFrame) return;
-    go(() => { hcFrame.remove(); hcFrame = null; document.documentElement.style.overflow = ''; if (lenis) lenis.start(); hcBusy = false; }, ['Hors champ', 'Retour au portfolio']);
+    go(() => {
+      hcFrame.remove(); hcFrame = null; document.documentElement.style.overflow = ''; if (lenis) lenis.start(); hcBusy = false;
+      if (!to) return;
+      if (to in ROUTES) { history.pushState(null, '', '#' + to); show(); }
+      else if (document.getElementById(to)) {
+        if ($('#home').hidden) { pendingGoto = to; history.pushState(null, '', location.pathname + location.search); show(); }
+        else { const t = document.getElementById(to); if (lenis) lenis.scrollTo(t, { immediate: true, offset: -60, force: true }); else t.scrollIntoView(); onScroll(); }
+      }
+    }, ['Hors champ', 'Retour au portfolio']);
   }
-  addEventListener('message', e => { if (e.data && e.data.hc === 'close') filmClose(); });
+  addEventListener('message', e => {
+    if (!hcFrame || e.source !== hcFrame.contentWindow || !e.data) return;
+    if (e.data.hc === 'ready') hcReady = true;
+    if (e.data.hc === 'close') filmClose(e.data.to);
+  });
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-film]'); if (!a) return;
     e.preventDefault(); e.stopImmediatePropagation();
