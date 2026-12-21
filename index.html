@@ -1016,7 +1016,7 @@ body.hc-shake #home,body.hc-shake .top{animation:hcshake .45s cubic-bezier(.36,.
       <div class="side">
         <p class="lede">Axel Frise, étudiant en BTS Communication et alternant au service communication de la <span class="nw">Ville de Creil.</span></p>
         <div class="btns">
-          <a class="btn gold" href="https://claude.ai/artifact/4W4683U2yzTW8eQ3yn8agm" target="_blank" rel="noopener"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Voir le film Hors champ</a>
+          <a class="btn gold" href="film/index.html" data-film><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Voir le film Hors champ</a>
           <a class="btn line" href="#" data-goto="projets">Voir les projets</a>
         </div>
       </div>
@@ -1157,7 +1157,7 @@ body.hc-shake #home,body.hc-shake .top{animation:hcshake .45s cubic-bezier(.36,.
         <span class="pm-when">Depuis octobre 2026</span>
         <h3><button type="button" class="pm-open">Hors champ, le film de ce&nbsp;portfolio</button></h3>
         <p>Mon personnage traverse mes projets, au scroll. Le scénario, la direction artistique et le choix des plans sont les miens&#8239;; les images sont générées avec Firefly et animées avec&nbsp;Kling.</p>
-        <a class="see" href="https://claude.ai/artifact/4W4683U2yzTW8eQ3yn8agm" target="_blank" rel="noopener">Voir le film</a>
+        <a class="see" href="film/index.html" data-film>Voir le film</a>
       </article>
       <article class="pm">
         <div class="pm-img"><img src="img/nz/roys.webp" alt="Un randonneur au sommet de Roys Peak, en Nouvelle-Zélande" loading="lazy"><span class="pm-tag">En préparation</span></div>
@@ -1310,7 +1310,7 @@ body.hc-shake #home,body.hc-shake .top{animation:hcshake .45s cubic-bezier(.36,.
         </div>
         <div>
           <p class="lede">Vous préférez une autre façon de voir ce portfolio&#8239;? Le film <i>Hors champ</i> raconte les mêmes projets, au scroll, avec mon personnage.</p>
-          <div class="btns"><a class="btn gold" href="https://claude.ai/artifact/4W4683U2yzTW8eQ3yn8agm" target="_blank" rel="noopener"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Voir le film</a></div>
+          <div class="btns"><a class="btn gold" href="film/index.html" data-film><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Voir le film</a></div>
         </div>
       </div>
       <div class="foot">
@@ -1955,7 +1955,7 @@ body.hc-shake #home,body.hc-shake .top{animation:hcshake .45s cubic-bezier(.36,.
       + (d.s && d.s.length ? `<h4>Ce que j’ai fait</h4><div class="dr-chips">${d.s.map(x => '<span>' + x + '</span>').join('')}</div>` : '')
       + `<h4>Les visuels</h4><div class="dr-gal">${gallery(d.imgs, d.s && d.s.length ? 3 : 2)}</div>`
       + (d.imgs && d.imgs.length ? '' : '<p class="todo" style="margin-top:16px">visuels à intégrer</p>')
-      + (d.link ? `<div class="btns" style="margin-top:26px"><a class="btn gold" href="${d.link[1]}" target="_blank" rel="noopener"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>${d.link[0]}</a></div>` : '');
+      + (d.link ? `<div class="btns" style="margin-top:26px"><a class="btn gold" href="${d.link[1]}" data-film><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>${d.link[0]}</a></div>` : '');
     frTypo(drBody);
     drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
     if (lenis) lenis.stop(); document.documentElement.style.overflow = 'hidden';
@@ -1972,7 +1972,7 @@ body.hc-shake #home,body.hc-shake .top{animation:hcshake .45s cubic-bezier(.36,.
     more: 'Le film de ce portfolio. On suit mon personnage, une figurine à mon image habillée comme moi, qui traverse mes projets au fil du scroll. J’ai écrit le scénario, choisi la direction artistique et chaque plan&#8239;; les images sont générées avec Firefly, animées avec Kling, et le film est codé avec Claude. Mes vrais supports y sont intégrés tels quels.',
     s: ['Scénario et découpage', 'Direction artistique', 'Planche du personnage', 'Génération et retouche d’images', 'Animation des plans', 'Montage au scroll'],
     imgs: [['img/ia/sheet.webp', 'La planche du personnage, sous quatre angles'], ['img/ia/edit.webp', 'Une retouche à la fois'], ['img/ia/scene.webp', 'Une scène du film'], ['img/ia/cinema.webp', 'La salle de cinéma, où mes créations sont projetées']],
-    link: ['Voir le film', 'https://claude.ai/artifact/4W4683U2yzTW8eQ3yn8agm'] };
+    link: ['Voir le film', 'film/index.html'] };
   $$('.pm[data-fiche=hc] .pm-img, .pm[data-fiche=hc] .pm-open').forEach(el => {
     el.addEventListener('click', () => openDrawer(HC));
     el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(HC); } });
@@ -2257,7 +2257,7 @@ body.hc-shake #home,body.hc-shake .top{animation:hcshake .45s cubic-bezier(.36,.
   show();
 
   // ===== le film Hors champ : le perso interrompt le vrai site, clap, puis on entre dans le film =====
-  const FILM_RE = /4W4683U2yzTW8eQ3yn8agm/;
+  
   const FILM_FROM = {
     hero: { slate: ['Hors champ', 'SC. 1 · PRISE 1'], sub: '« Bon. On va le faire autrement. »', start: 'titre' },
     perso: { slate: ['Hors champ', 'PROJET PERSO · PRISE 1'], sub: '« Le film, c’est par ici. »', start: 'titre' },
@@ -2308,12 +2308,12 @@ body.hc-shake #home,body.hc-shake .top{animation:hcshake .45s cubic-bezier(.36,.
   }
   addEventListener('message', e => { if (e.data && e.data.hc === 'close') filmClose(); });
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href]'); if (!a || !FILM_RE.test(a.href)) return;
-    e.preventDefault();
+    const a = e.target.closest('a[data-film]'); if (!a) return;
+    e.preventDefault(); e.stopImmediatePropagation();
     const from = a.closest('#drawer') ? 'fiche' : a.closest('.pm') ? 'perso' : a.closest('#contact') ? 'contact' : 'hero';
     if (a.closest('#drawer')) closeDrawer();
     filmOpen(a, from);
-  });
+  }, true);
 
 
 
