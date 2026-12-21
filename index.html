@@ -938,6 +938,13 @@ b,strong,blockquote{text-wrap:balance}
 .hc-stage.cut .hc-skip{opacity:0;transition:none}
 .hc-film{position:fixed;inset:0;z-index:94;border:0;width:100%;height:100%;background:#000;visibility:hidden}
 .hc-film.show{visibility:visible;z-index:97}
+.hc-resume{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:93;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(10,18,13,.92);color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.35);transform:translate(-50%,140%);transition:transform .5s var(--ease);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hc-resume.on{transform:translate(-50%,0)}
+.hc-resume button{font:700 15px var(--f2);color:inherit;border:0;background:none;cursor:pointer;border-radius:999px;height:44px;padding:0 18px;display:flex;align-items:center;gap:10px}
+.hc-resume .go{background:var(--gold);color:var(--ink)}
+.hc-resume .go small{font-weight:500;opacity:.75}
+.hc-resume .x{width:44px;padding:0;justify-content:center;font-size:20px;opacity:.8}
+@media (max-width:560px){.hc-resume .go small{display:none}}
 </style>
 </head>
 <body>
@@ -2267,7 +2274,29 @@ b,strong,blockquote{text-wrap:balance}
   document.addEventListener('pointerover', e => { if (e.target.closest && e.target.closest('a[data-film]')) clapLoad(); });
   document.addEventListener('focusin', e => { if (e.target.closest('a[data-film]')) clapLoad(); });
   let hcBusy = false, hcFrame = null, hcReady = false;
+  // « Voir le projet » depuis le film : on met le film en pause sans le fermer, puis on le reprend où on l'a laissé
+  let hcPill = null;
+  function filmVisit(to, scene) {
+    go(() => {
+      hcFrame.classList.remove('show'); document.documentElement.style.overflow = ''; if (lenis) lenis.start();
+      if (to in ROUTES) { history.pushState(null, '', '#' + to); show(); }
+      else if (document.getElementById(to)) {
+        if ($('#home').hidden) { pendingGoto = to; history.pushState(null, '', location.pathname + location.search); show(); }
+        else { const t = document.getElementById(to); if (lenis) lenis.scrollTo(t, { immediate: true, offset: -60, force: true }); else t.scrollIntoView(); onScroll(); }
+      }
+      hcPill = document.createElement('div'); hcPill.className = 'hc-resume'; hcPill.setAttribute('role', 'region'); hcPill.setAttribute('aria-label', 'Film en pause');
+      hcPill.innerHTML = `<button type="button" class="go">▶ Reprendre le film <small>${scene || ''}</small></button><button type="button" class="x" aria-label="Fermer le film">×</button>`;
+      document.body.appendChild(hcPill); requestAnimationFrame(() => requestAnimationFrame(() => hcPill.classList.add('on')));
+      $('.go', hcPill).addEventListener('click', filmResume); $('.x', hcPill).addEventListener('click', () => { dropPill(); hcFrame.remove(); hcFrame = null; hcBusy = false; });
+    }, ['Hors champ', 'Pause : ' + (scene || 'le projet')]);
+  }
+  const dropPill = () => { if (hcPill) { hcPill.remove(); hcPill = null; } };
+  function filmResume() {
+    if (!hcFrame) return;
+    go(() => { dropPill(); if (lenis) lenis.stop(); document.documentElement.style.overflow = 'hidden'; hcFrame.classList.add('show'); try { hcFrame.contentWindow.postMessage({ hc: 'resume' }, '*'); hcFrame.contentWindow.focus(); } catch (e) {} }, ['Hors champ', 'On reprend']);
+  }
   function filmOpen(src, from) {
+    if (hcFrame && !hcFrame.classList.contains('show')) { filmResume(); return; }
     if (hcBusy) return; hcBusy = true; hcReady = false; clapLoad();
     const url = `film/index.html#start=${FILM_FROM[from] || 'titre'}&from=${from}`;
     // le film charge derrière pendant la prise
@@ -2322,7 +2351,7 @@ b,strong,blockquote{text-wrap:balance}
   function filmClose(to) {
     if (!hcFrame) return;
     go(() => {
-      hcFrame.remove(); hcFrame = null; document.documentElement.style.overflow = ''; if (lenis) lenis.start(); hcBusy = false;
+      dropPill(); hcFrame.remove(); hcFrame = null; document.documentElement.style.overflow = ''; if (lenis) lenis.start(); hcBusy = false;
       if (!to) return;
       if (to in ROUTES) { history.pushState(null, '', '#' + to); show(); }
       else if (document.getElementById(to)) {
@@ -2335,6 +2364,7 @@ b,strong,blockquote{text-wrap:balance}
     if (!hcFrame || e.source !== hcFrame.contentWindow || !e.data) return;
     if (e.data.hc === 'ready') hcReady = true;
     if (e.data.hc === 'close') filmClose(e.data.to);
+    if (e.data.hc === 'visit') filmVisit(e.data.to, e.data.scene);
   });
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-film]'); if (!a) return;

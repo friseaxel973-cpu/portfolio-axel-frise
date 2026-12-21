@@ -22,13 +22,19 @@ a{color:inherit}
 
 /* ---------- l'image ---------- */
 .stage{position:fixed;inset:0;overflow:hidden;background:#000}
-.stage video,.stage .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.001)}
-.stage video.on{opacity:1}
-.stage video.held{transform:scale(1.045);transition:transform 22s linear}
+.stage video,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.001)}
+.stage video,.stage img{transition:opacity .9s var(--ease)}
+.stage .on{opacity:1}
+.stage .held{transform:scale(1.045);transition:opacity .9s var(--ease),transform 22s linear}
+.txt,.cards,.title{transition:opacity .35s var(--ease)}
+.txt.out,.cards.out,.title.out{opacity:0}
 .shade{position:fixed;inset:0;pointer-events:none;background:
   linear-gradient(90deg,rgba(6,10,8,.78) 0%,rgba(6,10,8,.42) 34%,rgba(6,10,8,0) 62%),
   linear-gradient(0deg,rgba(6,10,8,.72) 0%,rgba(6,10,8,0) 42%),
   linear-gradient(180deg,rgba(6,10,8,.5) 0%,rgba(6,10,8,0) 16%);transition:opacity .6s}
+body.side-r .shade{background:linear-gradient(270deg,rgba(6,10,8,.78) 0%,rgba(6,10,8,.42) 34%,rgba(6,10,8,0) 62%),linear-gradient(0deg,rgba(6,10,8,.72) 0%,rgba(6,10,8,0) 42%),linear-gradient(180deg,rgba(6,10,8,.5) 0%,rgba(6,10,8,0) 16%)}
+body.side-r .txt{left:auto;right:var(--pad)}
+body.side-r .cards{right:auto;left:var(--pad);align-items:flex-start}
 body.c-title .shade{background:radial-gradient(ellipse at 50% 55%,rgba(6,10,8,.15) 0%,rgba(6,10,8,.62) 75%),linear-gradient(0deg,rgba(6,10,8,.6),rgba(6,10,8,0) 30%)}
 .grain{position:fixed;inset:-50%;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-6%,4%)}40%{transform:translate(5%,-3%)}60%{transform:translate(-3%,-6%)}80%{transform:translate(6%,5%)}100%{transform:translate(0,0)}}
@@ -49,6 +55,7 @@ body.c-title .shade{background:radial-gradient(ellipse at 50% 55%,rgba(6,10,8,.1
 .k{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;color:var(--mist);margin-bottom:16px}
 .k::before{content:"";width:26px;height:2px;background:var(--gold);flex:none}
 .t{font-family:var(--f1);font-weight:900;font-size:clamp(36px,5.2vw,80px);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+.t.s{font-size:clamp(32px,4.1vw,62px)}
 .p{margin-top:18px;font-size:clamp(17px,1.35vw,20px);line-height:1.5;color:rgba(237,235,228,.9);max-width:34em;text-wrap:pretty}
 .facts{display:flex;flex-wrap:wrap;gap:clamp(20px,2.6vw,40px);margin-top:24px}
 .facts div{font-size:14px;line-height:1.35;color:var(--mist);max-width:10.5em}
@@ -132,6 +139,8 @@ kbd{font:600 12px ui-monospace,Menlo,monospace;padding:4px 8px;border-radius:6px
 
 /* ---------- mobile ---------- */
 @media (max-width:760px),(max-height:520px){
+  body.side-r .shade,.shade{background:linear-gradient(0deg,rgba(6,10,8,.92) 0%,rgba(6,10,8,.6) 46%,rgba(6,10,8,0) 72%),linear-gradient(180deg,rgba(6,10,8,.55),rgba(6,10,8,0) 18%)}
+  body.side-r .txt{left:var(--pad);right:auto}
   .shade{background:linear-gradient(0deg,rgba(6,10,8,.92) 0%,rgba(6,10,8,.6) 46%,rgba(6,10,8,0) 72%),linear-gradient(180deg,rgba(6,10,8,.55),rgba(6,10,8,0) 18%)}
   .brand .n,.tool .lbl{display:none}
   .tool{padding:0 11px}
@@ -152,7 +161,7 @@ kbd{font:600 12px ui-monospace,Menlo,monospace;padding:4px 8px;border-radius:6px
 @media (max-height:520px) and (orientation:landscape){.cards{display:none}.p{display:none}}
 @media (prefers-reduced-motion:reduce){
   .grain{animation:none}
-  .stage video.held{transform:none;transition:none}
+  .stage .held{transform:none;transition:none}
   .rv,.t.rv,.title h1 span,.card{transition:none!important;clip-path:none!important;transform:none!important;filter:none!important}
 }
 </style>
@@ -194,39 +203,34 @@ kbd{font:600 12px ui-monospace,Menlo,monospace;padding:4px 8px;border-radius:6px
   // ---------- le film, scène par scène ----------
   const CH = [
     { id: 'titre', v: 'titre', label: 'Générique', kind: 'title', pos: '42% 50%' },
-    { id: 'creil', v: 'creil', label: 'Creil', pos: '55% 50%',
+    { id: 'creil', v: 'creil', label: 'Creil', pos: '48% 50%', still: true,
       k: 'Scène 1, en alternance', t: 'Creil.',
       p: 'Depuis 2025, je suis en alternance au service communication de la mairie de Creil, dans l’Oise. Mon travail' + nb + ': faire connaître les cérémonies, les marchés et les fêtes de la ville, et donner envie d’y venir.',
       facts: [['3 jours', 'par semaine à la mairie'], ['2 jours', 'en BTS, à Compiègne'], ['2 ans', 'd’alternance, de 2025 à 2027']],
       go: ['Voir mon alternance', 'creil'] },
-    { id: 'nouveaux-creillois', v: 'ncr', label: 'Nouveaux Creillois', pos: '38% 50%',
+    { id: 'nouveaux-creillois', v: 'ncr', label: 'Nouveaux Creillois', pos: '78% 50%', still: true,
       k: 'Scène 2, en alternance', t: 'Nouveaux Creillois',
       p: 'La cérémonie qui accueille les nouveaux habitants à l’Hôtel de Ville. J’en ai créé l’identité en 2025, puis une nouvelle direction artistique en 2026, déclinée sur tous les supports de la matinée.',
       facts: [['2', 'éditions, deux identités'], ['15', 'supports conçus en 2026'], ['≈\u00a0400', 'invitations imprimées']],
       cards: [['nc/inv-cover.webp', 'L’invitation 2026', 220, '900/636', '-3deg'], ['nc/story.webp', 'La story 2026', 104, '9/16', '3deg'], ['nc/bcom.webp', 'Le bon de bienvenue des commerçants', 230, '1000/476', '-1.5deg'], ['nc/plan.webp', 'Le plan simplifié de la ville', 190, '1000/707', '2deg']],
       note: 'mes vrais supports', go: ['Voir le projet', 'nouveaux-creillois'] },
-    { id: 'color-solidaire', v: 'color', label: 'Color’ Solidaire', pos: '50% 50%',
-      k: 'Scène 3, à l’école', t: 'Color’ Solidaire',
-      p: 'Une course colorée caritative organisée par notre classe, au profit de l’association Les Petits Princes. Je suis au pôle communication' + nb + ': identité, plan de communication et contenus.',
-      facts: [['9', 'étudiants organisateurs'], ['100\u00a0%', 'des recettes reversées'], ['4 avril', '2027, à Tracy-le-Mont']],
-      go: ['Voir le projet', 'color-solidaire'] },
-    { id: 'box', v: 'box', label: 'My Worldwide Box', pos: '66% 50%',
-      k: 'Scène 4, à l’école', t: 'My Worldwide Box',
+    { id: 'box', v: 'box', label: 'My Worldwide Box', pos: '72% 50%', still: true,
+      k: 'Scène 3, à l’école', t: 'My Worldwide Box', ts: 1,
       p: 'Une box mensuelle sur le thème du voyage' + nb + ': un pays par mois, ses saveurs et ses symboles. Mon premier gros projet de BTS, mené seul, du nom jusqu’au prototype.',
       facts: [['8', 'pistes de logo explorées'], ['11', 'supports imaginés'], ['1', 'prototype fabriqué']],
       cards: [['box/logo.webp', 'Le logo final, après huit pistes', 220, '900/532', '-2deg'], ['box/exterieur.webp', 'La box s’ouvre comme une valise', 150, '766/900', '3deg'], ['box/goodies.webp', 'Un magnet par pays', 210, '1200/625', '-1deg']],
       note: 'le vrai projet', go: ['Voir le projet', 'box'] },
-    { id: 'next-play', v: 'np', label: 'NEXT PLAY', pos: '35% 50%',
-      k: 'Scène 5, en dehors des cours', t: 'NEXT PLAY',
+    { id: 'next-play', v: 'np', label: 'NEXT PLAY', pos: '22% 50%', still: true, side: 'r',
+      k: 'Scène 4, en dehors des cours', t: 'NEXT PLAY',
       p: 'Le foot US décodé, en français. Un média que je lance seul depuis le 22 novembre 2026. C’est le projet qui dit le mieux où je veux aller' + nb + ': la communication sportive.',
       facts: [['5', 'séries éditoriales'], ['3', 'plateformes'], ['3', 'rendez-vous par semaine']],
       cards: [['np/miniature.webp', 'DECODE, épisode 1' + nb + ': NFL × Paris, saison 2' + nb + '?', 250, '16/9', '-2deg'], ['np/intro-poster.webp', 'Le générique de NEXT PLAY', 220, '16/9', '2deg']],
       note: 'le premier épisode', go: ['Découvrir NEXT PLAY', 'next-play'] },
-    { id: 'parcours', v: 'parcours', label: 'Le parcours', pos: '40% 50%',
-      k: 'Scène 6', t: 'Le chemin parcouru.',
+    { id: 'parcours', v: 'parcours', label: 'Le parcours', pos: '40% 50%', still: true,
+      k: 'Scène 5', t: 'Le chemin parcouru.',
       steps: [['2025', 'Le bac, puis la communication'], ['une saison', 'Le foot US en club'], ['2025 à 2027', 'BTS et alternance'], ['depuis 2026', 'NEXT PLAY']],
       go: ['Voir le parcours', 'parcours'] },
-    { id: 'nz', v: 'nz', label: 'Nouvelle-Zélande', pos: '38% 50%',
+    { id: 'nz', v: 'nz', label: 'Nouvelle-Zélande', pos: '28% 50%', still: true, side: 'r',
       k: 'La suite, pas encore tournée', t: 'La Nouvelle-Zélande.',
       p: 'Un PVT en 2028' + nb + ': travailler, voyager, progresser en anglais, et finir par un road trip en van du nord au sud.' },
     { id: 'canada', v: 'toronto', label: 'Canada', pos: '34% 50%',
@@ -247,8 +251,9 @@ kbd{font:600 12px ui-monospace,Menlo,monospace;padding:4px 8px;border-radius:6px
   // ---------- construction ----------
   const stage = $('#stage'), txt = $('#txt'), cardsEl = $('#cards'), tl = $('#tl'), bars = $('#bars'), title = $('#title'), hint = $('#hint');
   const vids = CH.map(c => {
-    const v = document.createElement('video');
-    v.playsInline = true; v.preload = 'none'; v.poster = `v/${c.v}.webp`; v.src = `v/${c.v}.mp4`;
+    const v = document.createElement(c.still ? 'img' : 'video');
+    if (c.still) { v.src = `v/${c.v}.webp`; v.alt = ''; v.decoding = 'async'; v.dataset.still = '1'; v.pause = () => {}; v.play = () => Promise.resolve(); }
+    else { v.playsInline = true; v.preload = 'none'; v.poster = `v/${c.v}.webp`; v.src = `v/${c.v}.mp4`; }
     v.setAttribute('playsinline', ''); v.style.objectPosition = c.pos;
     v.addEventListener('ended', () => { if (v === vids[cur]) v.classList.add('held'); });
     v.addEventListener('error', () => { if (v === vids[cur]) requestAnimationFrame(() => v.classList.add('held')); }, true);
@@ -265,7 +270,7 @@ kbd{font:600 12px ui-monospace,Menlo,monospace;padding:4px 8px;border-radius:6px
   // typographie française : espaces fines et pas de mot seul en fin de paragraphe
   function frTypo(root) {
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const ns = []; while (w.nextNode()) ns.push(w.currentNode);
-    ns.forEach(n => { n.nodeValue = n.nodeValue.replace(/([A-Za-zÀ-ÿ])'([A-Za-zÀ-ÿ])/g, '$1’$2').replace(/ ([:;!?»])/g, '\u202f$1').replace(/(^|[\s(])([A-Za-zÀ-ÿ’']{1,2}) (?=\S)/g, '$1$2\u00a0'); });
+    ns.forEach(n => { let s = n.nodeValue.replace(/([A-Za-zÀ-ÿ])'([A-Za-zÀ-ÿ])/g, '$1’$2').replace(/ ([:;!?»])/g, '\u202f$1'); if (!n.parentElement.closest('.t')) s = s.replace(/(^|[\s(])([A-Za-zÀ-ÿ’']{1,2}) (?=\S)/g, '$1$2\u00a0'); n.nodeValue = s; });
     root.querySelectorAll('.p,.facts div,figcaption,li').forEach(el => {
       const last = [...el.childNodes].reverse().find(c => c.nodeType === 3 && /\S \S+\s*$/.test(c.nodeValue));
       if (last) { const v = last.nodeValue, m = v.match(/ (\S{1,12}\s*)$/); if (m && (v.slice(0, m.index).split(' ').pop() + m[1]).trim().length <= 14) last.nodeValue = v.slice(0, m.index) + '\u00a0' + m[1]; }
@@ -274,16 +279,16 @@ kbd{font:600 12px ui-monospace,Menlo,monospace;padding:4px 8px;border-radius:6px
 
   function render(i) {
     const c = CH[i];
-    document.body.classList.toggle('c-title', c.kind === 'title');
+    document.body.classList.toggle('c-title', c.kind === 'title'); document.body.classList.toggle('side-r', c.side === 'r');
     txt.classList.remove('in'); cardsEl.classList.remove('in'); title.classList.remove('in'); hint.classList.remove('on');
     title.hidden = c.kind !== 'title';
     if (c.kind === 'title') { txt.innerHTML = ''; cardsEl.innerHTML = ''; return; }
-    let h = `<div class="k rv" style="--d:.1">${c.k}</div><h2 class="t rv">${c.t}</h2>`;
+    let h = `<div class="k rv" style="--d:.1">${c.k}</div><h2 class="t rv${c.ts ? ' s' : ''}">${c.t}</h2>`;
     if (c.p) h += `<p class="p rv" style="--d:.35">${c.p}</p>`;
     if (c.facts) h += `<div class="facts rv" style="--d:.5">${c.facts.map(f => `<div><strong>${f[0]}</strong>${f[1]}</div>`).join('')}</div>`;
     if (c.steps) h += `<ol class="steps">${c.steps.map((s, j) => `<li class="rv" style="--d:${.35 + j * .12}"><span>${s[0]}</span>${s[1]}</li>`).join('')}</ol>`;
     if (c.kind === 'end') h += `<div class="cta rv" style="--d:.65"><a class="btn gold" href="mailto:axel.frise973@sfr.fr">M’écrire</a><a class="btn ghost" href="https://www.instagram.com/axel_frise/" target="_blank" rel="noopener">Instagram</a><button class="btn ghost" type="button" data-replay>Revoir le film</button><button class="btn ghost" type="button" data-to="">Retour au portfolio</button></div>`;
-    else if (c.go) h += `<div class="cta rv" style="--d:.65"><button class="btn gold" type="button" data-to="${c.go[1]}">${c.go[0]}</button></div>`;
+    else if (c.go) h += `<div class="cta rv" style="--d:.65"><button class="btn gold" type="button" data-visit="${c.go[1]}">${c.go[0]}</button></div>`;
     txt.innerHTML = h;
     cardsEl.innerHTML = (c.cards || []).map((k, j) => `<button class="card" type="button" style="--i:${j};--r:${k[4]};width:${k[2]}px;aspect-ratio:${k[3]}" data-img="${k[0]}" data-cap="${k[1].replace(/"/g, '&quot;')}" aria-label="Voir en grand : ${k[1].replace(/"/g, '&quot;')}"><img src="../img/${k[0]}" alt="" loading="lazy" decoding="async"></button>`).join('') + (c.note ? `<figcaption>${c.note}</figcaption>` : '');
     frTypo(txt); frTypo(cardsEl);
@@ -298,10 +303,11 @@ kbd{font:600 12px ui-monospace,Menlo,monospace;padding:4px 8px;border-radius:6px
     if (cur >= 0) vids[cur].muted = !on;
   };
   function play(v) {
+    if (v.dataset.still) { v.classList.remove('held'); requestAnimationFrame(() => requestAnimationFrame(() => v.classList.add('held'))); return; }
     v.currentTime = 0; v.classList.remove('held'); v.muted = !sound; v.volume = .7;
     const p = v.play(); if (p) p.catch(err => { if (err && err.name === 'NotAllowedError') { v.muted = true; setSound(false); v.play().catch(() => {}); } });
   }
-  function warm(i) { [i, i + 1, i - 1].forEach(j => { if (vids[j] && vids[j].preload !== 'auto') { vids[j].preload = 'auto'; vids[j].load(); } }); }
+  function warm(i) { [i, i + 1, i - 1].forEach(j => { if (vids[j] && !vids[j].dataset.still && vids[j].preload !== 'auto') { vids[j].preload = 'auto'; vids[j].load(); } }); }
   function tick() {
     const v = vids[cur];
     if (v && v.duration) $('b', segs[cur]).style.width = Math.min(100, v.currentTime / v.duration * 100) + '%';
@@ -309,7 +315,7 @@ kbd{font:600 12px ui-monospace,Menlo,monospace;padding:4px 8px;border-radius:6px
   }
   function show(i, opts = {}) {
     const old = vids[cur];
-    if (old && old !== vids[i]) { old.pause(); old.classList.remove('on', 'held'); }
+    if (old && old !== vids[i]) { old.pause(); old.classList.remove('on'); setTimeout(() => { if (!old.classList.contains('on')) old.classList.remove('held'); }, 950); }
     cur = i; warm(i);
     const v = vids[i]; v.classList.add('on'); play(v);
     segs.forEach((s, j) => { s.classList.toggle('cur', j === i); s.classList.toggle('past', j < i); s.querySelector('b').style.width = j < i ? '100%' : '0'; s.toggleAttribute('aria-current', j === i); });
@@ -333,13 +339,21 @@ kbd{font:600 12px ui-monospace,Menlo,monospace;padding:4px 8px;border-radius:6px
   function goTo(i) {
     i = Math.max(0, Math.min(N - 1, i));
     if (busy || i === cur || lbOpen()) return;
-    const c = CH[i];
-    const card = c.kind === 'title' ? ['Scène 0', 'Générique'] : c.kind === 'end' ? ['Clap de fin', 'Fin'] : [`Scène ${i}`, c.label];
-    cut(() => show(i), card);
+    if (reduce) { show(i); return; }
+    busy = true;
+    [txt, cardsEl, title].forEach(el => el.classList.add('out')); hint.classList.remove('on');
+    setTimeout(() => { show(i); [txt, cardsEl, title].forEach(el => el.classList.remove('out')); }, 360);
+    setTimeout(() => { busy = false; }, 1150);
   }
   const next = () => goTo(cur + 1), prev = () => goTo(cur - 1);
 
   // ---------- sortie vers le site ----------
+  function visit(to) {
+    vids[cur] && vids[cur].pause();
+    if (inFrame) { parent.postMessage({ hc: 'visit', to, scene: CH[cur].label }, '*'); return; }
+    location.href = '../index.html#' + to;
+  }
+  addEventListener('message', e => { if (e.data && e.data.hc === 'resume') { const v = vids[cur]; if (v && !v.dataset.still && !v.ended) v.play().catch(() => {}); try { focus(); } catch (er) {} } });
   function leave(to) {
     vids[cur] && vids[cur].pause();
     if (inFrame) { parent.postMessage({ hc: 'close', to: to || '' }, '*'); return; }
@@ -350,6 +364,7 @@ kbd{font:600 12px ui-monospace,Menlo,monospace;padding:4px 8px;border-radius:6px
   document.addEventListener('click', e => {
     const t = e.target;
     const card = t.closest('.card'); if (card) { openLb(card.dataset.img, card.dataset.cap); return; }
+    const vi = t.closest('[data-visit]'); if (vi) { visit(vi.dataset.visit); return; }
     const to = t.closest('[data-to]'); if (to) { leave(to.dataset.to); return; }
     if (t.closest('[data-replay]')) { goTo(0); return; }
     if (t.closest('[data-close]') || t.classList.contains('lb')) { closeLb(); return; }
@@ -411,7 +426,7 @@ kbd{font:600 12px ui-monospace,Menlo,monospace;padding:4px 8px;border-radius:6px
     requestAnimationFrame(() => { bars.className = 'bars in'; requestAnimationFrame(() => { bars.className = 'bars'; }); });
     busy = true; setTimeout(() => { busy = false; }, 900);
   }
-  vids[start].preload = 'auto'; vids[start].load();
+  if (!vids[start].dataset.still) { vids[start].preload = 'auto'; vids[start].load(); }
   if (inFrame) {
     addEventListener('message', e => { if (e.data && e.data.hc === 'go') begin(); });
     setTimeout(begin, 6000);
