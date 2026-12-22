@@ -1,0 +1,3 @@
+Versions préparées pour le portfolio (les fichiers imprimés d'origine restent dans les autres dossiers).
+- enveloppe-musee-galle-juillet.jpg : « GALLET-JUILLET » corrigé en « GALLÉ-JUILLET ». Le É est celui de « MUSÉE », la ligne est recentrée.
+- badge-organisation-axel.png : le seul badge nominatif montré en public (celui d'Axel).
