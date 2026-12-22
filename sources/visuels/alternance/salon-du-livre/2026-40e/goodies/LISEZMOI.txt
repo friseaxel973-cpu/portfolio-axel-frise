@@ -4,3 +4,5 @@ carnet-maquette-logo-corrige.jpg : maquette pour le portfolio, avec le logo d'or
 Stylo : Bic 4 couleurs blanc, encres pastel, logo stylo (même coquille).
 
 stylo-maquette-logo-corrige.jpg : tirée des vraies photos (photos-stylo/), détourées, blanc neutralisé, fond studio ; « de creil » corrigé en « de Creil » sur la vue de dos.
+
+maquette-carnet-stylo-40e.jpg : maquette finale (flat lay). Décor et objets générés avec Kling Image 4.0 à partir des photos réelles et du BAT. Logos remplacés à la main par les vrais fichiers : le logo d'Axel à plat sur le carnet, le logo stylo enroulé en cylindre sur le stylo. Bruts Kling dans kling-bruts/.
