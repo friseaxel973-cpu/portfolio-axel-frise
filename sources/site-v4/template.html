@@ -358,6 +358,16 @@ b,strong,blockquote{text-wrap:balance}
 .dr-gal figure{margin:0;background:#fff;padding:8px;box-shadow:0 14px 24px -16px rgba(0,0,0,.4)}
 .dr-gal figure.ph{background:transparent;box-shadow:none;border:2px dashed rgba(18,23,20,.25);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;font-family:var(--hand);font-weight:700;font-size:22px;color:var(--mute);padding:20px;text-align:center}
 .dr-gal figure.ph:first-child{grid-column:span 2;aspect-ratio:16/9}
+.dr-gal figure.w{grid-column:1/-1}
+.dr-gal .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.dr-gal img,.dr-gal video{display:block;width:100%;height:auto}
+.dr-gal video{background:#111;aspect-ratio:9/16;object-fit:contain}
+.dr-note{margin-top:26px;font-size:15px;color:var(--mute);border-left:3px solid var(--c,#999);padding-left:14px}
+.lbx{position:fixed;inset:0;z-index:120;background:rgba(8,12,10,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out}
+.lbx[hidden]{display:none}
+.lbx img{max-width:100%;max-height:84vh;object-fit:contain;box-shadow:0 20px 50px rgba(0,0,0,.5);cursor:default}
+.lbx p{color:#e9e4d8;font-size:14px;margin-top:14px;text-align:center;max-width:60ch}
+.lbx-x{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:0;background:#f3eee2;color:#121714;font-size:26px;line-height:1;cursor:pointer}
 .dr-gal figcaption{font-size:12.5px;color:var(--mute);padding-top:6px}
 .cr{cursor:pointer;background:none;border:0;border-top:1px solid rgba(237,235,228,.12);color:inherit;width:100%;text-align:left;font:inherit;transition:background .25s}
 .cr:hover,.cr:focus-visible{background:rgba(237,235,228,.05)}
@@ -947,15 +957,20 @@ b,strong,blockquote{text-wrap:balance}
   const drawer = $('#drawer'), drBody = $('#dr-body');
   let lastFocus = null;
   function gallery(imgs, n) {
-    if (imgs && imgs.length) return imgs.map(([src, cap]) => `<figure><img src="${src}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('');
+    if (imgs && imgs.length) return imgs.map(([src, cap, o]) => {
+      o = o || '';
+      const cls = o.includes('w') ? ' class="w"' : '';
+      if (o.includes('v')) return `<figure${cls}><video src="${src}" poster="${src.replace(/\.mp4$/, '.webp')}" controls playsinline preload="none" aria-label="${cap}"></video><figcaption>${cap}</figcaption></figure>`;
+      return `<figure${cls}><button type="button" class="zoom" data-src="${src}" aria-label="Agrandir : ${cap}"><img src="${src}" alt="${cap}" loading="lazy"></button><figcaption>${cap}</figcaption></figure>`;
+    }).join('');
     return Array.from({ length: n }, (_, i) => `<figure class="ph">${i ? 'visuel à venir' : 'les visuels arrivent bientôt'}</figure>`).join('');
   }
   function openDrawer(d) {
     lastFocus = document.activeElement;
     drBody.innerHTML = `<div class="dr-kind" style="--c:${d.c}">${d.k}</div><h3 id="dr-title">${d.t}</h3><div class="dr-yr">${d.y || ''}</div><p>${d.more}</p>`
       + (d.s && d.s.length ? `<h4>Ce que j’ai fait</h4><div class="dr-chips">${d.s.map(x => '<span>' + x + '</span>').join('')}</div>` : '')
-      + `<h4>Les visuels</h4><div class="dr-gal">${gallery(d.imgs, d.s && d.s.length ? 3 : 2)}</div>`
-      + (d.imgs && d.imgs.length ? '' : '<p class="todo" style="margin-top:16px">visuels à intégrer</p>')
+      + (d.noimg ? (d.note ? `<p class="dr-note">${d.note}</p>` : '') : `<h4>Les visuels</h4><div class="dr-gal">${gallery(d.imgs, d.s && d.s.length ? 3 : 2)}</div>`
+      + (d.imgs && d.imgs.length ? '' : '<p class="todo" style="margin-top:16px">visuels à intégrer</p>'))
       + (d.link ? `<div class="btns" style="margin-top:26px"><a class="btn gold" href="${d.link[1]}" data-film><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>${d.link[0]}</a></div>` : '');
     frTypo(drBody);
     drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
@@ -964,11 +979,21 @@ b,strong,blockquote{text-wrap:balance}
   }
   function closeDrawer() {
     if (!drawer.classList.contains('open')) return;
-    drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true');
+    drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); $$('#dr-body video').forEach(v => v.pause());
     document.documentElement.style.overflow = ''; if (lenis) lenis.start();
     if (lastFocus) lastFocus.focus();
   }
   drawer.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeDrawer(); });
+  // ---------- agrandissement ----------
+  const lb = document.createElement('div'); lb.className = 'lbx'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Visuel agrandi'); lb.hidden = true;
+  lb.innerHTML = '<button type="button" class="lbx-x" aria-label="Fermer l’agrandissement">×</button><img alt=""><p></p>';
+  document.body.appendChild(lb);
+  let lbFrom = null;
+  const lbClose = () => { if (lb.hidden) return; lb.hidden = true; if (lbFrom) lbFrom.focus(); };
+  drBody.addEventListener('click', e => { const z = e.target.closest('.zoom'); if (!z) return; lbFrom = z; const im = z.querySelector('img'); lb.querySelector('img').src = z.dataset.src; lb.querySelector('img').alt = im.alt; lb.querySelector('p').textContent = im.alt; lb.hidden = false; lb.querySelector('.lbx-x').focus(); });
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.lbx-x')) lbClose(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) { e.stopImmediatePropagation(); lbClose(); } }, true);
+
   const HC = { c: '#C9A227', k: 'Projet perso · film', t: 'Hors champ', y: 'Depuis octobre 2026',
     more: 'Le film de ce portfolio. On suit mon personnage, une figurine à mon image habillée comme moi, qui traverse mes projets au fil du scroll. J’ai écrit le scénario, choisi la direction artistique et chaque plan&#8239;; le personnage est né dans Firefly, les plans sont générés et animés avec Kling, et le film est codé avec Claude. Mes vrais supports y sont intégrés tels quels.',
     s: ['Scénario et découpage', 'Direction artistique', 'Planche du personnage', 'Génération et retouche d’images', 'Animation des plans', 'Montage au scroll'],
@@ -992,13 +1017,13 @@ b,strong,blockquote{text-wrap:balance}
 
   // ---------- générique ----------
   const roll = $('#roll');
-  CORPUS.forEach(([cat, name, desc, imgs]) => {
+  CORPUS.forEach(([cat, name, desc, imgs, note]) => {
     const col = CATS[cat][1] === '#3D5C42' ? '#8FB89A' : CATS[cat][1];
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'cr'; b.style.setProperty('--c', col);
     b.setAttribute('aria-label', name + ', voir les livrables');
     b.innerHTML = `<span class="cat">${CATS[cat][0]}</span><div><b>${name}</b><span>${desc}</span></div><span class="plus" aria-hidden="true">+</span>`;
-    b.addEventListener('click', () => openDrawer({ k: CATS[cat][0], c: col === '#8FB89A' ? '#3D5C42' : col, t: name, more: desc, imgs: imgs || [] }));
+    b.addEventListener('click', () => openDrawer({ k: CATS[cat][0], c: col === '#8FB89A' ? '#3D5C42' : col, t: name, more: desc, imgs: Array.isArray(imgs) ? imgs : [], noimg: imgs === 'none', note }));
     roll.appendChild(b);
   });
 
