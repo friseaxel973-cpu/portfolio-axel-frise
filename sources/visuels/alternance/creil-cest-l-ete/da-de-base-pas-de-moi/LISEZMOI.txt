@@ -1,0 +1,3 @@
+Creil c'est l'été 2026 : visuels de base de la DA.
+Pas réalisés par Axel (référence seulement).
+Ses déclinaisons (posts et stories programme) sont dans ../declinaisons-axel/.
