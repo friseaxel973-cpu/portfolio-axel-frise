@@ -5,8 +5,9 @@ Axel : tickets de tombola (1 000, par fusion de données), bons et enveloppes de
 Affiche 2025 : pas d'Axel, référence DA seulement.
 
 2026 (4 et 5 décembre 2026)
-Affiche : pas d'Axel. Tout le reste est décliné par Axel et imprimé en interne.
-- Tombola : affiche tombola, affiche des lots, 1 000 tickets, 100 tickets de numéros de lots, enveloppes.
+Affiche : pas d'Axel (référence DA dans da-de-base-affiche/). Les créations ont été partagées avec un collègue ; ne figure ici que ce qu'Axel a fait. Imprimé en interne.
+- Numérique : post, story, écran, bandeau Facebook, bandeau internet, signature e-mail.
+- Tombola : affiche tombola, affiche des lots, 1 000 tickets, 100 tickets de numéros de lots, enveloppes, boîte plexi « tickets gagnants ».
 - Bons et tickets : bons piscine numérotés, contremarques des commerçants, tickets patinoire.
 - Badges : accès véhicule, association, commerçants, badges ronds « organisation » (génériques et nominatifs).
   Les badges nominatifs portent les prénoms des collègues : ne pas les montrer publiquement, montrer les génériques.
