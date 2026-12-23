@@ -359,6 +359,7 @@ b,strong,blockquote{text-wrap:balance}
 .dr-gal figure.ph{background:transparent;box-shadow:none;border:2px dashed rgba(18,23,20,.25);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;font-family:var(--hand);font-weight:700;font-size:22px;color:var(--mute);padding:20px;text-align:center}
 .dr-gal figure.ph:first-child{grid-column:span 2;aspect-ratio:16/9}
 .dr-gal figure.w{grid-column:1/-1}
+.dr-gal figure.c{grid-column:1/-1;width:calc(50% - 7px);justify-self:center}
 .dr-gal .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .dr-gal img,.dr-gal video{display:block;width:100%;height:auto}
 .dr-gal video{background:#111;aspect-ratio:9/16;object-fit:contain}
@@ -959,7 +960,7 @@ b,strong,blockquote{text-wrap:balance}
   function gallery(imgs, n) {
     if (imgs && imgs.length) return imgs.map(([src, cap, o]) => {
       o = o || '';
-      const cls = o.includes('w') ? ' class="w"' : '';
+      const cls = o.includes('w') ? ' class="w"' : o.includes('c') ? ' class="c"' : '';
       if (o.includes('v')) return `<figure${cls}><video src="${src}" poster="${src.replace(/\.mp4$/, '.webp')}" controls playsinline preload="none" aria-label="${cap}"></video><figcaption>${cap}</figcaption></figure>`;
       return `<figure${cls}><button type="button" class="zoom" data-src="${src}" aria-label="Agrandir : ${cap}"><img src="${src}" alt="${cap}" loading="lazy"></button><figcaption>${cap}</figcaption></figure>`;
     }).join('');
