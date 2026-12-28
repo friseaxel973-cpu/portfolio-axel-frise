@@ -142,12 +142,8 @@ b,strong,blockquote{text-wrap:balance}
 .p-color .d strong{font-weight:800}
 .stamp{position:absolute;z-index:2;top:7%;right:7%;transform:rotate(8deg);border:2px solid #1b1b1b;border-radius:999px;padding:6px 13px;font-family:var(--f1);font-weight:700;font-size:12px;background:#fff}
 /* affiche Box */
-.p-box{background:#E2C48F;color:#1b1b1b}
-.p-box::before{content:"";position:absolute;inset:4.5%;border:2.5px dashed rgba(255,255,255,.85);border-radius:4px}
-.p-box .lg{position:absolute;left:16%;width:68%;height:auto;top:9%;object-fit:contain}
-.p-box svg.valise{position:absolute;left:8%;right:8%;width:84%;top:38%}
-.p-box .tg{display:block;position:absolute;left:8%;right:8%;bottom:8.5%;text-align:center;font-family:var(--hand);font-weight:700;font-size:clamp(24px,2.3vw,36px);line-height:1;color:#2F7C7F}
-.p-box .tg small{display:block;font-family:var(--f2);font-weight:500;font-size:12.5px;color:#3a2f22;margin-top:8px}
+.p-box{background:#E2C48F}
+.p-box img.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* Color board */
 .cs-notes{position:absolute;inset:0;padding:6%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3%;align-items:center}
 .board .cs-card{position:relative;left:auto;top:auto;width:auto;background:#fff;color:var(--ink);padding:18px 16px 16px;box-shadow:0 18px 30px -16px rgba(0,0,0,.35);transform:rotate(var(--r));position:relative;border-top:8px solid var(--c);z-index:2}
@@ -261,6 +257,44 @@ b,strong,blockquote{text-wrap:balance}
 /* ---------- coulisses ---------- */
 .coulisses{background:#E7E6E0}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.tri{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.6fr);gap:clamp(26px,3.4vw,52px);background:var(--ink);color:var(--cream);padding:clamp(24px,3.4vw,48px);border-radius:8px}
+.tri-k{font-family:var(--hand);font-weight:700;font-size:30px;line-height:1;color:var(--gold);margin:0 0 10px}
+.tri h3{font-family:var(--f1);font-weight:900;font-size:clamp(28px,2.8vw,40px);letter-spacing:-.035em;line-height:1.02;margin:0 0 14px;color:#fff}
+.tri-intro{font-size:15.5px;line-height:1.5;color:rgba(244,238,226,.78);margin:0 0 22px}
+.tri-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tri-tabs button{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;background:rgba(244,238,226,.1);color:var(--cream);box-shadow:inset 0 0 0 1px rgba(244,238,226,.22)}
+.tri-tabs button[aria-selected="true"]{background:var(--gold);color:var(--ink);box-shadow:none}
+.tri-tabs button span{opacity:.6;margin-right:6px;font-weight:500}
+.tri-brief{border-top:1px solid rgba(244,238,226,.18);padding-top:16px}
+.tri-brief b{display:block;font-size:13.5px;color:var(--gold);margin-bottom:6px}
+.tri-brief span{font-size:15.5px;line-height:1.5}
+.tri-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tri-grid.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tri-op{position:relative;display:block;padding:0;border:0;background:#000;border-radius:5px;overflow:hidden;cursor:pointer;aspect-ratio:16/9;transition:transform .35s var(--ease),filter .35s,opacity .35s}
+.tri-op img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.tri-op:hover img{transform:scale(1.04)}
+.tri-op:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tri-op .tri-n{position:absolute;left:10px;top:8px;font-family:var(--hand);font-weight:700;font-size:24px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.tri-op .tri-tag{position:absolute;right:10px;bottom:10px;font-family:var(--hand);font-weight:700;font-size:22px;line-height:1;padding:6px 12px 7px;border-radius:4px;transform:rotate(-3deg);opacity:0;transition:opacity .3s}
+.tri.done .tri-op{cursor:default}
+.tri.done .tri-op:not(.kept){filter:grayscale(1) brightness(.55)}
+.tri.done .tri-op:not(.kept) .tri-tag{opacity:1;background:#2a2d2b;color:#cfd3cf}
+.tri.done .tri-op.kept .tri-tag{opacity:1;background:var(--gold);color:var(--ink)}
+.tri-op.mine{box-shadow:0 0 0 3px #fff}
+.tri-res[hidden]{display:none}
+.tri-res{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-top:18px;align-items:start}
+.tri-vid{position:relative;border-radius:5px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.tri-vid video{display:block;width:100%;height:100%;object-fit:cover}
+.tri-stamp{position:absolute;left:12px;top:10px;font-family:var(--hand);font-weight:700;font-size:24px;background:var(--gold);color:var(--ink);padding:5px 12px 6px;border-radius:4px;transform:rotate(-2deg)}
+.tri-verdict{font-family:var(--f1);font-weight:900;font-size:21px;letter-spacing:-.03em;line-height:1.1;margin:0 0 14px;color:#fff}
+.tri-why b{display:block;font-size:13.5px;color:var(--gold);margin-bottom:4px}
+.tri-change{font-size:15.5px;line-height:1.5;margin:0 0 12px}
+.tri-next{font-size:14px;line-height:1.45;color:rgba(244,238,226,.65);margin:0 0 16px}
+.tri-again{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;background:var(--cream);color:var(--ink)}
+.tri-res:not([hidden]){animation:triIn .5s var(--ease) both}
+@keyframes triIn{from{opacity:0;transform:translateY(10px)}}
+@media (max-width:640px){.tri-op .tri-tag{font-size:16px;padding:4px 8px 5px;right:6px;bottom:6px}.tri-op .tri-n{font-size:19px}.tri-stamp{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.tri-res:not([hidden]){animation:none}.tri-op,.tri-op img{transition:none}}
 .step img{aspect-ratio:3/2;object-fit:cover;width:100%;border-radius:3px;margin-bottom:16px}
 .step .n{font-size:13px;color:var(--mute);margin:0 0 4px}
 .step b{display:block;font-family:var(--f1);font-weight:900;letter-spacing:-.03em;font-size:19px;line-height:1.08;margin-bottom:8px}
@@ -590,7 +624,7 @@ b,strong,blockquote{text-wrap:balance}
 .bx .fiche{background:#fff}
 @media (max-width:860px){
   .bx-top,.bx-logo,.pack-grid{grid-template-columns:1fr}
-  .bx-valise{justify-self:start;max-width:320px}
+  .bx-valise{justify-self:center;max-width:280px;margin-top:8px}
   .bx-steps,.swatches,.bx-type,.bx-gal{grid-template-columns:1fr 1fr}
   .bx-gal .wide{grid-column:span 2}
   .p-intro,.qqq,.rub,.cmp-grid,.onsite,.ep1,.plan-com,.timeline-cs{grid-template-columns:1fr!important}
@@ -837,11 +871,42 @@ b,strong,blockquote{text-wrap:balance}
 .kr-statrow{left:72px;display:flex;align-items:center;gap:26px}
 .kr-statrow>*{position:static}
 
+/* box 3D */
+.b3{position:relative;max-width:1480px;margin:clamp(26px,4vw,48px) auto 0;padding:0 clamp(12px,2.4vw,36px)}
+.b3-stage{position:relative;height:clamp(460px,74vh,780px);border-radius:8px;overflow:hidden;background:#2B1A12;box-shadow:inset 0 0 0 1px rgba(241,230,207,.08)}
+.b3-stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.b3-ui{position:absolute;left:clamp(24px,3.4vw,60px);top:clamp(14px,2vw,26px);right:clamp(24px,3.4vw,60px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;pointer-events:none}
+.b3-btns{display:flex;flex-wrap:wrap;gap:8px;pointer-events:auto}
+.b3-btns button,.b3-list button{font:inherit;font-size:14.5px;font-weight:600;border:0;cursor:pointer;border-radius:999px;padding:10px 18px;transition:background .2s,color .2s,transform .2s}
+.b3-btns button{background:#F1E6CF;color:#2B1A12}
+.b3-btns button:hover,.b3-btns button:focus-visible{background:#E9C46A}
+.b3-btns button:disabled{opacity:.45;cursor:default}
+.b3-btns button:focus-visible,.b3-list button:focus-visible{outline:2px solid #E9C46A;outline-offset:3px}
+.b3-hint{margin:0;font-size:13.5px;color:#D6C6A8;text-shadow:0 1px 8px rgba(0,0,0,.6);flex-basis:100%}
+.b3-cap{position:absolute;left:clamp(24px,3.4vw,60px);bottom:clamp(18px,2.4vw,30px);max-width:min(420px,calc(100% - 48px));background:rgba(241,230,207,.96);color:#2B1A12;padding:16px 20px 18px;border-radius:6px;box-shadow:0 20px 40px -18px rgba(0,0,0,.7)}
+.b3-cap b{display:block;font-family:var(--f1);font-weight:900;font-size:20px;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}
+.b3-cap span{font-size:15px;line-height:1.45}
+.b3-foot{margin-top:18px}
+.b3-list{display:flex;flex-wrap:wrap;gap:8px}
+.b3-list button{background:rgba(241,230,207,.1);color:#F1E6CF;box-shadow:inset 0 0 0 1px rgba(241,230,207,.25)}
+.b3-list button:hover{background:rgba(241,230,207,.2)}
+.b3-list button[aria-pressed="true"]{background:#E9C46A;color:#2B1A12;box-shadow:none}
+.b3-note{margin:16px 0 clamp(36px,5vw,60px);font-size:13.5px;color:#BFAE8E;max-width:70ch}
+.b3-fallback{display:none}
+.b3.b3-nogl .b3-stage,.b3.b3-nogl .b3-ui{display:none}
+.b3.b3-nogl .b3-fallback{display:block;text-align:center;color:#D6C6A8}
+.b3.b3-nogl .b3-fallback img{display:block;margin:0 auto 12px;max-width:520px;width:100%}
+@media (max-width:640px){.b3-stage{height:min(78vh,560px)}.b3-btns button{font-size:13.5px;padding:9px 14px}.b3-hint{display:none}.b3-cap{left:12px;right:12px;max-width:none;bottom:12px;padding:12px 14px}.b3-cap b{font-size:17px}.b3-cap span{font-size:14px}}
+
+@media (max-width:860px){#p-box .bx-top{grid-template-columns:1fr}#p-box .pack-grid{grid-template-columns:1fr}}
+
 
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tri,.tri-res{grid-template-columns:1fr}
+  .tri-grid.n3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .future{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}
 }
 @media (max-width:860px){
@@ -1132,11 +1197,7 @@ b,strong,blockquote{text-wrap:balance}
       <!-- Box -->
       <article class="scene">
         <div class="poster-col">
-          <a class="poster p-box" href="#box" aria-label="Voir le projet My Worldwide Box">
-            <img class="lg" src="img/box/logo.webp" alt="Logo My Worldwide Box">
-            <svg class="valise" viewBox="0 0 420 330" aria-hidden="true"><use href="#valise"/></svg>
-            <span class="tg">«&#8239;Le monde livré chez&nbsp;vous&#8239;»<small>Une box voyage par mois, un pays à chaque&nbsp;fois</small></span>
-          </a>
+          <a class="poster p-box" href="#box" aria-label="Voir le projet My Worldwide Box"><img class="full" src="img/box/affiche-a2.webp" alt="Affiche A2 My Worldwide Box : « Le monde livré chez vous », avec la photo du prototype rempli pour l’Angleterre"></a>
           <div class="billing"><b>My Worldwide Box</b>Un projet d’école, exercice de production<br>Concept, identité, supports et packaging<br>Projet mené seul<br>Prototype fabriqué à la main</div>
         </div>
         <div>
@@ -1148,7 +1209,7 @@ b,strong,blockquote{text-wrap:balance}
           <div class="board board-bx pre">
             <div class="it" style="--r:-3deg;left:4%;top:6%;width:44%"><img src="img/box/pistes.webp" alt="Pistes de recherche du logo"><img class="tape" src="img/paper/tape0.webp" alt="" style="left:38%;top:-14px;transform:rotate(-3deg)"></div>
             <div class="it" style="--r:3deg;left:56%;top:4%;width:25%"><img src="img/box/exterieur.webp" alt="Gabarit à plat de la box, face extérieure"></div>
-            <div class="it clear" style="--r:-2deg;left:22%;top:50%;width:42%"><svg viewBox="0 0 420 330" aria-hidden="true"><use href="#valise"/></svg></div>
+            <div class="it clear" style="--r:-2deg;left:25%;top:43%;width:31%"><img src="img/box/proto-1.webp" alt="Le prototype de la box, rempli pour l’Angleterre" style="filter:drop-shadow(0 18px 20px rgba(0,0,0,.35))"></div>
             <div class="it" style="--r:4deg;left:70%;top:47%;width:24%"><img src="img/box/recette.webp" alt="Carte recette glissée dans la box"><img class="tape" src="img/paper/tape1.webp" alt="" style="right:-28px;top:-8px;transform:rotate(38deg)"></div>
             <div class="note" style="--r:-4deg;left:2%;top:54%;width:19%">8&nbsp;pistes avant le logo final</div>
             <div class="note" style="--r:3deg;left:78%;top:2%;width:21%;text-align:left">la box s’ouvre comme une&nbsp;valise</div>
@@ -1292,13 +1353,23 @@ b,strong,blockquote{text-wrap:balance}
     <div class="wrap">
       <div class="sec-head">
         <h2>L’IA, je m’en sers comme d’un&nbsp;outil.</h2>
-        <p>On me demandera forcément comment j’utilise l’intelligence artificielle. Voici la réponse, avec les étapes réelles de ce portfolio&#8239;: ce que j’ai décidé, ce que les outils ont produit, ce que j’ai&nbsp;corrigé.</p>
+        <p>On me demandera forcément comment j’utilise l’intelligence artificielle. Plutôt qu’une liste, mettez-vous à ma place le temps de trois scènes du film&#8239;: l’IA propose, je&nbsp;tranche.</p>
       </div>
-      <div class="steps">
-        <div class="step"><img src="img/ia/sheet.webp" alt="Planche du personnage sous quatre angles" loading="lazy"><p class="n">Le personnage</p><b>Une planche de référence</b><p>J’ai décrit ma vraie tenue, puis généré une planche sous quatre angles avec Firefly, pour garder le même personnage partout.</p></div>
-        <div class="step"><img src="img/ia/edit.webp" alt="Une retouche du personnage, casque à la main" loading="lazy"><p class="n">Les corrections</p><b>Une retouche à la fois</b><p>Chaque image est corrigée par des consignes précises&#8239;: ajouter un accessoire, garder la lumière. Je trie et je rejette beaucoup.</p></div>
-        <div class="step"><img src="img/ia/scene.webp" alt="Scène du film dans un stade au coucher du soleil" loading="lazy"><p class="n">Les scènes</p><b>Des décors au service du récit</b><p>Le scénario et les cadrages sont les miens. Les décors sont générés, puis animés avec Kling, plan par plan.</p></div>
-        <div class="step"><img src="img/ia/cinema.webp" alt="Scène du cinéma où mes créations sont projetées" loading="lazy"><p class="n">L’intégration</p><b>Mes vraies créations dans le film</b><p>Mes supports réels sont intégrés tels quels, pas réinventés par l’IA. Le site et le film sont codés avec Claude, à partir de mes choix.</p></div>
+      <div class="tri" id="tri">
+        <div class="tri-side">
+          <p class="tri-k">à vous de jouer</p>
+          <h3>Laquelle <span class="nw">auriez-vous</span> gardée&#8239;?</h3>
+          <p class="tri-intro">Pour chaque scène du film <i>Hors champ</i>, l’IA m’a fait plusieurs propositions. Une seule a fini à l’écran. Choisissez la vôtre, puis comparez avec la&nbsp;mienne.</p>
+          <div class="tri-tabs" role="tablist" aria-label="Les scènes"></div>
+          <div class="tri-brief"><b>La consigne de la scène</b><span></span></div>
+        </div>
+        <div class="tri-main">
+          <div class="tri-grid" role="group" aria-label="Les propositions de l’IA"></div>
+          <div class="tri-res" hidden aria-live="polite">
+            <div class="tri-vid"><video muted loop playsinline preload="none"></video><span class="tri-stamp">dans le film</span></div>
+            <div class="tri-why"><p class="tri-verdict"></p><b>Ce qui change</b><p class="tri-change"></p><p class="tri-next">Ensuite, l’image retenue est animée avec Kling, plan par plan, puis montée dans le&nbsp;film.</p><button type="button" class="tri-again">Rejouer cette scène</button></div>
+          </div>
+        </div>
       </div>
       <div class="who">
         <div><h4>Ce que je décide</h4><ul><li>L’idée, le scénario et la direction artistique</li><li>Les cadrages et le choix des images</li><li>Ce qui est gardé, corrigé ou jeté</li><li>Les textes et ce qui est montré</li></ul></div>
@@ -1749,7 +1820,7 @@ b,strong,blockquote{text-wrap:balance}
           <h1>My Worldwide Box</h1>
           <div class="chips"><span>École</span><span>BTS Communication, 1re&nbsp;année</span><span>Projet mené seul</span><span>Exercice de production</span></div>
         </div>
-        <svg class="bx-valise" viewBox="0 0 420 330" role="img" aria-label="Illustration de la box en forme de valise, ouverte"><use href="#valise"/></svg>
+        <img class="bx-valise" src="img/box/proto-1.webp" alt="Le prototype de la box, ouvert et rempli pour l’Angleterre">
       </div>
       <div class="p-intro">
         <p class="lede">Une box mensuelle sur le thème du voyage&#8239;: chaque mois, un pays, ses saveurs, ses symboles et ses petites habitudes, livrés à domicile. Mon premier gros projet de BTS, mené seul, du nom de la marque jusqu’au prototype fabriqué à la&nbsp;main.</p>
@@ -1825,13 +1896,25 @@ b,strong,blockquote{text-wrap:balance}
   <section class="pad bx-pack">
     <div class="wrap">
       <div class="sec-head"><h2>Une box qui s’ouvre comme une valise.</h2><p>L’idée&#8239;: que l’ouverture fasse déjà voyager. Chaque objet a son compartiment, sur plusieurs étages, et un magnet par pays forme peu à peu un&nbsp;planisphère.</p></div>
+    </div>
+    <div class="b3" id="box-3d">
+      <div class="b3-stage"></div>
+      <div class="b3-ui">
+        <div class="b3-btns"><button type="button" data-b3="open">Ouvrir la box</button><button type="button" data-b3="empty">Vider la box</button><button type="button" data-b3="inside">Regarder dedans</button></div>
+        <p class="b3-hint">Glissez pour faire tourner la box, cliquez sur un objet pour le découvrir.</p>
+      </div>
+      <div class="b3-cap" hidden aria-live="polite"><b></b><span></span></div>
+      <div class="b3-fallback"><img src="img/box/proto-2.webp" alt="Le prototype de la box Angleterre et son contenu" loading="lazy"><p>La 3D ne peut pas s’afficher sur cet appareil&#8239;: voici le prototype en photo.</p></div>
+    </div>
+    <div class="wrap b3-foot">
+      <div class="b3-list" role="group" aria-label="Le contenu de la box Angleterre"></div>
+      <p class="b3-note">Modèle 3D reconstitué d’après mon prototype&#8239;: les faces reprennent mes gabarits et mes stickers, le contenu est celui de la box Angleterre.</p>
+    </div>
+    <div class="wrap">
       <div class="pack-grid">
         <figure class="bx-sheet" style="--r:-1deg"><img src="img/box/interieur.webp" alt="Gabarit à plat, face intérieure avec le motif de tampons" loading="lazy"><figcaption>Gabarit, face intérieure</figcaption></figure>
         <figure class="bx-sheet" style="--r:1deg"><img src="img/box/exterieur.webp" alt="Gabarit à plat, face extérieure façon valise de cuir" loading="lazy"><figcaption>Gabarit, face extérieure</figcaption></figure>
-        <div class="pack-ill">
-          <svg viewBox="0 0 420 330" role="img" aria-label="Le prototype en illustration : la box valise ouverte, avec un ourson de la garde royale, un bus londonien et la carte recette"><use href="#valise"/></svg>
-          <p class="hand">le prototype, fabriqué à la main pour un premier pays&#8239;: l’Angleterre</p>
-        </div>
+        <figure class="bx-sheet" style="--r:-.6deg"><img src="img/box/proto-4.webp" alt="Le prototype avec la lettre Welcome to England" loading="lazy"><figcaption>Le prototype, avec la lettre du mois</figcaption></figure>
       </div>
     </div>
   </section>
@@ -2277,12 +2360,21 @@ b,strong,blockquote{text-wrap:balance}
   const ROUTES = { 'nouveaux-creillois': 'Nouveaux Creillois', 'color-solidaire': 'Color’ Solidaire', 'box': 'My Worldwide Box', 'next-play': 'NEXT PLAY' };
   const curtain = $('#curtain');
   let pendingGoto = null;
+  function loadBox3D() {
+    if (loadBox3D.done) return; loadBox3D.done = true;
+    const el = document.getElementById('box-3d'); if (!el) return;
+    const sc = document.createElement('script'); sc.src = 'js/box3d.js';
+    sc.onload = () => { try { window.initBox3D(el, 'img/box3d/'); } catch (e) { el.classList.add('b3-nogl'); } };
+    sc.onerror = () => el.classList.add('b3-nogl');
+    document.head.appendChild(sc);
+  }
   function show() {
     const id = location.hash.slice(1);
     const page = id in ROUTES ? id : null;
     $('#home').hidden = !!page;
     Object.keys(ROUTES).forEach(r => { document.getElementById('p-' + r).hidden = r !== page; });
     document.title = page ? ROUTES[page] + ' · Axel Frise' : 'Axel Frise · Portfolio';
+    if (page === 'box') loadBox3D();
     if (lenis) lenis.resize();
     if (pendingGoto) { const t = document.getElementById(pendingGoto); pendingGoto = null; if (t) { if (lenis) lenis.scrollTo(t, { immediate: true, offset: -60 }); else t.scrollIntoView(); onScroll(); return; } }
     scrollTop0(); onScroll();
@@ -2452,6 +2544,49 @@ b,strong,blockquote{text-wrap:balance}
   frTypo(document.body);
   onScroll();
 }
+</script>
+
+<script>
+(() => {
+  const root = document.getElementById('tri'); if (!root) return;
+  const S = [
+    { id: 'ncr', tab: 'La cérémonie', brief: 'Mon personnage prépare la cérémonie d’accueil des nouveaux Creillois, à la mairie.', imgs: [1, 3, 0, 2], kept: 3,
+      change: 'On passe d’une salle de conférence neutre à une vraie salle de mairie&#8239;: fauteuils rouges, drapeau, pupitre en bois. Le décor dit tout de suite où l’on&nbsp;est.' },
+    { id: 'nz', tab: 'La Nouvelle-Zélande', brief: 'Le road trip en van du nord au sud, le projet de mon PVT en Nouvelle-Zélande.', imgs: [2, 0, 1], kept: 2,
+      change: 'Le van ne pose plus, il roule&#8239;: la scène raconte un road trip, pas une photo de&nbsp;vacances.' },
+    { id: 'np', tab: 'NEXT PLAY', brief: 'NEXT PLAY, mon média NFL&#8239;: montrer ce qui me fait avancer, la culture foot&nbsp;US.', imgs: [0, 2, 1], kept: 2,
+      change: 'Le bureau de montage laisse la place au terrain&#8239;: la scène montre le but, filmer le foot US au bord de la&nbsp;pelouse.' }
+  ];
+  const tabs = root.querySelector('.tri-tabs'), grid = root.querySelector('.tri-grid'), res = root.querySelector('.tri-res');
+  const vid = res.querySelector('video'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0;
+  S.forEach((sc, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab');
+    b.innerHTML = '<span>' + (i + 1) + '</span>' + sc.tab; b.addEventListener('click', () => load(i)); tabs.appendChild(b);
+  });
+  function load(i) {
+    cur = i; const sc = S[i];
+    tabs.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+    root.querySelector('.tri-brief span').innerHTML = sc.brief;
+    root.classList.remove('done'); res.hidden = true; vid.pause(); vid.removeAttribute('src');
+    grid.className = 'tri-grid' + (sc.imgs.length === 3 ? ' n3' : '');
+    grid.innerHTML = sc.imgs.map((n, k) => '<button type="button" class="tri-op" data-n="' + n + '" aria-label="Proposition ' + (k + 1) + '"><img src="img/tri/' + sc.id + '-' + n + '.webp" alt="" loading="lazy"><span class="tri-n">' + (k + 1) + '</span><span class="tri-tag">' + (n === sc.kept ? 'dans le film' : 'écartée') + '</span></button>').join('');
+  }
+  grid.addEventListener('click', e => {
+    const op = e.target.closest('.tri-op'); if (!op || root.classList.contains('done')) return;
+    const sc = S[cur], n = +op.dataset.n, good = n === sc.kept;
+    op.classList.add('mine');
+    grid.querySelectorAll('.tri-op').forEach(o => { o.classList.toggle('kept', +o.dataset.n === sc.kept); o.setAttribute('aria-disabled', 'true'); });
+    root.classList.add('done');
+    res.querySelector('.tri-verdict').textContent = good ? 'Bien vu, c’est celle que j’ai gardée.' : 'Pas celle-là. Voici celle que j’ai gardée, et le plan qu’elle est devenue.';
+    res.querySelector('.tri-change').innerHTML = sc.change;
+    vid.poster = 'film/v/' + sc.id + '.webp'; vid.src = 'film/v/' + sc.id + '.mp4';
+    if (reduce) vid.controls = true; else vid.play().catch(() => { vid.controls = true; });
+    res.hidden = false;
+  });
+  res.querySelector('.tri-again').addEventListener('click', () => load(cur));
+  load(0);
+})();
 </script>
 </body>
 </html>

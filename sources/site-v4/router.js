@@ -2,12 +2,21 @@
   const ROUTES = { 'nouveaux-creillois': 'Nouveaux Creillois', 'color-solidaire': 'Color’ Solidaire', 'box': 'My Worldwide Box', 'next-play': 'NEXT PLAY' };
   const curtain = $('#curtain');
   let pendingGoto = null;
+  function loadBox3D() {
+    if (loadBox3D.done) return; loadBox3D.done = true;
+    const el = document.getElementById('box-3d'); if (!el) return;
+    const sc = document.createElement('script'); sc.src = 'js/box3d.js';
+    sc.onload = () => { try { window.initBox3D(el, 'img/box3d/'); } catch (e) { el.classList.add('b3-nogl'); } };
+    sc.onerror = () => el.classList.add('b3-nogl');
+    document.head.appendChild(sc);
+  }
   function show() {
     const id = location.hash.slice(1);
     const page = id in ROUTES ? id : null;
     $('#home').hidden = !!page;
     Object.keys(ROUTES).forEach(r => { document.getElementById('p-' + r).hidden = r !== page; });
     document.title = page ? ROUTES[page] + ' · Axel Frise' : 'Axel Frise · Portfolio';
+    if (page === 'box') loadBox3D();
     if (lenis) lenis.resize();
     if (pendingGoto) { const t = document.getElementById(pendingGoto); pendingGoto = null; if (t) { if (lenis) lenis.scrollTo(t, { immediate: true, offset: -60 }); else t.scrollIntoView(); onScroll(); return; } }
     scrollTop0(); onScroll();
