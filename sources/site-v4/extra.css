@@ -341,3 +341,12 @@
 
 .cdv-pair{display:grid;gap:10px}
 .cdv-pair img{display:block;width:100%;height:auto}
+
+/* revenir là où on en était */
+[data-resume]{display:none!important}
+.can-resume .pnav{grid-template-columns:1fr auto 1fr}
+.can-resume .pnav a.pnav-resume{display:block!important;text-align:center}
+.can-resume .p-hero a.back-resume{display:inline-flex!important;margin-left:22px}
+@media (max-width:860px){.can-resume .pnav{grid-template-columns:1fr}.can-resume .pnav a.pnav-resume{text-align:left}.can-resume .p-hero a.back-resume{margin-left:14px}}
+.can-resume .pnav a.pnav-resume b{font-size:clamp(22px,2.2vw,30px)}
+.can-resume .pnav{column-gap:clamp(20px,3vw,48px)}

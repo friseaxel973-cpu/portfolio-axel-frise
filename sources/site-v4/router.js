@@ -10,6 +10,26 @@
     sc.onerror = () => el.classList.add('b3-nogl');
     document.head.appendChild(sc);
   }
+  // ---------- revenir là où on s'était arrêté sur l'accueil ----------
+  let homeY = null, pendingResume = null, resumedAt = -1e9;
+  addEventListener('scroll', () => { if (!$('#home').hidden) homeY = scrollY; }, { passive: true });
+  const RESUME_ICO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  document.querySelectorAll('.page .pnav').forEach(n => {
+    const a = document.createElement('a'); a.href = '#'; a.className = 'pnav-resume'; a.dataset.resume = '';
+    a.innerHTML = '<span>Revenir</span><b>Là où j’en étais</b>'; n.insertBefore(a, n.children[1] || null);
+  });
+  document.querySelectorAll('.page .p-hero .back').forEach(b => {
+    const a = document.createElement('a'); a.href = '#'; a.className = 'back back-resume'; a.dataset.resume = '';
+    a.innerHTML = RESUME_ICO + 'Revenir où j’en étais'; b.after(a);
+  });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-resume]'); if (!a) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    pendingResume = homeY || 0;
+    history.pushState(null, '', location.pathname + location.search);
+    go(() => { menuNow(); show(); });
+  }, true);
+  addEventListener('popstate', () => { if (!(location.hash.slice(1) in ROUTES) && homeY !== null) pendingResume = homeY; });
   function show() {
     const id = location.hash.slice(1);
     const page = id in ROUTES ? id : null;
@@ -19,6 +39,10 @@
     if (page === 'box') loadBox3D();
     if (lenis) lenis.resize();
     if (pendingGoto) { const t = document.getElementById(pendingGoto); pendingGoto = null; if (t) { if (lenis) lenis.scrollTo(t, { immediate: true, offset: -60 }); else t.scrollIntoView(); onScroll(); return; } }
+    document.documentElement.classList.toggle('can-resume', !!page && homeY !== null && homeY > 200);
+    if (!page && performance.now() - resumedAt < 1200) { onScroll(); return; }
+    if (!page && pendingResume !== null) { const y = pendingResume; pendingResume = null; resumedAt = performance.now(); if (lenis) { lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true }); } else scrollTo(0, y); homeY = y; onScroll(); return; }
+    pendingResume = null;
     scrollTop0(); onScroll();
   }
   const SCENES = { projets: ['Scène 1', 'Projets'], perso: ['Scène 2', 'Projets perso'], moi: ['Scène 3', 'À propos'], parcours: ['Scène 4', 'Parcours'], contact: ['Scène 5', 'Contact'], top: ['Scène 0', 'Accueil'] };
