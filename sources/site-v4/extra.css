@@ -338,3 +338,6 @@
 .b3.b3-nogl .b3-steps,.b3.b3-nogl .b3-scrollhint,.b3.b3-nogl .b3-cap{display:none}
 @media (max-width:640px){.b3-tall{height:300vh}.b3-steps{left:12px;right:12px;bottom:12px;flex-wrap:wrap;justify-content:center}.b3-steps li{font-size:12px;padding:5px 9px}.b3-scrollhint{font-size:20px;white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){.b3-tall{height:auto}.b3-sticky{position:static}.b3-steps,.b3-scrollhint{display:none}}
+
+.cdv-pair{display:grid;gap:10px}
+.cdv-pair img{display:block;width:100%;height:auto}
