@@ -362,6 +362,14 @@ b,strong,blockquote{text-wrap:balance}
 .dr-gal figure.ph:first-child{grid-column:span 2;aspect-ratio:16/9}
 .dr-gal figure.w{grid-column:1/-1}
 .dr-gal figure.c{grid-column:1/-1;width:calc(50% - 7px);justify-self:center}
+.dr-sec{grid-column:1/-1;margin:22px 0 -2px;font-family:var(--f1);font-weight:900;font-size:20px;letter-spacing:-.01em;line-height:1.15}
+.dr-sec small{display:block;margin-top:4px;font-family:var(--f2);font-weight:500;font-size:14.5px;letter-spacing:0;color:var(--mute)}
+.dr-gal .dr-sec:first-child{margin-top:0}
+.dr-pdf{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:15px 18px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;box-shadow:0 14px 24px -16px rgba(0,0,0,.4)}
+.dr-pdf:hover,.dr-pdf:focus-visible{color:#3D5C42}
+.dr-brief{margin-top:22px;padding:14px 18px;background:rgba(61,92,66,.09);border-radius:6px}
+.dr-brief b{display:block;font-family:var(--hand);font-weight:700;font-size:23px;line-height:1;color:#3D5C42;margin-bottom:6px}
+.dr-brief p{margin:0;font-size:15px;line-height:1.5}
 .dr-gal .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .dr-gal img,.dr-gal video{display:block;width:100%;height:auto}
 .dr-gal video{background:#111;aspect-ratio:9/16;object-fit:contain}
@@ -963,6 +971,8 @@ b,strong,blockquote{text-wrap:balance}
   function gallery(imgs, n) {
     if (imgs && imgs.length) return imgs.map(([src, cap, o]) => {
       o = o || '';
+      if (src[0] === '#') return `<h5 class="dr-sec">${src.slice(1)}${cap ? `<small>${cap}</small>` : ''}</h5>`;
+      if (o.includes('p')) return `<a class="dr-pdf" href="${src}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>${cap}</span></a>`;
       const cls = o.includes('w') ? ' class="w"' : o.includes('c') ? ' class="c"' : '';
       if (o.includes('v')) return `<figure${cls}><video src="${src}" poster="${src.replace(/\.mp4$/, '.webp')}" controls playsinline preload="none" aria-label="${cap}"></video><figcaption>${cap}</figcaption></figure>`;
       return `<figure${cls}><button type="button" class="zoom" data-src="${src}" aria-label="Agrandir : ${cap}"><img src="${src}" alt="${cap}" loading="lazy"></button><figcaption>${cap}</figcaption></figure>`;
@@ -971,7 +981,7 @@ b,strong,blockquote{text-wrap:balance}
   }
   function openDrawer(d) {
     lastFocus = document.activeElement;
-    drBody.innerHTML = `<div class="dr-kind" style="--c:${d.c}">${d.k}</div><h3 id="dr-title">${d.t}</h3><div class="dr-yr">${d.y || ''}</div><p>${d.more}</p>`
+    drBody.innerHTML = `<div class="dr-kind" style="--c:${d.c}">${d.k}</div><h3 id="dr-title">${d.t}</h3><div class="dr-yr">${d.y || ''}</div><p>${d.more}</p>` + (d.brief ? `<div class="dr-brief"><b>La consigne</b><p>${d.brief}</p></div>` : '')
       + (d.s && d.s.length ? `<h4>Ce que j’ai fait</h4><div class="dr-chips">${d.s.map(x => '<span>' + x + '</span>').join('')}</div>` : '')
       + (d.noimg ? (d.note ? `<p class="dr-note">${d.note}</p>` : '') : `<h4>Les visuels</h4><div class="dr-gal">${gallery(d.imgs, d.s && d.s.length ? 3 : 2)}</div>`
       + (d.imgs && d.imgs.length ? '' : '<p class="todo" style="margin-top:16px">visuels à intégrer</p>'))
