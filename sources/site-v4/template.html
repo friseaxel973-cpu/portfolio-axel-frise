@@ -1082,9 +1082,9 @@ b,strong,blockquote{text-wrap:balance}
   addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) { e.stopImmediatePropagation(); lbClose(); } }, true);
 
   const HC = { c: '#C9A227', k: 'Projet perso · film', t: 'Hors champ', y: 'Depuis octobre 2026',
-    more: 'Le film de ce portfolio. On suit mon personnage, une figurine à mon image habillée comme moi, qui traverse mes projets au fil du scroll. J’ai écrit le scénario, choisi la direction artistique et chaque plan&#8239;; le personnage est né dans Firefly, les plans sont générés et animés avec Kling, et le film est codé avec Claude. Mes vrais supports y sont intégrés tels quels.',
+    more: 'Le film de ce portfolio. On suit mon personnage, une figurine à mon image habillée comme moi, qui traverse mes projets au fil du scroll. J’ai écrit le scénario, choisi la direction artistique et chaque plan&#8239;; le personnage est né dans Firefly, les plans sont générés et animés avec Kling, et le film est codé avec Claude. Mes vraies créations ne sont jamais recréées par l’IA&#8239;: elles s’affichent telles quelles à côté des scènes.',
     s: ['Scénario et découpage', 'Direction artistique', 'Planche du personnage', 'Génération et retouche d’images', 'Animation des plans', 'Montage au scroll'],
-    imgs: [['img/ia/sheet.webp', 'La planche du personnage, sous quatre angles'], ['img/ia/edit.webp', 'Une retouche à la fois'], ['img/ia/scene.webp', 'Une scène du film'], ['img/ia/cinema.webp', 'La salle de cinéma, où mes créations sont projetées']],
+    imgs: [['img/ia/sheet.webp', 'La planche du personnage, sous quatre angles'], ['img/ia/edit.webp', 'Une retouche à la fois'], ['img/ia/scene.webp', 'Une scène du film'], ['img/ia/cinema.webp', 'Mon personnage au cinéma, devant une scène du film']],
     link: ['Voir le film', 'film/index.html'] };
   $$('.pm[data-fiche=hc] .pm-img, .pm[data-fiche=hc] .pm-open').forEach(el => {
     el.addEventListener('click', () => openDrawer(HC));
