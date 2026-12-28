@@ -86,6 +86,7 @@ export function initBox3D(root, base) {
   scene.environmentIntensity = 0.5;
 
   const camera = new THREE.PerspectiveCamera(30, 1, 1, 600);
+  let camK = 1;
   const VIEWS = {
     home: { p: new THREE.Vector3(54, 46, 80), t: new THREE.Vector3(0, 13, 0) },
     inside: { p: new THREE.Vector3(0, 66, 26), t: new THREE.Vector3(0, 2, 0) },
@@ -99,7 +100,7 @@ export function initBox3D(root, base) {
   controls.enablePan = false;
   controls.enableZoom = false;
   controls.maxPolarAngle = 1.42;
-  controls.autoRotate = !reduce; controls.autoRotateSpeed = 0.55;
+  controls.autoRotate = false; controls.autoRotateSpeed = 0.55;
   controls.addEventListener('start', () => { controls.autoRotate = false; camTween = null; });
 
   // Lumières : une lumière principale chaude, un contre-jour, l'environnement fait le reste
@@ -128,15 +129,17 @@ export function initBox3D(root, base) {
 
   const box = new THREE.Group(); scene.add(box);
   const add = (geo, mats, x, y, z, parent = box) => { const m = new THREE.Mesh(geo, mats); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
-  // ordre des faces : +x, -x, +y, -y, +z, -z
-  add(new THREE.BoxGeometry(W, H, T), [edge, edge, edge, edge, extMat('front.webp'), inMat('in-front.webp')], 0, H / 2, D / 2 - T / 2);
-  add(new THREE.BoxGeometry(W, H, T), [edge, edge, edge, edge, inMat('in-back.webp'), extMat('back.webp')], 0, H / 2, -D / 2 + T / 2);
-  add(new THREE.BoxGeometry(T, H, D - 2 * T), [edge, extMat('left.webp'), edge, edge, edge, edge], -W / 2 + T / 2, H / 2, 0).material[0] = inMat('in-left.webp');
-  add(new THREE.BoxGeometry(T, H, D - 2 * T), [extMat('right.webp'), inMat('in-right.webp'), edge, edge, edge, edge], W / 2 - T / 2, H / 2, 0);
+  // ordre des faces : +x, -x, +y, -y, +z, -z. Chaque paroi tourne sur sa charnière, comme le gabarit qu'on plie.
+  const pv = (x, y, z, parent = box) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+  const pFront = pv(0, 0, D / 2), pBack = pv(0, 0, -D / 2), pLeft = pv(-W / 2, 0, 0), pRight = pv(W / 2, 0, 0);
+  add(new THREE.BoxGeometry(W, H, T), [edge, edge, edge, edge, extMat('front.webp'), inMat('in-front.webp')], 0, H / 2, -T / 2, pFront);
+  add(new THREE.BoxGeometry(W, H, T), [edge, edge, edge, edge, inMat('in-back.webp'), extMat('back.webp')], 0, H / 2, T / 2, pBack);
+  add(new THREE.BoxGeometry(T, H, D - 2 * T), [inMat('in-left.webp'), extMat('left.webp'), edge, edge, edge, edge], T / 2, H / 2, 0, pLeft);
+  add(new THREE.BoxGeometry(T, H, D - 2 * T), [extMat('right.webp'), inMat('in-right.webp'), edge, edge, edge, edge], -T / 2, H / 2, 0, pRight);
   add(new THREE.BoxGeometry(W, T, D), [edge, edge, inMat('in-bottom.webp'), extMat('back.webp'), edge, edge], 0, T / 2, 0);
 
   // Le couvercle : charnière à l'arrière, découpe de la poignée près du bord avant
-  const lid = new THREE.Group(); lid.position.set(0, H, -D / 2); box.add(lid);
+  const lid = pv(0, H, 0, pBack);
   const shape = new THREE.Shape();
   shape.moveTo(-W / 2, -D); shape.lineTo(W / 2, -D); shape.lineTo(W / 2, 0); shape.lineTo(-W / 2, 0); shape.closePath();
   const hole = new THREE.Path(); const hz0 = D - 2.7, hz1 = D - 1.7, hw = 4;
@@ -149,15 +152,17 @@ export function initBox3D(root, base) {
   const under = add(capGeo.clone(), inMat('in-lid.webp'), 0, -0.002, 0, lid); under.material.side = THREE.BackSide;
   const sides = new THREE.ExtrudeGeometry(shape, { depth: T, bevelEnabled: false }); sides.rotateX(-Math.PI / 2);
   const sidesMesh = add(sides, [new THREE.MeshBasicMaterial({ visible: false }), edge], 0, 0, 0, lid);
-  add(new THREE.BoxGeometry(W + 2 * T, LIP, T), [edge, edge, edge, edge, extMat('lip.webp'), inMat('in-front.webp')], 0, -LIP / 2 + T, D + T / 2, lid);
+  const pLip = pv(0, T, D, lid);
+  add(new THREE.BoxGeometry(W + 2 * T, LIP, T), [edge, edge, edge, edge, extMat('lip.webp'), inMat('in-front.webp')], 0, -LIP / 2, T / 2, pLip);
+  const flaps = [];
   const flapShape = new THREE.Shape(); flapShape.moveTo(0, 0); flapShape.lineTo(D, 0); flapShape.lineTo(D, -LIP); flapShape.closePath();
   for (const sx of [-1, 1]) {
     const fg = new THREE.ShapeGeometry(flapShape); fg.rotateY(-Math.PI / 2);
     const fm = new THREE.MeshPhysicalMaterial({ map: tex('flap.webp'), roughness: 0.5, clearcoat: 0.3, side: THREE.DoubleSide });
-    add(fg, fm, sx * (W / 2 + T + 0.01), T, 0, lid);
+    const pf = pv(sx * (W / 2 + T + 0.01), T, 0, lid); pf.userData.sx = sx; flaps.push(pf); add(fg, fm, 0, 0, 0, pf);
   }
-  let lidAngle = 0, lidTarget = 0;
   const LID_OPEN = -1.78;
+  let lidAngle = LID_OPEN, lidTarget = LID_OPEN;
 
   // ---------- Le contenu de la box Angleterre ----------
   const items = [];
@@ -303,20 +308,52 @@ export function initBox3D(root, base) {
     const g = new THREE.Group(); g.add(m); return g;
   }
 
+
+  function makeTea() {
+    const g = new THREE.Group();
+    const lbl = canvasTex(1024, 512, (c, w, h) => {
+      c.fillStyle = '#0f2a4a'; c.fillRect(0, 0, w, h);
+      c.fillStyle = '#c9a24a'; c.fillRect(0, 26, w, 8); c.fillRect(0, h - 34, w, 8);
+      for (let k = 0; k < 2; k++) { const x0 = k * w / 2; c.fillStyle = '#f1e6cf'; c.textAlign = 'center'; c.font = 'italic 600 56px Georgia, serif'; c.fillText('English', x0 + w / 4, 200); c.font = '700 64px Georgia, serif'; c.fillText('Breakfast', x0 + w / 4, 280); c.fillStyle = '#c9a24a'; c.font = '600 34px Georgia, serif'; c.fillText('THÉ NOIR · 20 SACHETS', x0 + w / 4, 350); }
+    });
+    const side = new THREE.MeshPhysicalMaterial({ map: lbl, metalness: 0.35, roughness: 0.35, clearcoat: 0.6 });
+    const metal = new THREE.MeshStandardMaterial({ color: 0xc9a24a, metalness: 1, roughness: 0.28 });
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(3.3, 3.3, 8.6, 56, 1, true), side); body.position.y = 4.3; body.castShadow = true; g.add(body);
+    const bot = new THREE.Mesh(new THREE.CircleGeometry(3.3, 56), metal); bot.rotation.x = Math.PI / 2; bot.position.y = 0.01; g.add(bot);
+    const lid = new THREE.Mesh(new THREE.CylinderGeometry(3.42, 3.42, 1.1, 56), metal); lid.position.y = 8.75; lid.castShadow = true; g.add(lid);
+    return g;
+  }
+  function makeShortbread() {
+    const g = new THREE.Group();
+    const tartan = canvasTex(512, 512, (c, w, h) => {
+      c.fillStyle = '#9b1c22'; c.fillRect(0, 0, w, h);
+      const band = (x, y, ww, hh, col) => { c.fillStyle = col; c.fillRect(x, y, ww, hh); };
+      for (let i = 0; i < 4; i++) { band(i * 128 + 40, 0, 48, h, 'rgba(18,40,28,.75)'); band(0, i * 128 + 40, w, 48, 'rgba(18,40,28,.75)'); band(i * 128 + 60, 0, 6, h, 'rgba(230,200,90,.8)'); band(0, i * 128 + 60, w, 6, 'rgba(230,200,90,.8)'); }
+    });
+    const topT = canvasTex(1024, 640, (c, w, h) => {
+      c.drawImage(tartan.image, 0, 0, w, h); c.fillStyle = 'rgba(244,236,218,.96)'; c.fillRect(140, 190, w - 280, 260);
+      c.strokeStyle = '#9b1c22'; c.lineWidth = 6; c.strokeRect(156, 206, w - 312, 228);
+      c.fillStyle = '#2a1a12'; c.textAlign = 'center'; c.font = 'italic 600 54px Georgia, serif'; c.fillText('Butter', w / 2, 290); c.font = '700 86px Georgia, serif'; c.fillText('Shortbread', w / 2, 380);
+    });
+    const tm = new THREE.MeshPhysicalMaterial({ map: tartan, roughness: 0.4, metalness: 0.3, clearcoat: 0.8 });
+    const tt = new THREE.MeshPhysicalMaterial({ map: topT, roughness: 0.4, metalness: 0.3, clearcoat: 0.8 });
+    const b = new THREE.Mesh(new THREE.BoxGeometry(12, 4.2, 7.6), [tm, tm, tt, tm, tm, tm]); b.position.y = 2.1; b.castShadow = b.receiveShadow = true; g.add(b);
+    return g;
+  }
   const E = (x, y, z, rx = 0, ry = 0, rz = 0) => ({ p: new THREE.Vector3(x, y, z), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)) });
   const FLAT = -Math.PI / 2;
+  const CW = 9, CH = 12.6;
   const defs = [
-    { id: 'ours', short: 'L’ourson', name: 'La peluche garde royale', text: 'Le souvenir phare de la box Angleterre, avec sa veste rouge et son bonnet en poil d’ours.', make: makeBear, home: E(-7.4, T, -3.6, 0, 0.18), out: E(-30, 0, 9, 0, 0.55) },
-    { id: 'dico', short: 'Le dictionnaire', name: 'Le dictionnaire anglais-français', text: 'Pour apprendre les premiers mots avant de partir : chaque box fait voyager sans bouger de chez soi.', make: makeBook, home: E(8.6, T + 9.5, -8.7, -0.05, -0.04), out: E(-14, 1.3, 23, FLAT, 0, 0.12) },
-    { id: 'recette', short: 'La carte recette', name: 'La carte recette', text: 'La recette du mois : les scones anglais, à déguster avec confiture de fraise et clotted cream, comme au tea time.', make: () => makePaper('recipe.webp', 9.8, 13.8, 0.25), home: E(7.8, T + 7.0, -5.9, -0.12, -0.05), out: E(10, 0.06, 24, FLAT, 0, 0.1) },
-    { id: 'lettre', short: 'La lettre', name: 'La lettre « Welcome to England »', text: 'Elle présente le pays du mois, entre tradition et modernité, de Sherlock Holmes aux Beatles.', make: () => makePaper('letter.webp', 9.8, 13.8, 0.3), home: E(-15.1, T + 6.9, 4.6, 0, Math.PI / 2 - 0.04, 0), out: E(-1.5, 0.06, 25, FLAT, 0, -0.06) },
-    { id: 'globe', short: 'La boule à neige', name: 'La boule à neige de Londres', text: 'Big Ben et un bus rouge sous la neige : le classique des boutiques de souvenirs londoniennes.', make: makeGlobe, home: E(9.4, T, 4.6, 0, -0.5), out: E(29, 0, 11, 0, -0.4) },
-    { id: 'bus', short: 'Le bus', name: 'Le porte-clés bus à impériale', text: 'Le bus rouge à deux étages, symbole de Londres, à accrocher à ses clés.', make: makeBus, home: E(-7.2, T, 6.7, 0, 0.35), out: E(17, 0, 35, 0, -0.35) },
-    { id: 'verre', short: 'Le verre', name: 'Le verre « Londres »', text: 'Un petit verre souvenir, glissé entre les objets.', make: makeShot, home: E(3.4, T, 8.3), out: E(-21, 0, 34) },
-    { id: 'pieces', short: 'Les pennies', name: 'Des pennies', text: 'De vraies pièces anglaises, pour le dépaysement.', make: makeCoins, home: E(-2.2, T, 7.9, 0, 0.4), out: E(-10, 0, 36) },
-    { id: 'magnet', short: 'Le magnet', name: 'Le magnet My Worldwide Box', text: 'Un magnet par box : pays après pays, ils forment peu à peu un planisphère sur le frigo.', make: () => makeDisc('magnet.webp', 3.1, 0.45, 0xf4f1ea, false), home: E(0.6, T, 4.0, 0, 0.3), out: E(0, 0, 37, 0, 0.2) },
-    { id: 'pins', short: 'Les pins', name: 'Les pins de la marque', text: 'Des pins aux couleurs de la box, pour garder un souvenir de chaque voyage.', make: () => { const g = new THREE.Group(); const a = makeDisc('pin-1.webp', 1.35, 0.22, 0xcfcfcf, true); const b = makeDisc('pin-2.webp', 1.35, 0.22, 0xcfcfcf, true); b.position.set(2.4, 0, 1.0); g.add(a, b); return g; }, home: E(2.6, T, -0.6, 0, 0.5), out: E(8, 0, 37, 0, 0.2) },
-    { id: 'merci', short: 'La carte merci', name: 'La carte de remerciement', text: '« Merci d’avoir commandé » : son QR code mène à la présentation détaillée des produits de la box.', make: () => makePaper('merci.webp', 9.8, 13.8, 0.1), home: E(15.25, T + 6.9, -0.4, 0, -Math.PI / 2), out: E(27, 0.06, 30, FLAT, 0, 0.25) },
+    { id: 'lettre', short: 'La lettre du pays', name: 'La lettre « Welcome to England »', text: 'La carte du pays du mois : l’Angleterre, entre tradition et modernité, de Sherlock Holmes aux Beatles.', make: () => makePaper('letter.webp', CW, CH, 0.2), home: E(-14.9, T + CH / 2 + 0.2, 4.2, 0, Math.PI / 2 - 0.05), out: E(-3, 0.08, 24, FLAT, 0, -0.06) },
+    { id: 'recette', short: 'La carte recette', name: 'La carte recette', text: 'La recette du mois : les scones, à déguster avec confiture de fraise et clotted cream, comme au tea time.', make: () => makePaper('recipe.webp', CW, CH, 0.2), home: E(3.2, T + CH / 2 + 0.2, -9.3, -0.1, 0), out: E(8, 0.08, 24, FLAT, 0, 0.08) },
+    { id: 'merci', short: 'La carte merci', name: 'La carte de remerciement', text: '« Merci d’avoir commandé » : son QR code mène à la présentation détaillée des produits de la box.', make: () => makePaper('merci.webp', CW, CH, 0.1), home: E(15.0, T + CH / 2 + 0.2, 1.2, 0, -Math.PI / 2 + 0.05), out: E(19, 0.08, 23, FLAT, 0, 0.2) },
+    { id: 'the', short: 'Le thé', name: 'Le thé English Breakfast', text: 'La spécialité du mois : de quoi préparer son propre tea time.', make: makeTea, home: E(-9.8, T, -5.6, 0, 0.6), out: E(-26, 0, 8, 0, 0.6) },
+    { id: 'biscuits', short: 'Les sablés', name: 'Les sablés au beurre', text: 'Le snack du mois, dans une boîte en métal qu’on garde après.', make: makeShortbread, home: E(4.8, T, -3.4, 0, -0.06), out: E(-14, 0, 12, 0, 0.25) },
+    { id: 'globe', short: 'La boule à neige', name: 'La boule à neige de Londres', text: 'Le mini objet typique du mois : Big Ben et un bus rouge sous la neige.', make: makeGlobe, home: E(10.8, T, 6.6, 0, -0.5), out: E(26, 0, 9, 0, -0.4) },
+    { id: 'bus', short: 'Le bus', name: 'Le porte-clés bus à impériale', text: 'Le bus rouge à deux étages, symbole de Londres, à accrocher à ses clés.', make: makeBus, home: E(-9.0, T, 7.2, 0, 0.2), out: E(16, 0, 34, 0, -0.35) },
+    { id: 'magnet', short: 'Le magnet', name: 'Le magnet du mois', text: 'Un magnet par box : pays après pays, ils forment peu à peu un planisphère sur le frigo.', make: () => makeDisc('magnet.webp', 3.1, 0.45, 0xf4f1ea, false), home: E(-1.4, T, 5.0, 0, 0.3), out: E(-1, 0, 36, 0, 0.2) },
+    { id: 'pins', short: 'Les pins', name: 'Les pins de la marque', text: 'Des pins aux couleurs de la box, pour garder un souvenir de chaque voyage.', make: () => { const g = new THREE.Group(); const a = makeDisc('pin-1.webp', 1.35, 0.22, 0xcfcfcf, true); const b = makeDisc('pin-2.webp', 1.35, 0.22, 0xcfcfcf, true); b.position.set(2.4, 0, 1.0); g.add(a, b); return g; }, home: E(3.2, T, 8.0, 0, 0.4), out: E(7, 0, 37, 0, 0.2) },
+    { id: 'pieces', short: 'Les pennies', name: 'Des pennies', text: 'Quelques vraies pièces anglaises, pour le dépaysement.', make: makeCoins, home: E(-6.2, T, 1.0, 0, 0.4), out: E(-11, 0, 35) },
   ];
   const content = new THREE.Group(); box.add(content);
   for (const d of defs) {
@@ -327,11 +364,11 @@ export function initBox3D(root, base) {
 
   // ---------- Animations ----------
   const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-  let state = { open: false, empty: false };
+  let state = { open: true, empty: false };
   let camTween = null;
   function goView(name, dur = 1.6) {
     const v = VIEWS[name];
-    camTween = { p0: camera.position.clone(), t0: controls.target.clone(), p1: v.p.clone(), t1: v.t.clone(), s: performance.now(), d: reduce ? 0.01 : dur };
+    camTween = { p0: camera.position.clone(), t0: controls.target.clone(), p1: v.p.clone().sub(v.t).multiplyScalar(camK).add(v.t), t1: v.t.clone(), s: performance.now(), d: reduce ? 0.01 : dur };
   }
   function setOpen(o) { state.open = o; lidTarget = o ? LID_OPEN : 0; if (!o && state.empty) {} sync(); }
   function setEmpty(e) {
@@ -381,47 +418,88 @@ export function initBox3D(root, base) {
     renderer.domElement.style.cursor = ray.intersectObjects(content.children, true).some((h) => h.object.userData.item) ? 'pointer' : 'grab';
   });
 
+  // ---------- Pliage ----------
+  const HALF = Math.PI / 2;
+  const tall = root.classList.contains('b3-tall');
+  let prog = tall && !reduce ? 0 : 1, wasBuilt = null;
+  const stepEls = [...root.querySelectorAll('.b3-steps li')];
+  items.forEach((d, i) => (d.order = i));
+  const KEYS = [
+    [0, new THREE.Vector3(0, 128, 62), new THREE.Vector3(0, 0, -11)],
+    [0.42, new THREE.Vector3(46, 74, 66), new THREE.Vector3(0, 5, -2)],
+    [0.68, new THREE.Vector3(60, 38, 62), new THREE.Vector3(0, 10, 0)],
+    [0.9, VIEWS.home.p, VIEWS.home.t],
+    [1, VIEWS.home.p, VIEWS.home.t],
+  ];
+  function camPath(p, pos, tgt) {
+    let i = 0; while (i < KEYS.length - 2 && p > KEYS[i + 1][0]) i++;
+    const [a0, p0, t0] = KEYS[i], [a1, p1, t1] = KEYS[i + 1];
+    const k = ease(Math.min(1, Math.max(0, (p - a0) / (a1 - a0))));
+    pos.lerpVectors(p0, p1, k); tgt.lerpVectors(t0, t1, k); pos.sub(tgt).multiplyScalar(camK).add(tgt); camera.lookAt(tgt);
+  }
+
   // ---------- Boucle ----------
   const q = new THREE.Quaternion(), v = new THREE.Vector3();
   let running = false, last = performance.now();
   function frame(now) {
     if (!running) return;
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    // couvercle
-    lidAngle += (lidTarget - lidAngle) * (reduce ? 1 : 1 - Math.pow(0.0025, dt));
+    // progression du pliage, pilotée par le défilement
+    const r = root.getBoundingClientRect();
+    const span = Math.max(1, r.height - innerHeight);
+    const pTarget = reduce || !tall ? 1 : Math.min(1, Math.max(0, -r.top / span));
+    prog += (pTarget - prog) * (1 - Math.pow(0.0008, dt));
+    if (Math.abs(pTarget - prog) < 0.0005) prog = pTarget;
+    const seg = (a, b) => ease(Math.min(1, Math.max(0, (prog - a) / (b - a))));
+    const k1 = seg(0.06, 0.26), k2 = seg(0.18, 0.4), k3 = seg(0.36, 0.5), k4 = seg(0.48, 0.62), k5 = seg(0.74, 0.86);
+    pLeft.rotation.z = HALF * (1 - k1); pRight.rotation.z = -HALF * (1 - k1);
+    pFront.rotation.x = HALF * (1 - k2); pBack.rotation.x = -HALF * (1 - k2);
+    pLip.rotation.x = -HALF * (1 - k3); flaps.forEach((f) => (f.rotation.z = f.userData.sx * HALF * (1 - k3)));
+    const built = prog >= 0.999;
+    if (!built) { lidAngle = -HALF * (1 - k4) + LID_OPEN * k5; lidTarget = LID_OPEN; state.open = k5 > 0.5; }
+    else lidAngle += (lidTarget - lidAngle) * (reduce ? 1 : 1 - Math.pow(0.0025, dt));
     lid.rotation.x = lidAngle;
+    const drop = Math.min(1, Math.max(0, (prog - 0.84) / 0.16));
+    if (built !== wasBuilt) { wasBuilt = built; root.classList.toggle('b3-ready', built); controls.enabled = built; if (!built) { if (state.empty) setEmpty(false); select(null); controls.autoRotate = false; } sync(); }
+    stepEls.forEach((el, i) => el.classList.toggle('on', i === (prog < 0.12 ? 0 : prog < 0.6 ? 1 : prog < 0.76 ? 2 : 3)));
+    if (!built) {
+      // caméra scénarisée : du dessus pour lire le gabarit, puis vers la vue d'ensemble
+      camPath(prog, camera.position, controls.target);
+    }
     // objets
     for (const d of items) {
       if (d.anim) { const k = Math.min(1, Math.max(0, (now - d.anim.s) / (d.anim.d * 1000))); d.t = d.anim.from + (d.anim.to - d.anim.from) * ease(k); if (k >= 1) d.anim = null; }
       d.lift += ((d.liftTarget || 0) - d.lift) * (1 - Math.pow(0.002, dt));
       v.lerpVectors(d.home.p, d.out.p, d.t); v.y += Math.sin(d.t * Math.PI) * 18 + d.lift * 2.4;
+      const di = Math.min(1, Math.max(0, drop * 1.6 - d.order * 0.06)); d.obj.visible = di > 0.001;
+      v.y += (1 - ease(di)) * 34;
       d.obj.position.copy(v);
       q.slerpQuaternions(d.home.q, d.out.q, d.t); d.obj.quaternion.copy(q);
       if (d.lift > 0.001) d.obj.rotateY(Math.sin(now / 600) * 0.06 * d.lift);
       if (d.obj.userData.snow) d.obj.children.forEach((c) => { if (c.isPoints) c.rotation.y += dt * 0.25; });
     }
-    if (camTween) {
+    if (camTween && built) {
       const k = Math.min(1, (now - camTween.s) / (camTween.d * 1000)), e = ease(k);
       camera.position.lerpVectors(camTween.p0, camTween.p1, e); controls.target.lerpVectors(camTween.t0, camTween.t1, e);
       if (k >= 1) camTween = null;
     }
-    controls.update();
+    if (built) controls.update();
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
     renderer.setSize(w, h, false); camera.aspect = w / h;
-    camera.fov = w < 600 ? 42 : 30; camera.updateProjectionMatrix();
+    camera.fov = 30; camK = camera.aspect < 0.75 ? 1.9 : camera.aspect < 1.2 ? 1.35 : 1; scene.fog.near = 95 * camK; scene.fog.far = 200 * camK; camera.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(stage); resize();
   let opened = false;
   const io = new IntersectionObserver((es) => {
     const vis = es[0].isIntersecting;
-    if (vis && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); if (!opened) { opened = true; setTimeout(() => setOpen(true), reduce ? 0 : 900); } }
+    if (vis && !running) { running = true; last = performance.now(); requestAnimationFrame(frame);  }
     if (!vis) running = false;
   }, { threshold: 0.15 });
-  io.observe(stage);
+  io.observe(root);
   sync();
   const api = { setOpen, setEmpty, select, goView, items, renderer, scene, camera, controls }; window.__b3 = api; return api;
 }

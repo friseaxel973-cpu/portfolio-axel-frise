@@ -9,7 +9,7 @@
           <h1>My Worldwide Box</h1>
           <div class="chips"><span>École</span><span>BTS Communication, 1re&nbsp;année</span><span>Projet mené seul</span><span>Exercice de production</span></div>
         </div>
-        <img class="bx-valise" src="img/box/proto-1.webp" alt="Le prototype de la box, ouvert et rempli pour l’Angleterre">
+        <img class="bx-valise bx-aff" src="img/box/affiche-a2-valise.webp" alt="Affiche A2 My Worldwide Box, avec la valise illustrée">
       </div>
       <div class="p-intro">
         <p class="lede">Une box mensuelle sur le thème du voyage&#8239;: chaque mois, un pays, ses saveurs, ses symboles et ses petites habitudes, livrés à domicile. Mon premier gros projet de BTS, mené seul, du nom de la marque jusqu’au prototype fabriqué à la&nbsp;main.</p>
@@ -86,24 +86,28 @@
     <div class="wrap">
       <div class="sec-head"><h2>Une box qui s’ouvre comme une valise.</h2><p>L’idée&#8239;: que l’ouverture fasse déjà voyager. Chaque objet a son compartiment, sur plusieurs étages, et un magnet par pays forme peu à peu un&nbsp;planisphère.</p></div>
     </div>
-    <div class="b3" id="box-3d">
-      <div class="b3-stage"></div>
-      <div class="b3-ui">
-        <div class="b3-btns"><button type="button" data-b3="open">Ouvrir la box</button><button type="button" data-b3="empty">Vider la box</button><button type="button" data-b3="inside">Regarder dedans</button></div>
-        <p class="b3-hint">Glissez pour faire tourner la box, cliquez sur un objet pour le découvrir.</p>
+    <div class="b3 b3-tall" id="box-3d">
+      <div class="b3-sticky">
+        <div class="b3-stage"></div>
+        <ol class="b3-steps" aria-hidden="true"><li>Le gabarit à plat</li><li>Le pliage</li><li>La valise fermée</li><li>L’ouverture</li></ol>
+        <div class="b3-ui">
+          <div class="b3-btns"><button type="button" data-b3="open">Fermer la box</button><button type="button" data-b3="empty">Vider la box</button><button type="button" data-b3="inside">Regarder dedans</button></div>
+          <p class="b3-hint">Glissez pour faire tourner la box, cliquez sur un objet pour le découvrir.</p>
+        </div>
+        <p class="b3-scrollhint">Faites défiler pour plier la box</p>
+        <div class="b3-cap" hidden aria-live="polite"><b></b><span></span></div>
       </div>
-      <div class="b3-cap" hidden aria-live="polite"><b></b><span></span></div>
-      <div class="b3-fallback"><img src="img/box/proto-2.webp" alt="Le prototype de la box Angleterre et son contenu" loading="lazy"><p>La 3D ne peut pas s’afficher sur cet appareil&#8239;: voici le prototype en photo.</p></div>
+      <div class="b3-fallback"><img src="img/box/exterieur.webp" alt="Le gabarit à plat de la box, face extérieure façon valise de cuir" loading="lazy"><p>La 3D ne peut pas s’afficher sur cet appareil&#8239;: voici le gabarit de la box.</p></div>
     </div>
     <div class="wrap b3-foot">
       <div class="b3-list" role="group" aria-label="Le contenu de la box Angleterre"></div>
-      <p class="b3-note">Modèle 3D reconstitué d’après mon prototype&#8239;: les faces reprennent mes gabarits et mes stickers, le contenu est celui de la box Angleterre.</p>
+      <p class="b3-note">Modèle 3D reconstitué d’après mon gabarit&#8239;: les faces reprennent mes impressions et mes stickers. Le contenu suit mon concept, pour la box Angleterre&#8239;: la lettre du pays, la recette, une spécialité, un snack, le magnet, les goodies et un mini objet&nbsp;typique.</p>
     </div>
     <div class="wrap">
       <div class="pack-grid">
         <figure class="bx-sheet" style="--r:-1deg"><img src="img/box/interieur.webp" alt="Gabarit à plat, face intérieure avec le motif de tampons" loading="lazy"><figcaption>Gabarit, face intérieure</figcaption></figure>
         <figure class="bx-sheet" style="--r:1deg"><img src="img/box/exterieur.webp" alt="Gabarit à plat, face extérieure façon valise de cuir" loading="lazy"><figcaption>Gabarit, face extérieure</figcaption></figure>
-        <figure class="bx-sheet" style="--r:-.6deg"><img src="img/box/proto-4.webp" alt="Le prototype avec la lettre Welcome to England" loading="lazy"><figcaption>Le prototype, avec la lettre du mois</figcaption></figure>
+        <figure class="bx-sheet" style="--r:-.6deg"><img src="img/box3d/letter.webp" alt="La lettre Welcome to England glissée dans la box" loading="lazy"><figcaption>La lettre du pays, glissée dans la box</figcaption></figure>
       </div>
     </div>
   </section>

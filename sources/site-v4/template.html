@@ -257,6 +257,35 @@ b,strong,blockquote{text-wrap:balance}
 /* ---------- coulisses ---------- */
 .coulisses{background:#E7E6E0}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.dm{--ia:#7FB3D5;--reel:#E9C46A;--moi:#E86A5C;background:var(--ink);color:var(--cream);border-radius:8px;padding:clamp(24px,3.4vw,48px)}
+.dm-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 30px;margin-bottom:clamp(22px,3vw,36px)}
+.dm-k{font-family:var(--hand);font-weight:700;font-size:28px;line-height:1;color:var(--gold);margin:0 0 8px;flex-basis:100%}
+.dm h3{font-family:var(--f1);font-weight:900;font-size:clamp(26px,2.8vw,40px);letter-spacing:-.035em;line-height:1.04;margin:0;color:#fff;max-width:18ch}
+.dm-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.dm-tabs button,.dm-filters button{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;background:rgba(244,238,226,.1);color:var(--cream);box-shadow:inset 0 0 0 1px rgba(244,238,226,.22)}
+.dm-tabs button[aria-selected="true"]{background:var(--cream);color:var(--ink);box-shadow:none}
+.dm-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,3.4vw,52px);align-items:start}
+.dm-fig{position:relative;margin:0;justify-self:center;width:100%;max-width:480px}
+.dm-fig img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 30px 50px -24px rgba(0,0,0,.8)}
+.dm-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dm-dim{fill:rgba(10,12,11,.72);opacity:0;transition:opacity .35s}
+.dm.focus .dm-dim{opacity:1}
+.dm-outlines rect{fill:none;stroke-width:.6;vector-effect:non-scaling-stroke;stroke-width:2.5;opacity:0;transition:opacity .35s}
+.dm-outlines rect.on{opacity:1}
+.dm-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.dm-filters i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.dm-filters [data-f="ia"] i{background:var(--ia)}.dm-filters [data-f="reel"] i{background:var(--reel)}.dm-filters [data-f="moi"] i{background:var(--moi)}
+.dm-filters button[aria-pressed="true"]{background:var(--cream);color:var(--ink);box-shadow:none}
+.dm-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dm-list li button{all:unset;font:inherit;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr;column-gap:12px;width:100%;cursor:pointer;padding:12px 14px;border-radius:6px;background:rgba(244,238,226,.05);transition:background .25s,opacity .25s}
+.dm-list li button:hover,.dm-list li button[aria-pressed="true"]{background:rgba(244,238,226,.13)}
+.dm-list li button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dm-list .dmt{font-family:var(--f2);grid-row:span 2;align-self:start;margin-top:3px;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--ink);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.dm-list .ia .dmt{background:var(--ia)}.dm-list .reel .dmt{background:var(--reel)}.dm-list .moi .dmt{background:var(--moi);color:#fff}
+.dm-list b{font-size:15.5px;line-height:1.3;color:#fff}
+.dm-list span.t{font-size:14.5px;line-height:1.45;color:rgba(244,238,226,.72);margin-top:3px}
+.dm.filt .dm-list li:not(.match){opacity:.35}
+.dm-note{font-size:13px;color:rgba(244,238,226,.55);margin:16px 0 0}
 .tri{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.6fr);gap:clamp(26px,3.4vw,52px);background:var(--ink);color:var(--cream);padding:clamp(24px,3.4vw,48px);border-radius:8px}
 .tri-k{font-family:var(--hand);font-weight:700;font-size:30px;line-height:1;color:var(--gold);margin:0 0 10px}
 .tri h3{font-family:var(--f1);font-weight:900;font-size:clamp(28px,2.8vw,40px);letter-spacing:-.035em;line-height:1.02;margin:0 0 14px;color:#fff}
@@ -469,8 +498,8 @@ b,strong,blockquote{text-wrap:balance}
 @media (max-width:1100px){
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tri,.tri-res{grid-template-columns:1fr}
-  .tri-grid.n3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dm-body{grid-template-columns:1fr}
+  .dm-fig{max-width:360px}
   .future{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}
 }
 @media (max-width:860px){
@@ -761,7 +790,7 @@ b,strong,blockquote{text-wrap:balance}
       <!-- Box -->
       <article class="scene">
         <div class="poster-col">
-          <a class="poster p-box" href="#box" aria-label="Voir le projet My Worldwide Box"><img class="full" src="img/box/affiche-a2.webp" alt="Affiche A2 My Worldwide Box : « Le monde livré chez vous », avec la photo du prototype rempli pour l’Angleterre"></a>
+          <a class="poster p-box" href="#box" aria-label="Voir le projet My Worldwide Box"><img class="full" src="img/box/affiche-a2-valise.webp" alt="Affiche A2 My Worldwide Box : « Le monde livré chez vous », avec une valise illustrée"></a>
           <div class="billing"><b>My Worldwide Box</b>Un projet d’école, exercice de production<br>Concept, identité, supports et packaging<br>Projet mené seul<br>Prototype fabriqué à la main</div>
         </div>
         <div>
@@ -773,7 +802,7 @@ b,strong,blockquote{text-wrap:balance}
           <div class="board board-bx pre">
             <div class="it" style="--r:-3deg;left:4%;top:6%;width:44%"><img src="img/box/pistes.webp" alt="Pistes de recherche du logo"><img class="tape" src="img/paper/tape0.webp" alt="" style="left:38%;top:-14px;transform:rotate(-3deg)"></div>
             <div class="it" style="--r:3deg;left:56%;top:4%;width:25%"><img src="img/box/exterieur.webp" alt="Gabarit à plat de la box, face extérieure"></div>
-            <div class="it clear" style="--r:-2deg;left:25%;top:43%;width:31%"><img src="img/box/proto-1.webp" alt="Le prototype de la box, rempli pour l’Angleterre" style="filter:drop-shadow(0 18px 20px rgba(0,0,0,.35))"></div>
+            <div class="it" style="--r:-2deg;left:22%;top:50%;width:44%"><img src="img/box/goodies.webp" alt="Magnets, stickers et pins aux couleurs de la box"></div>
             <div class="it" style="--r:4deg;left:70%;top:47%;width:24%"><img src="img/box/recette.webp" alt="Carte recette glissée dans la box"><img class="tape" src="img/paper/tape1.webp" alt="" style="right:-28px;top:-8px;transform:rotate(38deg)"></div>
             <div class="note" style="--r:-4deg;left:2%;top:54%;width:19%">8&nbsp;pistes avant le logo final</div>
             <div class="note" style="--r:3deg;left:78%;top:2%;width:21%;text-align:left">la box s’ouvre comme une&nbsp;valise</div>
@@ -917,21 +946,23 @@ b,strong,blockquote{text-wrap:balance}
     <div class="wrap">
       <div class="sec-head">
         <h2>L’IA, je m’en sers comme d’un&nbsp;outil.</h2>
-        <p>On me demandera forcément comment j’utilise l’intelligence artificielle. Plutôt qu’une liste, mettez-vous à ma place le temps de trois scènes du film&#8239;: l’IA propose, je&nbsp;tranche.</p>
+        <p>On me demandera forcément comment j’utilise l’intelligence artificielle. Le plus simple, c’est de démonter deux de mes affiches, calque par calque&#8239;: ce que l’IA a généré, ce qui est réel, et ce que j’ai&nbsp;décidé.</p>
       </div>
-      <div class="tri" id="tri">
-        <div class="tri-side">
-          <p class="tri-k">à vous de jouer</p>
-          <h3>Laquelle <span class="nw">auriez-vous</span> gardée&#8239;?</h3>
-          <p class="tri-intro">Pour chaque scène du film <i>Hors champ</i>, l’IA m’a fait plusieurs propositions. Une seule a fini à l’écran. Choisissez la vôtre, puis comparez avec la&nbsp;mienne.</p>
-          <div class="tri-tabs" role="tablist" aria-label="Les scènes"></div>
-          <div class="tri-brief"><b>La consigne de la scène</b><span></span></div>
+      <div class="dm" id="demonte">
+        <div class="dm-head">
+          <p class="dm-k">mise en situation</p>
+          <h3>Qui a fait quoi&#8239;? Démontez l’affiche.</h3>
+          <div class="dm-tabs" role="tablist" aria-label="Les créations"></div>
         </div>
-        <div class="tri-main">
-          <div class="tri-grid" role="group" aria-label="Les propositions de l’IA"></div>
-          <div class="tri-res" hidden aria-live="polite">
-            <div class="tri-vid"><video muted loop playsinline preload="none"></video><span class="tri-stamp">dans le film</span></div>
-            <div class="tri-why"><p class="tri-verdict"></p><b>Ce qui change</b><p class="tri-change"></p><p class="tri-next">Ensuite, l’image retenue est animée avec Kling, plan par plan, puis montée dans le&nbsp;film.</p><button type="button" class="tri-again">Rejouer cette scène</button></div>
+        <div class="dm-body">
+          <figure class="dm-fig"><img alt=""><svg class="dm-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="dm-mask"><rect width="100" height="100" fill="white"/><g class="dm-holes"></g></mask></defs><rect class="dm-dim" width="100" height="100" mask="url(#dm-mask)"/><g class="dm-outlines"></g></svg></figure>
+          <div class="dm-side">
+            <div class="dm-filters" role="group" aria-label="Afficher">
+              <button type="button" data-f="ia"><i></i>Ce que l’IA a généré</button>
+              <button type="button" data-f="reel"><i></i>Ce qui est réel</button>
+              <button type="button" data-f="moi"><i></i>Ce que j’ai décidé</button>
+            </div>
+            <ol class="dm-list"></ol>
           </div>
         </div>
       </div>
@@ -1369,45 +1400,57 @@ b,strong,blockquote{text-wrap:balance}
 }
 </script>
 
+
+
 <script>
 (() => {
-  const root = document.getElementById('tri'); if (!root) return;
-  const S = [
-    { id: 'ncr', tab: 'La cérémonie', brief: 'Mon personnage prépare la cérémonie d’accueil des nouveaux Creillois, à la mairie.', imgs: [1, 3, 0, 2], kept: 3,
-      change: 'On passe d’une salle de conférence neutre à une vraie salle de mairie&#8239;: fauteuils rouges, drapeau, pupitre en bois. Le décor dit tout de suite où l’on&nbsp;est.' },
-    { id: 'nz', tab: 'La Nouvelle-Zélande', brief: 'Le road trip en van du nord au sud, le projet de mon PVT en Nouvelle-Zélande.', imgs: [2, 0, 1], kept: 2,
-      change: 'Le van ne pose plus, il roule&#8239;: la scène raconte un road trip, pas une photo de&nbsp;vacances.' },
-    { id: 'np', tab: 'NEXT PLAY', brief: 'NEXT PLAY, mon média NFL&#8239;: montrer ce qui me fait avancer, la culture foot&nbsp;US.', imgs: [0, 2, 1], kept: 2,
-      change: 'Le bureau de montage laisse la place au terrain&#8239;: la scène montre le but, filmer le foot US au bord de la&nbsp;pelouse.' }
+  const root = document.getElementById('demonte'); if (!root) return;
+  const T = { ia: 'IA', reel: 'Réel', moi: 'Moi' };
+  const P = [
+    { id: 'rb', tab: 'Red Bull, discours argumentatif', img: 'img/ecole/affiches/red-bull.webp', alt: 'Affiche Red Bull : une canette Winter Edition sous la pluie, « 9 concurrents sur 10 nous copient. Le 10e est en train d’y réfléchir. »',
+      L: [
+        { w: 'ia', b: 'La scène', t: 'La canette sous la pluie, le sol mouillé et la lumière&#8239;: une image générée en plusieurs variantes, dont je n’ai gardé qu’une.', r: [0, 0, 100, 66] },
+        { w: 'ia', b: 'Une retouche', t: 'L’image d’origine montrait des canettes concurrentes grises. Je les ai fait effacer pour ne garder que la nôtre.', r: [8, 50, 84, 16] },
+        { w: 'reel', b: 'La canette et le logo', t: 'Les vraies images de la marque, détourées et posées sur la scène. Rien n’est réinventé sur le produit.', r: [36, 14, 28, 49] },
+        { w: 'reel', b: '', t: '', r: [36, 82, 28, 11], hide: true },
+        { w: 'moi', b: 'L’accroche', t: '«&#8239;9 concurrents sur 10 nous copient. Le 10e est en train d’y réfléchir.&#8239;» Un discours argumentatif, comme le demandait l’exercice.', r: [16, 68, 68, 12] },
+        { w: 'moi', b: 'La typographie et la mise en page', t: 'Une police choisie en comparant une dizaine de candidates avec celle de la marque, et une composition centrée, très sobre, comme ses vraies publicités.', r: null }
+      ] },
+    { id: 'jp', tab: 'Ville de Creil, discours injonctif', img: 'img/ecole/affiches/jeparticipe.webp', alt: 'Affiche jeparticipe.creil.fr : la même rue abîmée puis réparée, de part et d’autre d’un curseur, « Signalez-le. On s’en occupe. »',
+      L: [
+        { w: 'ia', b: 'La rue, avant et après', t: 'Je n’avais pas de vraies photos de chantier pour l’exercice. Les deux images sont générées en modifiant une seule et même photo, pour garder exactement le même cadrage.', r: [0, 0, 100, 80] },
+        { w: 'moi', b: 'Le tri des propositions', t: 'J’ai refusé le premier résultat, un nid-de-poule en forme de cratère, pas crédible. J’ai demandé une usure plus réaliste, étalée sur toute la chaussée.', r: [0, 40, 50, 40] },
+        { w: 'moi', b: 'L’idée du curseur', t: 'Montrer la réparation comme sur un comparateur avant/après du web&#8239;: on comprend le service en un regard.', r: [35, 69, 30, 13] },
+        { w: 'moi', b: 'Le message et la cible', t: 'Un discours injonctif pour les habitants qui ne signalent pas, parce qu’ils pensent que ça ne sert à rien. La mise en page finale est faite avec Claude, à partir de ces choix.', r: [8, 4, 84, 28] },
+        { w: 'reel', b: 'La vraie plateforme', t: 'Le QR code mène vraiment à jeparticipe.creil.fr, et le logo est celui de la Ville.', r: [76, 82, 22, 17] }
+      ] }
   ];
-  const tabs = root.querySelector('.tri-tabs'), grid = root.querySelector('.tri-grid'), res = root.querySelector('.tri-res');
-  const vid = res.querySelector('video'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cur = 0;
-  S.forEach((sc, i) => {
-    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab');
-    b.innerHTML = '<span>' + (i + 1) + '</span>' + sc.tab; b.addEventListener('click', () => load(i)); tabs.appendChild(b);
-  });
-  function load(i) {
-    cur = i; const sc = S[i];
-    tabs.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
-    root.querySelector('.tri-brief span').innerHTML = sc.brief;
-    root.classList.remove('done'); res.hidden = true; vid.pause(); vid.removeAttribute('src');
-    grid.className = 'tri-grid' + (sc.imgs.length === 3 ? ' n3' : '');
-    grid.innerHTML = sc.imgs.map((n, k) => '<button type="button" class="tri-op" data-n="' + n + '" aria-label="Proposition ' + (k + 1) + '"><img src="img/tri/' + sc.id + '-' + n + '.webp" alt="" loading="lazy"><span class="tri-n">' + (k + 1) + '</span><span class="tri-tag">' + (n === sc.kept ? 'dans le film' : 'écartée') + '</span></button>').join('');
+  const tabs = root.querySelector('.dm-tabs'), img = root.querySelector('.dm-fig img'), holes = root.querySelector('.dm-holes'), outl = root.querySelector('.dm-outlines'), list = root.querySelector('.dm-list');
+  const filters = [...root.querySelectorAll('.dm-filters button')];
+  let cur = 0, filt = null, sel = null;
+  P.forEach((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = p.tab; b.addEventListener('click', () => load(i)); tabs.appendChild(b); });
+  const col = { ia: 'var(--ia)', reel: 'var(--reel)', moi: 'var(--moi)' };
+  function paint() {
+    const L = P[cur].L;
+    const on = L.map((l, k) => l.r && ((sel !== null && (k === sel || (L[sel].w === 'reel' && l.w === 'reel' && l.hide))) || (sel === null && filt && l.w === filt)));
+    holes.innerHTML = L.map((l, k) => on[k] ? '<rect x="' + l.r[0] + '" y="' + l.r[1] + '" width="' + l.r[2] + '" height="' + l.r[3] + '" rx="1" fill="black"/>' : '').join('');
+    outl.innerHTML = L.map((l, k) => l.r ? '<rect class="' + (on[k] ? 'on' : '') + '" x="' + l.r[0] + '" y="' + l.r[1] + '" width="' + l.r[2] + '" height="' + l.r[3] + '" rx="1" style="stroke:' + col[l.w] + '"/>' : '').join('');
+    root.classList.toggle('focus', on.some(Boolean));
+    root.classList.toggle('filt', !!filt && sel === null);
+    list.querySelectorAll('li').forEach((li) => { const k = +li.dataset.k; li.classList.toggle('match', P[cur].L[k].w === filt); li.querySelector('button').setAttribute('aria-pressed', String(k === sel)); });
+    filters.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === filt)));
   }
-  grid.addEventListener('click', e => {
-    const op = e.target.closest('.tri-op'); if (!op || root.classList.contains('done')) return;
-    const sc = S[cur], n = +op.dataset.n, good = n === sc.kept;
-    op.classList.add('mine');
-    grid.querySelectorAll('.tri-op').forEach(o => { o.classList.toggle('kept', +o.dataset.n === sc.kept); o.setAttribute('aria-disabled', 'true'); });
-    root.classList.add('done');
-    res.querySelector('.tri-verdict').textContent = good ? 'Bien vu, c’est celle que j’ai gardée.' : 'Pas celle-là. Voici celle que j’ai gardée, et le plan qu’elle est devenue.';
-    res.querySelector('.tri-change').innerHTML = sc.change;
-    vid.poster = 'film/v/' + sc.id + '.webp'; vid.src = 'film/v/' + sc.id + '.mp4';
-    if (reduce) vid.controls = true; else vid.play().catch(() => { vid.controls = true; });
-    res.hidden = false;
-  });
-  res.querySelector('.tri-again').addEventListener('click', () => load(cur));
+  function load(i) {
+    cur = i; filt = null; sel = null; const p = P[i];
+    tabs.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+    img.src = p.img; img.alt = p.alt;
+    list.innerHTML = p.L.map((l, k) => l.hide ? '' : '<li class="' + l.w + '" data-k="' + k + '"><button type="button" aria-pressed="false"><span class="dmt">' + T[l.w] + '</span><b>' + l.b + '</b><span class="t">' + l.t + '</span></button></li>').join('');
+    paint();
+  }
+  filters.forEach((b) => b.addEventListener('click', () => { filt = filt === b.dataset.f ? null : b.dataset.f; sel = null; paint(); }));
+  list.addEventListener('click', (e) => { const li = e.target.closest('li'); if (!li) return; const k = +li.dataset.k; sel = sel === k ? null : k; paint(); });
+  list.addEventListener('mouseover', (e) => { const li = e.target.closest('li'); if (!li || matchMedia('(hover: none)').matches) return; if (sel === null) { sel = +li.dataset.k; paint(); sel = null; } });
+  list.addEventListener('mouseleave', () => paint());
   load(0);
 })();
 </script>
