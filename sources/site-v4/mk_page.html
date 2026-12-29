@@ -339,6 +339,9 @@ addEventListener('DOMContentLoaded', () => {
   function size() {
     if (!RM) hrun.style.height = (hDist() + innerHeight * 1.15) + 'px';
     layoutDeal();
+    // la ligne du temps passe exactement par le centre des pastilles des dates
+    const w0 = whens[0], cs = getComputedStyle(w0, '::before'), wr = rail.parentElement.parentElement.getBoundingClientRect();
+    rail.parentElement.style.left = (w0.getBoundingClientRect().left + parseFloat(cs.left) + parseFloat(cs.width) / 2 - 1 - wr.left).toFixed(1) + 'px';
   }
   let ticking = false, lastTurn = -1;
   function frame() {
@@ -371,6 +374,8 @@ addEventListener('DOMContentLoaded', () => {
     if (!page.hidden) requestAnimationFrame(() => { size(); req(); });
     else { frames.forEach(f => f.remove()); frames.clear(); V.forEach(v => { v.ready = false; v.slot.classList.remove('live'); }); cur = -1; }
   }).observe(page, { attributes: true, attributeFilter: ['hidden'] });
+  const door = document.querySelector('.mk-door');
+  if (door) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { door.classList.add('seen'); o.disconnect(); } }, { threshold: 1 }).observe(door);
   if (RM) setIdx(0, 0);
   if (!page.hidden) { size(); req(); }
 });

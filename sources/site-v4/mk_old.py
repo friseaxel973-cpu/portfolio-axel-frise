@@ -76,4 +76,30 @@ for p in sorted(D.rglob('*'), reverse=True):
     if p.is_dir() and not any(p.iterdir()): p.rmdir()
 print('dédoublonnés', removed, 'fichiers restants', sum(1 for p in D.rglob('*') if p.is_file()))
 
+# --- regroupement : les petits fichiers cités tels quels passent dans la page (data URI), pour économiser des fichiers
+import base64, mimetypes
+MT={'.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2'}
+def datauri(p): return 'data:'+MT[p.suffix]+';base64,'+base64.b64encode(p.read_bytes()).decode()
+packed=0
+ALL={q: q.read_text() for q in D.rglob('*.html')}
+for k in ['v1','v2','v3','v4']:
+    idx=D/k/'index.html'; html=idx.read_text()
+    for p in sorted((D/k).rglob('*')):
+        if not p.is_file() or p.name=='index.html' or p.suffix not in MT or 'tape' in p.name: continue
+        rel=p.relative_to(D/k).as_posix()
+        pat=re.compile(r'(?<![\w/.-])'+re.escape(rel)+r'(?![\w/-])')
+        if not pat.search(html): continue
+        # un chemin construit en JavaScript ('img/perso/turn' + i) ne serait pas trouvé : on ne touche qu'aux chemins écrits en entier
+        stem=re.escape(rel.rsplit('.',1)[0].rstrip('0123456789'))
+        if re.search(r"['\"]"+stem+r"['\"]\s*\+", html): continue
+        if any(('old/'+k+'/'+rel) in txt for q,txt in ALL.items() if q!=idx): continue  # une autre version s'en sert aussi
+        html=pat.sub(lambda m: datauri(p), html); p.unlink(); packed+=1
+    idx.write_text(html)
+css=(D/'fonts'/'fonts.css').read_text()
+for f in sorted((D/'fonts').glob('*.woff2')):
+    css=css.replace('url('+f.name+')','url('+datauri(f)+')'); f.unlink(); packed+=1
+(D/'fonts'/'fonts.css').write_text(css)
+for p in sorted(D.rglob('*'), reverse=True):
+    if p.is_dir() and not any(p.iterdir()): p.rmdir()
+print('regroupés', packed, 'fichiers restants', sum(1 for p in D.rglob('*') if p.is_file()))
 os.system(f'du -sh {D}')

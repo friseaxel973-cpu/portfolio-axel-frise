@@ -1007,7 +1007,7 @@ html.mk-lock{overflow:hidden}
 .mk-sb i{display:block;height:25%;border-radius:3px;background:var(--gold)}
 .mk-info{grid-area:info;padding-bottom:6px;min-width:0}
 .mk-date{font-family:var(--hand);font-weight:700;color:var(--gold);font-size:26px;line-height:1;margin:0 0 10px}
-.mk-info h3{font-size:clamp(26px,2.4vw,38px);margin-bottom:14px;overflow-wrap:anywhere}
+.mk-info h3{font-size:clamp(26px,2.4vw,38px);margin-bottom:14px}
 .mk-txt{font-size:16px;color:rgba(237,235,228,.8);min-height:5.6em;margin:0}
 .mk-visit{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:10px 16px;border-radius:99px;border:1.5px solid var(--gold);background:none;color:var(--gold);font:600 14px/1 var(--f2);cursor:pointer;transition:background .25s,color .25s}
 .mk-visit svg{width:14px;height:14px}
@@ -1070,7 +1070,7 @@ html.mk-lock{overflow:hidden}
 .mk-uni-img img:first-child{transform:rotate(-1.2deg)}
 .mk-uni-img img:nth-child(2){position:absolute;width:46%;right:-7%;bottom:-16%;transform:rotate(3deg)}
 .mk-uni-n{margin:0 0 8px;font-family:var(--hand);font-weight:700;font-size:22px;color:var(--gold)}
-.mk-uni h4{font-size:clamp(30px,3.2vw,52px);overflow-wrap:anywhere;letter-spacing:-.04em;line-height:.95;margin-bottom:18px}
+.mk-uni h4{font-size:clamp(30px,3.2vw,52px);letter-spacing:-.04em;line-height:.95;margin-bottom:18px}
 .mk-uni-txt p:last-child{font-size:16px;color:rgba(237,235,228,.84);margin:0}
 .mk-uni-end{flex-basis:min(62vw,640px);display:block}
 .mk-uni-end p{margin:0;font-family:var(--f1);font-weight:900;font-size:clamp(26px,3vw,46px);letter-spacing:-.035em;line-height:1.02}
@@ -1139,7 +1139,8 @@ html.mk-lock{overflow:hidden}
   .mk-uni{flex-basis:84vw;grid-template-columns:1fr;gap:26px}
   .mk-uni h4{font-size:32px;margin-bottom:10px}
   .mk-uni-txt p:last-child{font-size:14.5px}
-  .mk-uni-end{flex-basis:80vw}
+  .mk-uni-end{flex-basis:76vw}
+  .mk-uni-end p{font-size:23px}
   .mk-turnwrap{grid-template-columns:1fr}
   .mk-turn{position:relative;top:auto;order:-1;width:min(56vw,230px);margin:0 auto}
   .mk-who{grid-template-columns:1fr}
@@ -1165,6 +1166,15 @@ html.mk-lock{overflow:hidden}
 .mk-door svg{width:46px;height:20px;flex:none;overflow:visible}
 .mk-door path{stroke-dasharray:60;stroke-dashoffset:0;transition:stroke-dashoffset .6s var(--ease)}
 .mk-door a:hover path{animation:mkdraw .7s var(--ease)}
+/* quand on arrive en bas du site, la phrase s'allume doucement pour inviter à cliquer */
+.mk-door.seen a{opacity:.85;animation:mkglow 5.5s ease-in-out 1s infinite}
+.mk-door.seen svg{animation:mknudge 5.5s ease-in-out 1s infinite}
+.mk-door.seen path{animation:mkdraw5 5.5s ease-in-out 1s infinite}
+.mk-door.seen a:hover,.mk-door.seen a:focus-visible{opacity:1;animation:none;text-shadow:0 0 14px rgba(233,162,59,.55)}
+@keyframes mkglow{0%,62%,100%{text-shadow:none;opacity:.85}74%{text-shadow:0 0 12px rgba(233,162,59,.75),0 0 26px rgba(233,162,59,.35);opacity:1}86%{text-shadow:0 0 6px rgba(233,162,59,.35);opacity:.92}}
+@keyframes mknudge{0%,62%,100%{transform:none}74%{transform:translateX(6px)}86%{transform:translateX(2px)}}
+@keyframes mkdraw5{0%,60%{stroke-dashoffset:0}66%{stroke-dashoffset:60}80%,100%{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.mk-door.seen a,.mk-door.seen svg,.mk-door.seen path{animation:none}.mk-door.seen a{opacity:.9;text-shadow:0 0 10px rgba(233,162,59,.4)}}
 @keyframes mkdraw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
 
 
@@ -2539,6 +2549,9 @@ addEventListener('DOMContentLoaded', () => {
   function size() {
     if (!RM) hrun.style.height = (hDist() + innerHeight * 1.15) + 'px';
     layoutDeal();
+    // la ligne du temps passe exactement par le centre des pastilles des dates
+    const w0 = whens[0], cs = getComputedStyle(w0, '::before'), wr = rail.parentElement.parentElement.getBoundingClientRect();
+    rail.parentElement.style.left = (w0.getBoundingClientRect().left + parseFloat(cs.left) + parseFloat(cs.width) / 2 - 1 - wr.left).toFixed(1) + 'px';
   }
   let ticking = false, lastTurn = -1;
   function frame() {
@@ -2571,6 +2584,8 @@ addEventListener('DOMContentLoaded', () => {
     if (!page.hidden) requestAnimationFrame(() => { size(); req(); });
     else { frames.forEach(f => f.remove()); frames.clear(); V.forEach(v => { v.ready = false; v.slot.classList.remove('live'); }); cur = -1; }
   }).observe(page, { attributes: true, attributeFilter: ['hidden'] });
+  const door = document.querySelector('.mk-door');
+  if (door) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { door.classList.add('seen'); o.disconnect(); } }, { threshold: 1 }).observe(door);
   if (RM) setIdx(0, 0);
   if (!page.hidden) { size(); req(); }
 });
@@ -2742,7 +2757,7 @@ addEventListener('DOMContentLoaded', () => {
       + (d.imgs && d.imgs.length ? '' : '<p class="todo" style="margin-top:16px">visuels à intégrer</p>'))
       + (d.link ? `<div class="btns" style="margin-top:26px"><a class="btn gold" href="${d.link[1]}" data-film><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>${d.link[0]}</a></div>` : '');
     frTypo(drBody);
-    drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
+    drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); requestAnimationFrame(() => fitText(drawer));
     if (lenis) lenis.stop(); document.documentElement.style.overflow = 'hidden';
     $('.dr-panel').scrollTop = 0; setTimeout(() => $('.dr-x').focus(), 60);
   }
@@ -3046,6 +3061,7 @@ addEventListener('DOMContentLoaded', () => {
     Object.keys(ROUTES).forEach(r => { document.getElementById('p-' + r).hidden = r !== page; });
     document.title = page ? ROUTES[page] + ' · Axel Frise' : 'Axel Frise · Portfolio';
     if (page === 'box') loadBox3D();
+    requestAnimationFrame(() => window.fitText && window.fitText());
     if (lenis) lenis.resize();
     if (pendingGoto) { const t = document.getElementById(pendingGoto); pendingGoto = null; if (t) { if (lenis) lenis.scrollTo(t, { immediate: true, offset: -60 }); else t.scrollIntoView(); onScroll(); return; } }
     document.documentElement.classList.toggle('can-resume', !!page && homeY !== null && homeY > 200);
@@ -3217,6 +3233,27 @@ addEventListener('DOMContentLoaded', () => {
   }
 
   window.frTypo = frTypo;
+
+  /* aucun titre ni chiffre ne déborde de sa colonne : s'il est trop large, on réduit un peu la taille au lieu de couper un mot */
+  function fitText(root) {
+    const sel = 'h1,h2,h3,h4,.kpis b,.cs-card b,.stop b,.fut b,.missions b,.ct-card b,.s-step b,.step b,strong,.mk-info h3,.mk-uni h4,.mk-uni-end p,.mk-end p';
+    (root || document).querySelectorAll(sel).forEach(el => {
+      if (!el.offsetParent || !el.textContent.trim()) return;
+      const cs = getComputedStyle(el);
+      if (cs.display === 'inline' || cs.whiteSpace === 'nowrap') return;
+      el.style.removeProperty('font-size');
+      let fs = parseFloat(getComputedStyle(el).fontSize); const min = fs * .62;
+      const w0 = el.clientWidth;
+      while (el.scrollWidth > el.clientWidth + 1 && fs > min) {
+        fs *= .95; el.style.setProperty('font-size', fs.toFixed(1) + 'px', 'important');
+        if (el.clientWidth < w0 - 1) { el.style.removeProperty('font-size'); break; } // sa largeur suit le texte : réduire n'aide pas
+      }
+    });
+  }
+  window.fitText = fitText;
+  let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(() => fitText(), 150); });
+  addEventListener('load', () => fitText());
+  if (document.fonts) document.fonts.ready.then(() => fitText());
   frTypo(document.body);
   onScroll();
 }

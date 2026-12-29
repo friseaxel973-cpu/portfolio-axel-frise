@@ -1061,7 +1061,7 @@ b,strong,blockquote{text-wrap:balance}
       + (d.imgs && d.imgs.length ? '' : '<p class="todo" style="margin-top:16px">visuels à intégrer</p>'))
       + (d.link ? `<div class="btns" style="margin-top:26px"><a class="btn gold" href="${d.link[1]}" data-film><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>${d.link[0]}</a></div>` : '');
     frTypo(drBody);
-    drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
+    drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); requestAnimationFrame(() => fitText(drawer));
     if (lenis) lenis.stop(); document.documentElement.style.overflow = 'hidden';
     $('.dr-panel').scrollTop = 0; setTimeout(() => $('.dr-x').focus(), 60);
   }
@@ -1397,6 +1397,27 @@ b,strong,blockquote{text-wrap:balance}
 
 /*FRTYPO*/
   window.frTypo = frTypo;
+
+  /* aucun titre ni chiffre ne déborde de sa colonne : s'il est trop large, on réduit un peu la taille au lieu de couper un mot */
+  function fitText(root) {
+    const sel = 'h1,h2,h3,h4,.kpis b,.cs-card b,.stop b,.fut b,.missions b,.ct-card b,.s-step b,.step b,strong,.mk-info h3,.mk-uni h4,.mk-uni-end p,.mk-end p';
+    (root || document).querySelectorAll(sel).forEach(el => {
+      if (!el.offsetParent || !el.textContent.trim()) return;
+      const cs = getComputedStyle(el);
+      if (cs.display === 'inline' || cs.whiteSpace === 'nowrap') return;
+      el.style.removeProperty('font-size');
+      let fs = parseFloat(getComputedStyle(el).fontSize); const min = fs * .62;
+      const w0 = el.clientWidth;
+      while (el.scrollWidth > el.clientWidth + 1 && fs > min) {
+        fs *= .95; el.style.setProperty('font-size', fs.toFixed(1) + 'px', 'important');
+        if (el.clientWidth < w0 - 1) { el.style.removeProperty('font-size'); break; } // sa largeur suit le texte : réduire n'aide pas
+      }
+    });
+  }
+  window.fitText = fitText;
+  let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(() => fitText(), 150); });
+  addEventListener('load', () => fitText());
+  if (document.fonts) document.fonts.ready.then(() => fitText());
   frTypo(document.body);
   onScroll();
 }

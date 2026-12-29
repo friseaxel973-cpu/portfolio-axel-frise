@@ -37,6 +37,7 @@
     Object.keys(ROUTES).forEach(r => { document.getElementById('p-' + r).hidden = r !== page; });
     document.title = page ? ROUTES[page] + ' · Axel Frise' : 'Axel Frise · Portfolio';
     if (page === 'box') loadBox3D();
+    requestAnimationFrame(() => window.fitText && window.fitText());
     if (lenis) lenis.resize();
     if (pendingGoto) { const t = document.getElementById(pendingGoto); pendingGoto = null; if (t) { if (lenis) lenis.scrollTo(t, { immediate: true, offset: -60 }); else t.scrollIntoView(); onScroll(); return; } }
     document.documentElement.classList.toggle('can-resume', !!page && homeY !== null && homeY > 200);
