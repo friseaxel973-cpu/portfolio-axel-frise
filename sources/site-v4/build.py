@@ -57,6 +57,7 @@ npp = npp.replace('img/np/brief/', 'img/np/brief/')
 assert '{{' not in npp
 pg = pg[:i0] + npp + pg[i1:]
 pg += (H / 'box_page.html').read_text()
+pg += (H / 'mk_page.html').read_text()
 
 # --- JS ---
 data = (V3 / 'js_data_cards_corpus.js').read_text()

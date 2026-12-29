@@ -1,0 +1,1279 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Montage final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap">
+<style>
+/* Layout : un logiciel de montage inventé (Frise Studio). Interface fixe plein écran ; le scroll de la page pilote la tête de lecture.
+   Look unique, volontairement sombre comme une salle de montage, teinté forêt. */
+:root {
+  --app: #0E110E;
+  --panel: #161A15;
+  --panel-2: #1C211B;
+  --line: #2A3127;
+  --line-2: #394235;
+  --bone: #E8E6E0;
+  --mute: #9AA392;
+  --dim: #6B7465;
+  --olive: #5C6B4E;
+  --forest: #2E3529;
+  --lichen: #B0B9A8;
+  --gold: #D9A35B;
+  --cedar: #8A4B2F;
+  --paper: #EDE8DC;
+  --ui: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --pen: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --bar-h: 40px;
+  --tl-h: clamp(190px, 31vh, 300px);
+  color-scheme: dark;
+}
+html { background: var(--app); }
+body { background: var(--app); color: var(--bone); font-family: var(--ui); font-size: 13px; margin: 0; overflow-x: hidden; }
+body.locked { overflow: hidden; }
+#spacer { width: 1px; }
+button { font: inherit; color: inherit; }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- La fenêtre du logiciel ---------- */
+#app { position: fixed; inset: 0; display: grid; grid-template-columns: 228px minmax(0, 1fr) 300px; grid-template-rows: var(--bar-h) minmax(0, 1fr) var(--tl-h); gap: 1px; background: var(--line); }
+#app > * { background: var(--panel); min-width: 0; min-height: 0; }
+.p-head { height: 28px; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); border-bottom: 1px solid var(--line); flex: none; }
+.p-head b { color: var(--bone); font-weight: 500; letter-spacing: .06em; }
+.p-head .sp { flex: 1; }
+
+#bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; padding: 0 14px; background: #111410; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 700; letter-spacing: .01em; font-size: 13px; }
+.app-ico { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(145deg, #3B4634, #232A20); box-shadow: inset 0 0 0 1px rgba(232,230,224,.12); display: grid; place-items: center; }
+.app-ico svg { width: 17px; height: auto; }
+.menu { display: flex; gap: 14px; color: var(--mute); font-size: 12.5px; }
+.menu span { cursor: default; }
+.proj { display: flex; align-items: center; gap: 8px; color: var(--mute); font-family: var(--mono); font-size: 11.5px; margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.proj i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex: none; }
+.bar-r { display: flex; align-items: center; gap: 8px; }
+.tog { border: 1px solid var(--line-2); background: var(--panel-2); border-radius: 5px; padding: 4px 10px; font-size: 12px; cursor: pointer; color: var(--mute); display: flex; gap: 7px; align-items: center; }
+.tog::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dim); }
+.tog[aria-pressed="true"] { color: var(--bone); border-color: var(--olive); background: #222A1F; }
+.tog[aria-pressed="true"]::before { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+.tog:hover { color: var(--bone); }
+.tc { font-family: var(--mono); font-size: 15px; letter-spacing: .04em; color: var(--gold); font-variant-numeric: tabular-nums; min-width: 118px; text-align: right; }
+
+/* Chutier */
+#bin { display: flex; flex-direction: column; }
+#bin-grid { overflow-y: auto; padding: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 8px; align-content: start; scrollbar-width: thin; }
+.bitem { display: grid; gap: 4px; cursor: pointer; text-align: left; background: none; border: 0; padding: 0; }
+.bitem .th { aspect-ratio: 16 / 10; border-radius: 4px; background: #222 center / cover no-repeat; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); position: relative; overflow: hidden; }
+.bitem .th em { position: absolute; right: 4px; bottom: 3px; font-style: normal; font-family: var(--mono); font-size: 9px; background: rgba(0,0,0,.6); padding: 1px 4px; border-radius: 2px; color: var(--lichen); }
+.bitem span { font-size: 11px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bitem:hover span, .bitem.cur span { color: var(--bone); }
+.bitem.cur .th { box-shadow: inset 0 0 0 2px var(--gold); }
+.bitem.off .th { background-image: repeating-linear-gradient(135deg, #262626 0 6px, #1d1d1d 6px 12px) !important; }
+
+/* Moniteur */
+#mon-wrap { display: flex; flex-direction: column; }
+#mon-area { flex: 1; min-height: 0; display: grid; place-items: center; padding: 10px; position: relative; background: #0A0C0A; }
+#mon { position: relative; background: #000; box-shadow: 0 0 0 1px #000, 0 20px 50px -20px rgba(0,0,0,.8); }
+#mc { display: block; width: 100%; height: 100%; }
+#mon-ov { position: absolute; inset: 0; pointer-events: none; }
+#mon.click { cursor: pointer; }
+.transport { height: 38px; display: flex; align-items: center; justify-content: center; gap: 6px; border-top: 1px solid var(--line); flex: none; position: relative; }
+.transport button { width: 32px; height: 26px; border: 0; border-radius: 4px; background: none; color: var(--mute); cursor: pointer; display: grid; place-items: center; }
+.transport button:hover { background: var(--panel-2); color: var(--bone); }
+.transport button.on { color: var(--gold); }
+.transport svg { width: 14px; height: 14px; fill: currentColor; }
+.rate { position: absolute; right: 12px; font-family: var(--mono); font-size: 11px; color: var(--dim); }
+.keys { position: absolute; left: 12px; font-size: 11px; color: var(--dim); }
+.keys kbd { font-family: var(--mono); font-size: 10px; border: 1px solid var(--line-2); border-radius: 3px; padding: 0 4px; color: var(--mute); }
+
+/* Volet de comparaison (coulisses) */
+#wipe { position: absolute; top: 0; bottom: 0; width: 0; left: 50%; display: none; z-index: 3; }
+#wipe::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--gold); box-shadow: 0 0 12px rgba(217,163,91,.6); }
+#wipe .grip { position: absolute; top: 50%; left: -16px; width: 32px; height: 32px; margin-top: -16px; border-radius: 50%; background: var(--gold); color: #1A1A18; display: grid; place-items: center; cursor: ew-resize; pointer-events: auto; font-family: var(--mono); font-size: 13px; font-weight: 500; touch-action: none; }
+#wipe .lab { position: absolute; top: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; padding: 3px 7px; border-radius: 3px; white-space: nowrap; }
+#wipe .l1 { right: 10px; background: var(--paper); color: #3A3A36; }
+#wipe .l2 { left: 10px; background: rgba(0,0,0,.6); color: var(--bone); }
+body.cou #wipe { display: block; }
+
+/* Inspecteur */
+#insp { display: flex; flex-direction: column; }
+#insp-body { overflow-y: auto; padding: 12px 14px 18px; display: grid; gap: 14px; align-content: start; scrollbar-width: thin; }
+.ins-sec { display: grid; gap: 7px; }
+.ins-sec h4 { margin: 0; font-size: 10.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); display: flex; align-items: center; gap: 6px; }
+.ins-sec h4::before { content: ""; border: 4px solid transparent; border-top-color: var(--dim); margin-top: 4px; }
+.row { display: grid; grid-template-columns: 92px minmax(0,1fr); gap: 10px; font-size: 12.5px; align-items: baseline; }
+.row .k { color: var(--mute); }
+.row .v { color: var(--bone); overflow-wrap: anywhere; }
+.row .v.m { font-family: var(--mono); font-size: 11.5px; }
+.ins-title { font-size: 17px; font-weight: 500; line-height: 1.25; margin: 0; text-wrap: balance; }
+.ins-sub { color: var(--mute); font-size: 12px; margin: 0; }
+.ins-text { font-size: 12.5px; color: #CFCDC6; line-height: 1.5; margin: 0; }
+.todo { display: inline-block; font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(217,163,91,.5); border-radius: 3px; padding: 0 4px; margin-left: 4px; vertical-align: 1px; }
+.fx { display: flex; align-items: center; gap: 9px; font-size: 12.5px; padding: 6px 8px; border-radius: 4px; background: var(--panel-2); border: 1px solid var(--line); color: var(--mute); transition: color .3s, border-color .3s, background .3s; }
+.fx i { width: 13px; height: 13px; border-radius: 3px; border: 1px solid var(--line-2); flex: none; position: relative; transition: background .3s, border-color .3s; }
+.fx.on { color: var(--bone); border-color: var(--olive); background: #20281D; }
+.fx.on i { background: var(--gold); border-color: var(--gold); }
+.fx.on i::after { content: ""; position: absolute; left: 3.5px; top: 0.5px; width: 3px; height: 7px; border: solid #1A1A18; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 11.5px; border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 9px; color: var(--lichen); }
+.btn { justify-self: start; border: 1px solid var(--olive); background: #222A1F; color: var(--bone); border-radius: 5px; padding: 6px 11px; cursor: pointer; font-size: 12px; }
+.btn:hover { background: var(--olive); }
+.list { display: grid; gap: 6px; }
+.li { display: grid; grid-template-columns: 54px minmax(0,1fr); gap: 8px; font-size: 12px; padding: 5px 7px; border-radius: 4px; color: var(--mute); transition: background .3s, color .3s; }
+.li b { font-family: var(--mono); font-weight: 400; font-size: 11px; color: var(--dim); }
+.li.on { background: #20281D; color: var(--bone); }
+.li.on b { color: var(--gold); }
+#graph { width: 100%; height: 92px; display: block; background: var(--panel-2); border-radius: 4px; border: 1px solid var(--line); }
+.offl { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; align-items: center; font-size: 12px; padding: 6px 8px; border-radius: 4px; border: 1px dashed var(--line-2); color: var(--mute); }
+.offl.on { color: var(--bone); border-color: var(--gold); }
+.offl em { font-style: normal; font-family: var(--mono); font-size: 10px; color: var(--dim); }
+
+/* Timeline */
+#tl { grid-column: 1 / -1; display: flex; flex-direction: column; }
+#tl .p-head .zoom { font-family: var(--mono); text-transform: none; letter-spacing: 0; color: var(--dim); }
+#tlc { flex: 1; width: 100%; min-height: 0; display: block; cursor: pointer; touch-action: pan-y; }
+
+/* Encarts tutoriel */
+#co-layer { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
+#co-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.co { position: absolute; max-width: 270px; background: var(--paper); color: #23261F; border-radius: 8px; padding: 11px 13px 12px; box-shadow: 0 18px 40px -14px rgba(0,0,0,.75); font-size: 13px; line-height: 1.4; opacity: 0; transform: translateY(6px) scale(.98); transition: opacity .35s, transform .35s; }
+.co.on { opacity: 1; transform: none; }
+.co .st { display: flex; justify-content: space-between; gap: 10px; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--cedar); margin-bottom: 4px; }
+.co small { display: block; color: #5E625A; margin-top: 5px; font-size: 11.5px; }
+.co-dot { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(217,163,91,.25); opacity: 0; transition: opacity .3s; }
+.co-dot.on { opacity: 1; }
+.co-dot::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 1.5px solid var(--gold); animation: ping 1.8s ease-out infinite; }
+@keyframes ping { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+
+/* Petite info au survol (chutier, projets) */
+#tip { position: fixed; z-index: 45; max-width: 250px; background: var(--paper); color: #23261F; border-radius: 6px; padding: 9px 11px; font-size: 12.5px; line-height: 1.4; pointer-events: none; opacity: 0; transition: opacity .2s; box-shadow: 0 14px 30px -12px rgba(0,0,0,.7); }
+#tip.on { opacity: 1; }
+#tip b { display: block; font-size: 13.5px; }
+#tip .m { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--cedar); }
+
+/* Autres projets : vignettes déposées dans le moniteur */
+.card { position: absolute; left: 0; top: 0; width: 21%; aspect-ratio: 4 / 3; border-radius: 6px; background: #20251E; border: 1px solid #343C30; padding: 8px 10px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; text-align: left; cursor: pointer; pointer-events: auto; opacity: 0; box-shadow: 0 16px 30px -16px rgba(0,0,0,.8); overflow: hidden; }
+.card::before { content: ""; position: absolute; inset: 0 0 45% 0; background: var(--sw); opacity: .85; }
+.card b { position: relative; font-size: clamp(10px, 1.1vw, 14px); font-weight: 500; line-height: 1.15; }
+.card span { position: relative; font-family: var(--mono); font-size: clamp(8px, .75vw, 10px); color: var(--mute); text-transform: uppercase; letter-spacing: .08em; }
+.card:hover { border-color: var(--gold); }
+
+/* Démarrage */
+#boot { position: fixed; inset: 0; z-index: 60; background: #0B0D0B; display: grid; place-items: center; transition: opacity .6s; }
+#boot.out { opacity: 0; pointer-events: none; }
+.boot-box { width: min(440px, 86vw); display: grid; gap: 18px; }
+.boot-top { display: flex; align-items: center; gap: 14px; }
+.boot-ico { width: 58px; height: 58px; border-radius: 15px; background: linear-gradient(145deg, #3E4A37, #20271D); display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(232,230,224,.14), 0 20px 40px -20px #000; }
+.boot-ico svg { width: 44px; height: auto; }
+.boot-top h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.01em; }
+.boot-top p { margin: 2px 0 0; font-family: var(--mono); font-size: 11px; color: var(--dim); }
+#boot-log { font-family: var(--mono); font-size: 11.5px; color: var(--mute); display: grid; gap: 4px; min-height: 120px; align-content: start; }
+#boot-log div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#boot-log .w { color: var(--gold); }
+.boot-bar { height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.boot-bar i { display: block; height: 100%; width: 0; background: var(--gold); }
+.boot-skip { font-size: 11px; color: var(--dim); text-align: right; }
+
+/* Panneaux qui s'assemblent */
+#app.build > * { clip-path: inset(50% 50% 50% 50%); }
+#app.build > *.in { clip-path: inset(0 0 0 0); transition: clip-path .7s cubic-bezier(.7,0,.2,1); }
+
+/* Fenêtres : fiche projet et export */
+.win { position: fixed; z-index: 50; background: var(--panel); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: 0 40px 90px -30px #000; display: flex; flex-direction: column; overflow: hidden; }
+.win-bar { height: 34px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: var(--panel-2); border-bottom: 1px solid var(--line); font-size: 12px; color: var(--mute); flex: none; }
+.win-bar .x { margin-left: auto; border: 0; background: none; color: var(--mute); cursor: pointer; font-size: 18px; line-height: 1; padding: 2px 6px; border-radius: 4px; }
+.win-bar .x:hover { background: var(--line); color: var(--bone); }
+#sheet { inset: 6vh max(16px, calc(50vw - 520px)); visibility: hidden; opacity: 0; transform: scale(.97); transition: opacity .3s, transform .3s, visibility 0s linear .3s; }
+#sheet.on { visibility: visible; opacity: 1; transform: none; transition: opacity .3s, transform .3s; box-shadow: 0 0 0 100vmax rgba(6,8,6,.72), 0 40px 90px -30px #000; }
+#sheet-body { overflow-y: auto; padding: 24px clamp(16px, 4vw, 40px) 40px; display: grid; gap: 22px; }
+.sh-cover { aspect-ratio: 21 / 8; border-radius: 6px; background: #222 center / cover no-repeat; }
+.sh-eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+#sheet h2 { margin: 4px 0 0; font-size: clamp(32px, 5vw, 56px); line-height: 1; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+.sh-sub { color: var(--mute); font-size: 13px; margin-top: 8px; }
+.sh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px 28px; }
+.sh-grid h3 { margin: 0 0 5px; font-size: 10.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); border-bottom: 1px solid var(--line); padding-bottom: 5px; }
+.sh-grid p { margin: 0; font-size: 13.5px; line-height: 1.55; color: #D4D2CB; }
+.sh-ref { border-top: 1px solid var(--line); padding-top: 16px; }
+.sh-ref p { font-family: var(--pen); font-size: 26px; line-height: 1.2; color: var(--lichen); margin: 4px 0 0; max-width: 40ch; }
+
+#export { left: 50%; top: 50%; width: min(460px, calc(100vw - 32px)); transform: translate(-50%, -46%) scale(.96); opacity: 0; visibility: hidden; transition: opacity .35s, transform .35s, visibility 0s linear .35s; }
+#export.on { opacity: 1; visibility: visible; transform: translate(-50%, -50%); transition: opacity .35s, transform .35s; }
+#ex-body { padding: 16px 18px 18px; display: grid; gap: 12px; }
+.ex-row { display: grid; grid-template-columns: 100px minmax(0,1fr); gap: 10px; font-size: 12.5px; }
+.ex-row span:first-child { color: var(--mute); }
+.ex-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.ex-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--olive), var(--gold)); }
+.ex-st { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--mute); }
+#ex-done { display: none; gap: 10px; }
+#export.done #ex-done { display: grid; }
+#export.done #ex-run { display: none; }
+.ex-ok { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 500; }
+.ex-ok i { width: 22px; height: 22px; border-radius: 50%; background: var(--olive); position: relative; flex: none; }
+.ex-ok i::after { content: ""; position: absolute; left: 8px; top: 4px; width: 5px; height: 10px; border: solid var(--bone); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.contact { display: grid; gap: 6px; }
+.contact div { display: grid; grid-template-columns: 70px minmax(0,1fr); gap: 8px; font-size: 13px; }
+.contact div span:first-child { color: var(--mute); }
+#ex-sig { width: 150px; justify-self: end; }
+#ex-sig svg { width: 100%; height: auto; display: block; }
+
+#timer { position: fixed; right: 14px; top: 48px; z-index: 30; font-family: var(--mono); font-size: 13px; background: rgba(0,0,0,.7); padding: 4px 9px; border-radius: 4px; color: var(--bone); }
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 820px) {
+  #app { grid-template-columns: minmax(0, 1fr); grid-template-rows: 44px auto minmax(0, 1fr) 150px; }
+  #bin, .menu, .proj, .keys, .rate { display: none; }
+  #bar { padding: 0 10px; gap: 10px; }
+  .brand b { display: none; }
+  .bar-r { margin-left: auto; gap: 6px; }
+  .tog { padding: 4px 7px; font-size: 11px; }
+  .tc { font-size: 13px; min-width: 0; }
+  #mon-area { padding: 6px; flex: none; }
+  #mon-wrap .p-head > span:nth-child(2) { display: none; }
+  #mon-seq { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .transport { height: 32px; }
+  #insp-body { padding: 10px 14px 14px; gap: 10px; }
+  #tl, #bar { grid-column: 1; }
+  .co { max-width: min(250px, calc(100vw - 32px)); font-size: 12.5px; }
+  .card { padding: 3px 5px; border-radius: 4px; }
+  .card b { font-size: 9px; }
+  .card span { font-size: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .co-dot::after { animation: none; }
+  #app.build > * { clip-path: none !important; }
+}
+</style>
+
+<div id="app" class="build">
+  <header id="bar">
+    <div class="brand"><span class="app-ico" id="ico-s"></span><b>Frise Studio</b></div>
+    <nav class="menu" aria-hidden="true"><span>Fichier</span><span>Édition</span><span>Séquence</span><span>Marqueur</span><span>Fenêtre</span><span>Aide</span></nav>
+    <div class="proj" title="Projet ouvert"><i></i>Portfolio_Axel_Frise_V-FINAL.fsp</div>
+    <div class="bar-r">
+      <button class="tog" id="btn-voice" type="button" aria-pressed="false">Voix off</button>
+      <button class="tog" id="btn-cou" type="button" aria-pressed="false">Coulisses</button>
+      <div class="tc" id="tc" aria-label="Timecode">00:00:00:00</div>
+    </div>
+  </header>
+
+  <aside id="bin" aria-label="Chutier">
+    <div class="p-head"><b>Chutier</b><span class="sp"></span><span id="bin-count"></span></div>
+    <div id="bin-grid"></div>
+  </aside>
+
+  <main id="mon-wrap" aria-label="Moniteur programme">
+    <div class="p-head"><b>Programme</b><span>Séquence 01</span><span class="sp"></span><span id="mon-seq"></span></div>
+    <div id="mon-area">
+      <div id="mon">
+        <canvas id="mc" aria-label="Moniteur"></canvas>
+        <div id="mon-ov"></div>
+        <div id="wipe"><span class="lab l1">BROUILLON</span><span class="lab l2">RENDU FINAL</span><span class="grip" aria-label="Déplacer le volet de comparaison">↔</span></div>
+      </div>
+    </div>
+    <div class="transport">
+      <span class="keys"><kbd>Espace</kbd> lecture · <kbd>J</kbd><kbd>K</kbd><kbd>L</kbd> · <kbd>←</kbd><kbd>→</kbd> chapitres · <kbd>T</kbd> minuteur</span>
+      <button type="button" id="tr-start" aria-label="Début"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg></button>
+      <button type="button" id="tr-prev" aria-label="Chapitre précédent"><svg viewBox="0 0 16 16"><path d="M8 2v12L1 8zM15 2v12L8 8z"/></svg></button>
+      <button type="button" id="tr-play" aria-label="Lecture"><svg viewBox="0 0 16 16"><path id="play-ico" d="M4 2l10 6-10 6z"/></svg></button>
+      <button type="button" id="tr-next" aria-label="Chapitre suivant"><svg viewBox="0 0 16 16"><path d="M1 2v12l7-6zM8 2v12l7-6z"/></svg></button>
+      <button type="button" id="tr-end" aria-label="Fin"><svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2v12l8-6z"/></svg></button>
+      <span class="rate" id="rate">1/2 · 1920 × 1080 · 24 i/s</span>
+    </div>
+  </main>
+
+  <aside id="insp" aria-label="Inspecteur">
+    <div class="p-head"><b>Inspecteur</b><span class="sp"></span><span id="insp-clip"></span></div>
+    <div id="insp-body"></div>
+  </aside>
+
+  <section id="tl" aria-label="Timeline">
+    <div class="p-head"><b>Séquence 01</b><span>Portfolio</span><span class="sp"></span><span class="zoom" id="zoom"></span></div>
+    <canvas id="tlc"></canvas>
+  </section>
+</div>
+<div id="spacer"></div>
+
+<div id="co-layer"><svg id="co-svg"></svg></div>
+<div id="tip" role="status"></div>
+<div id="timer" hidden>20:00</div>
+
+<div id="boot">
+  <div class="boot-box">
+    <div class="boot-top"><div class="boot-ico" id="ico-b"></div><div><h1>Frise Studio</h1><p>version 2027 · montage de portfolio</p></div></div>
+    <div id="boot-log"></div>
+    <div class="boot-bar"><i id="boot-bar"></i></div>
+    <div class="boot-skip">Faites défiler pour passer</div>
+  </div>
+</div>
+
+<div class="win" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title">
+  <div class="win-bar"><span>Fenêtre · Fiche projet</span><button class="x" type="button" id="sh-close" aria-label="Fermer">×</button></div>
+  <div id="sheet-body">
+    <div class="sh-cover" id="sh-cover"></div>
+    <div><div class="sh-eyebrow" id="sh-eyebrow"></div><h2 id="sh-title"></h2><div class="sh-sub" id="sh-sub"></div></div>
+    <div class="sh-grid" id="sh-grid"></div>
+    <div class="sh-ref"><div class="sh-eyebrow">Ma réflexion</div><p id="sh-ref"></p></div>
+  </div>
+</div>
+
+<div class="win" id="export" role="dialog" aria-labelledby="ex-title">
+  <div class="win-bar"><span id="ex-title">Exporter le média</span></div>
+  <div id="ex-body">
+    <div class="ex-row"><span>Fichier</span><span>Axel_Frise_2027.mp4</span></div>
+    <div class="ex-row"><span>Format</span><span>H.265 · 1920 × 1080 · 24 i/s</span></div>
+    <div class="ex-row"><span>Préréglage</span><span>Ambition (maximale)</span></div>
+    <div id="ex-run">
+      <div class="ex-bar"><i id="ex-bar"></i></div>
+      <div class="ex-st" style="margin-top:7px"><span id="ex-pct">Encodage 0 %</span><span id="ex-left">Temps restant : calcul…</span></div>
+    </div>
+    <div id="ex-done">
+      <div class="ex-ok"><i></i>Export terminé. Il ne reste qu'à m'écrire.</div>
+      <div class="contact" id="contact"></div>
+      <div id="ex-sig"></div>
+      <button class="btn" type="button" id="replay">Revoir le montage</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(async () => {
+try { await Promise.race([Promise.all([document.fonts.load('600 64px Caveat'), document.fonts.load('700 40px "Space Grotesk"'), document.fonts.load('500 20px "Space Grotesk"'), document.fonts.load('500 20px "JetBrains Mono"')]), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
+const GLYPHS = {"port":["M133.1 494.2C141.0 494.2 148.2 491.1 154.4 484.8C160.6 478.5 164.4 470.9 165.6 462.1C166.9 451.1 167.6 444.1 167.6 441.0C167.6 438.8 167.7 437.6 167.9 437.3C168.2 437.1 169.8 437.0 172.8 437.0C189.1 435.1 202.3 430.5 212.5 423.3C222.6 416.1 230.0 407.4 234.6 397.1C239.3 386.8 241.6 376.4 241.6 365.8C241.6 349.9 236.9 335.9 227.4 323.9C220.6 315.8 214.1 309.8 208.0 306.1C202.0 302.3 194.7 299.9 186.2 299.0C177.8 298.0 166.0 297.5 151.0 297.5L130.2 297.5C124.9 297.5 119.4 300.0 113.8 305.0C108.1 309.9 104.9 316.3 104.1 324.1C103.6 331.0 103.4 341.4 103.4 355.3L103.4 380.9C103.5 397.9 103.6 424.1 103.6 459.7L103.6 461.6C103.6 476.8 110.5 487.1 124.2 492.5C127.2 493.7 130.2 494.2 133.1 494.2ZM170.2 385.0C169.9 385.0 169.3 384.6 168.5 383.8L168.0 383.5C167.9 383.2 167.8 382.4 167.8 381.2L168.0 363.0C168.2 360.2 169.0 358.9 170.4 358.9C172.3 358.9 174.3 360.4 176.4 363.3C178.5 366.3 179.5 368.9 179.5 371.1C179.5 373.5 178.9 375.7 177.7 377.8C176.5 379.9 175.2 381.6 173.7 383.0C172.2 384.3 171.0 385.0 170.2 385.0ZM170.2 385.0","M319.4 495.9C306.3 495.9 294.4 491.5 283.6 482.6C272.8 473.7 264.2 461.9 257.8 446.9C251.3 432.0 248.0 415.4 248.0 397.2C248.0 379.2 251.3 362.6 257.8 347.6C264.2 332.6 272.8 320.7 283.6 311.8C294.4 302.9 306.3 298.5 319.4 298.5C332.5 298.5 344.5 302.9 355.3 311.8C366.0 320.7 374.6 332.6 381.0 347.6C387.4 362.6 390.6 379.2 390.6 397.2C390.6 415.4 387.4 432.0 381.0 446.9C374.6 461.9 366.0 473.7 355.3 482.6C344.5 491.5 332.5 495.9 319.4 495.9ZM319.9 417.8C322.3 417.8 324.3 415.9 325.9 412.2C327.5 408.4 328.3 403.8 328.3 398.4C328.3 393.1 327.5 388.6 325.9 384.7C324.3 380.9 322.3 379.0 319.9 379.0C317.7 379.0 315.7 380.9 314.0 384.7C312.4 388.6 311.5 393.1 311.5 398.4C311.5 403.8 312.4 408.4 314.0 412.2C315.7 415.9 317.7 417.8 319.9 417.8ZM319.9 417.8","M434.7 492.8C440.1 492.8 445.2 491.3 450.1 488.4C455.0 485.4 458.9 480.9 461.7 474.8C464.3 467.5 465.6 460.7 465.6 454.5L465.6 451.6C465.6 449.2 465.7 447.2 465.8 445.6L467.0 445.1C468.8 448.2 473.5 454.5 481.1 464.0C489.3 474.4 495.4 481.4 499.6 485.1C505.8 489.8 512.0 492.1 518.0 492.1C525.1 492.1 531.3 489.6 536.6 484.5C542.0 479.5 544.6 473.6 544.6 466.9C544.6 462.9 543.4 458.8 541.0 454.5C532.9 443.0 526.7 434.7 522.6 429.8C518.0 424.2 515.6 420.5 515.6 418.8C515.6 417.7 517.1 415.9 520.1 413.5C523.0 411.1 527.1 406.9 532.4 400.8C541.0 389.5 545.3 376.9 545.3 363.2C545.3 349.0 540.6 335.5 531.1 322.8C521.6 310.1 507.1 301.8 487.6 297.8C478.2 296.3 468.8 295.6 459.3 295.6C453.6 295.6 447.8 295.8 442.1 296.1C435.4 296.4 429.3 298.0 423.8 300.7C418.3 303.4 413.8 307.2 410.3 312.3C406.9 317.3 405.2 323.7 405.2 331.3L404.7 410.4C404.7 415.3 404.8 418.9 404.8 421.0C404.9 423.2 405.0 425.0 405.0 426.3C405.0 427.7 405.0 429.4 405.1 431.6C405.2 433.7 405.2 443.5 405.2 460.9C405.2 462.0 405.4 463.5 405.9 465.4C406.4 467.2 406.8 468.8 407.1 470.3C409.0 477.9 412.6 483.6 417.9 487.3C423.2 491.0 428.8 492.8 434.7 492.8ZM471.6 386.2C470.0 385.9 469.2 382.0 469.2 374.5C469.2 363.0 470.1 357.2 471.8 357.2L472.3 357.2C474.5 357.2 476.5 358.9 478.3 362.4C480.0 365.8 480.9 368.9 480.9 371.6C480.9 375.2 480.1 378.5 478.4 381.4C476.7 384.3 474.4 385.9 471.6 386.2ZM471.6 386.2","M627.3 493.0C636.1 493.0 643.3 490.2 649.0 484.5C654.6 478.9 657.7 470.9 658.2 460.7L658.4 422.1L658.2 386.9C658.2 375.1 658.4 367.5 658.9 364.1C659.1 362.1 659.7 360.7 660.8 360.0C661.9 359.2 662.8 358.9 663.5 358.9C668.1 358.9 673.2 358.6 678.7 358.2C684.2 357.7 689.0 356.3 693.2 354.1C702.7 348.5 707.5 338.7 707.5 324.6C707.5 316.5 705.4 310.3 701.1 306.1C696.8 301.8 692.0 299.0 686.7 297.5C681.4 296.1 677.2 295.4 674.0 295.4L590.6 295.4C582.2 295.4 574.0 297.1 566.2 300.7C554.4 305.9 548.5 315.0 548.5 328.0C548.5 334.8 550.7 340.8 555.2 346.0C559.6 351.1 564.2 354.5 568.8 356.2C571.2 357.2 573.9 357.9 576.7 358.3C579.6 358.7 584.1 358.9 590.1 358.9C591.7 358.9 593.4 359.1 595.1 359.6C596.7 360.1 597.7 361.3 597.8 363.2C598.9 384.9 599.5 414.7 599.5 452.5L599.5 463.1C599.5 463.2 599.8 464.9 600.4 468.0C601.1 471.1 602.4 474.6 604.3 478.4C606.2 482.3 609.0 485.7 612.7 488.6C616.3 491.6 621.2 493.0 627.3 493.0ZM627.3 493.0","M746.6 495.9C754.7 495.9 761.5 493.1 766.9 487.6C772.4 482.1 775.1 473.5 775.1 461.6C775.6 450.6 775.8 442.6 775.8 437.7C775.8 431.1 776.3 427.6 777.1 427.0C778.0 426.5 787.7 426.2 806.2 426.2C811.8 426.2 816.3 423.5 819.8 418.0C823.2 412.6 824.9 405.8 824.9 397.5C824.9 385.0 820.7 376.9 812.2 373.2C809.0 372.0 805.2 371.3 800.7 371.3L797.9 371.3C786.4 371.3 780.0 370.8 778.9 369.7C778.3 369.2 778.0 368.3 778.0 367.0C778.0 361.4 778.5 358.4 779.4 357.8C780.4 357.2 781.6 357.0 783.0 357.0C792.9 357.0 801.8 356.7 809.6 356.2C815.7 355.8 821.2 353.9 826.4 350.7C834.2 345.6 838.1 337.2 838.1 325.6C838.1 319.0 836.9 313.8 834.5 309.8C832.1 305.8 829.2 302.8 825.8 300.9C822.3 299.0 818.9 298.0 815.6 298.0L787.6 298.3C774.0 298.4 758.7 298.5 741.8 298.5C735.6 298.5 730.5 300.5 726.5 304.4C722.5 308.3 720.1 313.1 719.3 318.9C719.1 320.0 718.9 320.9 718.7 321.6C718.4 322.3 718.3 323.5 718.3 325.1L718.3 330.1C717.8 341.3 717.6 356.3 717.6 375.2C717.4 378.5 717.4 382.1 717.4 386.0L716.9 386.0C716.9 422.2 716.8 444.1 716.6 451.6C716.6 460.9 716.7 465.9 716.9 466.7C716.9 476.7 719.5 484.1 724.7 488.8C729.9 493.6 737.2 495.9 746.6 495.9ZM746.6 495.9","M907.6 495.9C894.5 495.9 882.5 491.5 871.8 482.6C861.0 473.7 852.4 461.9 845.9 446.9C839.4 432.0 836.2 415.4 836.2 397.2C836.2 379.2 839.4 362.6 845.9 347.6C852.4 332.6 861.0 320.7 871.8 311.8C882.5 302.9 894.5 298.5 907.6 298.5C920.7 298.5 932.6 302.9 943.4 311.8C954.2 320.7 962.7 332.6 969.1 347.6C975.5 362.6 978.7 379.2 978.7 397.2C978.7 415.4 975.5 432.0 969.1 446.9C962.7 461.9 954.2 473.7 943.4 482.6C932.6 491.5 920.7 495.9 907.6 495.9ZM908.1 417.8C910.4 417.8 912.4 415.9 914.0 412.2C915.6 408.4 916.4 403.8 916.4 398.4C916.4 393.1 915.6 388.6 914.0 384.7C912.4 380.9 910.4 379.0 908.1 379.0C905.8 379.0 903.9 380.9 902.2 384.7C900.5 388.6 899.7 393.1 899.7 398.4C899.7 403.8 900.5 408.4 902.2 412.2C903.9 415.9 905.8 417.8 908.1 417.8ZM908.1 417.8","M1064.2 494.7C1081.2 494.7 1093.2 493.3 1100.3 490.5C1107.4 487.7 1111.8 481.2 1113.6 471.0L1113.8 465.2C1113.8 455.3 1110.9 448.5 1105.0 444.6C1099.1 440.8 1091.2 438.7 1081.4 438.3C1071.6 437.9 1064.4 437.6 1059.9 437.5C1057.4 437.5 1055.4 437.4 1054.1 437.3C1052.7 437.3 1051.8 437.1 1051.4 437.0C1051.0 436.8 1050.8 436.5 1050.8 436.0C1051.2 432.8 1051.4 424.0 1051.5 409.7C1051.7 395.3 1051.8 383.4 1051.8 373.9C1051.8 364.4 1052.0 356.7 1052.3 351.0L1052.3 343.3C1052.4 341.1 1052.5 339.2 1052.5 337.8C1052.5 336.4 1052.6 335.2 1052.7 334.2L1052.7 330.8L1053.0 330.8C1052.8 326.4 1052.0 321.6 1050.5 316.6C1049.0 311.6 1046.1 307.2 1042.0 303.4C1037.8 299.7 1031.3 297.8 1022.6 297.8C1014.7 297.8 1008.6 299.5 1004.2 303.1C999.8 306.6 996.8 310.8 995.0 315.9C993.3 320.9 992.4 325.8 992.4 330.6L992.4 467.9C992.4 476.0 995.3 482.5 1001.0 487.3C1006.8 492.1 1012.7 494.5 1019.0 494.5ZM1064.2 494.7","M1150.5 493.0C1156.1 493.0 1161.3 492.0 1166.3 489.8C1171.2 487.6 1175.3 483.7 1178.4 477.9C1181.5 472.2 1183.1 464.0 1183.1 453.5C1183.7 436.9 1184.0 418.7 1184.0 398.9C1184.0 363.3 1183.6 338.0 1182.8 323.2C1182.2 315.5 1179.0 309.2 1173.4 304.1C1167.7 299.1 1160.7 296.6 1152.4 296.6C1144.1 296.6 1137.3 299.2 1132.0 304.5C1126.8 309.8 1123.7 316.6 1122.9 325.1C1122.6 327.5 1122.4 329.9 1122.2 332.2C1122.1 334.5 1121.9 337.4 1121.9 340.9C1121.8 344.4 1121.7 349.5 1121.7 356.2L1122.5 448.2L1122.2 454.7C1122.2 466.2 1124.2 475.5 1128.2 482.5C1132.2 489.5 1139.6 493.0 1150.5 493.0ZM1150.5 493.0","M1268.4 495.9C1255.3 495.9 1243.3 491.5 1232.5 482.6C1221.8 473.7 1213.1 461.9 1206.7 446.9C1200.2 432.0 1197.0 415.4 1197.0 397.2C1197.0 379.2 1200.2 362.6 1206.7 347.6C1213.1 332.6 1221.8 320.7 1232.5 311.8C1243.3 302.9 1255.3 298.5 1268.4 298.5C1281.4 298.5 1293.4 302.9 1304.2 311.8C1314.9 320.7 1323.5 332.6 1329.9 347.6C1336.3 362.6 1339.5 379.2 1339.5 397.2C1339.5 415.4 1336.3 432.0 1329.9 446.9C1323.5 461.9 1314.9 473.7 1304.2 482.6C1293.4 491.5 1281.4 495.9 1268.4 495.9ZM1268.8 417.8C1271.2 417.8 1273.2 415.9 1274.8 412.2C1276.4 408.4 1277.2 403.8 1277.2 398.4C1277.2 393.1 1276.4 388.6 1274.8 384.7C1273.2 380.9 1271.2 379.0 1268.8 379.0C1266.6 379.0 1264.6 380.9 1263.0 384.7C1261.3 388.6 1260.4 393.1 1260.4 398.4C1260.4 403.8 1261.3 408.4 1263.0 412.2C1264.6 415.9 1266.6 417.8 1268.8 417.8ZM1268.8 417.8"],"sig":["M695.6 317.2C696.8 317.7 697.6 318.4 698.0 319.5C698.5 320.5 698.5 321.6 698.1 322.8C697.3 324.5 696.4 326.1 695.2 327.6C692.7 330.8 690.0 333.7 686.9 336.4C671.4 350.5 654.1 362.2 635.0 371.3C634.2 371.7 633.3 372.2 632.5 372.6C631.2 373.3 629.9 373.9 628.5 374.5C628.2 374.7 627.8 374.8 627.4 374.6C627.1 374.4 626.8 374.1 626.6 373.7C626.6 373.5 626.6 373.2 626.8 372.9C626.9 372.6 627.0 372.4 627.2 372.3C628.8 371.3 630.5 370.3 632.2 369.5C651.2 359.5 668.5 347.2 684.1 332.5C686.0 330.6 687.8 328.6 689.5 326.6C689.8 326.3 690.0 326.1 690.3 325.9C691.2 324.8 691.8 323.6 692.0 322.3C692.1 321.5 691.8 320.8 691.0 320.4C690.1 320.1 689.2 319.9 688.2 320.0C688.0 320.0 687.8 320.0 687.6 320.0C683.7 320.0 679.8 320.3 676.0 320.9C672.1 321.5 668.3 322.3 664.5 323.2C656.0 325.5 647.5 328.1 639.2 331.0C630.8 333.8 622.5 336.9 614.2 340.1C589.7 349.6 565.9 360.4 542.7 372.7C534.4 377.0 526.2 381.5 518.2 386.2C510.1 390.9 502.3 395.9 494.5 401.2C492.4 402.7 490.4 404.2 488.3 405.6C487.2 406.5 486.0 407.3 484.8 408.2C484.6 408.3 484.5 408.4 484.4 408.5C483.6 409.1 482.8 409.6 481.9 410.1C481.5 410.3 481.1 410.4 480.6 410.5C480.1 410.5 479.7 410.4 479.4 410.1C479.0 409.6 478.9 409.1 479.1 408.7C479.3 408.3 479.6 407.9 480.0 407.5C480.1 407.5 480.2 407.4 480.3 407.3C482.2 405.7 484.2 404.2 486.3 402.6C493.0 397.8 499.8 393.2 506.8 388.9C513.9 384.5 521.0 380.4 528.3 376.4C557.5 360.3 587.7 346.3 619.0 334.6C626.5 331.8 634.0 329.1 641.6 326.6C649.1 324.0 656.8 321.8 664.6 319.8C666.8 319.3 669.1 318.9 671.4 318.4C672.4 318.1 673.5 317.9 674.6 317.6C679.5 316.8 684.4 316.4 689.4 316.3C691.5 316.2 693.5 316.5 695.6 317.2ZM590.2 427.1C590.6 427.1 591.1 427.2 591.5 427.4C592.0 427.5 592.3 427.7 592.5 428.0C592.8 428.2 592.8 428.5 592.7 428.7C592.5 429.2 592.1 429.5 591.7 429.6C591.3 429.7 590.9 429.8 590.5 429.9C590.5 429.9 590.4 429.9 590.3 429.9C583.4 431.0 576.5 432.5 569.6 434.3C566.0 435.2 562.3 436.1 558.6 436.9C557.3 437.1 556.6 437.9 556.4 439.2C556.1 440.3 555.9 441.3 555.6 442.4C555.4 443.0 555.3 443.6 555.2 444.2C554.6 446.4 554.1 448.6 553.6 450.7C549.3 469.2 544.6 487.7 539.7 506.0C538.3 511.1 536.7 516.2 535.0 521.1C535.0 521.2 534.9 521.3 534.9 521.4C534.4 523.0 533.6 524.6 532.7 526.1C531.8 527.5 530.6 528.2 528.8 528.0C528.3 528.0 527.9 527.8 527.5 527.5C527.1 527.2 526.9 526.9 526.8 526.4C526.7 525.2 526.8 524.1 526.9 523.0C527.0 522.1 527.1 521.3 527.3 520.4C527.9 516.0 528.6 511.6 529.3 507.1C532.8 487.5 537.4 468.1 543.1 449.0C543.6 447.2 544.3 445.4 545.1 443.6C545.3 443.2 545.7 442.9 546.1 442.8C546.6 442.6 547.1 442.6 547.5 442.7C548.4 442.8 548.8 443.3 548.7 444.3C548.7 445.3 548.5 446.5 548.0 447.9C547.6 449.2 547.2 450.5 546.8 451.5C546.5 452.4 546.2 453.0 546.1 453.5C540.3 474.0 537.2 486.0 536.7 489.3C536.5 490.4 536.4 491.2 536.5 491.6C536.5 492.0 536.7 492.1 536.9 492.0C537.2 491.9 537.4 491.7 537.7 491.3C538.0 491.0 538.2 490.6 538.5 490.3C538.7 489.9 538.9 489.6 538.9 489.5C539.1 488.5 539.4 487.4 539.7 486.3C540.6 482.7 541.5 479.2 542.3 475.7C542.6 474.6 542.9 473.6 543.2 472.6C545.0 464.9 546.9 457.2 548.7 449.5C548.8 449.3 548.9 448.8 549.0 448.3C549.4 447.2 549.8 445.9 550.1 444.4C550.5 442.9 550.7 441.6 550.7 440.5C550.6 439.3 550.3 438.8 549.5 438.9C548.0 439.1 546.5 439.3 545.0 439.6C544.1 439.7 543.1 439.9 542.1 440.0C541.3 440.2 540.4 440.3 539.5 440.5C536.7 440.9 533.8 441.4 530.9 441.7C530.2 441.8 529.4 441.7 528.7 441.5C528.7 441.5 528.6 441.4 528.5 441.2C528.4 441.0 528.4 440.9 528.3 440.7C528.3 440.6 528.3 440.6 528.3 440.5C528.2 440.4 528.3 440.4 528.3 440.3C528.4 440.2 528.4 440.1 528.5 440.0C528.8 439.7 529.2 439.5 529.5 439.4C529.9 439.3 530.3 439.2 530.7 439.1C530.8 439.1 531.0 439.1 531.1 439.0C532.7 438.7 534.3 438.4 535.9 438.1C540.1 437.1 544.3 436.3 548.5 435.5C549.9 435.3 551.0 434.8 551.7 434.1C552.4 433.3 552.9 432.2 553.1 430.9C554.3 425.2 555.6 419.5 556.8 413.8C558.1 407.7 559.4 401.6 560.7 395.5C561.7 390.9 562.6 386.2 563.3 381.5C563.8 379.1 564.3 376.6 564.7 374.1C564.7 374.0 564.7 373.9 564.8 373.8C564.9 372.7 565.2 371.7 565.6 370.8C565.9 370.3 566.2 370.0 566.7 369.9C567.1 369.8 567.6 369.8 568.1 369.8C568.5 370.0 568.9 370.1 569.1 370.4C569.4 370.6 569.6 371.0 569.6 371.4C569.6 372.9 569.6 374.4 569.4 375.9C568.4 383.3 567.1 390.6 565.5 397.9C565.4 398.1 565.3 398.3 565.3 398.5C563.9 405.3 562.4 412.1 560.8 418.8C560.1 421.9 559.4 425.1 558.7 428.2C558.7 428.2 558.7 428.3 558.7 428.3C558.6 429.2 558.4 430.1 558.2 431.1C558.0 431.9 558.1 432.5 558.5 432.9C558.8 433.2 559.5 433.2 560.4 433.1C561.7 432.9 563.0 432.6 564.3 432.2C564.9 432.1 565.5 432.1 566.1 432.0C566.2 431.9 566.3 431.9 566.3 431.8C573.7 430.3 581.1 428.9 588.4 427.4C589.0 427.3 589.6 427.2 590.2 427.1ZM590.2 427.1","M616.3 429.6C616.4 431.7 615.7 433.2 614.1 434.1C612.6 435.0 611.9 434.2 612.1 431.9C612.3 429.6 611.2 429.2 608.8 430.7C606.4 432.2 604.5 434.0 603.1 435.9C600.9 439.0 599.1 442.2 597.6 445.6C597.4 445.9 597.3 446.1 597.2 446.3C596.7 447.3 596.3 448.2 595.8 449.1C595.5 449.6 595.1 450.0 594.6 450.3C594.1 450.5 593.6 450.6 593.1 450.6C592.6 450.6 592.2 450.5 591.9 450.2C591.5 449.9 591.4 449.5 591.6 449.1C591.8 448.2 592.0 447.3 592.3 446.4C594.2 441.1 596.1 435.7 598.0 430.3C598.0 430.3 598.1 430.2 598.1 430.2C598.3 429.3 598.7 428.5 599.1 427.8C599.6 427.1 600.2 426.7 601.0 426.7C601.8 426.7 602.4 427.0 602.7 427.8C603.2 428.8 603.6 429.3 603.9 429.4C604.1 429.5 604.6 429.3 605.4 428.9C607.1 427.9 608.7 427.2 610.4 426.6C612.0 426.1 613.4 426.0 614.5 426.2C615.7 426.4 616.3 427.6 616.3 429.6ZM616.3 429.6","M636.1 435.1C634.9 437.3 633.3 439.3 631.4 441.2C629.5 443.1 627.2 444.5 624.6 445.5C622.0 446.5 619.9 446.7 618.2 446.0C616.5 445.2 615.9 443.2 616.3 439.8C616.9 436.3 618.0 432.8 619.6 429.5C620.0 428.7 620.6 428.2 621.4 427.8C622.0 427.5 622.6 427.5 623.2 427.8C623.7 428.1 624.0 428.5 623.9 429.1C623.7 430.2 623.3 431.4 623.0 432.5C622.6 433.7 622.4 434.4 622.3 434.8C621.6 436.8 621.2 438.9 621.1 441.0C621.3 442.2 622.8 442.0 625.8 440.5C628.8 439.0 631.6 436.6 634.1 433.3C636.6 430.1 637.9 429.1 638.0 430.2C638.0 431.4 637.4 433.0 636.1 435.1ZM626.0 421.6C625.9 421.8 625.6 421.9 625.2 422.2C624.8 422.4 624.3 422.6 623.8 422.8C623.3 422.9 622.9 422.9 622.5 422.7C622.2 422.5 622.1 422.1 622.3 421.3C622.5 420.0 622.9 418.8 623.2 417.8C623.6 416.8 624.1 415.7 624.7 414.4C625.2 413.9 625.7 413.5 626.3 413.3C626.9 413.2 627.5 413.3 628.0 413.6C628.4 413.9 628.6 414.4 628.6 415.0C628.3 417.5 627.4 419.7 626.0 421.6ZM626.0 421.6","M656.6 428.0C652.2 430.4 649.1 432.4 647.2 433.8C645.8 434.8 645.0 435.5 644.9 436.1C644.8 436.6 645.1 437.4 645.8 438.6C645.8 438.7 645.9 438.8 646.0 438.9C646.9 440.4 647.5 441.9 647.9 443.6C648.7 446.9 646.2 449.8 640.5 452.1C634.7 454.4 630.7 455.1 628.5 454.1C626.3 453.2 625.4 451.7 625.9 449.7C626.4 447.6 628.1 445.3 631.0 442.8C633.9 440.2 635.9 438.4 636.9 437.4C637.8 436.3 638.0 435.3 637.4 434.2C637.2 433.9 636.9 433.5 636.7 433.2C636.2 432.3 635.6 431.4 635.0 430.5C634.0 428.9 633.4 427.2 633.2 425.5C633.0 423.8 633.4 422.2 634.4 420.9C635.4 419.5 637.1 418.6 639.5 418.1C640.9 417.8 642.2 417.8 643.3 418.1C644.5 418.3 645.5 419.0 646.3 420.0C647.0 420.7 646.9 421.5 646.2 422.3C645.7 422.8 645.1 422.9 644.4 422.7C643.9 422.6 643.5 422.4 643.1 422.2C643.1 422.1 643.0 422.0 643.0 422.0C642.8 421.9 642.7 421.9 642.5 421.8C642.3 421.5 642.1 421.3 641.8 421.2C641.0 420.8 640.2 420.8 639.4 421.1C638.7 421.4 638.2 422.1 638.0 423.2C637.8 424.0 637.8 424.8 638.0 425.6C638.2 426.5 638.5 427.4 639.1 428.3C639.4 428.8 639.7 429.3 640.0 429.7C640.7 430.9 641.3 431.8 641.7 432.2C642.1 432.6 642.5 432.8 643.0 432.6C643.4 432.5 647.3 430.3 654.8 426.1C656.4 425.3 657.0 425.9 656.6 428.0ZM640.2 447.9C642.1 446.9 642.8 445.4 642.1 443.3C642.1 443.2 642.0 443.0 642.0 442.9C641.6 441.8 641.3 440.9 640.8 440.4C640.4 439.8 639.6 440.0 638.5 440.9C635.7 443.1 633.2 445.6 631.0 448.3C630.8 448.5 630.7 448.8 630.6 449.0C630.6 449.0 630.6 449.0 630.5 449.1C630.4 449.4 630.4 449.7 630.5 449.9C630.7 450.2 631.0 450.3 631.4 450.2C634.5 450.2 637.4 449.4 640.2 447.9ZM640.2 447.9","M680.8 429.6C679.4 431.5 677.6 433.3 675.5 434.9C673.5 436.4 671.7 437.5 670.2 438.1C668.8 438.7 667.2 439.2 665.6 439.5C663.0 440.1 660.6 440.1 658.3 439.6C654.5 438.8 652.8 436.2 653.2 432.0C653.7 428.3 655.3 425.2 658.2 422.7C661.0 420.3 664.1 418.8 667.4 418.3C667.4 418.3 667.5 418.3 667.5 418.3C668.4 418.1 669.2 418.0 670.0 418.1C671.4 418.3 672.3 419.0 672.9 420.0C673.4 421.0 673.3 422.2 672.7 423.6C671.3 426.8 669.0 428.8 665.8 429.6C663.7 430.2 661.6 430.4 659.5 430.3C659.1 430.3 658.8 430.5 658.6 430.8C658.3 431.1 658.2 431.5 658.2 431.8C658.0 434.5 659.0 436.0 661.3 436.3C664.1 436.8 666.9 436.4 669.6 435.0C672.7 433.4 675.5 431.0 678.0 427.6C680.5 424.3 682.0 422.7 682.5 422.8C683.0 422.9 683.2 423.4 683.2 424.4C683.0 425.9 682.2 427.6 680.8 429.6ZM660.8 425.5C660.7 425.8 660.6 426.0 660.6 426.3C660.5 426.5 660.7 426.7 661.0 426.9C662.1 427.3 663.2 427.4 664.4 427.0C665.6 426.6 666.5 426.0 667.3 425.1C668.0 424.3 668.2 423.3 667.9 422.2C667.8 421.8 667.5 421.6 667.2 421.6C666.8 421.5 666.5 421.6 666.2 421.7C664.1 422.4 662.3 423.7 660.8 425.5ZM660.8 425.5","M982.9 356.5C977.2 356.8 971.5 357.4 965.8 358.3C963.2 358.6 960.7 358.9 958.1 359.3C934.4 362.2 910.7 365.7 887.1 370.1C885.9 370.2 884.9 370.4 884.1 370.5C882.8 370.7 881.9 370.8 881.3 371.0C880.7 371.2 880.3 371.6 880.1 372.2C879.8 372.8 879.5 373.8 879.3 375.1C879.0 375.9 878.8 376.8 878.6 377.9C876.0 387.2 873.8 396.5 872.0 405.9C870.7 412.0 870.0 418.2 869.8 424.4C869.7 426.3 869.8 428.2 870.3 430.0C870.7 431.7 871.7 433.2 873.4 434.4C873.7 434.5 873.8 434.7 873.7 434.9C873.7 435.1 873.6 435.3 873.4 435.6C873.3 435.8 873.1 435.9 872.8 436.0C869.4 437.1 867.1 436.2 865.9 433.3C865.2 431.7 864.9 429.9 864.9 428.1C864.8 427.9 864.8 427.8 864.8 427.8C864.6 424.7 864.6 421.5 865.0 418.3C865.3 415.1 865.7 411.9 866.3 408.7C868.1 399.0 870.3 389.3 872.9 379.7C873.0 379.3 873.1 378.9 873.2 378.5C873.3 378.0 873.4 377.5 873.6 377.0C873.8 376.3 874.0 375.6 874.2 374.9C874.3 374.2 874.3 373.5 874.1 372.8C873.8 372.6 873.4 372.5 873.1 372.5C872.7 372.5 872.4 372.6 872.1 372.7C872.1 372.7 872.0 372.7 871.9 372.7C869.1 373.2 866.3 373.6 863.6 374.2C862.8 374.3 862.0 374.4 861.1 374.5C860.1 374.8 859.3 375.2 858.7 375.9C858.1 376.7 857.5 377.5 857.0 378.4C856.3 379.7 855.7 380.9 855.0 382.1C852.1 387.3 849.2 392.5 846.3 397.6C841.9 405.1 837.2 412.4 832.3 419.5C827.4 426.6 822.0 433.3 816.2 439.8C809.0 448.0 801.1 455.5 792.6 462.3C779.4 472.3 765.0 478.4 749.2 480.6C734.3 482.6 720.2 480.8 707.1 475.1C703.4 473.5 700.0 471.3 696.9 468.7C694.8 466.9 693.1 464.8 691.6 462.5C690.2 460.1 689.3 457.5 688.8 454.6C688.4 451.1 688.7 447.7 689.6 444.5C690.6 441.3 692.2 438.2 694.4 435.4C697.4 431.3 700.8 427.8 704.7 424.7C708.5 421.6 712.4 418.8 716.5 416.3C720.6 413.8 724.8 411.4 729.0 409.3C735.9 405.8 742.9 402.6 750.0 399.8C757.1 397.1 764.3 394.5 771.6 392.2C788.9 386.9 806.3 382.4 823.9 378.7C832.9 376.7 841.9 374.9 850.9 373.4C853.4 373.1 855.1 371.8 856.1 369.4C858.0 365.6 859.8 361.9 861.7 358.1C864.6 352.3 867.4 346.4 870.2 340.5C882.9 312.6 894.9 284.5 906.1 256.0C907.0 253.6 907.9 251.1 908.8 248.7C909.2 247.4 909.6 246.2 910.1 244.9C910.6 243.3 911.7 242.2 913.3 241.8C914.3 241.6 915.0 241.8 915.5 242.2C916.0 242.7 916.2 243.3 916.0 244.2C915.8 245.0 915.5 245.7 915.2 246.4C913.4 251.3 911.9 256.2 910.7 261.1C910.3 262.9 909.8 264.6 909.4 266.2C905.0 282.1 900.5 298.0 896.1 313.9C892.7 326.1 889.2 338.4 885.8 350.7C884.8 354.3 883.8 357.9 882.9 361.5C882.7 362.3 882.4 363.0 882.2 363.7C882.2 363.9 882.2 364.1 882.1 364.2C882.0 364.7 881.9 365.2 881.8 365.7C881.8 366.2 881.9 366.6 882.2 367.1C882.7 367.3 883.2 367.4 883.8 367.3C884.4 367.3 885.0 367.2 885.5 367.1C885.9 367.0 886.2 366.9 886.5 366.8C889.0 366.5 891.4 366.1 893.9 365.6C897.3 365.1 900.6 364.6 904.0 364.1C922.4 361.4 940.9 358.9 959.4 356.3C965.4 355.5 971.4 354.7 977.5 354.2C978.0 354.1 978.6 354.1 979.2 354.0C979.5 353.9 979.8 353.9 980.2 353.8C981.0 353.7 981.7 353.6 982.5 353.6C983.2 353.7 983.9 353.8 984.7 354.1C984.8 354.1 984.9 354.3 985.0 354.4C985.1 354.6 985.1 354.8 985.1 354.9C985.1 355.1 985.0 355.3 984.9 355.5C984.8 355.7 984.6 355.8 984.5 355.9C984.0 356.2 983.5 356.4 982.9 356.5ZM851.4 378.4C851.5 377.9 851.5 377.5 851.3 377.2C851.0 376.9 850.8 376.8 850.4 376.9C849.8 376.9 849.2 377.0 848.5 377.2C848.2 377.3 847.9 377.3 847.6 377.4C825.4 381.2 803.4 386.4 781.6 392.8C773.2 395.2 765.0 397.9 756.8 401.0C748.7 404.0 740.7 407.4 732.8 411.3C728.7 413.4 724.5 415.7 720.5 418.1C716.5 420.6 712.7 423.3 709.0 426.4C705.1 429.5 701.7 433.0 698.7 437.0C695.3 441.9 693.8 446.8 694.0 451.6C694.3 456.4 696.3 460.8 700.1 464.7C702.8 467.5 706.0 469.7 709.5 471.4C722.3 477.7 736.6 479.6 752.5 477.2C756.6 476.5 761.1 475.2 766.2 473.3C771.3 471.4 776.1 468.9 780.6 466.0C785.2 463.1 789.5 459.9 793.7 456.3C803.9 447.5 813.0 437.7 821.2 426.8C826.9 419.5 832.1 411.8 836.9 403.9C841.7 396.0 846.2 388.1 850.6 380.0C850.9 379.4 851.1 378.9 851.4 378.4ZM876.9 364.8C879.6 354.4 882.4 344.0 885.4 333.6C885.5 333.1 885.9 331.4 886.7 328.7C887.5 326.0 888.3 322.9 889.3 319.3C890.3 315.7 891.1 312.3 891.9 309.1C892.7 305.9 893.2 303.6 893.5 302.0C893.8 300.4 893.6 300.3 893.0 301.7C892.8 302.0 892.7 302.3 892.6 302.5C892.1 303.7 891.6 304.8 891.1 306.0C887.1 315.2 883.0 324.4 878.9 333.7C874.8 342.9 870.5 352.0 866.0 361.0C865.6 361.9 865.1 362.8 864.7 363.7C863.8 365.4 863.0 367.2 862.1 368.9C861.8 369.6 861.8 370.2 862.0 370.6C862.3 371.0 862.8 371.1 863.5 371.0C864.6 370.8 865.8 370.6 866.9 370.3C868.7 369.9 870.5 369.5 872.3 369.2C873.7 369.1 874.8 368.6 875.4 367.8C876.1 367.1 876.6 366.1 876.9 364.8ZM876.9 364.8","M894.5 398.6C894.2 398.4 893.7 398.1 893.3 398.0C893.1 397.8 892.9 397.7 892.8 397.6C891.8 398.2 891.0 398.9 890.5 399.8C890.2 400.3 889.8 400.8 889.3 401.2C888.6 401.9 887.8 402.3 886.9 402.4C886.3 402.4 885.9 402.2 885.5 401.8C885.4 401.8 885.4 401.6 885.3 401.4C885.3 401.2 885.3 401.0 885.3 400.8C885.5 400.7 885.6 400.5 885.7 400.4C886.3 399.2 887.0 398.1 887.7 397.1C888.5 396.1 889.0 395.0 889.1 394.0C889.2 393.0 888.9 391.9 888.0 390.7C886.9 389.0 886.0 387.1 885.2 385.1C885.0 384.5 884.7 383.9 884.5 383.3C884.1 382.5 884.2 381.7 884.9 380.9C885.4 380.4 886.0 380.2 886.7 380.2C887.4 380.3 888.0 380.5 888.3 381.1C888.9 382.2 889.5 383.3 890.0 384.4C890.6 385.4 891.1 386.4 891.6 387.5C892.4 388.7 893.2 388.7 894.2 387.4C895.2 386.1 896.2 384.8 897.3 383.5C898.4 382.0 899.5 380.6 900.6 379.1C901.4 378.0 902.4 376.9 903.4 376.0C904.1 375.4 904.8 375.3 905.5 375.7C905.9 376.1 906.1 376.4 906.0 376.7C906.0 377.0 905.9 377.3 905.7 377.6C903.5 381.0 901.2 384.4 899.1 387.7C898.5 388.5 898.0 389.3 897.4 390.0C896.4 391.2 895.8 392.2 895.8 393.0C895.8 393.9 896.7 394.9 898.5 396.2C899.5 396.8 900.8 396.7 902.6 395.8C904.3 394.9 906.1 393.6 907.9 392.0C909.8 390.5 911.5 388.9 913.0 387.5C914.0 386.4 914.9 385.7 915.5 385.2C917.1 384.0 918.1 383.7 918.5 384.4C918.9 385.1 918.6 386.0 917.5 387.2C916.9 387.8 916.4 388.3 915.9 388.9C913.5 391.2 911.2 393.5 908.9 395.8C907.6 396.9 906.3 397.9 904.8 398.8C903.1 399.8 901.4 400.3 899.7 400.4C898.0 400.4 896.3 399.8 894.5 398.6ZM894.5 398.6","M941.2 387.3C939.7 389.2 938.0 391.0 935.9 392.6C933.8 394.1 932.1 395.2 930.6 395.8C929.1 396.4 927.6 396.9 926.0 397.2C923.4 397.8 921.0 397.8 918.7 397.3C914.9 396.5 913.2 393.9 913.6 389.7C914.1 386.0 915.7 382.9 918.5 380.4C921.4 378.0 924.5 376.5 927.8 376.0C927.8 376.0 927.8 376.0 927.9 376.0C928.8 375.8 929.6 375.7 930.4 375.8C931.8 376.0 932.7 376.7 933.2 377.7C933.7 378.7 933.7 379.9 933.1 381.3C931.7 384.5 929.4 386.5 926.2 387.3C924.1 387.9 922.0 388.1 919.9 388.0C919.5 388.0 919.2 388.2 918.9 388.5C918.7 388.8 918.6 389.2 918.6 389.5C918.4 392.2 919.4 393.7 921.7 394.0C924.5 394.5 927.2 394.1 929.9 392.7C933.1 391.1 935.9 388.7 938.4 385.3C940.9 382.0 942.4 380.4 942.9 380.5C943.4 380.6 943.6 381.1 943.6 382.1C943.4 383.6 942.6 385.3 941.2 387.3ZM921.2 383.2C921.1 383.5 921.0 383.7 920.9 384.0C920.9 384.2 921.0 384.5 921.4 384.6C922.5 385.0 923.6 385.1 924.8 384.7C926.0 384.4 926.9 383.7 927.6 382.8C928.4 382.0 928.6 381.0 928.3 379.9C928.1 379.5 927.9 379.3 927.6 379.3C927.2 379.2 926.9 379.3 926.6 379.4C924.5 380.1 922.7 381.4 921.2 383.2ZM921.2 383.2","M962.4 379.6C963.2 378.5 963.9 377.8 964.6 377.6C965.2 377.4 965.6 377.4 965.9 377.7C966.1 378.0 966.1 378.5 965.7 379.1C963.6 382.6 961.2 385.8 958.3 388.6C955.5 391.4 952.4 393.2 949.0 394.1C945.7 395.0 943.4 393.5 942.0 389.5C940.8 385.6 941.9 377.0 945.3 363.7C948.7 350.5 951.4 339.6 953.2 331.2C953.4 330.4 953.7 329.7 954.1 329.1C954.7 328.3 955.5 328.0 956.5 328.2C956.9 328.3 957.3 328.5 957.6 328.8C958.0 329.0 958.2 329.6 958.2 330.4C949.7 365.7 945.8 384.8 946.7 387.6C947.6 390.4 949.6 390.8 952.7 388.8C955.7 386.8 958.0 384.9 959.5 383.1C961.1 381.3 962.0 380.2 962.4 379.6ZM962.4 379.6"]};
+
+/* =========================================================
+   FRISE STUDIO — outils communs et découpage du montage
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = t => t * t * (3 - 2 * t);
+const eo = t => 1 - Math.pow(1 - t, 3);
+const eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const eback = t => { const c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = window.matchMedia('(hover: none)').matches;
+function rng(seed) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+const R = rng(2027);
+function makeCanvas(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; }
+function speckle(x, w, h, n, a) { for (let i = 0; i < n; i++) { const v = (R() - .5) * a; x.fillStyle = v > 0 ? `rgba(255,255,255,${v})` : `rgba(0,0,0,${-v})`; x.fillRect(R() * w, R() * h, 1 + R() * 2.5, 1 + R() * 2.5); } }
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+const FPS = 24;
+function tcode(s) { s = Math.max(0, s); const f = Math.floor((s % 1) * FPS), ss = Math.floor(s) % 60, mm = Math.floor(s / 60) % 60, hh = Math.floor(s / 3600); return [hh, mm, ss, f].map(v => String(v).padStart(2, '0')).join(':'); }
+function mmss(s) { s = Math.max(0, Math.round(s)); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
+const strip = h => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+
+/* Le montage : chaque séquence est une partie du portfolio, avec sa propre technique de montage */
+const SEQ = [
+  { id: 'gen', a: 0, b: 14, name: 'Générique', clip: 'Generique.mov', col: '#4A5A44', tech: 'Tracé de signature' },
+  { id: 'qui', a: 14, b: 42, name: 'Qui je suis', clip: 'Axel_Frise.mov', col: '#5C6B4E', tech: 'Titrage animé' },
+  { id: 'parcours', a: 42, b: 78, name: 'Parcours', clip: 'Parcours_multicam', col: '#55677A', tech: 'Montage multicam' },
+  { id: 'outils', a: 78, b: 96, name: 'Caisse à outils', clip: 'Outils.mix', col: '#86754A', tech: 'Console de mixage' },
+  { id: 'color', a: 96, b: 124, name: 'École · Color Solidaire', clip: 'Color_Solidaire_teaser.mov', col: '#3F6B5E', key: 'color', tech: 'Étalonnage' },
+  { id: 'com9', a: 124, b: 150, name: 'École · COM’9', clip: 'COM9_vlog_9x16.mp4', col: '#46684A', key: 'com9', tech: 'Recadrage 9:16' },
+  { id: 'creil', a: 150, b: 204, name: 'Alternance · Ville de Creil', clip: 'Affiches_Creil', col: '#8A5A3C', tech: 'Rampe de vitesse' },
+  { id: 'ph1', a: 204, b: 224, name: 'Projet phare 1 · Color Solidaire', clip: 'Color_Solidaire.psd', col: '#A0653A', key: 'color', tech: 'Vue éclatée des calques' },
+  { id: 'ph2', a: 224, b: 244, name: 'Projet phare 2 · Les p’tits Creillois', clip: 'Ptits_Creillois.indd', col: '#A0653A', key: 'livre', tech: 'Images clés' },
+  { id: 'ph3', a: 244, b: 264, name: 'Projet phare 3 · La Voix Off', clip: 'La_Voix_Off.mov', col: '#A0653A', key: 'voixoff', tech: 'Sous-titrage' },
+  { id: 'video', a: 264, b: 282, name: 'Vidéos', clip: 'Teaser_Creil_ete.mov', col: '#4F5F7A', key: 'teaser', tech: 'Lecture' },
+  { id: 'nfl', a: 282, b: 304, name: 'Perso · NFL Decode', clip: 'NFL_Decode.mov', col: '#3D5A3A', key: 'nfl', tech: 'Télestrateur' },
+  { id: 'autres', a: 304, b: 320, name: 'Autres projets', clip: 'Chutier_import', col: '#6E6A5C', tech: 'Import' },
+  { id: 'apres', a: 320, b: 346, name: 'L’après', clip: 'Médias hors ligne', col: '#3A3A3A', off: true, tech: 'Médias hors ligne' },
+  { id: 'export', a: 346, b: 366, name: 'Export', clip: 'Generique_fin.mov', col: '#5C6B4E', tech: 'Générique de fin' }
+];
+SEQ.forEach((s, i) => { s.d = s.b - s.a; s.i = i; });
+const T_END = 366, SEQ_END = 320;
+const MARKERS = [
+  { t: 0, n: 'Générique' }, { t: 14, n: 'Qui je suis' }, { t: 42, n: 'Parcours' }, { t: 78, n: 'Outils' }, { t: 96, n: 'École' },
+  { t: 150, n: 'Alternance' }, { t: 204, n: 'Projets phares' }, { t: 264, n: 'Vidéos' }, { t: 282, n: 'Perso' }, { t: 304, n: 'Autres projets' },
+  { t: 320, n: 'Fin de séquence', end: true }, { t: 346, n: 'Export' }
+];
+const STOPS = [0, 14, 42, 78, 96, 124, 150, 204, 224, 244, 264, 282, 304, 320, 346];
+function seqAt(t) { for (const s of SEQ) if (t < s.b) return s; return SEQ[SEQ.length - 1]; }
+
+/* =========================================================
+   CONTENU — tout le texte du site est ici.
+   Les champs marqués TODO viennent de l'onglet « Contenus à remplir ».
+   ========================================================= */
+const TODO = '<span class="todo">à compléter</span>';
+const SITE = {
+  pitch: "Étudiant en BTS Communication à Compiègne et alternant au service communication de la Ville de Creil, je conçois des affiches, des vidéos et des événements. Ce qui me fait avancer : raconter des histoires en images, du crayon jusqu’à l’écran. <em>(brouillon)</em>",
+  qualites: ["Curieux : je teste avant de trancher", "Exigeant sur le détail", "Je porte un projet de l’idée au rendu"],
+  cap: "Objectif : la communication sportive, jusqu’à la NFL.",
+  objets: {
+    carnet: { title: "Le carnet", meta: "Le dessin", text: "Tout commence au crayon : croquis, storyboards, annotations. C’est ma signature graphique. " },
+    appareil: { title: "L’appareil", meta: "La vidéo", text: "Filmer, monter, raconter : teasers, vlogs, et bientôt un documentaire. " },
+    ballon: { title: "Le ballon", meta: "Le foot US", text: "J’ai joué au football américain. C’est le sport qui m’a donné mon cap. " },
+    carte: { title: "La carte", meta: "Le voyage", text: "Nouvelle-Zélande, puis Canada : la suite se lit à l’horizon, en fin de visite. " }
+  },
+  parcours: [
+    { date: "20?? ", title: "Bac", lieu: "Lieu ?", text: "Spécialités et ce que ça t’a apporté." },
+    { date: "20?? ", title: "Football américain", lieu: "Club ?", text: "Années, poste, ce que le terrain t’a appris." },
+    { date: "Sept. 2025", title: "BTS Communication", lieu: "Compiègne", text: "Deux jours par semaine en cours." },
+    { date: "2025", title: "Alternance, Ville de Creil", lieu: "Service communication", text: "Trois jours par semaine : affiches, vidéo, événementiel." },
+    { date: "2026", title: "COM’9 et Color Solidaire", lieu: "Projet de classe", text: "Un compte collectif et un événement caritatif à porter en groupe." }
+  ],
+  ecole: [
+    { key: "color", label: "Color Solidaire", text: "Color run caritatif, le 4 avril 2027.", badge: "Projet phare · à voir dans la pièce maîtresse" },
+    { key: "com9", label: "COM’9", text: "Le compte Instagram et TikTok de la classe." }
+  ],
+  outils: ["Photoshop", "Illustrator", "InDesign", "Firefly", "Canva", "CapCut", "PlayPlay", "Framer"],
+  poste: "Alternant au service communication, 3 jours par semaine depuis 2025. Contenus éditoriaux, identité visuelle, vidéo et communication événementielle.",
+  galerie: [
+    { key: "rentree", title: "Fête de la rentrée et collecte solidaire", date: "Date ?", client: "Ville de Creil", text: "Affiche A4 : un enfant dessine l’aplat qui accueille toute la fête." },
+    { key: "sport", title: "Affiche sport", date: "Date ?", client: "Ville de Creil", text: "Affiche illustrée A3 autour du stade vélodrome Roger Salengro." },
+    { key: "incendies", title: "Collecte pour les sinistrés", date: "Date ?", client: "Ville de Creil · Sauveteurs de l’Oise", text: "Affiche d’appel aux dons pour les sinistrés des incendies et les pompiers." },
+    { key: "compo", title: "Creil en affiche de voyage", date: "Date ?", client: "Ville de Creil", text: "Composition rétro en aplats : château d’eau, clocher, et le canard fleuri." },
+    { key: "salon", title: "Merci aux bénévoles", date: "Date ?", client: "Salon du livre et de la BD", text: "Affiche de remerciements pour la 40e et dernière édition du salon." },
+    { key: "logo40", title: "Les 40 ans du salon", date: "Date ?", client: "Salon du livre et de la BD", text: "Pistes de logo anniversaire autour du logo existant." },
+    { key: "fiche", title: "Fiche manifestation en ligne", date: "Date ?", client: "Service événementiel", text: "Un PDF que personne ne pouvait remplir devient un questionnaire en ligne." }
+  ],
+  videos: [
+    { key: "teaser", label: "Teaser « Creil c’est l’été »", text: "Réalisé dans PlayPlay, aux couleurs de la Ville." },
+    { key: "com9", label: "Vlogs COM’9", text: "La vie de la classe, deux à trois fois par semaine." },
+    { key: null, label: "Autres montages", text: "À compléter selon tes vidéos." }
+  ],
+  nfl: "Un média sur la NFL et le foot US, lancé seul à partir du projet option sport du BTS. La série NFL Decode analyse comment la ligue se développe hors des États-Unis.",
+  corpus: [
+    { label: "Livret citoyen", cat: "Édition", color: "#7d8fb0", glow: "rgba(125,143,176,.45)", text: "Refonte du livret pour les CM2, en cahier d’activités." },
+    { label: "Retouche salon", cat: "Image", color: "#B98A5A", glow: "rgba(185,138,90,.45)", text: "Détourage sélectif d’une illustration pour le Salon du livre." },
+    { label: "Carrousels COM’9", cat: "Réseaux", color: "#D8E36A", glow: "rgba(216,227,106,.55)", text: "Carrousels et trends pour le compte de classe." },
+    { label: "Logo Voix Off", cat: "Identité", color: "#C46A3C", glow: "rgba(196,106,60,.45)", text: "Recherches de logo pour le compte La Voix Off." },
+    { label: "Sous-titres", cat: "Vidéo", color: "#B0B9A8", glow: "rgba(176,185,168,.5)", text: "Charte des sous-titres et LUT cinéma de La Voix Off." },
+    { label: "Projet ?", cat: "À compléter", color: "#DDD6C8", glow: "rgba(221,214,200,.4)", text: "Ajoute ici tout projet trop petit pour une pièce." },
+    { label: "Projet ?", cat: "À compléter", color: "#DDD6C8", glow: "rgba(221,214,200,.4)", text: "Ajoute ici tout projet trop petit pour une pièce." },
+    { label: "Projet ?", cat: "À compléter", color: "#DDD6C8", glow: "rgba(221,214,200,.4)", text: "Ajoute ici tout projet trop petit pour une pièce." }
+  ],
+  horizon: [
+    { when: "Juin 2027", title: "Le BTS en poche", text: "Ta phrase : pourquoi ce diplôme compte." },
+    { when: "2027 – 2028", title: "Un an d’intérim", text: "Travailler et épargner pour financer les PVT." },
+    { when: "Date ?", title: "PVT Nouvelle-Zélande", text: "Jobs en bar, auberge, événementiel sportif ; le pays en van." },
+    { when: "Ensuite", title: "PVT Canada", text: "Toronto, et un anglais qui devient naturel." },
+    { when: "Au retour", title: "Études en sport business", text: "Bachelor puis master, idéalement en alternance." }
+  ],
+  horizonEnd: { title: "La NFL, à l’international", text: "Le point lumineux au bout du chemin." },
+  contact: [
+    { k: "Mail", v: "ton.adresse@mail.fr " + TODO },
+    { k: "LinkedIn", v: "linkedin.com/in/… " + TODO },
+    { k: "CV", v: "PDF à télécharger " + TODO }
+  ],
+  competences: ["1 · Veille", "2 · Création", "3 · Production et diffusion", "4 · Achats et prestataires", "5 · Contrôle et évaluation"],
+  projets: {
+    color: {
+      title: "Color Solidaire", eyebrow: "Projet phare · École", sub: "BTS Communication · Projet de groupe · 4 avril 2027",
+      cover: ["#5C6B4E", "#D9A35B", "#C46A3C", "#D8E36A"], comp: [2, 3],
+      sections: [
+        ["Contexte", "Un color run caritatif organisé par la classe avec des associations d’aide à la personne, du handicap et du sport adapté. Dimanche 4 avril 2027, à la Clairière de la Folie à Tracy-le-Mont, avec l’association Les Petits Princes, à qui reviennent 100 % des recettes."],
+        ["Objectifs de communication", TODO],
+        ["Cibles", TODO],
+        ["Supports et outils", "Plan de communication complet : affiches, flyers, coulisses sur le compte COM’9, banderole, panneaux de ronds-points. Charte poussée à partir du logo existant. Suite Adobe et Canva."],
+        ["Mon rôle", TODO],
+        ["Résultats", "À intégrer après le 4 avril 2027 : participants, fonds récoltés, portée des publications."]
+      ],
+      reflex: "Ce que tu referais autrement, ce que tu as appris en travaillant en groupe. " + TODO
+    },
+    livre: {
+      title: "Les p’tits Creillois", eyebrow: "Projet phare · Alternance", sub: "Ville de Creil · Livre jeunesse illustré · en cours",
+      cover: ["#7d8fb0", "#E8E6E0", "#D9A35B", "#5C6B4E"], comp: [1, 2, 3],
+      sections: [
+        ["Contexte", "Un livre-histoire illustré pour les 5–7 ans, distribué lors des événements de la ville et offert aux écoles. Le projet a été validé par ma hiérarchie ; la création est la mienne."],
+        ["Objectifs de communication", "Faire découvrir aux petits Creillois des lieux qu’ils reconnaissent, à travers une vraie histoire. " + TODO],
+        ["Cibles", "Enfants de 5 à 7 ans, leurs parents, les écoles."],
+        ["Supports et outils", "Une vingtaine de pages, une collection, un trio de personnages (Arthur, Inès, Chloé) et un oiseau bleu caché à chaque page. Rendu crayonné et gouache. Firefly, InDesign."],
+        ["Mon rôle", "Trois scénarios soumis à la hiérarchie, création des personnages et de la charte, storyboard complet, brief photographe."],
+        ["Résultats", "Première version visée pour fin février 2027. " + TODO]
+      ],
+      reflex: "Porter un projet de l’idée à la création, seul, avec des validations à chaque étape. " + TODO
+    },
+    voixoff: {
+      title: "La Voix Off", eyebrow: "Projet phare · Perso", sub: "Compte TikTok · en construction",
+      cover: ["#1F2A22", "#E8E6E0", "#D9C24A", "#5C6B4E"], comp: [1, 2, 3],
+      sections: [
+        ["Contexte", "Un compte qui raconte mon chemin vers le PVT : la préparation, la Nouvelle-Zélande, le Canada, jusqu’à un documentaire."],
+        ["Objectifs de communication", "Construire une communauté avant le départ, la faire grandir pendant le voyage, puis lancer le documentaire."],
+        ["Cibles", "Futurs pvtistes, jeunes qui hésitent à partir, curieux du voyage."],
+        ["Supports et outils", "Séries The Plan, NZ Files, PVT Guide et The Journey. Sous-titres jaunes, fond noir, voix off posée, plans larges. iPhone 15, CapCut."],
+        ["Mon rôle", "Tout : concept, direction artistique, tournage, montage."],
+        ["Résultats", "Lancement prévu pendant l’année d’intérim. Le projet est présenté comme une suite en construction."]
+      ],
+      reflex: "Pourquoi j’ai séparé le voyage et le sport en deux comptes. " + TODO
+    },
+    com9: { title: "COM’9", eyebrow: "École", sub: "Compte Instagram et TikTok de la classe", cover: ["#2E3529", "#D8E36A", "#E8E6E0", "#5C6B4E"], comp: [2, 3], sections: [["Contexte", "Neuf étudiants lancent le compte de la classe pour vloguer l’année, créer une communauté, puis porter Color Solidaire à partir de janvier 2027."], ["Supports et outils", "Vlogs, carrousels, trends, deux à trois fois par semaine."], ["Mon rôle", TODO], ["Résultats", TODO]], reflex: TODO },
+    nfl: { title: "NFL Decode", eyebrow: "Perso", sub: "Média NFL et foot US", cover: ["#141C1F", "#DCE4E8", "#5C6B4E", "#8A4B2F"], comp: [1, 2], sections: [["Contexte", "Un média lancé seul à partir du projet option sport du BTS, sur un compte séparé de La Voix Off."], ["Objectifs", "Maîtriser parfaitement la NFL et l’expliquer : la série NFL Decode décrypte son développement international."], ["Prochaines étapes", "Business model, étude de marché, positionnement face aux médias existants."], ["Résultats", TODO]], reflex: TODO },
+    teaser: { title: "Creil c’est l’été", eyebrow: "Alternance · Vidéo", sub: "Teaser de l’événement d’été", cover: ["#2f6fb3", "#d0397a", "#E8E6E0", "#f2c14e"], comp: [2, 3], sections: [["Contexte", "Le teaser de l’événement d’été de la Ville."], ["Supports et outils", "PlayPlay, avec les codes visuels de la Ville : dégradés bleus, typo ronde, touches magenta."], ["Mon rôle", TODO], ["Résultats", TODO]], reflex: TODO }
+  }
+};
+SITE.galerie.forEach(g => { if (!SITE.projets[g.key]) SITE.projets[g.key] = { title: g.title, eyebrow: "Alternance · " + g.client, sub: g.date, cover: null, comp: [2], sections: [["Contexte", g.text], ["Objectifs de communication", TODO], ["Cibles", TODO], ["Supports et outils", TODO], ["Mon rôle", TODO], ["Résultats", TODO]], reflex: TODO }; });
+const PHARES = [
+  { key: "color", title: "Color Solidaire", cadre: "École · Projet de groupe", comp: "2 · 3" },
+  { key: "livre", title: "Les p’tits Creillois", cadre: "Alternance · Ville de Creil", comp: "1 · 2 · 3" },
+  { key: "voixoff", title: "La Voix Off", cadre: "Perso · En construction", comp: "1 · 2 · 3" }
+];
+
+/* AFFICHES PROVISOIRES — remplacées par les vrais visuels */
+const FONT = '"Space Grotesk", Arial, sans-serif';
+const PEN = '"Caveat", "Segoe Print", cursive';
+function stamp(x, w, h, dark) { x.font = `500 14px ${FONT}`; x.fillStyle = dark ? 'rgba(232,230,224,.55)' : 'rgba(26,26,24,.45)'; x.textAlign = 'left'; x.fillText('VISUEL PROVISOIRE', 22, h - 22); }
+function grainOn(x, w, h, a = .07) { speckle(x, w, h, 7000, a); }
+const POSTERS = {
+  rentree: (x, w, h) => { x.fillStyle = '#f7f5f0'; x.fillRect(0, 0, w, h); x.fillStyle = '#f0a531'; x.beginPath(); x.moveTo(30, 30); x.lineTo(w - 30, 40); x.lineTo(w - 40, h * .66); x.lineTo(40, h * .62); x.closePath(); x.fill(); x.fillStyle = '#2bb3b1'; x.fillRect(w - 150, h * .64, 10, 60); x.fillStyle = '#1A1A18'; x.beginPath(); x.arc(w - 110, h * .78, 26, 0, 7); x.fill(); x.fillRect(w - 136, h * .8, 52, 90); ['★', '●', '▲', '■', '♥'].forEach((s, i) => { x.fillStyle = ['#fff', '#2bb3b1', '#c4402f', '#fff', '#c4402f'][i]; x.font = `48px ${FONT}`; x.fillText(s, 70 + i * 80, 160 + (i % 2) * 90); }); x.fillStyle = '#1A1A18'; x.font = `700 46px ${FONT}`; x.fillText('Fête de', 40, h * .74); x.fillText('la rentrée', 40, h * .74 + 50); x.font = `500 20px ${FONT}`; x.fillText('+ collecte solidaire', 40, h * .74 + 88); },
+  sport: (x, w, h) => { x.fillStyle = '#E8E6E0'; x.fillRect(0, 0, w, h); x.strokeStyle = '#5C6B4E'; for (let i = 0; i < 7; i++) { x.lineWidth = 6; x.beginPath(); x.ellipse(w / 2, h * .42, 60 + i * 26, 30 + i * 18, -.2, 0, 7); x.stroke(); } x.fillStyle = '#C46A3C'; x.beginPath(); x.arc(w * .62, h * .3, 22, 0, 7); x.fill(); x.fillStyle = '#1A1A18'; x.font = `700 74px ${FONT}`; x.fillText('SPORT', 36, h * .8); x.font = `500 22px ${FONT}`; x.fillText('Stade Roger Salengro · Creil', 38, h * .8 + 40); },
+  incendies: (x, w, h) => { const g = x.createLinearGradient(0, h, 0, 0); g.addColorStop(0, '#c4402f'); g.addColorStop(.5, '#f08a4b'); g.addColorStop(1, '#1A1A18'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(26,26,24,.85)'; for (let i = 0; i < 9; i++) { x.beginPath(); x.moveTo(i * 64, h); x.quadraticCurveTo(i * 64 + 30, h * .55 - (i % 3) * 60, i * 64 + 60, h); x.fill(); } x.fillStyle = '#E8E6E0'; x.font = `700 54px ${FONT}`; x.fillText('Collecte', 36, 110); x.fillText('de dons', 36, 166); x.font = `500 20px ${FONT}`; x.fillText('Pour les sinistrés et les pompiers', 38, 206); },
+  compo: (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#f2c78a'); g.addColorStop(.55, '#f6e4c4'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = '#e8a25a'; x.beginPath(); x.arc(w * .7, h * .28, 70, 0, 7); x.fill(); x.fillStyle = '#5C6B4E'; x.fillRect(0, h * .55, w, h * .2); x.fillStyle = '#3d7fa8'; x.fillRect(0, h * .75, w, h * .25); x.fillStyle = '#8A4B2F'; x.fillRect(90, h * .3, 34, h * .26); x.beginPath(); x.ellipse(107, h * .3, 46, 26, 0, 0, 7); x.fill(); x.fillRect(w * .5, h * .38, 18, h * .18); x.beginPath(); x.moveTo(w * .5 - 10, h * .38); x.lineTo(w * .5 + 9, h * .26); x.lineTo(w * .5 + 28, h * .38); x.fill(); x.fillStyle = '#E8E6E0'; x.font = `700 92px ${FONT}`; x.fillText('CREIL', 36, h * .94); },
+  salon: (x, w, h) => { x.fillStyle = '#E8E6E0'; x.fillRect(0, 0, w, h); for (let i = 0; i < 46; i++) { const a = R() * 6.28, r = 40 + R() * 150; x.save(); x.translate(w / 2 + Math.cos(a) * r * .9, h * .38 + Math.sin(a) * r * .7); x.rotate(R() * 3); x.fillStyle = ['#5C6B4E', '#8A4B2F', '#D9A35B', '#2E3529'][i % 4]; x.fillRect(-16, -11, 32, 22); x.fillStyle = '#fff'; x.fillRect(-1, -11, 2, 22); x.restore(); } x.fillStyle = '#2E3529'; x.font = `700 130px ${FONT}`; x.textAlign = 'center'; x.fillText('40', w / 2, h * .44); x.textAlign = 'left'; x.font = `700 52px ${FONT}`; x.fillText('Merci.', 36, h * .82); x.font = `500 20px ${FONT}`; x.fillText('Aux bénévoles du Salon du livre et de la BD', 38, h * .82 + 36); },
+  logo40: (x, w, h) => { x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h); x.strokeStyle = '#1A1A18'; x.lineWidth = 3; x.beginPath(); x.arc(w / 2, h * .42, 150, 0, 7); x.stroke(); x.fillStyle = '#c4402f'; x.font = `700 120px ${FONT}`; x.textAlign = 'center'; x.fillText('40', w / 2, h * .46); x.font = `500 22px ${FONT}`; x.fillStyle = '#1A1A18'; x.fillText('ANS · 1986 – 2026', w / 2, h * .42 + 70); x.font = `500 24px ${FONT}`; x.fillText('Pistes de logo', w / 2, h * .84); x.textAlign = 'left'; },
+  fiche: (x, w, h) => { x.fillStyle = '#f2f3f5'; x.fillRect(0, 0, w, h); x.fillStyle = '#2f6fb3'; x.fillRect(0, 0, w, 120); x.fillStyle = '#fff'; x.font = `700 38px ${FONT}`; x.fillText('Fiche', 36, 60); x.fillText('manifestation', 36, 100); for (let i = 0; i < 8; i++) { x.fillStyle = '#9aa1ab'; x.font = `500 16px ${FONT}`; x.fillText(['Nom de l’événement', 'Date', 'Lieu', 'Public attendu', 'Besoins techniques', 'Sécurité', 'Communication', 'Validation'][i], 36, 170 + i * 66); x.strokeStyle = '#c9ced6'; x.lineWidth = 2; x.strokeRect(36, 180 + i * 66, w - 72, 30); } }
+};
+function posterCanvas(key) { return makeCanvas(512, 712, (x, w, h) => { (POSTERS[key] || POSTERS.sport)(x, w, h); grainOn(x, w, h, .05); stamp(x, w, h, key === 'incendies'); }); }
+
+/* =========================================================
+   LE MONITEUR — chaque séquence dessinée en 1920 × 1080 virtuels.
+   Dans la version finale : tes vraies images et vidéos.
+   ========================================================= */
+const VW = 1920, VH = 1080;
+const SG = '"Space Grotesk", "Helvetica Neue", Arial, sans-serif';
+const MONO = '"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace';
+const PENF = '"Caveat", "Segoe Print", "Bradley Hand", cursive';
+const C = { bone: '#E8E6E0', lichen: '#B0B9A8', olive: '#5C6B4E', forest: '#2E3529', gold: '#D9A35B', cedar: '#8A4B2F', mute: '#9AA392', dim: '#6B7465', ink: '#1A1A18' };
+let m = null; // contexte courant (moniteur ou tampon)
+const hasLS = 'letterSpacing' in CanvasRenderingContext2D.prototype;
+function F(sz, wt = 500, fam = SG, ls = 0) { m.font = `${wt} ${sz}px ${fam}`; if (hasLS) m.letterSpacing = ls ? ls + 'px' : '0px'; }
+function T(s, x, y, col, al = 'left', a = 1) { if (a <= 0) return; const ga = m.globalAlpha; m.globalAlpha = ga * a; m.fillStyle = col; m.textAlign = al; m.textBaseline = 'alphabetic'; m.fillText(s, x, y); m.globalAlpha = ga; }
+function fillBg(col) { m.fillStyle = col; m.fillRect(0, 0, VW, VH); }
+function rr(x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); m.beginPath(); m.moveTo(x + r, y); m.arcTo(x + w, y, x + w, y + h, r); m.arcTo(x + w, y + h, x, y + h, r); m.arcTo(x, y + h, x, y, r); m.arcTo(x, y, x + w, y, r); m.closePath(); }
+function wrap(text, maxW) { const words = text.split(' '); const out = []; let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (m.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; } if (line) out.push(line); return out; }
+function glow(x, y, r, col, a) { const g = m.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, rgba(col, a)); g.addColorStop(1, rgba(col, 0)); m.fillStyle = g; m.fillRect(x - r, y - r, r * 2, r * 2); }
+function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; }
+function letterbox(h) { if (h <= 0) return; m.fillStyle = '#000'; m.fillRect(0, 0, VW, h); m.fillRect(0, VH - h, VW, h); }
+function eyebrow(s, x, y, a = 1, col = C.gold) { F(20, 500, MONO, 4); T(s, x, y, col, 'left', a); F(20, 500, MONO, 0); }
+function vign(a = .5) { const g = m.createRadialGradient(VW / 2, VH / 2, VH * .35, VW / 2, VH / 2, VW * .7); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${a})`); m.fillStyle = g; m.fillRect(0, 0, VW, VH); }
+
+/* ---------- Ressources ---------- */
+const RES = {};
+function buildResources() {
+  // affiches de la galerie (dessinées par posters.js)
+  RES.post = {}; SITE.galerie.forEach(g => { RES.post[g.key] = posterCanvas(g.key); });
+  // Color Solidaire en calques séparés
+  const cols = ['#5C6B4E', '#D9A35B', '#C46A3C', '#D8E36A', '#8A4B2F', '#7d8fb0'];
+  const W = 400, H = 560, rr2 = rng(77);
+  RES.layers = [
+    makeCanvas(W, H, x => { x.fillStyle = '#E8E6E0'; x.fillRect(0, 0, W, H); speckle(x, W, H, 2500, .05); }),
+    makeCanvas(W, H, x => { for (let i = 0; i < 260; i++) { x.fillStyle = cols[i % 6]; x.globalAlpha = .15 + rr2() * .5; x.beginPath(); x.arc(W / 2 + (rr2() - .5) * W * 1.1, H * .38 + (rr2() - .5) * H * .6, 4 + rr2() * 26, 0, 7); x.fill(); } }),
+    makeCanvas(W, H, x => { x.fillStyle = '#2E3529'; x.font = `700 44px ${SG}`; x.fillText("COLOR'", 26, H * .8); x.fillText('SOLIDAIRE', 26, H * .8 + 44); }),
+    makeCanvas(W, H, x => { x.fillStyle = '#2E3529'; x.font = `500 16px ${SG}`; x.fillText('4 AVRIL 2027 · TRACY-LE-MONT', 28, H * .8 + 74); x.fillRect(28, H * .8 + 86, 120, 2); }),
+    makeCanvas(W, H, x => { x.font = `500 13px ${SG}`; x.fillStyle = 'rgba(26,26,24,.45)'; x.fillText('VISUEL PROVISOIRE', 22, 34); })
+  ];
+  RES.colorPoster = makeCanvas(W, H, x => RES.layers.forEach(l => x.drawImage(l, 0, 0)));
+  RES.colorGray = makeCanvas(W, H, x => { x.drawImage(RES.colorPoster, 0, 0); const d = x.getImageData(0, 0, W, H), p = d.data; for (let i = 0; i < p.length; i += 4) { const v = (p[i] * .3 + p[i + 1] * .59 + p[i + 2] * .11) * .92 + 14; p[i] = p[i + 1] = p[i + 2] = v; } x.putImageData(d, 0, 0); });
+  // bruit pour les écrans sans signal
+  RES.noise = makeCanvas(256, 256, x => { const d = x.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 90; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); });
+  // rayures « hors ligne »
+  RES.stripes = makeCanvas(80, 80, x => { x.fillStyle = '#1C1D1B'; x.fillRect(0, 0, 80, 80); x.strokeStyle = '#262724'; x.lineWidth = 18; for (let k = -80; k < 160; k += 40) { x.beginPath(); x.moveTo(k, 0); x.lineTo(k + 80, 80); x.stroke(); } });
+  // cartes du compte COM'9
+  const card = (bg, fg, title, sub) => makeCanvas(540, 960, x => { x.fillStyle = bg; x.fillRect(0, 0, 540, 960); speckle(x, 540, 960, 3000, .06); x.fillStyle = fg; x.font = `700 92px ${SG}`; wrapTo(x, title, 40, 520, 460, 96); x.font = `500 30px ${SG}`; x.globalAlpha = .8; wrapTo(x, sub, 40, 760, 460, 38); x.globalAlpha = 1; });
+  RES.cards = [card('#2E3529', '#D8E36A', "COM'9", 'Le compte de la classe, 2 à 3 fois par semaine.'), card('#D9A35B', '#1A1A18', 'Vlog #12', 'On prépare Color Solidaire.'), card('#E8E6E0', '#2E3529', 'Coulisses', 'Les affiches avant les affiches.'), card('#8A4B2F', '#E8E6E0', 'Trend', 'Neuf étudiants, un seul son.')];
+  // logo
+  RES.port = GLYPHS.port.map(d => new Path2D(d));
+  RES.sig = GLYPHS.sig.map(d => new Path2D(d)); RES.sigAll = new Path2D(); RES.sig.forEach(p => RES.sigAll.addPath(p));
+  const tmp = el('svg', { width: 1, height: 1, style: 'position:absolute;left:-9px;top:-9px' }, document.body);
+  RES.sigLen = GLYPHS.sig.map(d => el('path', { d }, tmp).getTotalLength());
+  const g = el('g', {}, tmp); GLYPHS.sig.forEach(d => el('path', { d }, g)); const b = g.getBBox(); RES.sigBox = { x: b.x, y: b.y, w: b.width, h: b.height };
+  tmp.remove();
+  RES.sigTotal = RES.sigLen.reduce((a, b) => a + b, 0);
+}
+function wrapTo(x, text, px, py, maxW, lh) { const words = text.split(' '); let line = '', y = py; for (const w of words) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { x.fillText(line, px, y); line = w; y += lh; } else line = t; } x.fillText(line, px, y); }
+
+/* Logo : PORTFOLIO + signature tracée (masque de trait, comme dans le cartouche) */
+let sigOff = null, sigX = null;
+function drawLogo(ox, oy, s, letterK, sigP, colL, colS, sigOnly = false) {
+  const VB = { x: 95, y: 230 };
+  if (!sigOnly) RES.port.forEach((p, i) => { const k = letterK(i); if (k <= 0) return; m.save(); m.globalAlpha *= k; m.translate(ox, oy + (1 - k) * 46); m.scale(s, s); m.translate(-VB.x, -VB.y); m.fillStyle = colL; m.fill(p); m.restore(); });
+  if (sigP <= 0) return;
+  const cv = m.canvas;
+  if (!sigOff || sigOff.width !== cv.width || sigOff.height !== cv.height) { sigOff = document.createElement('canvas'); sigOff.width = cv.width; sigOff.height = cv.height; sigX = sigOff.getContext('2d'); }
+  sigX.setTransform(1, 0, 0, 1, 0, 0); sigX.clearRect(0, 0, sigOff.width, sigOff.height);
+  sigX.setTransform(m.getTransform()); sigX.translate(ox, oy); sigX.scale(s, s); sigX.translate(-VB.x, -VB.y);
+  sigX.lineWidth = 9; sigX.lineCap = 'round'; sigX.lineJoin = 'round'; sigX.strokeStyle = '#fff';
+  let cum = 0; const tot = RES.sigTotal * sigP;
+  RES.sig.forEach((p, i) => { const L = RES.sigLen[i], k = clamp((tot - cum) / L); cum += L; if (k <= 0) return; sigX.setLineDash([L * k, L * 3]); sigX.lineDashOffset = 0; sigX.stroke(p); });
+  sigX.setLineDash([]); sigX.globalCompositeOperation = 'source-in'; sigX.fillStyle = colS; sigX.fill(RES.sigAll);
+  if (sigP > .97) { sigX.globalCompositeOperation = 'source-over'; sigX.beginPath(); sigX.arc(993.8, 374.6, 5.2 * eback(seg(sigP, .97, 1)), 0, 7); sigX.fill(); }
+  sigX.globalCompositeOperation = 'source-over';
+  m.save(); m.setTransform(1, 0, 0, 1, 0, 0); m.drawImage(sigOff, 0, 0); m.restore();
+}
+
+/* ---------- Petits décors réutilisés ---------- */
+function drawVlog(t, ox = 0) {
+  const g = m.createLinearGradient(0, 0, 0, VH); g.addColorStop(0, '#C9C2B0'); g.addColorStop(1, '#9E9784'); m.fillStyle = g; m.fillRect(0, 0, VW, VH);
+  m.fillStyle = '#E9E5D8'; m.fillRect(1260 + ox * .2, 120, 520, 420); m.fillStyle = 'rgba(255,248,226,.5)'; m.fillRect(1260 + ox * .2, 120, 520, 420);
+  m.strokeStyle = '#8D8674'; m.lineWidth = 10; m.strokeRect(1260 + ox * .2, 120, 520, 420); m.beginPath(); m.moveTo(1520 + ox * .2, 120); m.lineTo(1520 + ox * .2, 540); m.stroke();
+  m.fillStyle = '#F3F1EA'; m.fillRect(180 + ox * .3, 150, 780, 380); m.strokeStyle = '#B9B3A2'; m.lineWidth = 6; m.strokeRect(180 + ox * .3, 150, 780, 380);
+  F(64, 600, PENF); T("COLOR' SOLIDAIRE ?", 230 + ox * .3, 280, '#2E3529'); F(44, 500, PENF); T('→ affiches, flyers, banderole', 240 + ox * .3, 370, '#8A4B2F'); T('→ vlogs coulisses', 240 + ox * .3, 430, '#8A4B2F');
+  const ppl = [['#5C6B4E', 380], ['#8A4B2F', 760], ['#55677A', 1130], ['#86754A', 1480]];
+  ppl.forEach(([c, x], i) => { const sw = Math.sin(t * 1.4 + i * 1.7) * 8, xx = x + ox; m.fillStyle = c; rr(xx - 110, 640 + sw, 220, 460, 90); m.fill(); m.fillStyle = '#6E5A4A'; m.beginPath(); m.arc(xx + sw * .3, 580 + sw, 78, 0, 7); m.fill(); });
+  m.fillStyle = '#7A5A3E'; m.fillRect(0, 900, VW, 180); m.fillStyle = 'rgba(0,0,0,.18)'; m.fillRect(0, 900, VW, 14);
+}
+function drawField(t) {
+  for (let i = 0; i < 12; i++) { m.fillStyle = i % 2 ? '#2D4A2B' : '#31502E'; m.fillRect(i * 160, 0, 160, VH); }
+  m.strokeStyle = 'rgba(232,230,224,.7)'; m.lineWidth = 4;
+  for (let i = 1; i < 12; i++) { m.beginPath(); m.moveTo(i * 160, 0); m.lineTo(i * 160, VH); m.stroke(); }
+  m.lineWidth = 3; for (let i = 0; i < 60; i++) { const x = i * 32; [340, 740].forEach(y => { m.beginPath(); m.moveTo(x, y - 12); m.lineTo(x, y + 12); m.stroke(); }); }
+  F(64, 700); const nums = ['10', '20', '30', '40', '50', '40', '30', '20', '10']; nums.forEach((n, i) => { T(n, (i + 1.5) * 160 + 80 - 80, 150, 'rgba(232,230,224,.45)', 'center'); T(n, (i + 1.5) * 160, 980, 'rgba(232,230,224,.45)', 'center'); });
+}
+function ridge(yb, amp, col, seed, off, freq = .004) { const r = rng(seed); const ph = r() * 9; m.fillStyle = col; m.beginPath(); m.moveTo(0, VH); for (let x = 0; x <= VW + 20; x += 20) m.lineTo(x, yb - Math.abs(Math.sin((x + off) * freq + ph)) * amp - Math.sin((x + off) * freq * 2.7 + ph) * amp * .35); m.lineTo(VW, VH); m.fill(); }
+
+/* ---------- Les séquences ---------- */
+const state = { creilIdx: 0, speed: 100, phIdx: 0, multicam: -1, apresIdx: 0 };
+const ANG = () => SITE.parcours.map(p => ({ date: p.date.trim(), title: p.title, lieu: p.lieu, text: p.text })).concat([{ date: 'Hors ligne', title: 'La suite', lieu: 'Nouvelle-Zélande, Canada…', text: 'Ces images ne sont pas encore tournées.', off: true }]);
+const AFTER_FILES = ['Diplome_BTS_juin2027.mov', 'Interim_2027-2028.mov', 'PVT_Nouvelle-Zelande.mov', 'PVT_Canada.mov', 'Etudes_sport_business.mov', 'NFL_International.mov'];
+const NOTES = {
+  gen: 'le logo s’écrit pendant que le film démarre', qui: 'photo à faire ! lumière du soir', parcours: 'un angle de caméra = une étape', outils: 'le fader = mon niveau', color: 'la couleur revient comme la poudre du color run', com9: '16:9 → 9:16, le format du compte', creil: 'ralentir sur chaque affiche', ph1: 'montrer la méthode : les calques', ph2: 'l’oiseau bleu, fil rouge du livre', ph3: 'sous-titres jaunes, voix posée', video: 'caler le texte sur la musique', nfl: 'tableau de coach, tracé à la main', autres: 'tout le reste, rangé', apres: 'pas encore tourné…', export: 'fin : générique + contact'
+};
+
+const SCENES = {
+  gen(lt, d, t) {
+    fillBg('#0B0E0B'); glow(VW / 2, 500, 900, '#5C6B4E', .28);
+    const push = 1 + .045 * eio(seg(lt, 5, 14));
+    m.save(); m.translate(VW / 2, 540); m.scale(push, push); m.translate(-VW / 2, -540);
+    const W = 1100, s = W / 1255, ox = (VW - W) / 2, oy = 470 - 310 * s / 2 - 40;
+    drawLogo(ox, oy, s, i => eo(seg(lt, .35 + i * .08, 1.25 + i * .08)), seg(lt, 1.5, 5.4), '#5C6B4E', C.bone);
+    F(22, 500, MONO, 6); T('UN MONTAGE D’AXEL FRISE', VW / 2, 760, C.lichen, 'center', seg(lt, 5.2, 6.6));
+    F(18, 400, MONO, 5); T('BTS COMMUNICATION · SESSION 2027', VW / 2, 800, C.dim, 'center', seg(lt, 5.8, 7.2));
+    m.restore();
+    letterbox(eo(seg(lt, 0, 1.4)) * 120);
+    if (lt > 11.5) { m.fillStyle = `rgba(0,0,0,${eio(seg(lt, 11.5, 14))})`; m.fillRect(0, 0, VW, VH); }
+  },
+
+  qui(lt, d, t) {
+    fillBg('#121612');
+    // repères de titre sûr
+    m.save(); m.strokeStyle = 'rgba(176,185,168,.16)'; m.lineWidth = 2; m.setLineDash([10, 10]); m.strokeRect(96, 54, VW - 192, VH - 108); m.strokeRect(192, 108, VW - 384, VH - 216); m.setLineDash([]);
+    m.beginPath(); m.moveTo(VW / 2 - 20, VH / 2); m.lineTo(VW / 2 + 20, VH / 2); m.moveTo(VW / 2, VH / 2 - 20); m.lineTo(VW / 2, VH / 2 + 20); m.stroke(); m.restore();
+    F(14, 400, MONO, 3); T('TITRE SÛR', 200, 132, 'rgba(176,185,168,.35)');
+    // portrait provisoire
+    const px = 200, py = 170, pw = 600, ph = 740, kb = 1 + .06 * lt / d;
+    m.save(); rr(px, py, pw, ph, 6); m.clip();
+    m.translate(px + pw / 2, py + ph / 2); m.scale(kb, kb); m.translate(-(px + pw / 2), -(py + ph / 2));
+    const g = m.createLinearGradient(px, py, px + pw, py + ph); g.addColorStop(0, '#46553C'); g.addColorStop(1, '#1D241B'); m.fillStyle = g; m.fillRect(px, py, pw, ph);
+    glow(px + pw * .75, py + ph * .25, 420, '#D9A35B', .28);
+    m.fillStyle = '#263022'; m.beginPath(); m.arc(px + pw / 2, py + 330, 118, 0, 7); m.fill(); rr(px + 90, py + 470, pw - 180, 420, 160); m.fill();
+    m.restore();
+    m.strokeStyle = C.gold; m.lineWidth = 3; [[px, py, 1, 1], [px + pw, py, -1, 1], [px, py + ph, 1, -1], [px + pw, py + ph, -1, -1]].forEach(([x, y, sx, sy]) => { m.beginPath(); m.moveTo(x, y + 34 * sy); m.lineTo(x, y); m.lineTo(x + 34 * sx, y); m.stroke(); });
+    F(18, 500, MONO, 4); T('PHOTO À VENIR', px + 30, py + ph - 56, C.lichen, 'left', .8); F(15, 400, MONO, 2); T('plan poitrine · lumière du soir', px + 30, py + ph - 28, C.dim);
+    // bloc texte
+    const X = 900;
+    eyebrow('QUI JE SUIS', X, 250, seg(lt, .2, .9));
+    F(150, 700, SG, -2); const name = 'Axel Frise'; let cx = X;
+    m.save(); m.beginPath(); m.rect(X - 10, 250, 1000, 175); m.clip();
+    for (let i = 0; i < name.length; i++) { const ch = name[i], k = eo(seg(lt, .5 + i * .06, 1.4 + i * .06)); T(ch, cx, 400 + (1 - k) * 160, C.bone); cx += m.measureText(ch).width; }
+    m.restore();
+    F(30, 400); const lines = wrap(strip(SITE.pitch), 860);
+    lines.forEach((ln, i) => { const k = seg(lt, 2.4 + i * .5, 3.3 + i * .5); if (k <= 0) return; m.save(); m.beginPath(); m.rect(X, 440 + i * 44, 900 * eo(k), 50); m.clip(); T(ln, X, 476 + i * 44, '#D6D4CC'); m.restore(); });
+    let y = 476 + lines.length * 44 + 40, x = X; F(24, 500);
+    SITE.qualites.forEach((q, i) => { const k = eback(seg(lt, 7.5 + i * .45, 8.3 + i * .45)); if (k <= 0) return; const w = m.measureText(q).width + 40; if (x + w > 1800) { x = X; y += 64; } m.save(); m.translate(x + w / 2, y - 8); m.scale(k, k); m.translate(-(x + w / 2), -(y - 8)); rr(x, y - 34, w, 52, 26); m.strokeStyle = C.olive; m.lineWidth = 2; m.stroke(); m.fillStyle = 'rgba(92,107,78,.18)'; m.fill(); T(q, x + 20, y, C.lichen); m.restore(); x += w + 14; });
+    const k3 = seg(lt, 11.5, 13.5); if (k3 > 0) { F(44, 600, PENF); const cap = SITE.cap; m.save(); m.beginPath(); m.rect(X, y + 50, 1000 * eo(k3), 90); m.clip(); T(cap, X, y + 110, C.gold); m.restore(); const w = Math.min(860, m.measureText(cap).width); m.strokeStyle = C.gold; m.lineWidth = 3; m.beginPath(); m.moveTo(X, y + 126); m.quadraticCurveTo(X + w / 2, y + 136, X + w * eo(seg(lt, 13, 15)), y + 124); m.stroke(); }
+  },
+
+  parcours(lt, d, t) {
+    fillBg('#0A0C0A');
+    const A = ANG(), gap = 10, cw = (VW - 40 - gap * 2) / 3, ch = (VH - 40 - gap) / 2;
+    const cell = i => ({ x: 20 + (i % 3) * (cw + gap), y: 20 + Math.floor(i / 3) * (ch + gap), w: cw, h: ch });
+    const slot = 6.6, s0 = 2.4; let act = -1, z = 0, hi = 0;
+    for (let i = 0; i < 5; i++) { const a = s0 + i * slot; if (lt >= a && lt < a + slot) { act = i; hi = seg(lt, a, a + .5); z = eio(seg(lt, a + .5, a + 1.3)) * (1 - eio(seg(lt, a + 5.6, a + 6.4))); } }
+    state.multicam = act;
+    A.forEach((p, i) => { if (i === act && z > 0) return; const k = eo(seg(lt, i * .18, .7 + i * .18)), c = cell(i); m.save(); m.globalAlpha = k; m.translate(c.x + c.w / 2, c.y + c.h / 2); m.scale(.92 + .08 * k, .92 + .08 * k); m.translate(-(c.x + c.w / 2), -(c.y + c.h / 2)); drawAngle(i, p, c, 0, lt, t, i === act ? hi : 0); m.restore(); });
+    if (act >= 0 && z > 0) { const c = cell(act), r = { x: lerp(c.x, 0, z), y: lerp(c.y, 0, z), w: lerp(c.w, VW, z), h: lerp(c.h, VH, z) }; drawAngle(act, A[act], r, z, lt - (s0 + act * slot), t, 1); }
+    if (z < .5) { F(16, 500, MONO, 4); T('MULTICAM · 6 ANGLES · PARCOURS', 30, VH - 4, C.dim, 'left', 0); }
+  },
+
+  outils(lt, d, t) {
+    fillBg('#0E110E');
+    eyebrow('LA CAISSE À OUTILS', 120, 120, seg(lt, .1, .8));
+    F(56, 700); T('Console de mixage', 120, 190, C.bone, 'left', seg(lt, .3, 1));
+    F(36, 600, PENF); T('niveaux provisoires, à régler', 1800, 190, C.lichen, 'right', seg(lt, 1, 2));
+    const tools = SITE.outils, lv = [.86, .8, .64, .56, .84, .74, .62, .5], n = tools.length, gap = 22, sw = (1680 - gap * (n - 1)) / n;
+    tools.forEach((name, i) => {
+      const x = 120 + i * (sw + gap), y0 = 240, k = eback(seg(lt, .6 + i * .28, 1.7 + i * .28)), ap = seg(lt, .2 + i * .1, .6 + i * .1);
+      m.save(); m.globalAlpha = ap;
+      rr(x, y0, sw, 760, 10); m.fillStyle = '#171C16'; m.fill(); m.strokeStyle = '#2A3127'; m.lineWidth = 2; m.stroke();
+      // potentiomètre
+      const kx = x + sw / 2, ky = y0 + 62, ang = -2.3 + (i % 5) * .9; m.fillStyle = '#242B22'; m.beginPath(); m.arc(kx, ky, 30, 0, 7); m.fill(); m.strokeStyle = C.lichen; m.lineWidth = 4; m.beginPath(); m.moveTo(kx, ky); m.lineTo(kx + Math.cos(ang) * 24, ky + Math.sin(ang) * 24); m.stroke();
+      // vu-mètre
+      const L = clamp(lv[i] * k + (k > .9 ? Math.sin(t * 13 + i * 2.1) * .035 + Math.sin(t * 7.3 + i) * .02 : 0), 0, 1.02), segs = 22, mx = x + 26, my0 = y0 + 130, mh = 520;
+      for (let s = 0; s < segs; s++) { const on = (s + 1) / segs <= L, yy = my0 + mh - (s + 1) * (mh / segs); m.fillStyle = on ? (s > 18 ? C.cedar : s > 14 ? C.gold : s > 7 ? C.lichen : C.olive) : '#20261E'; m.fillRect(mx, yy + 3, 22, mh / segs - 6); }
+      // fader
+      const fx = x + sw - 56; m.fillStyle = '#0B0D0B'; m.fillRect(fx - 3, my0, 6, mh); const fy = my0 + mh - mh * lv[i] * Math.min(1, k);
+      rr(fx - 26, fy - 16, 52, 32, 4); m.fillStyle = C.bone; m.fill(); m.fillStyle = '#1A1A18'; m.fillRect(fx - 20, fy - 1, 40, 2);
+      F(22, 500); T(name, x + sw / 2, y0 + 712, C.bone, 'center');
+      F(16, 400, MONO); T(`${Math.round((lv[i] * Math.min(1, k) - 1) * 24)} dB`, x + sw / 2, y0 + 742, C.dim, 'center');
+      m.restore();
+    });
+  },
+
+  color(lt, d, t) {
+    fillBg('#0E110E');
+    const P = RES.colorPoster, h = 860, w = h * P.width / P.height, px = 250, py = 110;
+    const k = smooth(seg(lt, 2.2, 15));
+    m.drawImage(RES.colorGray, px, py, w, h);
+    const cx = px + w * (.42 + .18 * Math.sin(lt * .5)), cy = py + h * (.4 + .12 * Math.cos(lt * .4)), r = k * 1150;
+    if (k > 0) { m.save(); m.beginPath(); m.arc(cx, cy, r, 0, 7); m.clip(); m.drawImage(P, px, py, w, h); m.restore(); }
+    if (k > 0 && k < 1) {
+      const cols = ['#5C6B4E', '#D9A35B', '#C46A3C', '#D8E36A', '#8A4B2F', '#7d8fb0'];
+      for (let j = 0; j < 110; j++) { const a = j * 2.399 + lt * .3, rr2 = r + 18 + (j % 9) * 16 + Math.sin(t * 3 + j) * 9, x = cx + Math.cos(a) * rr2, y = cy + Math.sin(a) * rr2; m.fillStyle = rgba(cols[j % 6], .5 * (1 - k * .6)); m.beginPath(); m.arc(x, y, 5 + (j % 5) * 3, 0, 7); m.fill(); }
+      m.save(); m.setLineDash([12, 10]); m.strokeStyle = rgba(C.gold, .8 * (1 - k)); m.lineWidth = 3; m.beginPath(); m.arc(cx, cy, Math.max(30, r), 0, 7); m.stroke(); m.restore();
+    }
+    const X = 1060; eyebrow('ÉCOLE · ÉTALONNAGE', X, 200, seg(lt, .3, 1));
+    F(78, 700); T('Color Solidaire', X, 290, C.bone, 'left', seg(lt, .8, 2));
+    F(26, 400); T('Color run caritatif · 4 avril 2027 · Tracy-le-Mont', X, 340, C.mute, 'left', seg(lt, 1.2, 2.4));
+    const wl = ['Noirs', 'Tons moyens', 'Hautes lumières'];
+    wl.forEach((n, i) => { const wx = X + 110 + i * 260, wy = 560, wr = 100, a = seg(lt, 1.5 + i * .25, 2.3 + i * .25); if (a <= 0) return; m.save(); m.globalAlpha = a;
+      if (m.createConicGradient) { const cg = m.createConicGradient(0, wx, wy); ['#C46A3C', '#D8E36A', '#5C6B4E', '#2F7E8A', '#7d8fb0', '#B5482E', '#C46A3C'].forEach((c2, j) => cg.addColorStop(j / 6, c2)); m.fillStyle = cg; } else m.fillStyle = '#5C6B4E';
+      m.beginPath(); m.arc(wx, wy, wr, 0, 7); m.fill(); const rg = m.createRadialGradient(wx, wy, 0, wx, wy, wr); rg.addColorStop(0, 'rgba(30,34,28,1)'); rg.addColorStop(1, `rgba(30,34,28,${.75 - .5 * k})`); m.fillStyle = rg; m.fill();
+      m.strokeStyle = '#3A4336'; m.lineWidth = 3; m.stroke(); const da = [-.6, 2.2, 1.1][i], dr = wr * .55 * k; m.fillStyle = C.bone; m.beginPath(); m.arc(wx + Math.cos(da) * dr, wy + Math.sin(da) * dr, 9, 0, 7); m.fill();
+      F(18, 500, MONO, 2); T(n.toUpperCase(), wx, wy + wr + 40, C.mute, 'center'); m.restore(); });
+    const sx = X, sy = 790, sw = 740; m.fillStyle = '#20261E'; rr(sx, sy, sw, 10, 5); m.fill(); m.fillStyle = C.gold; rr(sx, sy, sw * k, 10, 5); m.fill(); m.fillStyle = C.bone; m.beginPath(); m.arc(sx + sw * k, sy + 5, 13, 0, 7); m.fill();
+    F(20, 500, MONO, 2); T(`SATURATION ${Math.round(k * 100)} %`, sx, sy - 22, C.lichen);
+    F(44, 600, PENF); T('Projet phare : version longue à 03:24 →', X, 930, C.gold, 'left', seg(lt, 16, 17.5));
+  },
+
+  com9(lt, d, t) {
+    fillBg('#000');
+    const fx = Math.sin(lt * .55) * 170 * (1 - seg(lt, 8, 10)), rk = eio(seg(lt, 3.2, 5.6)), ph = eio(seg(lt, 8, 11.5));
+    const b0 = { x: 960 + fx - 304, y: 0, w: 608, h: 1080 }, b1 = { x: 700 - 253, y: 90, w: 506, h: 900 };
+    const B = { x: lerp(b0.x, b1.x, ph), y: lerp(b0.y, b1.y, ph), w: lerp(b0.w, b1.w, ph), h: lerp(b0.h, b1.h, ph) };
+    if (ph < 1) { m.save(); m.globalAlpha = 1 - ph; drawVlog(t); m.restore(); m.fillStyle = `rgba(0,0,0,${.68 * rk})`; m.beginPath(); m.rect(0, 0, VW, VH); m.rect(B.x + B.w, B.y, -B.w, B.h); m.fill('evenodd'); }
+    // contenu du cadre 9:16
+    m.save(); rr(B.x, B.y, B.w, B.h, 48 * ph); m.clip();
+    if (lt < 12.2) { const sc = B.h / VH; m.translate(B.x + B.w / 2, B.y); m.scale(sc, sc); m.translate(-(960 + fx), 0); drawVlog(t); }
+    else { const u = (lt - 12.2) / 3.4, i = Math.floor(u) % 4, f = u - Math.floor(u), sl = eio(seg(f, .82, 1)); const c1 = RES.cards[i], c2 = RES.cards[(i + 1) % 4]; m.drawImage(c1, B.x - sl * B.w, B.y, B.w, B.h); if (sl > 0) m.drawImage(c2, B.x + B.w - sl * B.w, B.y, B.w, B.h);
+      for (let s = 0; s < 4; s++) { const fill = s < i ? 1 : s === i ? f : 0; m.fillStyle = 'rgba(255,255,255,.35)'; rr(B.x + 20 + s * (B.w - 40) / 4, B.y + 22, (B.w - 40) / 4 - 8, 5, 2); m.fill(); m.fillStyle = '#fff'; rr(B.x + 20 + s * (B.w - 40) / 4, B.y + 22, ((B.w - 40) / 4 - 8) * fill, 5, 2); m.fill(); }
+      F(22, 500); T('@com9.bts', B.x + 24, B.y + 66, '#fff'); }
+    m.restore();
+    if (ph > 0) { rr(B.x - 14, B.y - 14, B.w + 28, B.h + 28, 62 * ph); m.strokeStyle = rgba('#2C2C2A', ph); m.lineWidth = 16; m.stroke(); rr(B.x + B.w / 2 - 60, B.y - 2, 120, 26, 13); m.fillStyle = rgba('#000', ph); m.fill(); }
+    if (rk > 0 && ph < 1) { m.save(); m.setLineDash([16, 12]); m.strokeStyle = rgba(C.gold, rk * (1 - ph)); m.lineWidth = 4; m.strokeRect(B.x, B.y + 2, B.w, B.h - 4); m.restore(); F(22, 500, MONO, 2); T('RECADRAGE AUTO 16:9 → 9:16', B.x + B.w + 24, 70, C.gold, 'left', rk * (1 - ph)); }
+    if (ph < .3) { const bl = Math.sin(t * 6) > 0; m.fillStyle = bl ? '#D0453A' : 'rgba(208,69,58,.3)'; m.beginPath(); m.arc(60, 60, 12, 0, 7); m.fill(); F(22, 500, MONO); T(`REC ${tcode(764 + lt).slice(3)}`, 84, 68, '#fff', 'left', 1 - ph * 3); }
+    const tx = 1100, ta = seg(lt, 11, 12.6); if (ta > 0) { eyebrow('ÉCOLE · PROJET DE CLASSE', tx, 300, ta); F(130, 700); T('COM’9', tx, 440, C.bone, 'left', ta); F(28, 400); wrap(SITE.ecole.find(e => e.key === 'com9').text + ' ' + SITE.projets.com9.sections[0][1], 700).forEach((l, i) => T(l, tx, 510 + i * 42, '#CFCDC6', 'left', seg(lt, 11.6 + i * .2, 12.6 + i * .2))); }
+  },
+
+  creil(lt, d, t) {
+    fillBg('#0B0D0B');
+    const n = SITE.galerie.length, slot = d / n, i = clamp(Math.floor(lt / slot), 0, n - 1), s = lt - i * slot;
+    const fAt = q => { const ii = clamp(Math.floor(q / slot), 0, n - 1), ss = q - ii * slot; return ii - 1 + eio(clamp(ss / 1.3)); };
+    const f = fAt(lt), v = (fAt(lt + .03) - fAt(lt)) / .03, sp = 640;
+    state.creilIdx = i; state.speed = Math.round(Math.abs(v) > .02 ? 100 + Math.abs(v) * 260 : 20 + 10 * Math.sin(lt));
+    // pellicule
+    m.fillStyle = '#050605'; m.fillRect(0, 0, VW, 74); m.fillRect(0, VH - 74, VW, 74);
+    const hoff = ((f * sp) % 60 + 60) % 60; m.fillStyle = '#1C211B'; for (let x = -hoff; x < VW + 60; x += 60) { rr(x + 14, 22, 30, 30, 5); m.fill(); rr(x + 14, VH - 52, 30, 30, 5); m.fill(); }
+    F(16, 500, MONO, 3); T('VILLE DE CREIL · AFFICHES', 30, 66, C.dim);
+    SITE.galerie.forEach((g, j) => {
+      const dx = j - f; if (Math.abs(dx) > 2.3) return; const img = RES.post[g.key];
+      let sc = 1 - .3 * Math.min(1, Math.abs(dx)); if (j === i) sc *= 1 + .03 * seg(s, 1.3, slot);
+      const h = 780 * sc, w = h * img.width / img.height, x = 960 + dx * sp - w / 2, y = 540 - h / 2, al = 1 - .6 * Math.min(1, Math.abs(dx));
+      if (Math.abs(v) > .25) { for (let k = 4; k >= 1; k--) { m.globalAlpha = al * .1; m.drawImage(img, x - Math.sign(v) * k * Math.min(70, Math.abs(v) * 30), y, w, h); } }
+      m.globalAlpha = al; m.fillStyle = 'rgba(0,0,0,.5)'; m.fillRect(x + 14, y + 18, w, h); m.drawImage(img, x, y, w, h); m.globalAlpha = 1;
+    });
+    const l3 = eo(seg(s, 1.8, 2.5)) * (1 - eo(seg(s, slot - .9, slot - .3)));
+    if (l3 > 0) { const g = SITE.galerie[i]; m.save(); m.beginPath(); m.rect(100, 830, 840 * l3, 140); m.clip(); m.fillStyle = 'rgba(30,36,28,.94)'; m.fillRect(100, 830, 840, 140); m.fillStyle = C.gold; m.fillRect(100, 830, 8, 140); F(38, 600); T(g.title.length > 38 ? g.title.slice(0, 37) + '…' : g.title, 136, 892, C.bone); F(20, 400, MONO, 1); T(`${g.client} · ${g.date}`, 136, 936, C.lichen); m.restore(); }
+    F(22, 500, MONO, 3); T(`AFFICHE ${i + 1} / ${n}`, VW - 40, 130, C.lichen, 'right'); T(`VITESSE ${state.speed} %`, VW - 40, 166, Math.abs(v) > .02 ? C.gold : C.dim, 'right');
+    F(38, 600, PENF); T('clic : ouvrir la fiche', VW - 60, 960, C.lichen, 'right', seg(s, 2.6, 3.4) * (1 - seg(s, slot - .8, slot - .3)));
+  },
+
+  ph1(lt, d, t) {
+    fillBg('#0E110E'); const fg = m.createLinearGradient(0, 600, 0, VH); fg.addColorStop(0, 'rgba(92,107,78,0)'); fg.addColorStop(1, 'rgba(92,107,78,.12)'); m.fillStyle = fg; m.fillRect(0, 600, VW, 480);
+    const k1 = eio(seg(lt, .8, 3)) * (1 - eio(seg(lt, 16, 18.5))), k2 = eio(seg(lt, 2.4, 4.8)) * (1 - eio(seg(lt, 14.8, 17.4)));
+    const cx = 640, cy = 600, w = 330, h = 462, a = lerp(1, .88, k1), b = lerp(0, .2, k1), c = lerp(0, -.4, k1), dd = lerp(1, .8, k1);
+    const names = [['Fond', 'bone, papier légèrement grainé'], ['Poudre', '6 teintes de la charte'], ['Titre', 'typo de la charte, 44 pt'], ['Infos pratiques', 'date, lieu, filet'], ['Mention', 'visuel provisoire']];
+    const anchors = [];
+    RES.layers.forEach((L, li) => { const off = (li - 2) * k2, ox = off * 70, oy = off * -96; m.save(); m.translate(cx + ox, cy + oy); m.transform(a, b, c, dd, 0, 0);
+      if (li === 0) { m.shadowColor = 'rgba(0,0,0,.55)'; m.shadowBlur = 40; m.shadowOffsetY = 20; }
+      m.globalAlpha = li === 0 ? 1 : 1; m.drawImage(L, -w / 2, -h / 2, w, h); m.shadowColor = 'transparent';
+      if (k2 > .2) { m.strokeStyle = rgba(C.lichen, .55 * k2); m.lineWidth = 2; m.strokeRect(-w / 2, -h / 2, w, h); }
+      const tr = m.getTransform(), base = m.canvas.width / VW; const p = new DOMPoint(w / 2, -h / 2 + 40).matrixTransform(tr); anchors.push({ x: p.x / base, y: p.y / base }); m.restore(); });
+    names.forEach(([n, s2], li) => { const al = seg(lt, 5 + li * .35, 5.6 + li * .35) * (1 - seg(lt, 14.2, 14.9)); if (al <= 0) return; const ly = 250 + (4 - li) * 128, lx = 1280, an = anchors[li];
+      m.strokeStyle = rgba(C.gold, .8 * al); m.lineWidth = 2; m.beginPath(); m.moveTo(an.x, an.y); m.lineTo(lx - 40, ly - 12); m.lineTo(lx - 12, ly - 12); m.stroke(); m.fillStyle = rgba(C.gold, al); m.beginPath(); m.arc(an.x, an.y, 6, 0, 7); m.fill();
+      F(16, 500, MONO, 3); T(`CALQUE ${li + 1}`, lx, ly - 20, C.gold, 'left', al); F(30, 600); T(n, lx, ly + 16, C.bone, 'left', al); F(20, 400); T(s2, lx, ly + 46, C.mute, 'left', al); });
+    eyebrow('PROJET PHARE 1 / 3', 120, 150, seg(lt, .2, .9)); F(58, 700); T('Color Solidaire', 120, 220, C.bone, 'left', seg(lt, .4, 1.2)); F(18, 500, MONO, 3); T('VUE ÉCLATÉE · 5 CALQUES', 120, 262, C.dim, 'left', seg(lt, .6, 1.4));
+  },
+
+  ph2(lt, d, t) {
+    fillBg('#13140F'); const tg = m.createLinearGradient(0, 700, 0, VH); tg.addColorStop(0, '#13140F'); tg.addColorStop(1, '#2A2418'); m.fillStyle = tg; m.fillRect(0, 700, VW, 380);
+    const pw = 600, ph = 500, sx = 1060, sy = 300; // dos du livre en sx
+    const turns = [6.6, 13.2], td = 1.3; let sp = 0, tp = -1; if (lt >= turns[1] + td) sp = 2; else if (lt >= turns[1]) { sp = 1; tp = (lt - turns[1]) / td; } else if (lt >= turns[0] + td) sp = 1; else if (lt >= turns[0]) { sp = 0; tp = (lt - turns[0]) / td; }
+    m.fillStyle = 'rgba(0,0,0,.45)'; m.fillRect(sx - pw - 6, sy + 20, pw * 2 + 12, ph + 10);
+    const L = (spr, x, w2) => drawPage(spr, 0, x, sy, w2, ph), Rp = (spr, x, w2) => drawPage(spr, 1, x, sy, w2, ph);
+    if (tp < 0) { L(sp, sx - pw, pw); Rp(sp, sx, pw); }
+    else { L(sp, sx - pw, pw); Rp(sp + 1, sx, pw); const e = eio(tp); if (e < .5) { const w2 = pw * (1 - e * 2); Rp(sp, sx, w2); m.fillStyle = `rgba(0,0,0,${.35 * e * 2})`; m.fillRect(sx, sy, w2, ph); } else { const w2 = pw * (e * 2 - 1); drawPage(sp + 1, 0, sx - w2, sy, w2, ph); m.fillStyle = `rgba(0,0,0,${.35 * (2 - e * 2)})`; m.fillRect(sx - w2, sy, w2, ph); } }
+    m.fillStyle = 'rgba(0,0,0,.25)'; m.fillRect(sx - 3, sy, 6, ph);
+    // l'oiseau bleu sur sa trajectoire d'images clés
+    if (tp < 0) { const KP = [[[ -520, 120], [-300, 60], [-120, 200], [140, 90]], [[-480, 300], [-200, 140], [200, 220], [460, 80]], [[-420, 90], [-160, 260], [180, 160], [500, 280]]][sp];
+      const loc = sp === 0 ? lt : sp === 1 ? lt - turns[0] - td : lt - turns[1] - td, u = eio(seg(loc, .4, 5));
+      const pts = KP.map(([x, y]) => [sx + x, sy + y]);
+      m.save(); m.setLineDash([10, 10]); m.strokeStyle = rgba(C.gold, .9); m.lineWidth = 3; m.beginPath(); m.moveTo(...pts[0]); for (let q = 1; q < pts.length; q++) { const p0 = pts[q - 1], p1 = pts[q]; m.quadraticCurveTo((p0[0] + p1[0]) / 2, Math.min(p0[1], p1[1]) - 60, p1[0], p1[1]); } m.stroke(); m.restore();
+      const segN = pts.length - 1, fu = u * segN, qi = Math.min(segN - 1, Math.floor(fu)), qu = fu - qi, p0 = pts[qi], p1 = pts[qi + 1], cxp = (p0[0] + p1[0]) / 2, cyp = Math.min(p0[1], p1[1]) - 60;
+      const bx = (1 - qu) * (1 - qu) * p0[0] + 2 * (1 - qu) * qu * cxp + qu * qu * p1[0], by = (1 - qu) * (1 - qu) * p0[1] + 2 * (1 - qu) * qu * cyp + qu * qu * p1[1];
+      pts.forEach(([x, y], q) => { const on = fu >= q - .02; m.save(); m.translate(x, y); m.rotate(Math.PI / 4); m.fillStyle = on ? C.gold : '#13140F'; m.strokeStyle = C.gold; m.lineWidth = 3; m.fillRect(-9, -9, 18, 18); m.strokeRect(-9, -9, 18, 18); m.restore(); });
+      drawBird(bx, by, t, p1[0] < p0[0]);
+    }
+    eyebrow('PROJET PHARE 2 / 3', 120, 150, seg(lt, .2, .9)); F(58, 700); T('Les p’tits Creillois', 120, 220, C.bone, 'left', seg(lt, .4, 1.2));
+    F(40, 600, PENF); T('Un oiseau bleu se cache à chaque page.', 120, 272, C.lichen, 'left', seg(lt, .8, 1.8));
+    F(18, 500, MONO, 3); T(`DOUBLE PAGE ${sp + 1} / 3 · TRAJECTOIRE À 4 IMAGES CLÉS`, VW - 80, 150, C.dim, 'right', seg(lt, .6, 1.4));
+  },
+
+  ph3(lt, d, t) {
+    const g = m.createLinearGradient(0, 0, 0, VH); g.addColorStop(0, '#1A2430'); g.addColorStop(.45, '#7C5A5E'); g.addColorStop(.7, '#D88E5C'); g.addColorStop(1, '#E9B676'); m.fillStyle = g; m.fillRect(0, 0, VW, VH);
+    glow(1250, 640, 420, '#FFD9A0', .55); m.fillStyle = '#FFE6B8'; m.beginPath(); m.arc(1250, 640, 46, 0, 7); m.fill();
+    ridge(700, 230, '#56425A', 3, lt * 12); ridge(760, 170, '#3C2F45', 5, lt * 26); m.fillStyle = '#C58A66'; m.fillRect(0, 760, VW, 120); m.fillStyle = 'rgba(255,220,170,.35)'; for (let i = 0; i < 18; i++) { m.fillRect(1250 - 160 + Math.sin(t * 2 + i) * 40, 770 + i * 6, 320 - i * 12, 2); } ridge(900, 90, '#24202A', 9, lt * 60, .006);
+    const vx = 300 + lt * 34; m.fillStyle = '#141216'; rr(vx, 870, 120, 52, 10); m.fill(); m.fillRect(vx + 70, 852, 46, 30); m.beginPath(); m.arc(vx + 26, 922, 13, 0, 7); m.arc(vx + 94, 922, 13, 0, 7); m.fill();
+    const bar = 138; letterbox(bar);
+    F(18, 500, MONO, 4); const ser = ['THE PLAN', 'NZ FILES', 'PVT GUIDE', 'THE JOURNEY'], ci = clamp(Math.floor(lt / 5), 0, 3); let sx = VW / 2 - 470; ser.forEach((s, i) => { T(s, sx, 80, i === ci ? C.gold : C.dim); sx += m.measureText(s).width + 60; });
+    const SUBS = [[1.4, 5.4, 'Un an d’intérim pour financer le départ.'], [5.9, 9.9, 'Puis la Nouvelle-Zélande, en van.'], [10.4, 14.4, 'Le Canada ensuite, et un anglais naturel.'], [14.9, 19.6, 'Au bout du chemin : un documentaire.']];
+    SUBS.forEach(([a, b, s]) => { if (lt < a || lt > b) return; const words = s.split(' '), n = Math.ceil(words.length * seg(lt, a, a + (b - a) * .55)); const txt = words.slice(0, n).join(' '); F(46, 500); const w = m.measureText(s).width; m.fillStyle = 'rgba(0,0,0,.82)'; m.fillRect(VW / 2 - w / 2 - 22, 852, w + 44, 70); T(txt, VW / 2 - w / 2, 903, '#F2D64B'); });
+    m.fillStyle = 'rgba(217,163,91,.7)'; for (let x = 40; x < VW - 40; x += 10) { const a = (Math.sin(x * .05 + t * 9) * .5 + .5) * (Math.sin(x * .013 - t * 3) * .5 + .5) * (Math.abs(x - VW / 2) < 400 ? 1 : .45); const hh = 6 + a * 46; m.fillRect(x, VH - bar / 2 - hh / 2, 5, hh); }
+    m.fillStyle = C.bone; m.fillRect(VW / 2 - 1, VH - bar + 18, 2, bar - 36);
+    const ta = seg(lt, .4, 1.2) * (1 - seg(lt, 6.5, 7.5)); eyebrow('PROJET PHARE 3 / 3', 120, 230, ta); F(64, 700); T('La Voix Off', 120, 304, C.bone, 'left', ta); F(18, 500, MONO, 3); T('COMPTE TIKTOK · EN CONSTRUCTION', 120, 346, C.lichen, 'left', ta);
+  },
+
+  video(lt, d, t) {
+    const tz = seg(lt, 9.6, 10.8);
+    if (tz < 1) { m.save(); m.globalAlpha = 1 - tz;
+      const k = (Math.sin(t * .4) + 1) / 2, g = m.createLinearGradient(0, 0, VW, VH); g.addColorStop(0, '#173f78'); g.addColorStop(.5 + k * .3, '#2f6fb3'); g.addColorStop(1, '#d0397a'); m.fillStyle = g; m.fillRect(0, 0, VW, VH);
+      m.fillStyle = 'rgba(255,255,255,.12)'; for (let i = 0; i < 7; i++) { m.beginPath(); m.arc((t * 120 + i * 330) % (VW + 300) - 150, 540 + Math.sin(t + i) * 200, 120, 0, 7); m.fill(); }
+      const beat = 1 + .05 * Math.pow(Math.max(0, Math.sin(t * Math.PI * 2 * 1.1)), 10); m.save(); m.translate(200, 520); m.scale(beat, beat); F(210, 700); T('Creil', 0, 0, '#fff'); T('c’est l’été', 0, 210, '#fff'); m.restore();
+      F(20, 500, MONO, 4); T('TEASER · VILLE DE CREIL · RÉALISÉ DANS PLAYPLAY', 200, 160, 'rgba(255,255,255,.8)');
+      m.fillStyle = 'rgba(0,0,0,.35)'; m.fillRect(0, VH - 90, VW, 90); m.fillStyle = 'rgba(255,255,255,.25)'; m.fillRect(120, VH - 48, VW - 240, 6); m.fillStyle = '#fff'; m.fillRect(120, VH - 48, (VW - 240) * clamp(lt / 9.6), 6); m.beginPath(); m.arc(120 + (VW - 240) * clamp(lt / 9.6), VH - 45, 11, 0, 7); m.fill();
+      F(20, 500, MONO); T(`00:${String(Math.floor(lt * 2)).padStart(2, '0')} / 00:20`, VW - 120, VH - 62, '#fff', 'right'); m.restore(); }
+    if (tz > 0) { m.save(); m.globalAlpha = tz; fillBg('#0B0D0B'); eyebrow('VLOGS COM’9 · 2 À 3 PAR SEMAINE', 120, 120, 1);
+      [0, 1, 2].forEach(i => { const w = 400, h = 711, x = 300 + i * 470, y = 200, k = eo(seg(lt, 10.2 + i * .3, 11.2 + i * .3)); m.save(); m.globalAlpha = tz * k; m.translate(0, (1 - k) * 60); rr(x, y, w, h, 24); m.clip(); m.translate(x + w / 2, y); m.scale(h / VH, h / VH); m.translate(-(960 + (i - 1) * 300), 0); drawVlog(t + i * 2); m.restore(); F(20, 500, MONO, 2); T(`VLOG #${10 + i}`, x, y + h + 40, C.lichen, 'left', tz * k); });
+      m.restore(); }
+  },
+
+  nfl(lt, d, t) {
+    const zoom = 1.06 - .04 * seg(lt, 0, 12); m.save(); m.translate(VW / 2, VH / 2); m.scale(zoom, zoom); m.rotate(-.02); m.translate(-VW / 2, -VH / 2); drawField(t);
+    const O = [[820, 540], [820, 470], [820, 610], [820, 400], [820, 680], [740, 540], [820, 250], [820, 830], [700, 600]], X = [[900, 540], [900, 450], [900, 630], [960, 360], [960, 720], [1040, 540], [1100, 260], [1100, 820], [1200, 420]];
+    O.forEach(([x, y]) => { m.strokeStyle = C.bone; m.lineWidth = 5; m.beginPath(); m.arc(x, y, 18, 0, 7); m.stroke(); });
+    m.strokeStyle = C.lichen; m.lineWidth = 5; X.forEach(([x, y]) => { m.beginPath(); m.moveTo(x - 15, y - 15); m.lineTo(x + 15, y + 15); m.moveTo(x + 15, y - 15); m.lineTo(x - 15, y + 15); m.stroke(); });
+    const qa = seg(lt, .8, 1.8); if (qa > 0) { m.strokeStyle = C.gold; m.lineWidth = 5; m.beginPath(); m.arc(740, 540, 44, -1.6, -1.6 + qa * 6.3); m.stroke(); }
+    const routes = [[[820, 250], [1000, 250], [1300, 120]], [[820, 830], [980, 830], [1080, 700], [1380, 700]], [[820, 400], [960, 400], [1060, 300], [1420, 300]], [[700, 600], [760, 760], [1000, 900]]];
+    routes.forEach((pts, i) => { const p = seg(lt, 2 + i * 1.1, 3.4 + i * 1.1); if (p <= 0) return; let tot = 0; const L = []; for (let k = 1; k < pts.length; k++) { const l = Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); L.push(l); tot += l; } let rem = tot * p; m.strokeStyle = C.gold; m.lineWidth = 7; m.lineCap = 'round'; m.lineJoin = 'round'; m.beginPath(); m.moveTo(...pts[0]); let end = pts[0], ang = 0;
+      for (let k = 1; k < pts.length && rem > 0; k++) { const l = L[k - 1], u = Math.min(1, rem / l), x = lerp(pts[k - 1][0], pts[k][0], u), y = lerp(pts[k - 1][1], pts[k][1], u); m.lineTo(x, y); ang = Math.atan2(pts[k][1] - pts[k - 1][1], pts[k][0] - pts[k - 1][0]); end = [x, y]; rem -= l; } m.stroke();
+      if (p > .97) { m.fillStyle = C.gold; m.save(); m.translate(...end); m.rotate(ang); m.beginPath(); m.moveTo(14, 0); m.lineTo(-14, -14); m.lineTo(-14, 14); m.fill(); m.restore(); } });
+    const na = 1 - seg(lt, 10.6, 11.4); F(52, 600, PENF); T('lire la défense…', 1150, 980, C.gold, 'left', seg(lt, 6.5, 7.5) * na); T('…et l’expliquer simplement', 300, 140, C.gold, 'left', seg(lt, 7.5, 8.5) * na);
+    m.restore();
+    const ta = eio(seg(lt, 11, 12.5)); if (ta > 0) { m.fillStyle = `rgba(8,12,8,${.72 * ta})`; m.fillRect(0, 0, VW, VH); eyebrow('PROJET PERSO · MÉDIA', 160, 380, ta); F(150, 700, SG, -2); T('NFL DECODE', 160, 540, C.bone, 'left', ta); F(32, 400); T('Comment la NFL se développe hors des États-Unis.', 160, 610, '#D6D4CC', 'left', seg(lt, 12, 13.2));
+      F(22, 500); let x = 160; ['Lancé seul', 'Issu de l’option sport du BTS', 'Compte séparé de La Voix Off'].forEach((c2, i) => { const a = seg(lt, 12.6 + i * .3, 13.4 + i * .3); const w = m.measureText(c2).width + 36; m.save(); m.globalAlpha = a; rr(x, 660, w, 46, 23); m.strokeStyle = C.olive; m.lineWidth = 2; m.stroke(); T(c2, x + 18, 691, C.lichen); m.restore(); x += w + 12; }); }
+  },
+
+  autres(lt, d, t) {
+    fillBg('#0E110E'); m.fillStyle = 'rgba(176,185,168,.08)'; for (let x = 40; x < VW; x += 48) for (let y = 40; y < VH; y += 48) m.fillRect(x, y, 3, 3);
+    eyebrow('CHUTIER · AUTRES PROJETS', 120, 120, seg(lt, .1, .8)); F(52, 700); T('Tout ce qui ne tient pas dans une séquence.', 120, 186, C.bone, 'left', seg(lt, .3, 1.1));
+    F(36, 600, PENF); T('cliquez sur une vignette', 1800, 186, C.lichen, 'right', seg(lt, 3, 4) * (1 - seg(lt, 13.5, 14.5)));
+  },
+
+  apres(lt, d, t) {
+    const steps = SITE.horizon.concat([{ when: '', title: SITE.horizonEnd.title, text: SITE.horizonEnd.text, end: true }]), slot = d / steps.length, i = clamp(Math.floor(lt / slot), 0, steps.length - 1), s = lt - i * slot, st = steps[i];
+    state.apresIdx = i;
+    if (!st.end) {
+      m.save(); m.fillStyle = m.createPattern(RES.stripes, 'repeat'); m.translate(-(lt * 20) % 80, 0); m.fillRect(0, 0, VW + 80, VH); m.restore();
+      rr(360, 250, 1200, 580, 10); m.fillStyle = 'rgba(14,17,14,.92)'; m.fill(); m.strokeStyle = '#3A3A36'; m.lineWidth = 2; m.stroke();
+      F(26, 500, MONO, 8); T('MÉDIA HORS LIGNE', VW / 2, 330, '#8F8F88', 'center'); F(20, 400, MONO); T(AFTER_FILES[i], VW / 2, 372, C.dim, 'center');
+      F(72, 600, PENF); T(st.when, VW / 2, 500, C.gold, 'center'); F(64, 700); T(st.title, VW / 2, 590, C.bone, 'center');
+      F(30, 400); wrap(st.text, 980).forEach((l, k) => T(l, VW / 2, 650 + k * 42, '#CFCDC6', 'center'));
+      F(20, 500, MONO, 2); T('RELIER LE MÉDIA… DISPONIBLE APRÈS LE TOURNAGE', VW / 2, 790, '#5C5F58', 'center');
+      const gk = 1 - seg(s, 0, .4); if (gk > 0 && !reduce) { const cv = m.canvas, sc = cv.width / VW, rnd = rng(Math.floor(lt * 30) + 7); m.save(); m.setTransform(1, 0, 0, 1, 0, 0); for (let y = 0; y < cv.height; y += 40 * sc) { if (rnd() > .55) { const off = (rnd() - .5) * 120 * sc * gk; m.drawImage(cv, 0, y, cv.width, 40 * sc, off, y, cv.width, 40 * sc); } } m.restore(); m.fillStyle = `rgba(217,163,91,${.12 * gk})`; m.fillRect(0, 0, VW, VH); }
+    } else {
+      const k = eo(seg(s, 0, 2.6)); fillBg('#090B09'); glow(VW / 2, 470, 200 + 900 * k, '#FFE2A8', .55 * k + .1); m.fillStyle = `rgba(255,240,205,${k})`; m.beginPath(); m.arc(VW / 2, 470, 10 + 26 * k, 0, 7); m.fill();
+      F(72, 700); T(st.title, VW / 2, 700, C.bone, 'center', seg(s, .8, 1.8)); F(46, 600, PENF); T(st.text, VW / 2, 770, C.gold, 'center', seg(s, 1.2, 2.2));
+    }
+  },
+
+  export(lt, d, t) {
+    fillBg('#050605');
+    const CR = [['UN PORTFOLIO DE', 'Axel Frise'], ['RÉALISATION', 'Axel Frise'], ['MONTAGE', 'Axel Frise'], ['DIRECTION ARTISTIQUE', 'Axel Frise'], ['VOIX OFF', 'Axel Frise'], ['AFFICHES', 'Ville de Creil · service communication'], ['PROJET DE CLASSE', 'COM’9 · BTS Communication, Compiègne'], ['LOGICIEL', 'Frise Studio (il n’existe pas, encore)'], ['À SUIVRE', 'Nouvelle-Zélande · Canada · NFL']];
+    const y0 = VH + 60 - lt * 120;
+    CR.forEach(([r, n], i) => { const y = y0 + i * 150; if (y < -80 || y > VH + 80) return; F(18, 500, MONO, 5); T(r, VW / 2, y, C.dim, 'center'); F(44, 500); T(n, VW / 2, y + 54, C.bone, 'center'); });
+    const sk = seg(lt, 12.5, 17.5); if (sk > 0) { const b = RES.sigBox, W = 760, s = W / b.w; drawLogo(VW / 2 - W / 2 + (95 - b.x) * s, 540 - b.h * s / 2 + (230 - b.y) * s, s, () => 0, sk, C.olive, C.bone, true); }
+  }
+};
+function drawAngle(i, p, r, z, lt, t, hi) {
+  const pal = ['#33402F', '#3F362A', '#2D3A40', '#40342B', '#2F3B33', '#1A1A1A'][i];
+  m.save(); m.beginPath(); m.rect(r.x, r.y, r.w, r.h); m.clip();
+  if (p.off) { m.fillStyle = m.createPattern(RES.noise, 'repeat'); m.save(); m.translate((Math.random() * 256) | 0, (Math.random() * 256) | 0); m.fillRect(-256 + r.x, -256 + r.y, r.w + 512, r.h + 512); m.restore(); m.fillStyle = 'rgba(10,12,10,.55)'; m.fillRect(r.x, r.y, r.w, r.h); }
+  else { const g = m.createLinearGradient(r.x, r.y, r.x + r.w, r.y + r.h); g.addColorStop(0, pal); g.addColorStop(1, '#141813'); m.fillStyle = g; m.fillRect(r.x, r.y, r.w, r.h); m.fillStyle = 'rgba(255,240,210,.05)'; m.beginPath(); m.moveTo(r.x + r.w * .55, r.y); m.lineTo(r.x + r.w * .8, r.y); m.lineTo(r.x + r.w * .45, r.y + r.h); m.lineTo(r.x + r.w * .2, r.y + r.h); m.fill(); }
+  const sc = r.w / VW * 3, base = Math.min(1, sc);
+  m.save(); m.translate(r.x, r.y); const k = r.w / ((VW - 60) / 3); const u = Math.min(1, z);
+  const s1 = lerp(1, 1.9, u); F(16, 500, MONO, 3); T(`CAM ${i + 1}`, 22, 36, C.lichen);
+  F(Math.round(84 * s1), 600, PENF); T(p.date, 40 + 160 * u, 190 + 260 * u, p.off ? '#8F8F88' : C.gold);
+  F(Math.round(40 * s1), 700); T(p.title, 40 + 160 * u, 250 + 360 * u, C.bone);
+  F(Math.round(20 * s1), 400, MONO, 2); T(p.lieu.toUpperCase(), 40 + 160 * u, 290 + 420 * u, C.mute);
+  if (u > .7) { const a = seg(u, .7, 1); F(32, 400); T(p.text, 200, 820, '#D6D4CC', 'left', a); if (p.date.includes('?')) { F(20, 500, MONO, 2); T('À COMPLÉTER', 200, 872, C.gold, 'left', a); } }
+  if (p.off) { F(22, 500, MONO, 6); T('AUCUN SIGNAL', r.w / 2, r.h - 40, '#8F8F88', 'center'); }
+  F(14, 400, MONO); T(tcode(60 * i + t).slice(3), r.w - 20, r.h - 18, 'rgba(232,230,224,.5)', 'right');
+  m.restore();
+  m.restore();
+  if (hi > 0) { m.strokeStyle = rgba(C.gold, hi); m.lineWidth = 8; m.strokeRect(r.x + 4, r.y + 4, r.w - 8, r.h - 8); m.fillStyle = rgba(C.gold, hi); rr(r.x + r.w - 170, r.y + 18, 150, 32, 4); m.fill(); F(15, 500, MONO, 2); T('PROGRAMME', r.x + r.w - 95, r.y + 40, '#1A1A18', 'center', hi); }
+}
+function drawPage(sp, side, x, y, w, h) {
+  if (w <= 1) return; m.save(); m.beginPath(); m.rect(x, y, w, h); m.clip(); m.translate(x, y); m.scale(w / 600, 1);
+  m.fillStyle = '#F1ECDF'; m.fillRect(0, 0, 600, h); const r = rng(31 + sp * 7 + side * 3);
+  const skies = [['#BFD5D8', '#F1E6C9'], ['#E8C79A', '#F4E2C2'], ['#9DB6C9', '#E9DCC4']][sp]; const g = m.createLinearGradient(0, 30, 0, 330); g.addColorStop(0, skies[0]); g.addColorStop(1, skies[1]); m.fillStyle = g; rr(30, 30, 540, 320, 14); m.fill();
+  m.save(); rr(30, 30, 540, 320, 14); m.clip();
+  m.fillStyle = ['#8EA27A', '#A2A06A', '#7E9A7E'][sp]; m.beginPath(); m.ellipse(300, 380, 420, 120, 0, 0, 7); m.fill();
+  for (let i = 0; i < 4; i++) { const hx = 60 + i * 130 + r() * 30, hw = 70 + r() * 30, hh = 70 + r() * 40, hy = 300 - hh; m.fillStyle = ['#E3C9A1', '#D99E7C', '#CDBB8E', '#B9C4CF'][(i + sp + side) % 4]; m.fillRect(hx, hy, hw, hh); m.fillStyle = ['#A0573E', '#6D5A4A', '#8A4B2F'][(i + sp) % 3]; m.beginPath(); m.moveTo(hx - 8, hy); m.lineTo(hx + hw / 2, hy - 40); m.lineTo(hx + hw + 8, hy); m.fill(); m.fillStyle = '#4A5A6A'; m.fillRect(hx + hw * .35, hy + hh * .35, hw * .3, hh * .3); }
+  for (let i = 0; i < 3; i++) { m.fillStyle = '#5C7A4E'; m.beginPath(); m.arc(80 + i * 200 + r() * 40, 290, 34 + r() * 12, 0, 7); m.fill(); }
+  if ((sp + side) % 2 === 0) { m.fillStyle = '#C9B48E'; m.fillRect(470, 120, 30, 180); m.beginPath(); m.ellipse(485, 120, 46, 26, 0, 0, 7); m.fill(); }
+  m.restore();
+  m.fillStyle = 'rgba(80,72,60,.28)'; for (let i = 0; i < 3; i++) m.fillRect(40, 390 + i * 26, 520 - i * 90 - r() * 60, 10);
+  m.font = `500 14px ${MONO}`; m.fillStyle = 'rgba(80,72,60,.6)'; m.textAlign = side ? 'right' : 'left'; m.fillText(String(sp * 2 + side + 1), side ? 570 : 30, h - 18);
+  m.restore();
+}
+function drawBird(x, y, t, flip) {
+  m.save(); m.translate(x, y); if (flip) m.scale(-1, 1); const fl = Math.sin(t * 16) * .6;
+  m.fillStyle = '#3E7CB8'; m.beginPath(); m.ellipse(0, 0, 26, 17, -.15, 0, 7); m.fill(); m.beginPath(); m.arc(20, -10, 12, 0, 7); m.fill();
+  m.fillStyle = '#2C5E8E'; m.beginPath(); m.moveTo(-4, -4); m.lineTo(-30, -30 * (.4 + fl)); m.lineTo(10, -6); m.fill();
+  m.fillStyle = '#E8A040'; m.beginPath(); m.moveTo(30, -12); m.lineTo(42, -8); m.lineTo(30, -5); m.fill(); m.fillStyle = '#111'; m.beginPath(); m.arc(23, -13, 2.6, 0, 7); m.fill();
+  m.fillStyle = '#3E7CB8'; m.beginPath(); m.moveTo(-24, 0); m.lineTo(-44, -6); m.lineTo(-42, 8); m.fill(); m.restore();
+}
+
+/* ---------- Le mode coulisses : la même image, en crayonné ---------- */
+let skA = null, skX = null;
+function sketchify(cv, ctx, frac, note) {
+  const W = cv.width, H = cv.height, sw = Math.max(64, Math.round(W / 3)), sh = Math.max(36, Math.round(H / 3)), cut = Math.round(W * frac);
+  if (cut < 2) return;
+  if (!skA || skA.width !== sw) { skA = document.createElement('canvas'); skA.width = sw; skA.height = sh; skX = skA.getContext('2d', { willReadFrequently: true }); }
+  skX.drawImage(cv, 0, 0, sw, sh); const img = skX.getImageData(0, 0, sw, sh), p = img.data, L = new Float32Array(sw * sh);
+  for (let i = 0, j = 0; i < p.length; i += 4, j++) L[j] = p[i] * .3 + p[i + 1] * .59 + p[i + 2] * .11;
+  const out = skX.createImageData(sw, sh), o = out.data;
+  for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) { const j = y * sw + x; let mag = 0, l = L[j];
+    if (x > 0 && y > 0 && x < sw - 1 && y < sh - 1) { const gx = -L[j - sw - 1] - 2 * L[j - 1] - L[j + sw - 1] + L[j - sw + 1] + 2 * L[j + 1] + L[j + sw + 1], gy = -L[j - sw - 1] - 2 * L[j - sw] - L[j - sw + 1] + L[j + sw - 1] + 2 * L[j + sw] + L[j + sw + 1]; mag = Math.sqrt(gx * gx + gy * gy); }
+    let ink = clamp(mag / 200); if (l < 60 && (x + y) % 7 === 0) ink = Math.max(ink, .22); if (l < 32 && (x - y + 700) % 7 === 0) ink = Math.max(ink, .2);
+    const n = ((x * 73 + y * 151) % 7) * 1.4; o[j * 4] = lerp(237, 58, ink) - n; o[j * 4 + 1] = lerp(232, 58, ink) - n; o[j * 4 + 2] = lerp(220, 54, ink) - n; o[j * 4 + 3] = 255; }
+  skX.putImageData(out, 0, 0);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.beginPath(); ctx.rect(0, 0, cut, H); ctx.clip(); ctx.imageSmoothingEnabled = true; ctx.drawImage(skA, 0, 0, W, H);
+  ctx.setTransform(W / VW, 0, 0, H / VH, 0, 0); ctx.font = `600 46px ${PENF}`; ctx.fillStyle = '#8A4B2F'; ctx.textAlign = 'left'; if (hasLS) ctx.letterSpacing = '0px'; ctx.save(); ctx.translate(60, VH - 70); ctx.rotate(-.03); ctx.fillText(note, 0, 0); ctx.restore();
+  ctx.restore();
+}
+
+/* =========================================================
+   FRISE STUDIO — interface, timeline, scroll, modes
+   ========================================================= */
+buildResources();
+const mc = $('mc'), mctx = mc.getContext('2d');
+const buf = document.createElement('canvas'), bctx = buf.getContext('2d');
+let MW = 0, MH = 0, DPR = 1;
+const narrow = () => innerWidth <= 820;
+
+/* ---------- Icône de l'appli : la signature ---------- */
+function sigIcon(host, col) { const b = RES.sigBox; const s = el('svg', { viewBox: `${b.x - 6} ${b.y - 6} ${b.w + 12} ${b.h + 12}`, 'aria-hidden': 'true' }, host); GLYPHS.sig.forEach(d => el('path', { d, fill: col }, s)); el('circle', { cx: 993.8, cy: 374.6, r: 5.2, fill: col }, s); return s; }
+sigIcon($('ico-s'), '#E8E6E0'); sigIcon($('ico-b'), '#E8E6E0');
+const exSig = sigIcon($('ex-sig'), '#B0B9A8');
+const exClip = el('clipPath', { id: 'exclip' }, exSig); const exRect = el('rect', { x: RES.sigBox.x - 6, y: RES.sigBox.y - 6, width: 0, height: RES.sigBox.h + 12 }, exClip);
+[...exSig.querySelectorAll('path,circle')].forEach(n => n.setAttribute('clip-path', 'url(#exclip)'));
+
+/* ---------- Mise en page ---------- */
+function layout() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const area = $('mon-area');
+  if (narrow()) area.style.height = Math.round((innerWidth - 12) * 9 / 16 + 12) + 'px'; else area.style.height = '';
+  const r = area.getBoundingClientRect(), pad = narrow() ? 12 : 20, aw = r.width - pad, ah = r.height - pad;
+  let w = Math.min(aw, ah * 16 / 9); w = Math.max(160, w); const h = w * 9 / 16;
+  $('mon').style.width = w + 'px'; $('mon').style.height = h + 'px';
+  MW = Math.round(w * DPR); MH = Math.round(h * DPR); mc.width = MW; mc.height = MH; buf.width = MW; buf.height = MH;
+  const tr = tlc.getBoundingClientRect(); tlc.width = Math.round(tr.width * DPR); tlc.height = Math.round(tr.height * DPR);
+  $('spacer').style.height = (T_END * pps() + innerHeight) + 'px';
+}
+const pps = () => innerHeight * 21 / T_END;
+
+/* ---------- Le chutier : de vraies images du montage ---------- */
+function frameThumb(sq, lt) {
+  return makeCanvas(320, 180, x => { const saved = m; m = x; x.setTransform(320 / VW, 0, 0, 180 / VH, 0, 0); try { SCENES[sq.id](lt, sq.d, 3); } catch (e) {} m = saved; });
+}
+const BIN = [];
+SEQ.forEach(sq => {
+  if (sq.id === 'creil') { SITE.galerie.forEach((g, i) => BIN.push({ name: g.title, ext: 'psd', t: sq.a + (sq.d / 7) * i + 2.4, poster: g.key, seq: sq.id, idx: i })); return; }
+  if (sq.id === 'apres') { SITE.horizon.forEach((h, i) => BIN.push({ name: AFTER_FILES[i], ext: 'hors ligne', t: sq.a + (sq.d / 6) * i + 1.5, off: true, seq: sq.id, idx: i })); return; }
+  BIN.push({ name: sq.clip, ext: sq.clip.split('.')[1] || 'seq', t: sq.a + Math.min(sq.d * .5, 6), seq: sq.id, sq });
+});
+$('bin-count').textContent = BIN.length + ' éléments';
+BIN.forEach(b => {
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'bitem' + (b.off ? ' off' : '');
+  let url = ''; if (b.poster) url = makeCanvas(320, 200, x => { x.fillStyle = '#1C211B'; x.fillRect(0, 0, 320, 200); const im = RES.post[b.poster]; const h = 184, w = h * im.width / im.height; x.drawImage(im, (320 - w) / 2, 8, w, h); }).toDataURL('image/jpeg', .8);
+  else if (!b.off) { const sq = SEQ.find(s => s.id === b.seq); url = frameThumb(sq, ({ gen: 8, qui: 16, parcours: 1.2, outils: 6, color: 16, com9: 14, ph1: 8, ph2: 3, ph3: 3, video: 3, nfl: 13, autres: 2, export: 16 })[sq.id] || sq.d / 2).toDataURL('image/jpeg', .8); }
+  btn.innerHTML = `<span class="th" style="${url ? `background-image:url(${url})` : ''}"><em>${b.ext}</em></span><span>${b.name}</span>`;
+  btn.addEventListener('click', () => goTo(b.t));
+  btn.addEventListener('mouseenter', () => showTip(btn, b.off ? 'Média hors ligne' : 'Média', b.name, 'Cliquer pour placer la tête de lecture dessus.'));
+  btn.addEventListener('mouseleave', hideTip);
+  $('bin-grid').appendChild(btn); b.btn = btn;
+});
+
+/* ---------- Infobulle ---------- */
+function showTip(anchor, meta, title, text) { const tip = $('tip'); tip.innerHTML = `<span class="m">${meta}</span><b>${title}</b>${text}`; tip.classList.add('on'); const r = anchor.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight; let x = r.right + 10, y = r.top; if (x + w > innerWidth - 10) x = r.left - w - 10; if (x < 10) x = clamp(r.left, 10, innerWidth - w - 10); if (y + h > innerHeight - 10) y = innerHeight - h - 10; tip.style.left = x + 'px'; tip.style.top = Math.max(10, y) + 'px'; }
+function hideTip() { $('tip').classList.remove('on'); }
+
+/* ---------- Timeline ---------- */
+const tlc = $('tlc'), tx = tlc.getContext('2d');
+const TRACKS = ['V3', 'V2', 'V1', 'A1', 'A2'];
+const CLIPS = [];
+SEQ.forEach(sq => {
+  if (sq.id === 'creil') SITE.galerie.forEach((g, i) => CLIPS.push({ tr: 'V1', a: sq.a + sq.d / 7 * i, b: sq.a + sq.d / 7 * (i + 1), label: g.key.charAt(0).toUpperCase() + g.key.slice(1) + '.psd', col: sq.col, seq: sq, poster: g.key }));
+  else if (sq.id === 'apres') SITE.horizon.concat([SITE.horizonEnd]).forEach((h, i) => CLIPS.push({ tr: 'V1', a: sq.a + sq.d / 6 * i, b: sq.a + sq.d / 6 * (i + 1), label: AFTER_FILES[i], col: '#333', seq: sq, off: true }));
+  else CLIPS.push({ tr: 'V1', a: sq.a, b: sq.b, label: sq.clip, col: sq.col, seq: sq });
+  if (sq.id !== 'apres') CLIPS.push({ tr: 'A1', a: sq.a + .8, b: sq.b - 1.6, label: 'VO_' + sq.id, col: '#3B4A5A', seq: sq, wave: true });
+});
+[[0.5, 11, 'Titre PORTFOLIO'], [14.5, 40, 'Titre Axel Frise'], [42.4, 77.4, 'Dates'], [78.3, 95.5, 'Console'], [96.6, 123.5, 'Titre Color Solidaire'], [135, 149.6, 'Titre COM’9'], [204.4, 222, 'Légendes des calques'], [224.5, 243.4, 'Titre p’tits Creillois'], [245.4, 263.6, 'Sous-titres.srt'], [293, 303.6, 'Titre NFL DECODE'], [304.3, 319.6, 'Titre chutier'], [346, 366, 'Générique de fin']].forEach(([a, b, l]) => CLIPS.push({ tr: 'V3', a, b, label: l, col: '#6B5F86', seq: seqAt(a) }));
+[[1.5, 5.4, 'Signature.svg'], [14, 42, 'Guides titre sûr'], [44.4, 77, 'Angles ×6'], [98, 111, 'Étalonnage'], [127, 135.5, 'Recadrage 9:16'], [150, 204, 'Vitesse', 'speed'], [224, 244, 'Trajectoire oiseau', 'keys'], [282, 293, 'Télestrateur'], [304, 320, 'Vignettes']].forEach(([a, b, l, k]) => CLIPS.push({ tr: 'V2', a, b, label: l, col: '#4D6B6B', seq: seqAt(a + .01), kind: k }));
+CLIPS.push({ tr: 'A2', a: 0, b: 318, label: 'Musique_ambiance.wav', col: '#3F4F3A', music: true, seq: SEQ[0] }, { tr: 'A2', a: 346, b: 366, label: 'Theme_fin.wav', col: '#3F4F3A', music: true, seq: SEQ[14] });
+CLIPS.forEach((c, i) => { c.delay = (TRACKS.indexOf(c.tr) * .12) + (c.a / T_END) * 1.1 + (i % 3) * .03; });
+
+let view = { s0: 0, W: 60 }, clipRects = [], hoverClip = null, assembleT = 99;
+function tlGeom() { const W = tlc.width / DPR, H = tlc.height / DPR, head = narrow() ? 34 : 58, ruler = narrow() ? 20 : 24, th = (H - ruler - 4) / TRACKS.length; return { W, H, head, ruler, th, x: t => head + (t - view.s0) / view.W * (W - head) }; }
+function drawTimeline(t) {
+  const G = tlGeom(), { W, H, head, ruler, th } = G, X = G.x;
+  tx.setTransform(DPR, 0, 0, DPR, 0, 0); tx.clearRect(0, 0, W, H);
+  tx.fillStyle = '#121511'; tx.fillRect(0, 0, W, H);
+  // hors séquence
+  const xe = X(SEQ_END); if (xe < W) { tx.fillStyle = '#0D0F0C'; tx.fillRect(Math.max(head, xe), ruler, W, H); tx.save(); tx.beginPath(); tx.rect(Math.max(head, xe), ruler, W, H); tx.clip(); tx.strokeStyle = 'rgba(255,255,255,.03)'; tx.lineWidth = 6; for (let k = -H; k < W; k += 22) { tx.beginPath(); tx.moveTo(k, H); tx.lineTo(k + H, ruler); tx.stroke(); } tx.restore(); }
+  // pistes
+  TRACKS.forEach((tr, i) => { const y = ruler + 2 + i * th; tx.fillStyle = i % 2 ? 'rgba(255,255,255,.012)' : 'rgba(255,255,255,.025)'; tx.fillRect(head, y, W - head, th - 1); tx.fillStyle = '#181C17'; tx.fillRect(0, y, head - 1, th - 1); tx.fillStyle = tr[0] === 'A' ? '#7FA0B8' : '#B0B9A8'; tx.font = `500 ${narrow() ? 9 : 11}px ${MONO}`; tx.textAlign = 'left'; tx.textBaseline = 'middle'; tx.fillText(tr, 8, y + th / 2); if (!narrow()) { tx.strokeStyle = '#4A5346'; tx.lineWidth = 1; tx.strokeRect(34, y + th / 2 - 5, 10, 10); } });
+  // règle
+  tx.fillStyle = '#171B16'; tx.fillRect(0, 0, W, ruler); tx.fillStyle = '#20251E'; tx.fillRect(0, ruler - 1, W, 1);
+  const steps = [1, 2, 5, 10, 15, 30, 60], px = (W - head) / view.W; let st = steps.find(s => s * px > 70) || 120;
+  tx.font = `400 ${narrow() ? 9 : 10}px ${MONO}`; tx.fillStyle = '#6B7465'; tx.textBaseline = 'alphabetic';
+  for (let s = Math.ceil(view.s0 / st) * st; s < view.s0 + view.W; s += st) { const x = X(s); if (x < head) continue; tx.fillRect(x, ruler - 9, 1, 9); tx.fillText(tcode(s).slice(3, 8), x + 3, ruler - 10); for (let k = 1; k < 5; k++) { const xx = X(s + st * k / 5); tx.fillRect(xx, ruler - 4, 1, 4); } }
+  // clips
+  clipRects = []; const at = assembleT;
+  CLIPS.forEach(c => { const x0 = X(c.a), x1 = X(c.b); if (x1 < head || x0 > W) return; const ap = clamp((at - c.delay) / .45); if (ap <= 0) return; const ti = TRACKS.indexOf(c.tr), y = ruler + 3 + ti * th + (1 - eback(ap)) * -14, h = th - 4, xa = Math.max(head + 1, x0 + 1), w = Math.min(W, x1 - 1) - xa; if (w <= 1) return;
+    tx.save(); tx.globalAlpha = ap; tx.beginPath(); tx.rect(head, ruler, W - head, H); tx.clip();
+    if (c.off) { tx.fillStyle = '#242522'; tx.fillRect(xa, y, w, h); tx.save(); tx.beginPath(); tx.rect(xa, y, w, h); tx.clip(); tx.strokeStyle = 'rgba(217,163,91,.22)'; tx.lineWidth = 3; for (let k = xa - h; k < xa + w; k += 9) { tx.beginPath(); tx.moveTo(k, y + h); tx.lineTo(k + h, y); tx.stroke(); } tx.restore(); tx.strokeStyle = 'rgba(217,163,91,.6)'; tx.setLineDash([4, 3]); tx.strokeRect(xa + .5, y + .5, w - 1, h - 1); tx.setLineDash([]); }
+    else { tx.fillStyle = c.col; tx.globalAlpha = ap * (c.tr[0] === 'A' ? .75 : .92); tx.fillRect(xa, y, w, h); tx.globalAlpha = ap; tx.fillStyle = 'rgba(255,255,255,.12)'; tx.fillRect(xa, y, w, 1); }
+    if (c.poster && w > 18 && h > 18) { const im = RES.post[c.poster], ih = h - 6, iw = ih * im.width / im.height; for (let xx = xa + 3; xx < xa + w - 4; xx += iw + 3) tx.drawImage(im, xx, y + 3, Math.min(iw, xa + w - 3 - xx), ih); }
+    if (c.wave || c.music) { tx.fillStyle = c.music ? 'rgba(176,185,168,.45)' : 'rgba(170,200,225,.55)'; const mid = y + h / 2; for (let xx = xa + 2; xx < xa + w - 2; xx += 2) { const tt = view.s0 + (xx - head) / px, a = (Math.sin(tt * 3.1) * .5 + .5) * (Math.sin(tt * 11.7 + c.a) * .5 + .5) * (c.music ? .8 : 1); tx.fillRect(xx, mid - a * h * .42, 1.2, a * h * .84 + 1); } }
+    if (c.kind === 'speed') { tx.strokeStyle = '#E8E6E0'; tx.lineWidth = 1.4; tx.beginPath(); const sq = SEQ[6], sl = sq.d / 7; for (let xx = xa; xx < xa + w; xx += 2) { const tt = view.s0 + (xx - head) / px, s = ((tt - sq.a) % sl + sl) % sl, v = s < 1.3 ? Math.sin(s / 1.3 * Math.PI) : 0, yy = y + h - 4 - v * (h - 10); xx === xa ? tx.moveTo(xx, yy) : tx.lineTo(xx, yy); } tx.stroke(); }
+    if (c.kind === 'keys') { [0, 6.6, 13.2].forEach(o => [.4, 2, 3.6, 5].forEach(k2 => { const xx = X(c.a + o + (o ? 1.3 : 0) + k2); if (xx < xa || xx > xa + w) return; tx.save(); tx.translate(xx, y + h / 2); tx.rotate(Math.PI / 4); tx.fillStyle = '#D9A35B'; tx.fillRect(-3.5, -3.5, 7, 7); tx.restore(); })); }
+    if (w > 40 && !narrow()) { tx.fillStyle = c.off ? '#D9A35B' : 'rgba(255,255,255,.92)'; tx.font = `500 10.5px ${SG}`; tx.textAlign = 'left'; tx.textBaseline = 'top'; tx.fillText(c.off ? c.label + ' · hors ligne' : c.label, xa + 5, y + 3, w - 10); }
+    if (hoverClip === c) { tx.strokeStyle = '#D9A35B'; tx.lineWidth = 1.5; tx.strokeRect(xa + .75, y + .75, w - 1.5, h - 1.5); }
+    tx.restore(); clipRects.push({ c, x: xa, y, w, h }); });
+  // transitions (fondus) sur V1
+  const yv = ruler + 3 + 2 * th; SEQ.forEach(sq => { if (!sq.a || sq.a >= SEQ_END) return; const x = X(sq.a); if (x < head || x > W) return; const ww = Math.max(8, .6 * px); tx.fillStyle = 'rgba(232,230,224,.85)'; tx.beginPath(); tx.moveTo(x - ww / 2, yv + th - 4); tx.lineTo(x + ww / 2, yv); tx.lineTo(x + ww / 2, yv + th - 4); tx.closePath(); tx.globalAlpha = clamp((at - 1.2) / .5) * .35; tx.fill(); tx.globalAlpha = 1; });
+  // marqueurs
+  MARKERS.forEach(mk => { const x = X(mk.t); if (x < head - 2 || x > W) return; tx.fillStyle = mk.end ? '#C4573E' : '#D9A35B'; tx.beginPath(); tx.moveTo(x, ruler - 1); tx.lineTo(x - 5, ruler - 8); tx.lineTo(x - 5, ruler - 14); tx.lineTo(x + 5, ruler - 14); tx.lineTo(x + 5, ruler - 8); tx.closePath(); tx.fill(); if (mk.end) { tx.strokeStyle = 'rgba(196,87,62,.7)'; tx.setLineDash([3, 3]); tx.beginPath(); tx.moveTo(x, ruler); tx.lineTo(x, H); tx.stroke(); tx.setLineDash([]); }
+    if (!narrow() && px * 6 > 40) { tx.font = `500 10px ${SG}`; tx.textAlign = 'left'; tx.textBaseline = 'alphabetic'; tx.fillStyle = mk.end ? '#E08A72' : '#D9A35B'; tx.fillText(mk.n, x + 8, ruler - 14 + 8); } });
+  // tête de lecture
+  const xp = X(t); if (xp >= head) { tx.fillStyle = '#D9A35B'; tx.fillRect(xp - .75, 4, 1.5, H); tx.beginPath(); tx.moveTo(xp - 7, 2); tx.lineTo(xp + 7, 2); tx.lineTo(xp + 7, 10); tx.lineTo(xp, 17); tx.lineTo(xp - 7, 10); tx.closePath(); tx.fill(); }
+}
+function clipAt(ev) { const r = tlc.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top; for (let i = clipRects.length - 1; i >= 0; i--) { const q = clipRects[i]; if (x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h) return q; } return null; }
+tlc.addEventListener('mousemove', ev => { const q = clipAt(ev); hoverClip = q ? q.c : null; if (q) { const c = q.c; showTipAt(ev.clientX, ev.clientY, c.off ? 'Média hors ligne' : `${c.tr} · ${tcode(c.a).slice(3)}`, c.label, `${c.seq.name}. Clic : aller au clip${c.seq.key || c.poster ? ', double-clic : ouvrir la fiche' : ''}.`); } else hideTip(); });
+tlc.addEventListener('mouseleave', () => { hoverClip = null; hideTip(); });
+tlc.addEventListener('click', ev => { const q = clipAt(ev); const G = tlGeom(), r = tlc.getBoundingClientRect(), x = ev.clientX - r.left; if (q) goTo(q.c.a + Math.min(1.5, (q.c.b - q.c.a) / 2)); else if (x > G.head) goTo(view.s0 + (x - G.head) / (G.W - G.head) * view.W); });
+tlc.addEventListener('dblclick', ev => { const q = clipAt(ev); if (!q) return; const k = q.c.poster || q.c.seq.key; if (k) openSheet(k); });
+function showTipAt(x, y, meta, title, text) { const tip = $('tip'); tip.innerHTML = `<span class="m">${meta}</span><b>${title}</b>${text}`; tip.classList.add('on'); const w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = clamp(x + 14, 10, innerWidth - w - 10) + 'px'; tip.style.top = clamp(y - h - 14, 10, innerHeight - h - 10) + 'px'; }
+
+/* ---------- Inspecteur ---------- */
+const ib = $('insp-body');
+const row = (k, v, mono) => `<div class="row"><span class="k">${k}</span><span class="v${mono ? ' m' : ''}">${v}</span></div>`;
+const sec = (h, inner) => `<div class="ins-sec"><h4>${h}</h4>${inner}</div>`;
+const fxList = key => SITE.competences.map((c, i) => `<div class="fx" data-c="${i + 1}" data-in="${(SITE.projets[key].comp || []).includes(i + 1) ? 1 : 0}"><i></i>${c}</div>`).join('');
+function clipSec(sq) { return sec('Clip', row('Nom', sq.clip, 1) + row('Début', tcode(sq.a), 1) + row('Durée', tcode(sq.d), 1) + row('Technique', sq.tech)); }
+const INSP = {
+  gen: sq => sec('Projet', row('Titre', 'Portfolio BTS Communication') + row('Auteur', 'Axel Frise') + row('Session', '2027 · épreuve E5')) + sec('Effets appliqués', '<div class="fx on"><i></i>Tracé de signature</div><div class="fx on"><i></i>Letterbox 2.39</div><div class="fx on"><i></i>Fondu au noir</div>') + clipSec(sq),
+  qui: sq => `<p class="ins-title">Axel Frise</p>` + sec('Propriétés du profil', row('Formation', 'BTS Communication, 2e année') + row('Rythme', '2 j école · 3 j alternance') + row('Basé à', 'Compiègne (Oise)') + row('Cap', 'Communication sportive, jusqu’à la NFL')) + sec('Accessoires du clip', `<div class="chips">${Object.entries(SITE.objets).map(([k, o]) => `<button class="chip" type="button" data-obj="${k}">${o.title.replace(/^L[ae’'] ?/, '')}</button>`).join('')}</div>`) + clipSec(sq),
+  parcours: sq => sec('Angles multicam', `<div class="list">${ANG().map((p, i) => `<div class="li" data-ang="${i}"><b>CAM ${i + 1}</b><span>${p.date} · ${p.title}${p.date.includes('?') ? '<span class="todo">à compléter</span>' : ''}</span></div>`).join('')}</div>`) + clipSec(sq),
+  outils: sq => sec('Tranches de la console', `<div class="list">${SITE.outils.map(o => `<div class="li"><b>${o.slice(0, 4).toUpperCase()}</b><span>${o} · niveau à régler</span></div>`).join('')}</div>`) + clipSec(sq),
+  color: sq => `<p class="ins-title">Color Solidaire</p><p class="ins-sub">Color run caritatif · École</p><p class="ins-text">${SITE.projets.color.sections[0][1]}</p>` + sec('Étalonnage', row('Saturation', '<span id="i-sat">0 %</span>', 1) + row('Fenêtre', 'cercle, suivi automatique')) + `<button class="btn" type="button" data-open="color">Ouvrir la fiche</button>` + clipSec(sq),
+  com9: sq => `<p class="ins-title">COM’9</p><p class="ins-sub">Compte Instagram et TikTok de la classe</p><p class="ins-text">${SITE.projets.com9.sections[0][1]}</p>` + sec('Recadrage', row('Source', '16:9 · 1920 × 1080', 1) + row('Sortie', '9:16 · 1080 × 1920', 1)) + `<button class="btn" type="button" data-open="com9">Ouvrir la fiche</button>` + clipSec(sq),
+  creil: sq => `<p class="ins-title" id="i-ptitle"></p><p class="ins-sub" id="i-pmeta"></p><p class="ins-text" id="i-ptext"></p><button class="btn" type="button" id="i-popen">Ouvrir la fiche</button>` + sec('Rampe de vitesse', '<canvas id="graph"></canvas>' + row('Vitesse', '<span id="i-speed">100 %</span>', 1)) + clipSec(sq),
+  ph: (sq, key) => { const p = SITE.projets[key]; return `<p class="ins-title">${p.title}</p><p class="ins-sub">${p.sub}</p><p class="ins-text">${strip(p.sections[0][1]).slice(0, 210)}…</p>` + sec('Effets appliqués · compétences E5', fxList(key)) + `<button class="btn" type="button" data-open="${key}">Ouvrir la fiche complète</button>` + clipSec(sq); },
+  video: sq => sec('Dans ce clip', `<div class="list">${SITE.videos.map(v => `<div class="li"><b>${v.key ? 'MOV' : '···'}</b><span>${v.label}<br><small style="color:var(--dim)">${v.text}</small></span></div>`).join('')}</div>`) + `<button class="btn" type="button" data-open="teaser">Fiche du teaser</button>` + clipSec(sq),
+  nfl: sq => `<p class="ins-title">NFL Decode</p><p class="ins-text">${SITE.nfl}</p>` + sec('Prochaines étapes', `<p class="ins-text">${SITE.projets.nfl.sections[2][1]}</p>`) + `<button class="btn" type="button" data-open="nfl">Ouvrir la fiche</button>` + clipSec(sq),
+  autres: sq => sec('Chutier', row('Éléments', SITE.corpus.length + ' projets') + row('Contenu', 'Petits projets, retouches, réseaux')) + `<p class="ins-text">Cliquez sur une vignette dans le moniteur pour lire sa description.</p>` + clipSec(sq),
+  apres: sq => sec('Médias hors ligne', `<div class="list">${SITE.horizon.concat([SITE.horizonEnd]).map((h, i) => `<div class="offl" data-off="${i}"><span>${h.title}<br><em>${AFTER_FILES[i]}</em></span><em>${h.when || '·'}</em></div>`).join('')}</div>`) + `<p class="ins-text">Ces plans ne sont pas encore tournés. Ils se relieront au fil des années.</p>`,
+  export: sq => sec('Réglages d’export', row('Destination', 'Jury BTS, puis recruteurs') + row('Durée', tcode(T_END), 1) + row('Statut', '<span id="i-ex">en attente</span>')) + clipSec(sq)
+};
+let inspSeq = null;
+function buildInsp(sq) {
+  inspSeq = sq.id; $('insp-clip').textContent = sq.clip; $('mon-seq').textContent = sq.name;
+  ib.innerHTML = sq.id.startsWith('ph') ? INSP.ph(sq, sq.key) : INSP[sq.id](sq); ib.scrollTop = 0;
+  ib.querySelectorAll('[data-obj]').forEach(b => { const o = SITE.objets[b.dataset.obj]; const sh = () => showTip(b, o.meta, o.title, o.text); b.addEventListener('mouseenter', sh); b.addEventListener('focus', sh); b.addEventListener('click', sh); b.addEventListener('mouseleave', hideTip); b.addEventListener('blur', hideTip); });
+  const po = $('i-popen'); if (po) po.addEventListener('click', () => openSheet(SITE.galerie[state.creilIdx].key));
+  lastP = -1;
+}
+let lastP = -1;
+function tickInsp(sq, lt) {
+  if (sq.id === 'color') { const e = $('i-sat'); if (e) e.textContent = Math.round(smooth(seg(lt, 2.2, 15)) * 100) + ' %'; }
+  if (sq.id === 'creil') { const i = state.creilIdx; if (i !== lastP) { lastP = i; const g = SITE.galerie[i]; $('i-ptitle').textContent = g.title; $('i-pmeta').textContent = `Affiche ${i + 1} / 7 · ${g.client} · ${g.date}`; $('i-ptext').textContent = g.text; } const sp = $('i-speed'); if (sp) sp.textContent = state.speed + ' %'; drawGraph(lt, sq); }
+  if (sq.id === 'parcours') ib.querySelectorAll('[data-ang]').forEach((e, i) => e.classList.toggle('on', i === state.multicam));
+  if (sq.id.startsWith('ph')) ib.querySelectorAll('.fx').forEach((e, i) => e.classList.toggle('on', e.dataset.in === '1' && lt > 2.5 + i * .7));
+  if (sq.id === 'apres') ib.querySelectorAll('[data-off]').forEach((e, i) => e.classList.toggle('on', i === state.apresIdx));
+  if (sq.id === 'export') { const e = $('i-ex'); if (e) e.textContent = lt < 1.5 ? 'en attente' : lt < 10 ? 'encodage…' : 'terminé'; }
+}
+function drawGraph(lt, sq) {
+  const g = $('graph'); if (!g) return; const r = g.getBoundingClientRect(); if (!r.width) return; const W = Math.round(r.width * DPR), H = Math.round(r.height * DPR); if (g.width !== W) { g.width = W; g.height = H; }
+  const x = g.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0); const w = r.width, h = r.height; x.clearRect(0, 0, w, h);
+  x.strokeStyle = '#2A3127'; x.lineWidth = 1; for (let k = 1; k < 4; k++) { x.beginPath(); x.moveTo(0, h * k / 4); x.lineTo(w, h * k / 4); x.stroke(); }
+  const sl = sq.d / 7, v = s => s < 1.3 ? Math.sin(s / 1.3 * Math.PI) : 0; x.strokeStyle = '#D9A35B'; x.lineWidth = 1.6; x.beginPath();
+  for (let px = 0; px <= w; px += 2) { const tt = px / w * sq.d, yy = h - 8 - v(tt % sl) * (h - 18); px ? x.lineTo(px, yy) : x.moveTo(px, yy); } x.stroke();
+  const cx = lt / sq.d * w, cy = h - 8 - v(lt % sl) * (h - 18); x.fillStyle = '#E8E6E0'; x.beginPath(); x.arc(cx, cy, 3.5, 0, 7); x.fill(); x.fillStyle = 'rgba(217,163,91,.25)'; x.fillRect(cx - .5, 0, 1, h);
+}
+ib.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openSheet(b.dataset.open); });
+
+/* ---------- Fiche projet ---------- */
+let sheetOpen = false, lastFocus = null;
+function coverFor(key) {
+  return makeCanvas(1200, 460, x => { const p = SITE.projets[key], cols = p.cover || ['#2E3529', '#5C6B4E', '#B0B9A8', '#E8E6E0'];
+    x.fillStyle = cols[0]; x.fillRect(0, 0, 1200, 460); for (let i = 0; i < 7; i++) { const g = x.createRadialGradient(R() * 1200, R() * 460, 0, R() * 1200, R() * 460, 200 + R() * 380); g.addColorStop(0, cols[1 + i % 3] + 'aa'); g.addColorStop(1, cols[1 + i % 3] + '00'); x.fillStyle = g; x.fillRect(0, 0, 1200, 460); }
+    const im = RES.post[key] || (key === 'color' ? RES.colorPoster : null); if (im) { const h = 420, w = h * im.width / im.height; x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(820 - w / 2 + 12, 32, w, h); x.drawImage(im, 820 - w / 2, 20, w, h); }
+    x.fillStyle = 'rgba(232,230,224,.75)'; x.font = `500 13px ${MONO}`; x.fillText('VISUEL PROVISOIRE', 24, 440); }).toDataURL('image/jpeg', .85);
+}
+function openSheet(key) {
+  const p = SITE.projets[key]; if (!p) return; hideTip(); lastFocus = document.activeElement;
+  $('sh-eyebrow').textContent = p.eyebrow; $('sh-title').textContent = p.title; $('sh-sub').textContent = p.sub;
+  $('sh-cover').style.backgroundImage = `url(${coverFor(key)})`;
+  $('sh-grid').innerHTML = p.sections.map(s => `<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('') + `<div><h3>Compétences E5</h3><div class="chips">${SITE.competences.map((c, i) => `<span class="chip" style="${p.comp.includes(i + 1) ? 'background:var(--olive);color:var(--bone);border-color:var(--olive)' : ''}">${c}</span>`).join('')}</div><p style="font-size:12px;color:var(--dim);margin-top:6px">Proposition, à valider.</p></div>`;
+  $('sh-ref').innerHTML = p.reflex; $('sheet').classList.add('on'); sheetOpen = true; setPlay(0); document.body.classList.add('locked'); setTimeout(() => $('sh-close').focus(), 50);
+}
+function closeSheet() { if (!sheetOpen) return; $('sheet').classList.remove('on'); sheetOpen = false; document.body.classList.remove('locked'); if (lastFocus) lastFocus.focus(); }
+$('sh-close').addEventListener('click', closeSheet);
+
+/* ---------- Autres projets : vignettes déposées ---------- */
+const CARDS = SITE.corpus.map((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'card'; b.style.setProperty('--sw', c.color); b.innerHTML = `<b>${c.label}</b><span>${c.cat}</span>`; const sh = () => showTip(b, c.cat, c.label, c.text); b.addEventListener('mouseenter', sh); b.addEventListener('focus', sh); b.addEventListener('click', sh); b.addEventListener('mouseleave', hideTip); b.addEventListener('blur', hideTip); $('mon-ov').appendChild(b); return b; });
+function layoutCards(sq, lt) {
+  const on = sq.id === 'autres', mw = MW / DPR, mh = MH / DPR, nb = narrow();
+  CARDS.forEach((b, i) => { if (!on) { if (b.style.opacity !== '0') { b.style.opacity = 0; b.style.pointerEvents = 'none'; } return; }
+    const cols = 4, col = i % cols, rowi = Math.floor(i / cols), cw = mw * .21, x0 = mw * .06 + col * (cw + mw * .025), y0 = mh * (nb ? .27 : .3) + rowi * (cw * .75 + mh * .035);
+    const k = eback(seg(lt, .8 + i * .2, 1.6 + i * .2)), e = eio(seg(lt, 14, 15.6)), x = x0 - e * mw * .9, y = y0 - (1 - k) * mh * .9;
+    b.style.transform = `translate(${x}px, ${y}px) scale(${1 - e * .5}) rotate(${(1 - k) * (i % 2 ? 6 : -6)}deg)`; b.style.opacity = clamp(seg(lt, .8 + i * .2, 1.2 + i * .2) * (1 - e)); b.style.pointerEvents = k > .9 && e < .1 ? 'auto' : 'none'; });
+}
+
+/* ---------- Encarts tutoriel ---------- */
+const co = $('co-layer'), coSvg = $('co-svg');
+const rectOf = id => { const e = typeof id === 'string' ? document.querySelector(id) : id; return e ? e.getBoundingClientRect() : null; };
+const tlPoint = tt => { const G = tlGeom(), r = tlc.getBoundingClientRect(); const x = G.x(tt); if (x < G.head || x > G.W) return null; return { x: r.left + x, y: r.top + G.ruler - 6 }; };
+const monPoint = (fx, fy) => { const r = rectOf('#mon'); return r ? { x: r.left + r.width * fx, y: r.top + r.height * fy } : null; };
+const CO = [
+  { a: .2, b: 9, st: 'Astuce 1/3', tx: 'Faites défiler : la tête de lecture avance dans le montage.', sub: 'Espace pour lire, ← → pour sauter de chapitre.', at: () => tlPoint(cur) },
+  { a: 3, b: 10, st: 'Astuce 2/3', tx: 'Le chutier contient tous les fichiers du portfolio. Un clic y emmène.', at: () => { if (narrow()) return null; const r = rectOf('#bin .p-head'); return r && { x: r.left + 40, y: r.bottom - 6 }; } },
+  { a: 5.5, b: 12.5, st: 'Astuce 3/3', tx: 'Coulisses : comparez le brouillon et le rendu final, image par image.', at: () => { const r = rectOf('#btn-cou'); return r && { x: r.left + r.width / 2, y: r.bottom - 2 }; } },
+  { a: 17, b: 27, st: 'Inspecteur', tx: 'Les propriétés du clip résument le profil. Survolez les accessoires.', at: () => { const r = rectOf('#insp-body .ins-sec'); return r && { x: r.left + 24, y: r.top + 8 }; } },
+  { a: 44.5, b: 52, st: 'Multicam', tx: 'Chaque angle de caméra est une étape du parcours. L’angle en direct est encadré.', at: () => monPoint(.5, .5) },
+  { a: 80, b: 88, st: 'Console', tx: 'Une tranche par outil : plus le fader monte, plus je maîtrise.', sub: 'Niveaux provisoires, à régler ensemble.', at: () => monPoint(.12, .62) },
+  { a: 100, b: 110, st: 'Repère', tx: 'Projet phare : la version longue arrive plus loin dans le montage.', at: () => tlPoint(204) || monPoint(.8, .86) },
+  { a: 152.5, b: 162, st: 'Rampe de vitesse', tx: 'Le montage accélère entre les affiches et ralentit sur chacune. Cliquez sur l’affiche pour sa fiche.', at: () => { const r = rectOf('#graph'); return r && r.width ? { x: r.left + r.width * .3, y: r.top + 10 } : monPoint(.5, .5); } },
+  { a: 206.5, b: 215, st: 'Effets appliqués', tx: 'Ici, les effets sont les compétences du module E5 mobilisées sur le projet.', at: () => { const r = rectOf('#insp-body .fx'); return r && { x: r.left + 10, y: r.top + r.height / 2 }; } },
+  { a: 246, b: 254, st: 'Voix off', tx: 'Activez la voix off pour entendre le récit pendant la lecture.', sub: 'Voix de synthèse provisoire, remplacée par la mienne.', at: () => { const r = rectOf('#btn-voice'); return r && { x: r.left + r.width / 2, y: r.bottom - 2 }; } },
+  { a: 321.5, b: 331, st: 'Fin de séquence', tx: 'Après la fin du montage : des médias hors ligne. Ces plans ne sont pas encore tournés.', at: () => tlPoint(SEQ_END) }
+];
+CO.forEach(c => { c.card = document.createElement('div'); c.card.className = 'co'; c.card.innerHTML = `<div class="st"><span>${c.st}</span><span>Frise Studio</span></div>${c.tx}${c.sub ? `<small>${c.sub}</small>` : ''}`; co.appendChild(c.card); c.dot = document.createElement('div'); c.dot.className = 'co-dot'; co.appendChild(c.dot); c.line = el('path', { fill: 'none', stroke: '#D9A35B', 'stroke-width': 1.5, 'stroke-dasharray': '4 4', opacity: 0 }, coSvg); c.on = false; });
+function updateCallouts(t) {
+  CO.forEach(c => { const p = bootDone && !sheetOpen && t >= c.a && t <= c.b ? c.at() : null; const on = !!p;
+    if (on !== c.on) { c.on = on; c.card.classList.toggle('on', on); c.dot.classList.toggle('on', on); c.line.setAttribute('opacity', on ? .9 : 0); }
+    if (!on) return; const w = c.card.offsetWidth, h = c.card.offsetHeight; const up = p.y > innerHeight * .5; let x = p.x - w / 2 + (p.x > innerWidth * .66 ? -w * .35 : p.x < innerWidth * .33 ? w * .35 : 0), y = up ? p.y - h - 48 : p.y + 44;
+    x = clamp(x, 12, innerWidth - w - 12); y = clamp(y, 50, innerHeight - h - 12);
+    c.card.style.left = x + 'px'; c.card.style.top = y + 'px'; c.dot.style.left = p.x + 'px'; c.dot.style.top = p.y + 'px';
+    const ex = clamp(p.x, x + 16, x + w - 16), ey = up ? y + h : y; c.line.setAttribute('d', `M${p.x} ${p.y} C${p.x} ${(p.y + ey) / 2}, ${ex} ${(p.y + ey) / 2}, ${ex} ${ey}`); });
+}
+
+/* ---------- Export ---------- */
+$('contact').innerHTML = SITE.contact.map(c => `<div><span>${c.k}</span><span>${c.v}</span></div>`).join('');
+$('replay').addEventListener('click', () => goTo(0));
+let exOn = false;
+function updateExport(sq, lt) {
+  const on = sq.id === 'export' && lt > .6 && !sheetOpen; if (on !== exOn) { exOn = on; $('export').classList.toggle('on', on); }
+  if (!on) return; const p = seg(lt, 1.5, 9.5); $('ex-bar').style.width = (p * 100) + '%'; $('ex-pct').textContent = `Encodage ${Math.round(p * 100)} %`;
+  $('ex-left').textContent = p < .3 ? 'Temps restant : un BTS' : p < .55 ? 'Temps restant : un an d’intérim' : p < .85 ? 'Temps restant : deux PVT' : 'Finalisation…';
+  $('export').classList.toggle('done', lt >= 10); exRect.setAttribute('width', (RES.sigBox.w + 12) * eio(seg(lt, 10.3, 13)));
+}
+
+/* ---------- Voix off ---------- */
+const VO = { gen: 'Bienvenue dans mon portfolio. Un montage, comme un film.', qui: 'Je m’appelle Axel Frise. Étudiant en BTS Communication, alternant à la Ville de Creil.', parcours: 'Mon parcours, angle par angle.', outils: 'Mes outils, réglés comme une console.', color: 'Color Solidaire. La couleur revient, comme la poudre d’un color run.', com9: 'COM’9, le compte de notre classe, pensé pour le format vertical.', creil: 'À Creil, je conçois les affiches de la ville. Le montage ralentit sur chacune.', ph1: 'Color Solidaire, calque par calque. C’est ma méthode.', ph2: 'Les p’tits Creillois. Un livre jeunesse, et un oiseau bleu caché à chaque page.', ph3: 'La Voix Off. Mon voyage, raconté.', video: 'Mes vidéos, en lecture.', nfl: 'NFL Decode. Mon média sur le football américain.', autres: 'Et tout le reste, rangé dans le chutier.', apres: 'La suite n’est pas encore tournée.', export: 'Export terminé. Il ne reste qu’à m’écrire.' };
+let voiceOn = false, spoken = null;
+const synth = window.speechSynthesis;
+function speak(id) { if (!synth || !voiceOn) return; synth.cancel(); const u = new SpeechSynthesisUtterance(VO[id]); u.lang = 'fr-FR'; u.rate = 1; const v = synth.getVoices().find(x => /^fr/i.test(x.lang)); if (v) u.voice = v; synth.speak(u); spoken = id; }
+$('btn-voice').addEventListener('click', () => { voiceOn = !voiceOn; $('btn-voice').setAttribute('aria-pressed', voiceOn); if (voiceOn) speak(seqAt(cur).id); else if (synth) synth.cancel(); });
+
+/* ---------- Coulisses ---------- */
+let couOn = false, wipe = .5;
+$('btn-cou').addEventListener('click', () => { couOn = !couOn; $('btn-cou').setAttribute('aria-pressed', couOn); document.body.classList.toggle('cou', couOn); placeWipe(); });
+function placeWipe() { $('wipe').style.left = (wipe * 100) + '%'; }
+placeWipe();
+{ const grip = $('wipe').querySelector('.grip'); let drag = false; grip.addEventListener('pointerdown', e => { drag = true; grip.setPointerCapture(e.pointerId); e.preventDefault(); }); grip.addEventListener('pointermove', e => { if (!drag) return; const r = $('mon').getBoundingClientRect(); wipe = clamp((e.clientX - r.left) / r.width, .04, .96); placeWipe(); }); grip.addEventListener('pointerup', () => { drag = false; }); grip.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.stopPropagation(); e.preventDefault(); wipe = clamp(wipe + (e.key === 'ArrowLeft' ? -.05 : .05), .04, .96); placeWipe(); } }); grip.tabIndex = 0; }
+
+/* ---------- Moniteur : clic sur l'œuvre ---------- */
+function clickKey(sq) { if (sq.id === 'creil') return SITE.galerie[state.creilIdx].key; return sq.key || null; }
+$('mon').addEventListener('click', e => { if (e.target.closest('.card,.grip')) return; const k = clickKey(seqAt(cur)); if (k) openSheet(k); });
+
+/* ---------- Scroll, lecture, raccourcis ---------- */
+let target = 0, cur = 0, last = performance.now(), rate = 0, tween = null;
+function readScroll() { target = clamp(scrollY / pps(), 0, T_END); }
+window.addEventListener('scroll', () => { if (!playing()) readScroll(); }, { passive: true });
+const playing = () => rate !== 0;
+function setPlay(r) { rate = r; $('play-ico').setAttribute('d', r ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M4 2l10 6-10 6z'); $('tr-play').classList.toggle('on', !!r); $('rate').textContent = (r ? `Lecture ×${r}` : '1/2') + ' · 1920 × 1080 · 24 i/s'; }
+function cancelTween() { if (tween) { cancelAnimationFrame(tween); tween = null; } }
+function goTo(tt) { cancelTween(); setPlay(0); skipBoot(); const from = scrollY, dest = clamp(tt, 0, T_END) * pps(), dur = reduce ? 0 : clamp(Math.abs(dest - from) / pps() / 60, .7, 2.6) * 1000, t0 = performance.now();
+  const step = now => { const k = dur ? clamp((now - t0) / dur) : 1; window.scrollTo(0, from + (dest - from) * eio(k)); readScroll(); tween = k < 1 ? requestAnimationFrame(step) : null; }; tween = requestAnimationFrame(step); }
+function stopIdx(dir) { if (dir > 0) { const i = STOPS.findIndex(s => s > cur + .6); return i < 0 ? STOPS.length - 1 : i; } for (let i = STOPS.length - 1; i >= 0; i--) if (STOPS[i] < cur - 1.2) return i; return 0; }
+const jump = dir => { const s = STOPS[stopIdx(dir)]; goTo(s ? s + 1.6 : 0); };
+['wheel', 'touchstart'].forEach(ev => window.addEventListener(ev, () => { cancelTween(); if (playing()) setPlay(0); skipBoot(); }, { passive: true }));
+$('tr-play').addEventListener('click', () => setPlay(rate ? 0 : 1)); $('tr-prev').addEventListener('click', () => jump(-1)); $('tr-next').addEventListener('click', () => jump(1)); $('tr-start').addEventListener('click', () => goTo(0)); $('tr-end').addEventListener('click', () => goTo(T_END));
+let timerOn = false, timerEnd = 0;
+window.addEventListener('keydown', e => {
+  skipBoot();
+  if (e.key === 'Escape') { closeSheet(); return; }
+  if (sheetOpen || e.target.closest('input,textarea')) return;
+  const k = e.key.toLowerCase();
+  if (e.key === ' ') { e.preventDefault(); setPlay(rate ? 0 : 1); }
+  else if (k === 'l') setPlay(rate <= 0 ? 1 : Math.min(4, rate * 2));
+  else if (k === 'j') setPlay(rate >= 0 ? -1 : Math.max(-4, rate * 2));
+  else if (k === 'k') setPlay(0);
+  else if (e.key === 'ArrowRight') { e.preventDefault(); jump(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); jump(-1); }
+  else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+  else if (k === 't') { timerOn = !timerOn; $('timer').hidden = !timerOn; if (timerOn) timerEnd = performance.now() + 20 * 60 * 1000; }
+});
+
+/* ---------- Démarrage : le logiciel s'ouvre, l'interface s'assemble ---------- */
+const BOOT = ['Frise Studio 2027 · ouverture', 'Chargement des polices : Space Grotesk, Caveat', 'Import de 7 affiches · Ville de Creil', 'Import de Color_Solidaire.psd', 'Lecture de La_Voix_Off.mov', 'Recherche des médias… 6 hors ligne', 'Ouverture de Portfolio_Axel_Frise_V-FINAL'];
+let bootDone = false, bootT0 = performance.now(), bootSkipped = false, asmT0 = 0;
+function skipBoot() { if (bootDone || bootSkipped) return; bootSkipped = true; finishBoot(true); }
+function finishBoot(fast) { $('boot').classList.add('out'); setTimeout(() => $('boot').remove(), 700); const kids = [...$('app').children]; kids.forEach((k, i) => setTimeout(() => k.classList.add('in'), fast ? 0 : i * 110)); asmT0 = performance.now() - (fast ? 3000 : 0); setTimeout(() => { $('app').classList.remove('build'); kids.forEach(k => k.classList.remove('in')); bootDone = true; }, fast ? 750 : 1500); }
+function tickBoot(now) { if (bootSkipped || bootDone) return; const e = (now - bootT0) / 1000; const n = Math.min(BOOT.length, Math.floor(e / .36)); const log = $('boot-log'); while (log.children.length < n) { const d = document.createElement('div'); const i = log.children.length; d.textContent = '› ' + BOOT[i]; if (i === 5) d.className = 'w'; log.appendChild(d); } $('boot-bar').style.width = Math.min(100, e / 2.9 * 100) + '%'; if (e > 3.1 && !$('boot').classList.contains('out')) { bootSkipped = true; finishBoot(false); } }
+if (reduce) { bootSkipped = true; finishBoot(true); }
+
+/* ---------- Rendu ---------- */
+let curSeq = null;
+function renderMonitor(t, now) {
+  const sq = seqAt(t), lt = t - sq.a, ts = now / 1000;
+  mctx.setTransform(MW / VW, 0, 0, MH / VH, 0, 0); m = mctx;
+  const trans = !reduce && sq.i > 0 && lt < .6 && sq.a < SEQ_END + 1;
+  if (trans) { const pv = SEQ[sq.i - 1]; SCENES[pv.id](pv.d - .001, pv.d, ts); bctx.setTransform(MW / VW, 0, 0, MH / VH, 0, 0); m = bctx; bctx.clearRect(0, 0, VW, VH); SCENES[sq.id](lt, sq.d, ts); m = mctx; mctx.save(); mctx.setTransform(1, 0, 0, 1, 0, 0); mctx.globalAlpha = smooth(lt / .6); mctx.drawImage(buf, 0, 0); mctx.restore(); }
+  else SCENES[sq.id](lt, sq.d, ts);
+  if (couOn) sketchify(mc, mctx, wipe, NOTES[sq.id]);
+  return { sq, lt };
+}
+let lastTc = '', binCur = null;
+function frame(now) {
+  const dt = Math.min(.1, (now - last) / 1000); last = now; tickBoot(now);
+  if (bootSkipped) assembleT = (now - asmT0) / 1000; else assembleT = 0;
+  if (playing() && !sheetOpen) { target = clamp(target + rate * dt, 0, T_END); window.scrollTo(0, target * pps()); if (target <= 0 || target >= T_END) setPlay(0); }
+  cur = reduce ? target : cur + (target - cur) * (1 - Math.exp(-dt * (playing() ? 30 : 5.5))); if (Math.abs(target - cur) < 1e-3) cur = target;
+  const t = cur;
+  // vue de la timeline : elle dézoome pour l'après, puis revient
+  const W0 = narrow() ? 30 : 64, zo = smooth(seg(t, 317, 325)) * (1 - smooth(seg(t, 346.5, 351))); view.W = lerp(W0, T_END + 14, zo);
+  view.s0 = lerp(clamp(t - view.W * .32, -1, T_END + 6 - view.W), -6, zo); $('zoom').textContent = `${Math.round(view.W)} s visibles`;
+  const { sq, lt } = renderMonitor(t, now);
+  if (sq !== curSeq) { curSeq = sq; buildInsp(sq); if (voiceOn) speak(sq.id); $('mon').classList.toggle('click', !!(sq.key || sq.id === 'creil')); }
+  tickInsp(sq, lt);
+  drawTimeline(t);
+  layoutCards(sq, lt); updateExport(sq, lt); updateCallouts(t);
+  const tc = tcode(t); if (tc !== lastTc) { lastTc = tc; $('tc').textContent = tc; }
+  const bc = BIN.find(b => b.seq === sq.id && (b.idx == null || b.idx === (sq.id === 'creil' ? state.creilIdx : state.apresIdx))) || null; if (bc !== binCur) { if (binCur) binCur.btn.classList.remove('cur'); binCur = bc; if (bc) { bc.btn.classList.add('cur'); if (!narrow()) bc.btn.scrollIntoView({ block: 'nearest' }); } }
+  if (timerOn) { const s = Math.max(0, (timerEnd - now) / 1000); $('timer').textContent = mmss(s); }
+  requestAnimationFrame(frame);
+}
+window.addEventListener('resize', () => { layout(); readScroll(); });
+layout(); readScroll(); cur = target;
+requestAnimationFrame(frame);
+window.__fs = { jump(tt) { cancelTween(); setPlay(0); skipBoot(); window.scrollTo(0, tt * pps()); readScroll(); cur = target; }, skip: skipBoot, cou(v) { if (v !== couOn) $('btn-cou').click(); }, sheet: openSheet, close: closeSheet };
+
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,7 @@
+Making-of du portfolio (page #making-of du site, scène « Making-of » du film)
+- prototypes/ : les pages HTML des anciens prototypes (cinéma 27/09, La Maison et son ouverture 03/10, Cap Frise 03/10, Montage final 05/10)
+- captures/ : captures de ces prototypes et des versions V1 à V4 du site (la mention « chef de projet événementiel » est masquée sur V2/V3)
+- logos/ : les 6 planches de pistes de logo
+- canva/ : la première maquette Canva (PDF + pages)
+- hors-champ-v1/ : images de la première version du film (13/11) et planche du personnage
+Sources non récupérables d'ici : Framer (connexion requise), Pinterest (lecture bloquée). Pas de trace des planches Firefly rejetées.

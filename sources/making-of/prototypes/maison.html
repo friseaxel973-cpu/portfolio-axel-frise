@@ -1,0 +1,1472 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Portfolio La Maison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Caveat:wght@500;600&display=swap">
+<style>
+/* Layout : une scène 3D fixe plein écran pilotée par le scroll ; l'interface se pose par-dessus à chaque arrêt, comme des cartels dans une maison. Monde unique (cinéma), volontairement. */
+:root {
+  --charbon: #1A1A18;
+  --foret: #2E3529;
+  --olive: #5C6B4E;
+  --bone: #E8E6E0;
+  --cedre: #8A4B2F;
+  --graphite: #55534D;
+  --lichen: #B0B9A8;
+  --lin: #DDD6C8;
+  --doree: #D9A35B;
+  --luciole: #D8E36A;
+  --card: rgba(232, 230, 224, 0.93);
+  --card-dark: rgba(20, 28, 31, 0.78);
+  --font: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --pencil: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  color-scheme: dark;
+}
+html { background: var(--charbon); }
+body {
+  background: var(--charbon);
+  color: var(--charbon);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+body.locked { overflow: hidden; }
+body.has-cursor, body.has-cursor * { cursor: none !important; }
+
+#gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; }
+#spacer { position: relative; z-index: -1; width: 1px; }
+.layer { position: fixed; inset: 0; pointer-events: none; }
+
+/* ---------- Intro : vitre embuée + logo ---------- */
+#frost {
+  z-index: 20;
+  background: rgba(226, 228, 221, 0.55);
+  -webkit-backdrop-filter: blur(22px) saturate(.7);
+  backdrop-filter: blur(22px) saturate(.7);
+}
+#logo {
+  position: fixed; left: 50%; top: 50%;
+  width: min(78vw, 980px);
+  z-index: 21; pointer-events: none;
+  will-change: transform;
+}
+#logo svg { width: 100%; height: auto; display: block; overflow: visible; }
+#logo.corner { pointer-events: auto; cursor: pointer; }
+
+/* ---------- Letterbox + clap ---------- */
+.bar { position: fixed; left: 0; right: 0; height: 0; background: #060706; z-index: 30; overflow: hidden; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.bar.top { top: 0; }
+.bar.bottom { bottom: 0; }
+.clap {
+  font-size: 10.5px; letter-spacing: .26em; text-transform: uppercase;
+  color: var(--bone); opacity: .38; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#vignette { z-index: 2; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%); opacity: 0; }
+#grain { display: none; }
+
+/* ---------- Panneaux ---------- */
+.panel { position: fixed; z-index: 10; opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
+.panel.on { visibility: visible; pointer-events: auto; }
+.card {
+  background: var(--card);
+  color: var(--charbon);
+  border-radius: 4px;
+  padding: 22px 24px 20px;
+  box-shadow: 0 24px 60px -30px rgba(0,0,0,.55);
+  max-width: 400px;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.card.dark { background: var(--card-dark); color: var(--bone); }
+.eyebrow { font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--graphite); margin: 0 0 10px; font-variant-numeric: tabular-nums; }
+.dark .eyebrow { color: var(--lichen); }
+.card h2 { font-size: 26px; line-height: 1.1; margin: 0 0 12px; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+.card p { margin: 0 0 10px; max-width: 60ch; }
+.pencil { font-family: var(--pencil); color: var(--graphite); font-size: 21px; line-height: 1.15; }
+.dark .pencil { color: var(--lichen); }
+.todo { display: inline-block; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--cedre); border: 1px solid currentColor; border-radius: 2px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+.dark .todo { color: var(--doree); }
+.cap { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(85,83,77,.25); font-weight: 500; }
+.hint { font-size: 12px; color: var(--graphite); margin-top: 8px; }
+.dark .hint { color: var(--lichen); }
+.linkbtn {
+  font: inherit; font-size: 14px; font-weight: 500; color: inherit;
+  background: none; border: 0; padding: 0; cursor: pointer;
+  border-bottom: 1px solid currentColor; text-align: left;
+}
+.linkbtn:hover { color: var(--cedre); }
+.dark .linkbtn:hover { color: var(--doree); }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--cedre); outline-offset: 3px; }
+
+.list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 12px; }
+.list li { display: grid; gap: 2px; }
+.list b { font-weight: 700; }
+.list small { color: var(--graphite); font-size: 13px; }
+.dark .list small { color: var(--lichen); }
+.badge { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--olive); font-weight: 500; }
+.dark .badge { color: var(--luciole); }
+
+/* Maison : page de garde */
+#p-maison { left: 0; top: 0; bottom: 0; width: min(62vw, 760px); padding: 0 clamp(20px, 6vw, 90px) clamp(70px, 15vh, 150px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; color: var(--charbon); background: linear-gradient(90deg, rgba(232,230,224,.82) 0%, rgba(232,230,224,.55) 55%, rgba(232,230,224,0) 100%); }
+#p-maison .name { font-size: clamp(44px, 7.4vw, 104px); line-height: .92; font-weight: 700; letter-spacing: -.035em; margin: 0; }
+#p-maison .sub { font-size: 12px; letter-spacing: .26em; text-transform: uppercase; margin: 16px 0 0; color: var(--foret); }
+#p-maison .accroche { font-size: clamp(18px, 2.1vw, 26px); margin: 18px 0 0; font-weight: 500; color: var(--foret); }
+
+#p-hall { right: clamp(16px, 3vw, 48px); top: 50%; transform: translateY(-50%); }
+#p-hall .card { max-width: 360px; }
+#p-atelier { right: clamp(16px, 4vw, 64px); top: 50%; transform: translateY(-50%); }
+#p-projection { right: clamp(16px, 4vw, 64px); top: 50%; transform: translateY(-50%); }
+#p-clairiere { left: clamp(16px, 4vw, 64px); top: 50%; transform: translateY(-50%); }
+#p-contact { left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; }
+#p-contact .card { max-width: 440px; }
+
+/* Encart (objets, cadres) */
+#encart {
+  position: fixed; z-index: 35; max-width: 270px; pointer-events: none;
+  background: var(--bone); color: var(--charbon); border-radius: 4px; padding: 12px 14px;
+  box-shadow: 0 16px 40px -18px rgba(0,0,0,.6); opacity: 0; transform: translateY(6px);
+  transition: opacity .25s ease, transform .25s ease; font-size: 13.5px;
+}
+#encart.on { opacity: 1; transform: none; }
+#encart b { display: block; font-size: 15px; margin-bottom: 2px; }
+#encart .meta { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--graphite); margin-bottom: 6px; }
+
+/* Couloir : frise du parcours */
+#p-couloir { left: 0; right: 0; bottom: 0; padding: 0 clamp(16px, 4vw, 64px) clamp(70px, 12vh, 120px); }
+.timeline-head { display: inline-flex; align-items: baseline; gap: 14px; margin-bottom: 10px; color: var(--charbon); background: var(--card); padding: 10px 16px; border-radius: 4px; }
+.timeline-head h2 { margin: 0; font-size: 22px; }
+.timeline { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(160px, 1fr); gap: 18px; overflow-x: auto; padding: 22px 2px 4px; }
+.timeline svg.line { position: absolute; left: 0; top: 4px; width: 100%; height: 20px; overflow: visible; pointer-events: none; }
+.step { background: var(--card); border-radius: 4px; padding: 12px 14px; opacity: .72; transition: opacity .4s ease, transform .4s ease; min-width: 0; }
+.step.active { opacity: 1; transform: translateY(-4px); }
+.step .date { font-family: var(--pencil); font-size: 22px; color: var(--cedre); line-height: 1; }
+.step b { display: block; margin: 4px 0 2px; font-size: 14.5px; }
+.step small { color: var(--graphite); font-size: 12.5px; display: block; }
+
+/* Galerie */
+#p-galerie-cartel { left: clamp(16px, 4vw, 64px); top: 50%; transform: translateY(-50%); }
+#p-galerie-caption { left: 50%; bottom: clamp(64px, 11vh, 110px); transform: translateX(-50%); text-align: center; }
+#p-galerie-caption .card { padding: 12px 18px; max-width: 460px; }
+#p-galerie-caption .meta { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--graphite); }
+#p-galerie-caption b { font-size: 17px; display: block; margin: 2px 0; }
+
+/* Pièce maîtresse : En profondeur */
+#p-maitresse { inset: 0; }
+#deep-bg { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; background-size: cover; background-position: center; }
+#deep-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,16,14,.78) 0%, rgba(14,16,14,.35) 55%, rgba(14,16,14,0) 80%); }
+#deep { position: absolute; left: clamp(20px, 6vw, 96px); top: 50%; transform: translateY(-50%); display: grid; gap: 4px; }
+#deep .eyebrow { color: var(--lichen); margin-bottom: 16px; }
+.ghost {
+  font: inherit; font-size: clamp(38px, 6.6vw, 92px); line-height: .98; font-weight: 700; letter-spacing: -.035em;
+  color: transparent; -webkit-text-stroke: 1.2px rgba(232,230,224,.55);
+  background: none; border: 0; padding: 0; text-align: left; cursor: pointer;
+  transition: color .4s ease, -webkit-text-stroke-color .4s ease, transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.ghost:hover, .ghost.active, .ghost:focus-visible { color: var(--bone); -webkit-text-stroke-color: var(--bone); transform: translateX(10px); }
+#deep-meta { position: absolute; right: clamp(20px, 6vw, 96px); bottom: clamp(70px, 14vh, 140px); color: var(--bone); text-align: right; max-width: 360px; }
+#deep-meta .row { overflow: hidden; }
+#deep-meta .row span { display: block; transform: translateY(110%); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+#deep-meta.on .row span { transform: none; }
+#deep-meta .row:nth-child(2) span { transition-delay: .06s; }
+#deep-meta .row:nth-child(3) span { transition-delay: .12s; }
+#deep-meta .row:nth-child(4) span { transition-delay: .18s; }
+#deep-meta .k { font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--lichen); }
+#deep-meta .v { font-size: 16px; margin-bottom: 10px; }
+
+/* Corpus : lucioles */
+#p-lucioles { inset: 0; }
+#p-lucioles .title { position: absolute; left: clamp(20px, 5vw, 80px); top: clamp(70px, 13vh, 130px); color: var(--bone); }
+#p-lucioles .title h2 { margin: 0; font-size: 24px; }
+.dot {
+  position: absolute; left: 0; top: 0; width: 84px; height: 84px; border-radius: 50%;
+  display: grid; place-items: center; text-align: center; padding: 8px; box-sizing: border-box;
+  font-size: 11.5px; font-weight: 500; line-height: 1.15; color: var(--charbon);
+  border: 0; font-family: var(--font); cursor: pointer;
+  box-shadow: 0 0 26px 2px var(--glow, rgba(216,227,106,.35));
+  transition: box-shadow .3s ease, scale .3s ease;
+}
+.dot:hover, .dot:focus-visible { box-shadow: 0 0 46px 8px var(--glow, rgba(216,227,106,.55)); scale: 1.08; }
+#corpus-note { position: absolute; font-family: var(--pencil); font-size: 22px; color: var(--lichen); pointer-events: none; }
+#corpus-note svg { position: absolute; overflow: visible; }
+
+/* Horizon */
+#p-horizon { inset: 0; }
+#p-horizon svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#p-horizon .title { position: absolute; left: clamp(20px, 5vw, 80px); top: clamp(64px, 12vh, 120px); color: var(--bone); max-width: 360px; }
+#p-horizon .title h2 { margin: 0 0 6px; font-size: 26px; }
+.hstep { position: absolute; color: var(--bone); width: 210px; opacity: 0; transform: translateY(8px); transition: opacity .6s ease, transform .6s ease; }
+.hstep.on { opacity: 1; transform: none; }
+.hstep .when { font-family: var(--pencil); font-size: 22px; color: var(--doree); line-height: 1; }
+.hstep b { display: block; font-size: 15px; margin: 2px 0; }
+.hstep small { font-size: 12.5px; opacity: .8; display: block; }
+
+/* Plan au crayon */
+#plan { position: fixed; left: 18px; bottom: 18px; z-index: 32; width: 132px; opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+#plan.ready { opacity: .42; pointer-events: auto; }
+#plan.ready:hover, #plan.ready:focus-within { opacity: 1; }
+#plan svg { width: 100%; height: auto; display: block; overflow: visible; }
+#plan .room { fill: transparent; stroke: var(--plan-ink, #E8E6E0); stroke-width: 1.1; cursor: pointer; }
+#plan .room:hover { fill: rgba(138,75,47,.25); }
+#plan .ink { fill: none; stroke: var(--plan-ink, #E8E6E0); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+#plan .lbl { font-family: var(--pencil); font-size: 13px; fill: var(--plan-ink, #E8E6E0); }
+#plan-tip { position: fixed; z-index: 33; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--bone); background: rgba(26,26,24,.85); padding: 4px 8px; border-radius: 2px; pointer-events: none; opacity: 0; transition: opacity .2s; }
+
+/* Aide clavier, minuteur */
+#keys { position: fixed; right: 18px; bottom: 18px; z-index: 32; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--bone); opacity: 0; transition: opacity .6s ease; pointer-events: none; text-align: right; line-height: 1.8; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
+#keys kbd { font-family: var(--font); border: 1px solid rgba(232,230,224,.45); border-radius: 3px; padding: 0 5px; margin: 0 2px; }
+#timer { position: fixed; right: 18px; top: 18px; z-index: 32; font-size: 13px; letter-spacing: .1em; color: var(--bone); background: rgba(26,26,24,.7); border-radius: 3px; padding: 4px 9px; font-variant-numeric: tabular-nums; }
+
+/* Curseur */
+#cursor { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; width: 0; height: 0; }
+#cursor .dotc { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--bone); mix-blend-mode: difference; transition: opacity .2s, transform .2s; }
+#cursor .pen { position: absolute; left: -2px; top: -24px; width: 26px; height: 26px; opacity: 0; transition: opacity .2s; }
+#cursor .halo { position: absolute; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; background: radial-gradient(circle, rgba(242,200,130,.35) 0%, rgba(242,200,130,.12) 35%, rgba(242,200,130,0) 70%); mix-blend-mode: screen; opacity: 0; transition: opacity .6s; }
+#cursor.pointer .pen { opacity: 1; }
+#cursor.pointer .dotc { opacity: 0; }
+#cursor.night .halo { opacity: 1; }
+
+/* Page projet */
+#project { position: fixed; inset: 0; z-index: 50; background: var(--bone); color: var(--charbon); overflow-y: auto; visibility: hidden; opacity: 0; transition: opacity .5s ease, visibility 0s linear .5s; overscroll-behavior: contain; }
+#project.on { visibility: visible; opacity: 1; transition: opacity .5s ease; }
+#project .wrap { max-width: 1080px; margin: 0 auto; padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 48px) 80px; }
+#project .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: clamp(28px, 6vh, 56px); }
+#project .back { font: inherit; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; background: none; border: 1px solid var(--charbon); color: var(--charbon); padding: 9px 14px; border-radius: 999px; cursor: pointer; }
+#project .back:hover { background: var(--charbon); color: var(--bone); }
+#project .cover { aspect-ratio: 21 / 9; border-radius: 4px; margin-bottom: 32px; max-width: 100%; background-size: cover; background-position: center; position: relative; overflow: hidden; }
+#project .cover span { position: absolute; left: 16px; bottom: 12px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--bone); opacity: .8; }
+#project h1 { font-size: clamp(40px, 6vw, 80px); line-height: .95; letter-spacing: -.035em; margin: 0 0 12px; text-wrap: balance; }
+#project .sub { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--graphite); margin-bottom: 36px; }
+#project .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 40px; }
+#project .sec h3 { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--olive); margin: 0 0 8px; }
+#project .sec p { margin: 0; max-width: 60ch; }
+#project .comp { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+#project .comp span { font-size: 12.5px; border: 1px solid var(--olive); border-radius: 999px; padding: 4px 10px; color: var(--olive); }
+#project .comp span.on { background: var(--olive); color: var(--bone); }
+#project .reflex { margin-top: 44px; padding-top: 28px; border-top: 1px solid rgba(26,26,24,.15); }
+#project .reflex p { font-size: clamp(18px, 2vw, 22px); line-height: 1.45; max-width: 46ch; }
+#project .proto { font-family: var(--pencil); font-size: 20px; color: var(--cedre); }
+
+@media (max-width: 720px) {
+  body { font-size: 14px; }
+  .card { max-width: none; padding: 16px 16px 14px; }
+  .card h2 { font-size: 21px; }
+  #p-hall, #p-atelier, #p-projection, #p-clairiere, #p-galerie-cartel {
+    left: 12px; right: 12px; top: auto; bottom: 64px; transform: none; max-height: 52vh; overflow-y: auto;
+  }
+  #p-contact { left: 12px; right: 12px; transform: translateY(-50%); }
+  #p-galerie-caption { left: 12px; right: 12px; transform: none; bottom: 60px; }
+  #p-galerie-caption .card { max-width: none; }
+  #deep { left: 18px; right: 18px; }
+  #deep-meta { left: 18px; right: 18px; text-align: left; bottom: 60px; }
+  #plan { width: 92px; left: 10px; bottom: 10px; }
+  #keys { display: none; }
+  .hstep { width: 170px; text-shadow: 0 1px 10px rgba(0,0,0,.7); }
+  .hstep small { display: none; }
+  .hstep .when { font-size: 18px; }
+  .hstep b { font-size: 13.5px; }
+  .dot { width: 66px; height: 66px; font-size: 10px; }
+  #p-couloir { padding-bottom: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ghost, .step, .hstep, #deep-meta .row span { transition: none; }
+}
+</style>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="spacer"></div>
+
+<div class="layer" id="vignette"></div>
+
+<!-- Maison : page de garde -->
+<section class="panel" id="p-maison" aria-label="Page de garde">
+  <p class="name">Axel<br>Frise</p>
+  <p class="sub">BTS Communication · Session 2027</p>
+  <p class="accroche">Chaque projet est une pièce de plus.</p>
+</section>
+
+<!-- Hall -->
+<section class="panel" id="p-hall" aria-label="Qui je suis">
+  <div class="card">
+    <p class="eyebrow">Sc. 04 · Le hall</p>
+    <h2>Qui je suis</h2>
+    <p id="pitch"></p>
+    <div class="pencil" id="qualites"></div>
+    <p class="cap" id="capline"></p>
+    <p class="hint">Survole les objets posés sur le banc.</p>
+  </div>
+</section>
+
+<!-- Couloir -->
+<section class="panel" id="p-couloir" aria-label="Mon parcours">
+  <div class="timeline-head"><p class="eyebrow" style="margin:0">Sc. 05 · Le couloir</p><h2>Mon parcours</h2></div>
+  <div class="timeline" id="timeline">
+    <svg class="line" preserveAspectRatio="none" viewBox="0 0 1000 20" aria-hidden="true"><path id="tl-path" d="M0 12 C120 6 220 16 330 10 S560 6 660 12 S880 14 1000 9" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>
+  </div>
+</section>
+
+<!-- Atelier -->
+<section class="panel" id="p-atelier" aria-label="École">
+  <div class="card">
+    <p class="eyebrow">Sc. 06 · L’atelier</p>
+    <h2>L’école</h2>
+    <ul class="list" id="ecole"></ul>
+    <p class="cap">Mes outils</p>
+    <ul class="list" id="outils" style="grid-template-columns: 1fr 1fr; gap: 6px 16px; margin-top: 6px"></ul>
+  </div>
+</section>
+
+<!-- Galerie -->
+<section class="panel" id="p-galerie-cartel" aria-label="Mon poste">
+  <div class="card">
+    <p class="eyebrow">Sc. 08 · La galerie</p>
+    <h2>Ville de Creil</h2>
+    <p id="poste"></p>
+    <p class="pencil">Du projet le plus ancien au plus récent →</p>
+  </div>
+</section>
+<section class="panel" id="p-galerie-caption" aria-live="polite">
+  <div class="card">
+    <div class="meta" id="gc-meta"></div>
+    <b id="gc-title"></b>
+    <button class="linkbtn" id="gc-open" type="button">Voir le projet</button>
+  </div>
+</section>
+
+<!-- Salle de projection -->
+<section class="panel" id="p-projection" aria-label="Mes vidéos">
+  <div class="card">
+    <p class="eyebrow">Sc. 10 · La salle de projection</p>
+    <h2>Mes vidéos</h2>
+    <ul class="list" id="videos"></ul>
+  </div>
+</section>
+
+<!-- Pièce maîtresse -->
+<section class="panel" id="p-maitresse" aria-label="Projets phares">
+  <div id="deep-bg"></div>
+  <div id="deep-scrim"></div>
+  <div id="deep">
+    <p class="eyebrow">Sc. 12 · La pièce maîtresse · En profondeur</p>
+  </div>
+  <div id="deep-meta">
+    <div class="row"><span class="k">Cadre</span></div>
+    <div class="row"><span class="v" id="dm-cadre"></span></div>
+    <div class="row"><span class="k">Compétences E5</span></div>
+    <div class="row"><span class="v" id="dm-comp"></span></div>
+  </div>
+</section>
+
+<!-- Clairière -->
+<section class="panel" id="p-clairiere" aria-label="NFL Decode">
+  <div class="card dark">
+    <p class="eyebrow">Sc. 14 · La clairière</p>
+    <h2>NFL Decode</h2>
+    <p id="nfl"></p>
+    <button class="linkbtn" type="button" data-open="nfl">Voir le projet</button>
+  </div>
+</section>
+
+<!-- Lucioles -->
+<section class="panel" id="p-lucioles" aria-label="Tous mes projets">
+  <div class="title"><p class="eyebrow" style="color:var(--lichen)">Sc. 16 · Les lucioles</p><h2>Tout le reste</h2></div>
+  <div id="corpus"></div>
+  <div id="corpus-note">chaque luciole est un projet</div>
+</section>
+
+<!-- Horizon -->
+<section class="panel" id="p-horizon" aria-label="L'après">
+  <svg aria-hidden="true"><path id="route" fill="none" stroke="#E8E6E0" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 7" opacity=".85"/><path id="route-solid" fill="none" stroke="#E8E6E0" stroke-width="1.6" stroke-linecap="round"/><g id="route-dots"></g></svg>
+  <div class="title"><p class="eyebrow" style="color:var(--lichen)">Sc. 18 · L’horizon</p><h2>L’après</h2><p class="pencil" style="color:var(--lichen)">La maison, c’est ce que j’ai construit. L’horizon, c’est là où je vais.</p></div>
+  <div id="hsteps"></div>
+</section>
+
+<!-- Contact -->
+<section class="panel" id="p-contact" aria-label="Contact">
+  <div class="card">
+    <p class="eyebrow">Sc. 19 · Le contact</p>
+    <h2>On s’écrit ?</h2>
+    <ul class="list" id="contact" style="text-align:left"></ul>
+    <p style="margin-top:18px"><button class="linkbtn" type="button" id="restart">Revoir la visite</button></p>
+  </div>
+</section>
+
+<div id="encart" role="status"><div class="meta" id="en-meta"></div><b id="en-title"></b><span id="en-text"></span></div>
+
+<div class="layer" id="frost"></div>
+<div id="logo"></div>
+
+<div class="bar top" id="barTop"></div>
+<div class="bar bottom" id="barBottom"><span class="clap" id="clap"></span></div>
+
+<nav id="plan" aria-label="Plan de la maison"></nav>
+<div id="plan-tip"></div>
+<div id="keys">Fais défiler<br><kbd>←</kbd><kbd>→</kbd> mode oral · <kbd>T</kbd> minuteur</div>
+<div id="timer" hidden>20:00</div>
+
+<div id="cursor" aria-hidden="true"><div class="halo"></div><div class="dotc"></div><svg class="pen" viewBox="0 0 26 26"><path d="M3 23 L5 16 L18 3 L23 8 L10 21 Z" fill="#E8E6E0" stroke="#1A1A18" stroke-width="1.2" stroke-linejoin="round"/><path d="M3 23 L5 16 L10 21 Z" fill="#55534D"/></svg></div>
+
+<canvas class="layer" id="grain" aria-hidden="true"></canvas>
+
+<article id="project" aria-modal="true" role="dialog" aria-labelledby="pj-title">
+  <div class="wrap">
+    <div class="top"><span class="eyebrow" id="pj-eyebrow" style="margin:0"></span><button class="back" type="button" id="pj-back">Retour à la visite</button></div>
+    <div class="cover" id="pj-cover"><span>Visuel provisoire</span></div>
+    <h1 id="pj-title"></h1>
+    <div class="sub" id="pj-sub"></div>
+    <div class="grid" id="pj-grid"></div>
+    <div class="reflex"><div class="sec"><h3>Ma réflexion</h3><p id="pj-reflex"></p></div></div>
+  </div>
+</article>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(async () => {
+try { await Promise.race([Promise.all([document.fonts.load('600 64px Caveat'), document.fonts.load('700 40px "Space Grotesk"'), document.fonts.load('500 20px "Space Grotesk"')]), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
+const GLYPHS = {"port":["M133.1 494.2C141.0 494.2 148.2 491.1 154.4 484.8C160.6 478.5 164.4 470.9 165.6 462.1C166.9 451.1 167.6 444.1 167.6 441.0C167.6 438.8 167.7 437.6 167.9 437.3C168.2 437.1 169.8 437.0 172.8 437.0C189.1 435.1 202.3 430.5 212.5 423.3C222.6 416.1 230.0 407.4 234.6 397.1C239.3 386.8 241.6 376.4 241.6 365.8C241.6 349.9 236.9 335.9 227.4 323.9C220.6 315.8 214.1 309.8 208.0 306.1C202.0 302.3 194.7 299.9 186.2 299.0C177.8 298.0 166.0 297.5 151.0 297.5L130.2 297.5C124.9 297.5 119.4 300.0 113.8 305.0C108.1 309.9 104.9 316.3 104.1 324.1C103.6 331.0 103.4 341.4 103.4 355.3L103.4 380.9C103.5 397.9 103.6 424.1 103.6 459.7L103.6 461.6C103.6 476.8 110.5 487.1 124.2 492.5C127.2 493.7 130.2 494.2 133.1 494.2ZM170.2 385.0C169.9 385.0 169.3 384.6 168.5 383.8L168.0 383.5C167.9 383.2 167.8 382.4 167.8 381.2L168.0 363.0C168.2 360.2 169.0 358.9 170.4 358.9C172.3 358.9 174.3 360.4 176.4 363.3C178.5 366.3 179.5 368.9 179.5 371.1C179.5 373.5 178.9 375.7 177.7 377.8C176.5 379.9 175.2 381.6 173.7 383.0C172.2 384.3 171.0 385.0 170.2 385.0ZM170.2 385.0","M319.4 495.9C306.3 495.9 294.4 491.5 283.6 482.6C272.8 473.7 264.2 461.9 257.8 446.9C251.3 432.0 248.0 415.4 248.0 397.2C248.0 379.2 251.3 362.6 257.8 347.6C264.2 332.6 272.8 320.7 283.6 311.8C294.4 302.9 306.3 298.5 319.4 298.5C332.5 298.5 344.5 302.9 355.3 311.8C366.0 320.7 374.6 332.6 381.0 347.6C387.4 362.6 390.6 379.2 390.6 397.2C390.6 415.4 387.4 432.0 381.0 446.9C374.6 461.9 366.0 473.7 355.3 482.6C344.5 491.5 332.5 495.9 319.4 495.9ZM319.9 417.8C322.3 417.8 324.3 415.9 325.9 412.2C327.5 408.4 328.3 403.8 328.3 398.4C328.3 393.1 327.5 388.6 325.9 384.7C324.3 380.9 322.3 379.0 319.9 379.0C317.7 379.0 315.7 380.9 314.0 384.7C312.4 388.6 311.5 393.1 311.5 398.4C311.5 403.8 312.4 408.4 314.0 412.2C315.7 415.9 317.7 417.8 319.9 417.8ZM319.9 417.8","M434.7 492.8C440.1 492.8 445.2 491.3 450.1 488.4C455.0 485.4 458.9 480.9 461.7 474.8C464.3 467.5 465.6 460.7 465.6 454.5L465.6 451.6C465.6 449.2 465.7 447.2 465.8 445.6L467.0 445.1C468.8 448.2 473.5 454.5 481.1 464.0C489.3 474.4 495.4 481.4 499.6 485.1C505.8 489.8 512.0 492.1 518.0 492.1C525.1 492.1 531.3 489.6 536.6 484.5C542.0 479.5 544.6 473.6 544.6 466.9C544.6 462.9 543.4 458.8 541.0 454.5C532.9 443.0 526.7 434.7 522.6 429.8C518.0 424.2 515.6 420.5 515.6 418.8C515.6 417.7 517.1 415.9 520.1 413.5C523.0 411.1 527.1 406.9 532.4 400.8C541.0 389.5 545.3 376.9 545.3 363.2C545.3 349.0 540.6 335.5 531.1 322.8C521.6 310.1 507.1 301.8 487.6 297.8C478.2 296.3 468.8 295.6 459.3 295.6C453.6 295.6 447.8 295.8 442.1 296.1C435.4 296.4 429.3 298.0 423.8 300.7C418.3 303.4 413.8 307.2 410.3 312.3C406.9 317.3 405.2 323.7 405.2 331.3L404.7 410.4C404.7 415.3 404.8 418.9 404.8 421.0C404.9 423.2 405.0 425.0 405.0 426.3C405.0 427.7 405.0 429.4 405.1 431.6C405.2 433.7 405.2 443.5 405.2 460.9C405.2 462.0 405.4 463.5 405.9 465.4C406.4 467.2 406.8 468.8 407.1 470.3C409.0 477.9 412.6 483.6 417.9 487.3C423.2 491.0 428.8 492.8 434.7 492.8ZM471.6 386.2C470.0 385.9 469.2 382.0 469.2 374.5C469.2 363.0 470.1 357.2 471.8 357.2L472.3 357.2C474.5 357.2 476.5 358.9 478.3 362.4C480.0 365.8 480.9 368.9 480.9 371.6C480.9 375.2 480.1 378.5 478.4 381.4C476.7 384.3 474.4 385.9 471.6 386.2ZM471.6 386.2","M627.3 493.0C636.1 493.0 643.3 490.2 649.0 484.5C654.6 478.9 657.7 470.9 658.2 460.7L658.4 422.1L658.2 386.9C658.2 375.1 658.4 367.5 658.9 364.1C659.1 362.1 659.7 360.7 660.8 360.0C661.9 359.2 662.8 358.9 663.5 358.9C668.1 358.9 673.2 358.6 678.7 358.2C684.2 357.7 689.0 356.3 693.2 354.1C702.7 348.5 707.5 338.7 707.5 324.6C707.5 316.5 705.4 310.3 701.1 306.1C696.8 301.8 692.0 299.0 686.7 297.5C681.4 296.1 677.2 295.4 674.0 295.4L590.6 295.4C582.2 295.4 574.0 297.1 566.2 300.7C554.4 305.9 548.5 315.0 548.5 328.0C548.5 334.8 550.7 340.8 555.2 346.0C559.6 351.1 564.2 354.5 568.8 356.2C571.2 357.2 573.9 357.9 576.7 358.3C579.6 358.7 584.1 358.9 590.1 358.9C591.7 358.9 593.4 359.1 595.1 359.6C596.7 360.1 597.7 361.3 597.8 363.2C598.9 384.9 599.5 414.7 599.5 452.5L599.5 463.1C599.5 463.2 599.8 464.9 600.4 468.0C601.1 471.1 602.4 474.6 604.3 478.4C606.2 482.3 609.0 485.7 612.7 488.6C616.3 491.6 621.2 493.0 627.3 493.0ZM627.3 493.0","M746.6 495.9C754.7 495.9 761.5 493.1 766.9 487.6C772.4 482.1 775.1 473.5 775.1 461.6C775.6 450.6 775.8 442.6 775.8 437.7C775.8 431.1 776.3 427.6 777.1 427.0C778.0 426.5 787.7 426.2 806.2 426.2C811.8 426.2 816.3 423.5 819.8 418.0C823.2 412.6 824.9 405.8 824.9 397.5C824.9 385.0 820.7 376.9 812.2 373.2C809.0 372.0 805.2 371.3 800.7 371.3L797.9 371.3C786.4 371.3 780.0 370.8 778.9 369.7C778.3 369.2 778.0 368.3 778.0 367.0C778.0 361.4 778.5 358.4 779.4 357.8C780.4 357.2 781.6 357.0 783.0 357.0C792.9 357.0 801.8 356.7 809.6 356.2C815.7 355.8 821.2 353.9 826.4 350.7C834.2 345.6 838.1 337.2 838.1 325.6C838.1 319.0 836.9 313.8 834.5 309.8C832.1 305.8 829.2 302.8 825.8 300.9C822.3 299.0 818.9 298.0 815.6 298.0L787.6 298.3C774.0 298.4 758.7 298.5 741.8 298.5C735.6 298.5 730.5 300.5 726.5 304.4C722.5 308.3 720.1 313.1 719.3 318.9C719.1 320.0 718.9 320.9 718.7 321.6C718.4 322.3 718.3 323.5 718.3 325.1L718.3 330.1C717.8 341.3 717.6 356.3 717.6 375.2C717.4 378.5 717.4 382.1 717.4 386.0L716.9 386.0C716.9 422.2 716.8 444.1 716.6 451.6C716.6 460.9 716.7 465.9 716.9 466.7C716.9 476.7 719.5 484.1 724.7 488.8C729.9 493.6 737.2 495.9 746.6 495.9ZM746.6 495.9","M907.6 495.9C894.5 495.9 882.5 491.5 871.8 482.6C861.0 473.7 852.4 461.9 845.9 446.9C839.4 432.0 836.2 415.4 836.2 397.2C836.2 379.2 839.4 362.6 845.9 347.6C852.4 332.6 861.0 320.7 871.8 311.8C882.5 302.9 894.5 298.5 907.6 298.5C920.7 298.5 932.6 302.9 943.4 311.8C954.2 320.7 962.7 332.6 969.1 347.6C975.5 362.6 978.7 379.2 978.7 397.2C978.7 415.4 975.5 432.0 969.1 446.9C962.7 461.9 954.2 473.7 943.4 482.6C932.6 491.5 920.7 495.9 907.6 495.9ZM908.1 417.8C910.4 417.8 912.4 415.9 914.0 412.2C915.6 408.4 916.4 403.8 916.4 398.4C916.4 393.1 915.6 388.6 914.0 384.7C912.4 380.9 910.4 379.0 908.1 379.0C905.8 379.0 903.9 380.9 902.2 384.7C900.5 388.6 899.7 393.1 899.7 398.4C899.7 403.8 900.5 408.4 902.2 412.2C903.9 415.9 905.8 417.8 908.1 417.8ZM908.1 417.8","M1064.2 494.7C1081.2 494.7 1093.2 493.3 1100.3 490.5C1107.4 487.7 1111.8 481.2 1113.6 471.0L1113.8 465.2C1113.8 455.3 1110.9 448.5 1105.0 444.6C1099.1 440.8 1091.2 438.7 1081.4 438.3C1071.6 437.9 1064.4 437.6 1059.9 437.5C1057.4 437.5 1055.4 437.4 1054.1 437.3C1052.7 437.3 1051.8 437.1 1051.4 437.0C1051.0 436.8 1050.8 436.5 1050.8 436.0C1051.2 432.8 1051.4 424.0 1051.5 409.7C1051.7 395.3 1051.8 383.4 1051.8 373.9C1051.8 364.4 1052.0 356.7 1052.3 351.0L1052.3 343.3C1052.4 341.1 1052.5 339.2 1052.5 337.8C1052.5 336.4 1052.6 335.2 1052.7 334.2L1052.7 330.8L1053.0 330.8C1052.8 326.4 1052.0 321.6 1050.5 316.6C1049.0 311.6 1046.1 307.2 1042.0 303.4C1037.8 299.7 1031.3 297.8 1022.6 297.8C1014.7 297.8 1008.6 299.5 1004.2 303.1C999.8 306.6 996.8 310.8 995.0 315.9C993.3 320.9 992.4 325.8 992.4 330.6L992.4 467.9C992.4 476.0 995.3 482.5 1001.0 487.3C1006.8 492.1 1012.7 494.5 1019.0 494.5ZM1064.2 494.7","M1150.5 493.0C1156.1 493.0 1161.3 492.0 1166.3 489.8C1171.2 487.6 1175.3 483.7 1178.4 477.9C1181.5 472.2 1183.1 464.0 1183.1 453.5C1183.7 436.9 1184.0 418.7 1184.0 398.9C1184.0 363.3 1183.6 338.0 1182.8 323.2C1182.2 315.5 1179.0 309.2 1173.4 304.1C1167.7 299.1 1160.7 296.6 1152.4 296.6C1144.1 296.6 1137.3 299.2 1132.0 304.5C1126.8 309.8 1123.7 316.6 1122.9 325.1C1122.6 327.5 1122.4 329.9 1122.2 332.2C1122.1 334.5 1121.9 337.4 1121.9 340.9C1121.8 344.4 1121.7 349.5 1121.7 356.2L1122.5 448.2L1122.2 454.7C1122.2 466.2 1124.2 475.5 1128.2 482.5C1132.2 489.5 1139.6 493.0 1150.5 493.0ZM1150.5 493.0","M1268.4 495.9C1255.3 495.9 1243.3 491.5 1232.5 482.6C1221.8 473.7 1213.1 461.9 1206.7 446.9C1200.2 432.0 1197.0 415.4 1197.0 397.2C1197.0 379.2 1200.2 362.6 1206.7 347.6C1213.1 332.6 1221.8 320.7 1232.5 311.8C1243.3 302.9 1255.3 298.5 1268.4 298.5C1281.4 298.5 1293.4 302.9 1304.2 311.8C1314.9 320.7 1323.5 332.6 1329.9 347.6C1336.3 362.6 1339.5 379.2 1339.5 397.2C1339.5 415.4 1336.3 432.0 1329.9 446.9C1323.5 461.9 1314.9 473.7 1304.2 482.6C1293.4 491.5 1281.4 495.9 1268.4 495.9ZM1268.8 417.8C1271.2 417.8 1273.2 415.9 1274.8 412.2C1276.4 408.4 1277.2 403.8 1277.2 398.4C1277.2 393.1 1276.4 388.6 1274.8 384.7C1273.2 380.9 1271.2 379.0 1268.8 379.0C1266.6 379.0 1264.6 380.9 1263.0 384.7C1261.3 388.6 1260.4 393.1 1260.4 398.4C1260.4 403.8 1261.3 408.4 1263.0 412.2C1264.6 415.9 1266.6 417.8 1268.8 417.8ZM1268.8 417.8"],"sig":["M695.6 317.2C696.8 317.7 697.6 318.4 698.0 319.5C698.5 320.5 698.5 321.6 698.1 322.8C697.3 324.5 696.4 326.1 695.2 327.6C692.7 330.8 690.0 333.7 686.9 336.4C671.4 350.5 654.1 362.2 635.0 371.3C634.2 371.7 633.3 372.2 632.5 372.6C631.2 373.3 629.9 373.9 628.5 374.5C628.2 374.7 627.8 374.8 627.4 374.6C627.1 374.4 626.8 374.1 626.6 373.7C626.6 373.5 626.6 373.2 626.8 372.9C626.9 372.6 627.0 372.4 627.2 372.3C628.8 371.3 630.5 370.3 632.2 369.5C651.2 359.5 668.5 347.2 684.1 332.5C686.0 330.6 687.8 328.6 689.5 326.6C689.8 326.3 690.0 326.1 690.3 325.9C691.2 324.8 691.8 323.6 692.0 322.3C692.1 321.5 691.8 320.8 691.0 320.4C690.1 320.1 689.2 319.9 688.2 320.0C688.0 320.0 687.8 320.0 687.6 320.0C683.7 320.0 679.8 320.3 676.0 320.9C672.1 321.5 668.3 322.3 664.5 323.2C656.0 325.5 647.5 328.1 639.2 331.0C630.8 333.8 622.5 336.9 614.2 340.1C589.7 349.6 565.9 360.4 542.7 372.7C534.4 377.0 526.2 381.5 518.2 386.2C510.1 390.9 502.3 395.9 494.5 401.2C492.4 402.7 490.4 404.2 488.3 405.6C487.2 406.5 486.0 407.3 484.8 408.2C484.6 408.3 484.5 408.4 484.4 408.5C483.6 409.1 482.8 409.6 481.9 410.1C481.5 410.3 481.1 410.4 480.6 410.5C480.1 410.5 479.7 410.4 479.4 410.1C479.0 409.6 478.9 409.1 479.1 408.7C479.3 408.3 479.6 407.9 480.0 407.5C480.1 407.5 480.2 407.4 480.3 407.3C482.2 405.7 484.2 404.2 486.3 402.6C493.0 397.8 499.8 393.2 506.8 388.9C513.9 384.5 521.0 380.4 528.3 376.4C557.5 360.3 587.7 346.3 619.0 334.6C626.5 331.8 634.0 329.1 641.6 326.6C649.1 324.0 656.8 321.8 664.6 319.8C666.8 319.3 669.1 318.9 671.4 318.4C672.4 318.1 673.5 317.9 674.6 317.6C679.5 316.8 684.4 316.4 689.4 316.3C691.5 316.2 693.5 316.5 695.6 317.2ZM590.2 427.1C590.6 427.1 591.1 427.2 591.5 427.4C592.0 427.5 592.3 427.7 592.5 428.0C592.8 428.2 592.8 428.5 592.7 428.7C592.5 429.2 592.1 429.5 591.7 429.6C591.3 429.7 590.9 429.8 590.5 429.9C590.5 429.9 590.4 429.9 590.3 429.9C583.4 431.0 576.5 432.5 569.6 434.3C566.0 435.2 562.3 436.1 558.6 436.9C557.3 437.1 556.6 437.9 556.4 439.2C556.1 440.3 555.9 441.3 555.6 442.4C555.4 443.0 555.3 443.6 555.2 444.2C554.6 446.4 554.1 448.6 553.6 450.7C549.3 469.2 544.6 487.7 539.7 506.0C538.3 511.1 536.7 516.2 535.0 521.1C535.0 521.2 534.9 521.3 534.9 521.4C534.4 523.0 533.6 524.6 532.7 526.1C531.8 527.5 530.6 528.2 528.8 528.0C528.3 528.0 527.9 527.8 527.5 527.5C527.1 527.2 526.9 526.9 526.8 526.4C526.7 525.2 526.8 524.1 526.9 523.0C527.0 522.1 527.1 521.3 527.3 520.4C527.9 516.0 528.6 511.6 529.3 507.1C532.8 487.5 537.4 468.1 543.1 449.0C543.6 447.2 544.3 445.4 545.1 443.6C545.3 443.2 545.7 442.9 546.1 442.8C546.6 442.6 547.1 442.6 547.5 442.7C548.4 442.8 548.8 443.3 548.7 444.3C548.7 445.3 548.5 446.5 548.0 447.9C547.6 449.2 547.2 450.5 546.8 451.5C546.5 452.4 546.2 453.0 546.1 453.5C540.3 474.0 537.2 486.0 536.7 489.3C536.5 490.4 536.4 491.2 536.5 491.6C536.5 492.0 536.7 492.1 536.9 492.0C537.2 491.9 537.4 491.7 537.7 491.3C538.0 491.0 538.2 490.6 538.5 490.3C538.7 489.9 538.9 489.6 538.9 489.5C539.1 488.5 539.4 487.4 539.7 486.3C540.6 482.7 541.5 479.2 542.3 475.7C542.6 474.6 542.9 473.6 543.2 472.6C545.0 464.9 546.9 457.2 548.7 449.5C548.8 449.3 548.9 448.8 549.0 448.3C549.4 447.2 549.8 445.9 550.1 444.4C550.5 442.9 550.7 441.6 550.7 440.5C550.6 439.3 550.3 438.8 549.5 438.9C548.0 439.1 546.5 439.3 545.0 439.6C544.1 439.7 543.1 439.9 542.1 440.0C541.3 440.2 540.4 440.3 539.5 440.5C536.7 440.9 533.8 441.4 530.9 441.7C530.2 441.8 529.4 441.7 528.7 441.5C528.7 441.5 528.6 441.4 528.5 441.2C528.4 441.0 528.4 440.9 528.3 440.7C528.3 440.6 528.3 440.6 528.3 440.5C528.2 440.4 528.3 440.4 528.3 440.3C528.4 440.2 528.4 440.1 528.5 440.0C528.8 439.7 529.2 439.5 529.5 439.4C529.9 439.3 530.3 439.2 530.7 439.1C530.8 439.1 531.0 439.1 531.1 439.0C532.7 438.7 534.3 438.4 535.9 438.1C540.1 437.1 544.3 436.3 548.5 435.5C549.9 435.3 551.0 434.8 551.7 434.1C552.4 433.3 552.9 432.2 553.1 430.9C554.3 425.2 555.6 419.5 556.8 413.8C558.1 407.7 559.4 401.6 560.7 395.5C561.7 390.9 562.6 386.2 563.3 381.5C563.8 379.1 564.3 376.6 564.7 374.1C564.7 374.0 564.7 373.9 564.8 373.8C564.9 372.7 565.2 371.7 565.6 370.8C565.9 370.3 566.2 370.0 566.7 369.9C567.1 369.8 567.6 369.8 568.1 369.8C568.5 370.0 568.9 370.1 569.1 370.4C569.4 370.6 569.6 371.0 569.6 371.4C569.6 372.9 569.6 374.4 569.4 375.9C568.4 383.3 567.1 390.6 565.5 397.9C565.4 398.1 565.3 398.3 565.3 398.5C563.9 405.3 562.4 412.1 560.8 418.8C560.1 421.9 559.4 425.1 558.7 428.2C558.7 428.2 558.7 428.3 558.7 428.3C558.6 429.2 558.4 430.1 558.2 431.1C558.0 431.9 558.1 432.5 558.5 432.9C558.8 433.2 559.5 433.2 560.4 433.1C561.7 432.9 563.0 432.6 564.3 432.2C564.9 432.1 565.5 432.1 566.1 432.0C566.2 431.9 566.3 431.9 566.3 431.8C573.7 430.3 581.1 428.9 588.4 427.4C589.0 427.3 589.6 427.2 590.2 427.1ZM590.2 427.1","M616.3 429.6C616.4 431.7 615.7 433.2 614.1 434.1C612.6 435.0 611.9 434.2 612.1 431.9C612.3 429.6 611.2 429.2 608.8 430.7C606.4 432.2 604.5 434.0 603.1 435.9C600.9 439.0 599.1 442.2 597.6 445.6C597.4 445.9 597.3 446.1 597.2 446.3C596.7 447.3 596.3 448.2 595.8 449.1C595.5 449.6 595.1 450.0 594.6 450.3C594.1 450.5 593.6 450.6 593.1 450.6C592.6 450.6 592.2 450.5 591.9 450.2C591.5 449.9 591.4 449.5 591.6 449.1C591.8 448.2 592.0 447.3 592.3 446.4C594.2 441.1 596.1 435.7 598.0 430.3C598.0 430.3 598.1 430.2 598.1 430.2C598.3 429.3 598.7 428.5 599.1 427.8C599.6 427.1 600.2 426.7 601.0 426.7C601.8 426.7 602.4 427.0 602.7 427.8C603.2 428.8 603.6 429.3 603.9 429.4C604.1 429.5 604.6 429.3 605.4 428.9C607.1 427.9 608.7 427.2 610.4 426.6C612.0 426.1 613.4 426.0 614.5 426.2C615.7 426.4 616.3 427.6 616.3 429.6ZM616.3 429.6","M636.1 435.1C634.9 437.3 633.3 439.3 631.4 441.2C629.5 443.1 627.2 444.5 624.6 445.5C622.0 446.5 619.9 446.7 618.2 446.0C616.5 445.2 615.9 443.2 616.3 439.8C616.9 436.3 618.0 432.8 619.6 429.5C620.0 428.7 620.6 428.2 621.4 427.8C622.0 427.5 622.6 427.5 623.2 427.8C623.7 428.1 624.0 428.5 623.9 429.1C623.7 430.2 623.3 431.4 623.0 432.5C622.6 433.7 622.4 434.4 622.3 434.8C621.6 436.8 621.2 438.9 621.1 441.0C621.3 442.2 622.8 442.0 625.8 440.5C628.8 439.0 631.6 436.6 634.1 433.3C636.6 430.1 637.9 429.1 638.0 430.2C638.0 431.4 637.4 433.0 636.1 435.1ZM626.0 421.6C625.9 421.8 625.6 421.9 625.2 422.2C624.8 422.4 624.3 422.6 623.8 422.8C623.3 422.9 622.9 422.9 622.5 422.7C622.2 422.5 622.1 422.1 622.3 421.3C622.5 420.0 622.9 418.8 623.2 417.8C623.6 416.8 624.1 415.7 624.7 414.4C625.2 413.9 625.7 413.5 626.3 413.3C626.9 413.2 627.5 413.3 628.0 413.6C628.4 413.9 628.6 414.4 628.6 415.0C628.3 417.5 627.4 419.7 626.0 421.6ZM626.0 421.6","M656.6 428.0C652.2 430.4 649.1 432.4 647.2 433.8C645.8 434.8 645.0 435.5 644.9 436.1C644.8 436.6 645.1 437.4 645.8 438.6C645.8 438.7 645.9 438.8 646.0 438.9C646.9 440.4 647.5 441.9 647.9 443.6C648.7 446.9 646.2 449.8 640.5 452.1C634.7 454.4 630.7 455.1 628.5 454.1C626.3 453.2 625.4 451.7 625.9 449.7C626.4 447.6 628.1 445.3 631.0 442.8C633.9 440.2 635.9 438.4 636.9 437.4C637.8 436.3 638.0 435.3 637.4 434.2C637.2 433.9 636.9 433.5 636.7 433.2C636.2 432.3 635.6 431.4 635.0 430.5C634.0 428.9 633.4 427.2 633.2 425.5C633.0 423.8 633.4 422.2 634.4 420.9C635.4 419.5 637.1 418.6 639.5 418.1C640.9 417.8 642.2 417.8 643.3 418.1C644.5 418.3 645.5 419.0 646.3 420.0C647.0 420.7 646.9 421.5 646.2 422.3C645.7 422.8 645.1 422.9 644.4 422.7C643.9 422.6 643.5 422.4 643.1 422.2C643.1 422.1 643.0 422.0 643.0 422.0C642.8 421.9 642.7 421.9 642.5 421.8C642.3 421.5 642.1 421.3 641.8 421.2C641.0 420.8 640.2 420.8 639.4 421.1C638.7 421.4 638.2 422.1 638.0 423.2C637.8 424.0 637.8 424.8 638.0 425.6C638.2 426.5 638.5 427.4 639.1 428.3C639.4 428.8 639.7 429.3 640.0 429.7C640.7 430.9 641.3 431.8 641.7 432.2C642.1 432.6 642.5 432.8 643.0 432.6C643.4 432.5 647.3 430.3 654.8 426.1C656.4 425.3 657.0 425.9 656.6 428.0ZM640.2 447.9C642.1 446.9 642.8 445.4 642.1 443.3C642.1 443.2 642.0 443.0 642.0 442.9C641.6 441.8 641.3 440.9 640.8 440.4C640.4 439.8 639.6 440.0 638.5 440.9C635.7 443.1 633.2 445.6 631.0 448.3C630.8 448.5 630.7 448.8 630.6 449.0C630.6 449.0 630.6 449.0 630.5 449.1C630.4 449.4 630.4 449.7 630.5 449.9C630.7 450.2 631.0 450.3 631.4 450.2C634.5 450.2 637.4 449.4 640.2 447.9ZM640.2 447.9","M680.8 429.6C679.4 431.5 677.6 433.3 675.5 434.9C673.5 436.4 671.7 437.5 670.2 438.1C668.8 438.7 667.2 439.2 665.6 439.5C663.0 440.1 660.6 440.1 658.3 439.6C654.5 438.8 652.8 436.2 653.2 432.0C653.7 428.3 655.3 425.2 658.2 422.7C661.0 420.3 664.1 418.8 667.4 418.3C667.4 418.3 667.5 418.3 667.5 418.3C668.4 418.1 669.2 418.0 670.0 418.1C671.4 418.3 672.3 419.0 672.9 420.0C673.4 421.0 673.3 422.2 672.7 423.6C671.3 426.8 669.0 428.8 665.8 429.6C663.7 430.2 661.6 430.4 659.5 430.3C659.1 430.3 658.8 430.5 658.6 430.8C658.3 431.1 658.2 431.5 658.2 431.8C658.0 434.5 659.0 436.0 661.3 436.3C664.1 436.8 666.9 436.4 669.6 435.0C672.7 433.4 675.5 431.0 678.0 427.6C680.5 424.3 682.0 422.7 682.5 422.8C683.0 422.9 683.2 423.4 683.2 424.4C683.0 425.9 682.2 427.6 680.8 429.6ZM660.8 425.5C660.7 425.8 660.6 426.0 660.6 426.3C660.5 426.5 660.7 426.7 661.0 426.9C662.1 427.3 663.2 427.4 664.4 427.0C665.6 426.6 666.5 426.0 667.3 425.1C668.0 424.3 668.2 423.3 667.9 422.2C667.8 421.8 667.5 421.6 667.2 421.6C666.8 421.5 666.5 421.6 666.2 421.7C664.1 422.4 662.3 423.7 660.8 425.5ZM660.8 425.5","M982.9 356.5C977.2 356.8 971.5 357.4 965.8 358.3C963.2 358.6 960.7 358.9 958.1 359.3C934.4 362.2 910.7 365.7 887.1 370.1C885.9 370.2 884.9 370.4 884.1 370.5C882.8 370.7 881.9 370.8 881.3 371.0C880.7 371.2 880.3 371.6 880.1 372.2C879.8 372.8 879.5 373.8 879.3 375.1C879.0 375.9 878.8 376.8 878.6 377.9C876.0 387.2 873.8 396.5 872.0 405.9C870.7 412.0 870.0 418.2 869.8 424.4C869.7 426.3 869.8 428.2 870.3 430.0C870.7 431.7 871.7 433.2 873.4 434.4C873.7 434.5 873.8 434.7 873.7 434.9C873.7 435.1 873.6 435.3 873.4 435.6C873.3 435.8 873.1 435.9 872.8 436.0C869.4 437.1 867.1 436.2 865.9 433.3C865.2 431.7 864.9 429.9 864.9 428.1C864.8 427.9 864.8 427.8 864.8 427.8C864.6 424.7 864.6 421.5 865.0 418.3C865.3 415.1 865.7 411.9 866.3 408.7C868.1 399.0 870.3 389.3 872.9 379.7C873.0 379.3 873.1 378.9 873.2 378.5C873.3 378.0 873.4 377.5 873.6 377.0C873.8 376.3 874.0 375.6 874.2 374.9C874.3 374.2 874.3 373.5 874.1 372.8C873.8 372.6 873.4 372.5 873.1 372.5C872.7 372.5 872.4 372.6 872.1 372.7C872.1 372.7 872.0 372.7 871.9 372.7C869.1 373.2 866.3 373.6 863.6 374.2C862.8 374.3 862.0 374.4 861.1 374.5C860.1 374.8 859.3 375.2 858.7 375.9C858.1 376.7 857.5 377.5 857.0 378.4C856.3 379.7 855.7 380.9 855.0 382.1C852.1 387.3 849.2 392.5 846.3 397.6C841.9 405.1 837.2 412.4 832.3 419.5C827.4 426.6 822.0 433.3 816.2 439.8C809.0 448.0 801.1 455.5 792.6 462.3C779.4 472.3 765.0 478.4 749.2 480.6C734.3 482.6 720.2 480.8 707.1 475.1C703.4 473.5 700.0 471.3 696.9 468.7C694.8 466.9 693.1 464.8 691.6 462.5C690.2 460.1 689.3 457.5 688.8 454.6C688.4 451.1 688.7 447.7 689.6 444.5C690.6 441.3 692.2 438.2 694.4 435.4C697.4 431.3 700.8 427.8 704.7 424.7C708.5 421.6 712.4 418.8 716.5 416.3C720.6 413.8 724.8 411.4 729.0 409.3C735.9 405.8 742.9 402.6 750.0 399.8C757.1 397.1 764.3 394.5 771.6 392.2C788.9 386.9 806.3 382.4 823.9 378.7C832.9 376.7 841.9 374.9 850.9 373.4C853.4 373.1 855.1 371.8 856.1 369.4C858.0 365.6 859.8 361.9 861.7 358.1C864.6 352.3 867.4 346.4 870.2 340.5C882.9 312.6 894.9 284.5 906.1 256.0C907.0 253.6 907.9 251.1 908.8 248.7C909.2 247.4 909.6 246.2 910.1 244.9C910.6 243.3 911.7 242.2 913.3 241.8C914.3 241.6 915.0 241.8 915.5 242.2C916.0 242.7 916.2 243.3 916.0 244.2C915.8 245.0 915.5 245.7 915.2 246.4C913.4 251.3 911.9 256.2 910.7 261.1C910.3 262.9 909.8 264.6 909.4 266.2C905.0 282.1 900.5 298.0 896.1 313.9C892.7 326.1 889.2 338.4 885.8 350.7C884.8 354.3 883.8 357.9 882.9 361.5C882.7 362.3 882.4 363.0 882.2 363.7C882.2 363.9 882.2 364.1 882.1 364.2C882.0 364.7 881.9 365.2 881.8 365.7C881.8 366.2 881.9 366.6 882.2 367.1C882.7 367.3 883.2 367.4 883.8 367.3C884.4 367.3 885.0 367.2 885.5 367.1C885.9 367.0 886.2 366.9 886.5 366.8C889.0 366.5 891.4 366.1 893.9 365.6C897.3 365.1 900.6 364.6 904.0 364.1C922.4 361.4 940.9 358.9 959.4 356.3C965.4 355.5 971.4 354.7 977.5 354.2C978.0 354.1 978.6 354.1 979.2 354.0C979.5 353.9 979.8 353.9 980.2 353.8C981.0 353.7 981.7 353.6 982.5 353.6C983.2 353.7 983.9 353.8 984.7 354.1C984.8 354.1 984.9 354.3 985.0 354.4C985.1 354.6 985.1 354.8 985.1 354.9C985.1 355.1 985.0 355.3 984.9 355.5C984.8 355.7 984.6 355.8 984.5 355.9C984.0 356.2 983.5 356.4 982.9 356.5ZM851.4 378.4C851.5 377.9 851.5 377.5 851.3 377.2C851.0 376.9 850.8 376.8 850.4 376.9C849.8 376.9 849.2 377.0 848.5 377.2C848.2 377.3 847.9 377.3 847.6 377.4C825.4 381.2 803.4 386.4 781.6 392.8C773.2 395.2 765.0 397.9 756.8 401.0C748.7 404.0 740.7 407.4 732.8 411.3C728.7 413.4 724.5 415.7 720.5 418.1C716.5 420.6 712.7 423.3 709.0 426.4C705.1 429.5 701.7 433.0 698.7 437.0C695.3 441.9 693.8 446.8 694.0 451.6C694.3 456.4 696.3 460.8 700.1 464.7C702.8 467.5 706.0 469.7 709.5 471.4C722.3 477.7 736.6 479.6 752.5 477.2C756.6 476.5 761.1 475.2 766.2 473.3C771.3 471.4 776.1 468.9 780.6 466.0C785.2 463.1 789.5 459.9 793.7 456.3C803.9 447.5 813.0 437.7 821.2 426.8C826.9 419.5 832.1 411.8 836.9 403.9C841.7 396.0 846.2 388.1 850.6 380.0C850.9 379.4 851.1 378.9 851.4 378.4ZM876.9 364.8C879.6 354.4 882.4 344.0 885.4 333.6C885.5 333.1 885.9 331.4 886.7 328.7C887.5 326.0 888.3 322.9 889.3 319.3C890.3 315.7 891.1 312.3 891.9 309.1C892.7 305.9 893.2 303.6 893.5 302.0C893.8 300.4 893.6 300.3 893.0 301.7C892.8 302.0 892.7 302.3 892.6 302.5C892.1 303.7 891.6 304.8 891.1 306.0C887.1 315.2 883.0 324.4 878.9 333.7C874.8 342.9 870.5 352.0 866.0 361.0C865.6 361.9 865.1 362.8 864.7 363.7C863.8 365.4 863.0 367.2 862.1 368.9C861.8 369.6 861.8 370.2 862.0 370.6C862.3 371.0 862.8 371.1 863.5 371.0C864.6 370.8 865.8 370.6 866.9 370.3C868.7 369.9 870.5 369.5 872.3 369.2C873.7 369.1 874.8 368.6 875.4 367.8C876.1 367.1 876.6 366.1 876.9 364.8ZM876.9 364.8","M894.5 398.6C894.2 398.4 893.7 398.1 893.3 398.0C893.1 397.8 892.9 397.7 892.8 397.6C891.8 398.2 891.0 398.9 890.5 399.8C890.2 400.3 889.8 400.8 889.3 401.2C888.6 401.9 887.8 402.3 886.9 402.4C886.3 402.4 885.9 402.2 885.5 401.8C885.4 401.8 885.4 401.6 885.3 401.4C885.3 401.2 885.3 401.0 885.3 400.8C885.5 400.7 885.6 400.5 885.7 400.4C886.3 399.2 887.0 398.1 887.7 397.1C888.5 396.1 889.0 395.0 889.1 394.0C889.2 393.0 888.9 391.9 888.0 390.7C886.9 389.0 886.0 387.1 885.2 385.1C885.0 384.5 884.7 383.9 884.5 383.3C884.1 382.5 884.2 381.7 884.9 380.9C885.4 380.4 886.0 380.2 886.7 380.2C887.4 380.3 888.0 380.5 888.3 381.1C888.9 382.2 889.5 383.3 890.0 384.4C890.6 385.4 891.1 386.4 891.6 387.5C892.4 388.7 893.2 388.7 894.2 387.4C895.2 386.1 896.2 384.8 897.3 383.5C898.4 382.0 899.5 380.6 900.6 379.1C901.4 378.0 902.4 376.9 903.4 376.0C904.1 375.4 904.8 375.3 905.5 375.7C905.9 376.1 906.1 376.4 906.0 376.7C906.0 377.0 905.9 377.3 905.7 377.6C903.5 381.0 901.2 384.4 899.1 387.7C898.5 388.5 898.0 389.3 897.4 390.0C896.4 391.2 895.8 392.2 895.8 393.0C895.8 393.9 896.7 394.9 898.5 396.2C899.5 396.8 900.8 396.7 902.6 395.8C904.3 394.9 906.1 393.6 907.9 392.0C909.8 390.5 911.5 388.9 913.0 387.5C914.0 386.4 914.9 385.7 915.5 385.2C917.1 384.0 918.1 383.7 918.5 384.4C918.9 385.1 918.6 386.0 917.5 387.2C916.9 387.8 916.4 388.3 915.9 388.9C913.5 391.2 911.2 393.5 908.9 395.8C907.6 396.9 906.3 397.9 904.8 398.8C903.1 399.8 901.4 400.3 899.7 400.4C898.0 400.4 896.3 399.8 894.5 398.6ZM894.5 398.6","M941.2 387.3C939.7 389.2 938.0 391.0 935.9 392.6C933.8 394.1 932.1 395.2 930.6 395.8C929.1 396.4 927.6 396.9 926.0 397.2C923.4 397.8 921.0 397.8 918.7 397.3C914.9 396.5 913.2 393.9 913.6 389.7C914.1 386.0 915.7 382.9 918.5 380.4C921.4 378.0 924.5 376.5 927.8 376.0C927.8 376.0 927.8 376.0 927.9 376.0C928.8 375.8 929.6 375.7 930.4 375.8C931.8 376.0 932.7 376.7 933.2 377.7C933.7 378.7 933.7 379.9 933.1 381.3C931.7 384.5 929.4 386.5 926.2 387.3C924.1 387.9 922.0 388.1 919.9 388.0C919.5 388.0 919.2 388.2 918.9 388.5C918.7 388.8 918.6 389.2 918.6 389.5C918.4 392.2 919.4 393.7 921.7 394.0C924.5 394.5 927.2 394.1 929.9 392.7C933.1 391.1 935.9 388.7 938.4 385.3C940.9 382.0 942.4 380.4 942.9 380.5C943.4 380.6 943.6 381.1 943.6 382.1C943.4 383.6 942.6 385.3 941.2 387.3ZM921.2 383.2C921.1 383.5 921.0 383.7 920.9 384.0C920.9 384.2 921.0 384.5 921.4 384.6C922.5 385.0 923.6 385.1 924.8 384.7C926.0 384.4 926.9 383.7 927.6 382.8C928.4 382.0 928.6 381.0 928.3 379.9C928.1 379.5 927.9 379.3 927.6 379.3C927.2 379.2 926.9 379.3 926.6 379.4C924.5 380.1 922.7 381.4 921.2 383.2ZM921.2 383.2","M962.4 379.6C963.2 378.5 963.9 377.8 964.6 377.6C965.2 377.4 965.6 377.4 965.9 377.7C966.1 378.0 966.1 378.5 965.7 379.1C963.6 382.6 961.2 385.8 958.3 388.6C955.5 391.4 952.4 393.2 949.0 394.1C945.7 395.0 943.4 393.5 942.0 389.5C940.8 385.6 941.9 377.0 945.3 363.7C948.7 350.5 951.4 339.6 953.2 331.2C953.4 330.4 953.7 329.7 954.1 329.1C954.7 328.3 955.5 328.0 956.5 328.2C956.9 328.3 957.3 328.5 957.6 328.8C958.0 329.0 958.2 329.6 958.2 330.4C949.7 365.7 945.8 384.8 946.7 387.6C947.6 390.4 949.6 390.8 952.7 388.8C955.7 386.8 958.0 384.9 959.5 383.1C961.1 381.3 962.0 380.2 962.4 379.6ZM962.4 379.6"]};
+
+/* =========================================================
+   CONTENU — tout le texte du site est ici.
+   Les champs marqués TODO viennent de l'onglet « Contenus à remplir ».
+   ========================================================= */
+const TODO = '<span class="todo">à compléter</span>';
+const SITE = {
+  pitch: "Étudiant en BTS Communication à Compiègne et alternant au service communication de la Ville de Creil, je conçois des affiches, des vidéos et des événements. Ce qui me fait avancer : raconter des histoires en images, du crayon jusqu’à l’écran. <em>(brouillon)</em>",
+  qualites: ["Curieux : je teste avant de trancher", "Exigeant sur le détail", "Je porte un projet de l’idée au rendu"],
+  cap: "Objectif : la communication sportive, jusqu’à la NFL.",
+  objets: {
+    carnet: { title: "Le carnet", meta: "Le dessin", text: "Tout commence au crayon : croquis, storyboards, annotations. C’est ma signature graphique. " },
+    appareil: { title: "L’appareil", meta: "La vidéo", text: "Filmer, monter, raconter : teasers, vlogs, et bientôt un documentaire. " },
+    ballon: { title: "Le ballon", meta: "Le foot US", text: "J’ai joué au football américain. C’est le sport qui m’a donné mon cap. " },
+    carte: { title: "La carte", meta: "Le voyage", text: "Nouvelle-Zélande, puis Canada : la suite se lit à l’horizon, en fin de visite. " }
+  },
+  parcours: [
+    { date: "20?? ", title: "Bac", lieu: "Lieu ?", text: "Spécialités et ce que ça t’a apporté." },
+    { date: "20?? ", title: "Football américain", lieu: "Club ?", text: "Années, poste, ce que le terrain t’a appris." },
+    { date: "Sept. 2025", title: "BTS Communication", lieu: "Compiègne", text: "Deux jours par semaine en cours." },
+    { date: "2025", title: "Alternance, Ville de Creil", lieu: "Service communication", text: "Trois jours par semaine : affiches, vidéo, événementiel." },
+    { date: "2026", title: "COM’9 et Color Solidaire", lieu: "Projet de classe", text: "Un compte collectif et un événement caritatif à porter en groupe." }
+  ],
+  ecole: [
+    { key: "color", label: "Color Solidaire", text: "Color run caritatif, le 4 avril 2027.", badge: "Projet phare · à voir dans la pièce maîtresse" },
+    { key: "com9", label: "COM’9", text: "Le compte Instagram et TikTok de la classe." }
+  ],
+  outils: ["Photoshop", "Illustrator", "InDesign", "Firefly", "Canva", "CapCut", "PlayPlay", "Framer"],
+  poste: "Alternant au service communication, 3 jours par semaine depuis 2025. Contenus éditoriaux, identité visuelle, vidéo et communication événementielle.",
+  galerie: [
+    { key: "rentree", title: "Fête de la rentrée et collecte solidaire", date: "Date ?", client: "Ville de Creil", text: "Affiche A4 : un enfant dessine l’aplat qui accueille toute la fête." },
+    { key: "sport", title: "Affiche sport", date: "Date ?", client: "Ville de Creil", text: "Affiche illustrée A3 autour du stade vélodrome Roger Salengro." },
+    { key: "incendies", title: "Collecte pour les sinistrés", date: "Date ?", client: "Ville de Creil · Sauveteurs de l’Oise", text: "Affiche d’appel aux dons pour les sinistrés des incendies et les pompiers." },
+    { key: "compo", title: "Creil en affiche de voyage", date: "Date ?", client: "Ville de Creil", text: "Composition rétro en aplats : château d’eau, clocher, et le canard fleuri." },
+    { key: "salon", title: "Merci aux bénévoles", date: "Date ?", client: "Salon du livre et de la BD", text: "Affiche de remerciements pour la 40e et dernière édition du salon." },
+    { key: "logo40", title: "Les 40 ans du salon", date: "Date ?", client: "Salon du livre et de la BD", text: "Pistes de logo anniversaire autour du logo existant." },
+    { key: "fiche", title: "Fiche manifestation en ligne", date: "Date ?", client: "Service événementiel", text: "Un PDF que personne ne pouvait remplir devient un questionnaire en ligne." }
+  ],
+  videos: [
+    { key: "teaser", label: "Teaser « Creil c’est l’été »", text: "Réalisé dans PlayPlay, aux couleurs de la Ville." },
+    { key: "com9", label: "Vlogs COM’9", text: "La vie de la classe, deux à trois fois par semaine." },
+    { key: null, label: "Autres montages", text: "À compléter selon tes vidéos." }
+  ],
+  nfl: "Un média sur la NFL et le foot US, lancé seul à partir du projet option sport du BTS. La série NFL Decode analyse comment la ligue se développe hors des États-Unis.",
+  corpus: [
+    { label: "Livret citoyen", cat: "Édition", color: "#7d8fb0", glow: "rgba(125,143,176,.45)", text: "Refonte du livret pour les CM2, en cahier d’activités." },
+    { label: "Retouche salon", cat: "Image", color: "#B98A5A", glow: "rgba(185,138,90,.45)", text: "Détourage sélectif d’une illustration pour le Salon du livre." },
+    { label: "Carrousels COM’9", cat: "Réseaux", color: "#D8E36A", glow: "rgba(216,227,106,.55)", text: "Carrousels et trends pour le compte de classe." },
+    { label: "Logo Voix Off", cat: "Identité", color: "#C46A3C", glow: "rgba(196,106,60,.45)", text: "Recherches de logo pour le compte La Voix Off." },
+    { label: "Sous-titres", cat: "Vidéo", color: "#B0B9A8", glow: "rgba(176,185,168,.5)", text: "Charte des sous-titres et LUT cinéma de La Voix Off." },
+    { label: "Projet ?", cat: "À compléter", color: "#DDD6C8", glow: "rgba(221,214,200,.4)", text: "Ajoute ici tout projet trop petit pour une pièce." },
+    { label: "Projet ?", cat: "À compléter", color: "#DDD6C8", glow: "rgba(221,214,200,.4)", text: "Ajoute ici tout projet trop petit pour une pièce." },
+    { label: "Projet ?", cat: "À compléter", color: "#DDD6C8", glow: "rgba(221,214,200,.4)", text: "Ajoute ici tout projet trop petit pour une pièce." }
+  ],
+  horizon: [
+    { when: "Juin 2027", title: "Le BTS en poche", text: "Ta phrase : pourquoi ce diplôme compte." },
+    { when: "2027 – 2028", title: "Un an d’intérim", text: "Travailler et épargner pour financer les PVT." },
+    { when: "Date ?", title: "PVT Nouvelle-Zélande", text: "Jobs en bar, auberge, événementiel sportif ; le pays en van." },
+    { when: "Ensuite", title: "PVT Canada", text: "Toronto, et un anglais qui devient naturel." },
+    { when: "Au retour", title: "Études en sport business", text: "Bachelor puis master, idéalement en alternance." }
+  ],
+  horizonEnd: { title: "La NFL, à l’international", text: "Le point lumineux au bout du chemin." },
+  contact: [
+    { k: "Mail", v: "ton.adresse@mail.fr " + TODO },
+    { k: "LinkedIn", v: "linkedin.com/in/… " + TODO },
+    { k: "CV", v: "PDF à télécharger " + TODO }
+  ],
+  competences: ["1 · Veille", "2 · Création", "3 · Production et diffusion", "4 · Achats et prestataires", "5 · Contrôle et évaluation"],
+  projets: {
+    color: {
+      title: "Color Solidaire", eyebrow: "Projet phare · École", sub: "BTS Communication · Projet de groupe · 4 avril 2027",
+      cover: ["#5C6B4E", "#D9A35B", "#C46A3C", "#D8E36A"], comp: [2, 3],
+      sections: [
+        ["Contexte", "Un color run caritatif organisé par la classe avec des associations d’aide à la personne, du handicap et du sport adapté. Dimanche 4 avril 2027, à la Clairière de la Folie à Tracy-le-Mont, avec l’association Les Petits Princes, à qui reviennent 100 % des recettes."],
+        ["Objectifs de communication", TODO],
+        ["Cibles", TODO],
+        ["Supports et outils", "Plan de communication complet : affiches, flyers, coulisses sur le compte COM’9, banderole, panneaux de ronds-points. Charte poussée à partir du logo existant. Suite Adobe et Canva."],
+        ["Mon rôle", TODO],
+        ["Résultats", "À intégrer après le 4 avril 2027 : participants, fonds récoltés, portée des publications."]
+      ],
+      reflex: "Ce que tu referais autrement, ce que tu as appris en travaillant en groupe. " + TODO
+    },
+    livre: {
+      title: "Les p’tits Creillois", eyebrow: "Projet phare · Alternance", sub: "Ville de Creil · Livre jeunesse illustré · en cours",
+      cover: ["#7d8fb0", "#E8E6E0", "#D9A35B", "#5C6B4E"], comp: [1, 2, 3],
+      sections: [
+        ["Contexte", "Un livre-histoire illustré pour les 5–7 ans, distribué lors des événements de la ville et offert aux écoles. Le projet a été validé par ma hiérarchie ; la création est la mienne."],
+        ["Objectifs de communication", "Faire découvrir aux petits Creillois des lieux qu’ils reconnaissent, à travers une vraie histoire. " + TODO],
+        ["Cibles", "Enfants de 5 à 7 ans, leurs parents, les écoles."],
+        ["Supports et outils", "Une vingtaine de pages, une collection, un trio de personnages (Arthur, Inès, Chloé) et un oiseau bleu caché à chaque page. Rendu crayonné et gouache. Firefly, InDesign."],
+        ["Mon rôle", "Trois scénarios soumis à la hiérarchie, création des personnages et de la charte, storyboard complet, brief photographe."],
+        ["Résultats", "Première version visée pour fin février 2027. " + TODO]
+      ],
+      reflex: "Porter un projet de l’idée à la création, seul, avec des validations à chaque étape. " + TODO
+    },
+    voixoff: {
+      title: "La Voix Off", eyebrow: "Projet phare · Perso", sub: "Compte TikTok · en construction",
+      cover: ["#1F2A22", "#E8E6E0", "#D9C24A", "#5C6B4E"], comp: [1, 2, 3],
+      sections: [
+        ["Contexte", "Un compte qui raconte mon chemin vers le PVT : la préparation, la Nouvelle-Zélande, le Canada, jusqu’à un documentaire."],
+        ["Objectifs de communication", "Construire une communauté avant le départ, la faire grandir pendant le voyage, puis lancer le documentaire."],
+        ["Cibles", "Futurs pvtistes, jeunes qui hésitent à partir, curieux du voyage."],
+        ["Supports et outils", "Séries The Plan, NZ Files, PVT Guide et The Journey. Sous-titres jaunes, fond noir, voix off posée, plans larges. iPhone 15, CapCut."],
+        ["Mon rôle", "Tout : concept, direction artistique, tournage, montage."],
+        ["Résultats", "Lancement prévu pendant l’année d’intérim. Le projet est présenté comme une suite en construction."]
+      ],
+      reflex: "Pourquoi j’ai séparé le voyage et le sport en deux comptes. " + TODO
+    },
+    com9: { title: "COM’9", eyebrow: "École", sub: "Compte Instagram et TikTok de la classe", cover: ["#2E3529", "#D8E36A", "#E8E6E0", "#5C6B4E"], comp: [2, 3], sections: [["Contexte", "Neuf étudiants lancent le compte de la classe pour vloguer l’année, créer une communauté, puis porter Color Solidaire à partir de janvier 2027."], ["Supports et outils", "Vlogs, carrousels, trends, deux à trois fois par semaine."], ["Mon rôle", TODO], ["Résultats", TODO]], reflex: TODO },
+    nfl: { title: "NFL Decode", eyebrow: "Perso", sub: "Média NFL et foot US", cover: ["#141C1F", "#DCE4E8", "#5C6B4E", "#8A4B2F"], comp: [1, 2], sections: [["Contexte", "Un média lancé seul à partir du projet option sport du BTS, sur un compte séparé de La Voix Off."], ["Objectifs", "Maîtriser parfaitement la NFL et l’expliquer : la série NFL Decode décrypte son développement international."], ["Prochaines étapes", "Business model, étude de marché, positionnement face aux médias existants."], ["Résultats", TODO]], reflex: TODO },
+    teaser: { title: "Creil c’est l’été", eyebrow: "Alternance · Vidéo", sub: "Teaser de l’événement d’été", cover: ["#2f6fb3", "#d0397a", "#E8E6E0", "#f2c14e"], comp: [2, 3], sections: [["Contexte", "Le teaser de l’événement d’été de la Ville."], ["Supports et outils", "PlayPlay, avec les codes visuels de la Ville : dégradés bleus, typo ronde, touches magenta."], ["Mon rôle", TODO], ["Résultats", TODO]], reflex: TODO }
+  }
+};
+SITE.galerie.forEach(g => { if (!SITE.projets[g.key]) SITE.projets[g.key] = { title: g.title, eyebrow: "Alternance · " + g.client, sub: g.date, cover: null, comp: [2], sections: [["Contexte", g.text], ["Objectifs de communication", TODO], ["Cibles", TODO], ["Supports et outils", TODO], ["Mon rôle", TODO], ["Résultats", TODO]], reflex: TODO }; });
+const PHARES = [
+  { key: "color", title: "Color Solidaire", cadre: "École · Projet de groupe", comp: "2 · 3" },
+  { key: "livre", title: "Les p’tits Creillois", cadre: "Alternance · Ville de Creil", comp: "1 · 2 · 3" },
+  { key: "voixoff", title: "La Voix Off", cadre: "Perso · En construction", comp: "1 · 2 · 3" }
+];
+
+/* =========================================================
+   MONDE 3D — forêt, maison, clairière, ciel
+   Décor provisoire : il sert à caler le rythme. Les vraies
+   images viendront des clips générés.
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = t => t * t * (3 - 2 * t);
+const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = window.matchMedia('(hover: none)').matches;
+const small = Math.min(innerWidth, innerHeight) < 700;
+const LITE = /lite/.test(location.search);
+function rng(seed) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+const R = rng(20261003);
+const C = hex => new THREE.Color(hex).convertSRGBToLinear();
+
+/* ---------- Rendu ---------- */
+const canvas = $('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+const DPR_MAX = LITE ? .6 : Math.min(window.devicePixelRatio || 1, 1.5);
+let dprNow = Math.min(DPR_MAX, 1.25);
+renderer.setPixelRatio(dprNow);
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = !LITE;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(46, innerWidth / innerHeight, 0.05, 900);
+scene.fog = new THREE.FogExp2(C('#C9D1CC'), 0.02);
+
+/* ---------- Textures dessinées ---------- */
+function makeCanvas(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; }
+function tex(c, rep) {
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8;
+  if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; }
+  return t;
+}
+function speckle(x, w, h, n, a) {
+  for (let i = 0; i < n; i++) {
+    const v = (R() - .5) * a;
+    x.fillStyle = v > 0 ? `rgba(255,255,255,${v})` : `rgba(0,0,0,${-v})`;
+    x.fillRect(R() * w, R() * h, 1 + R() * 2.5, 1 + R() * 2.5);
+  }
+}
+const T = {};
+T.concrete = tex(makeCanvas(512, 512, (x, w, h) => {
+  x.fillStyle = '#d3cfc6'; x.fillRect(0, 0, w, h); speckle(x, w, h, 9000, .09);
+  x.strokeStyle = 'rgba(0,0,0,.05)'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, h / 2); x.lineTo(w, h / 2); x.moveTo(w / 2, 0); x.lineTo(w / 2, h); x.stroke();
+  for (let i = 0; i < 6; i++) { x.fillStyle = 'rgba(0,0,0,.05)'; x.beginPath(); x.arc((i % 3 + .5) * w / 3, (i < 3 ? .25 : .75) * h, 3, 0, 7); x.fill(); }
+}), true);
+T.cedar = tex(makeCanvas(512, 512, (x, w, h) => {
+  let px = 0;
+  while (px < w) { const pw = 26 + R() * 22; const l = 0.85 + R() * .3; x.fillStyle = `rgb(${Math.round(138 * l)},${Math.round(80 * l)},${Math.round(52 * l)})`; x.fillRect(px, 0, pw, h); x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(px, 0, 2, h); px += pw; }
+  for (let i = 0; i < 260; i++) { x.strokeStyle = `rgba(40,20,10,${.05 + R() * .08})`; x.beginPath(); const gx = R() * w; x.moveTo(gx, 0); x.bezierCurveTo(gx + R() * 6, h * .3, gx - R() * 6, h * .7, gx + R() * 4, h); x.stroke(); }
+}), true);
+T.oak = tex(makeCanvas(512, 512, (x, w, h) => {
+  let py = 0;
+  while (py < h) { const ph = 36 + R() * 10; const l = .88 + R() * .22; x.fillStyle = `rgb(${Math.round(185 * l)},${Math.round(140 * l)},${Math.round(95 * l)})`; x.fillRect(0, py, w, ph); x.fillStyle = 'rgba(60,35,15,.25)'; x.fillRect(0, py, w, 1.5); const cut = R() * w; x.fillRect(cut, py, 1.5, ph); py += ph; }
+  speckle(x, w, h, 3000, .06);
+}), true);
+T.grass = tex(makeCanvas(512, 512, (x, w, h) => {
+  x.fillStyle = '#39452b'; x.fillRect(0, 0, w, h);
+  for (let i = 0; i < 14000; i++) { const g = 50 + R() * 50; x.fillStyle = `rgba(${g - 10},${g + 12},${g - 25},${.35})`; x.fillRect(R() * w, R() * h, 1, 2 + R() * 3); }
+  for (let i = 0; i < 300; i++) { x.fillStyle = 'rgba(59,47,38,.25)'; x.beginPath(); x.arc(R() * w, R() * h, 2 + R() * 8, 0, 7); x.fill(); }
+}), true);
+T.dirt = tex(makeCanvas(256, 256, (x, w, h) => { x.fillStyle = '#6e5c47'; x.fillRect(0, 0, w, h); speckle(x, w, h, 4000, .18); }), true);
+T.cork = tex(makeCanvas(256, 256, (x, w, h) => { x.fillStyle = '#b88a5c'; x.fillRect(0, 0, w, h); speckle(x, w, h, 6000, .2); }), true);
+
+/* ---------- Matériaux ---------- */
+const std = (o) => new THREE.MeshStandardMaterial(o);
+const M = {
+  concrete: std({ map: T.concrete, color: C('#ffffff'), roughness: .92 }),
+  cedar: std({ map: T.cedar, color: C('#ffffff'), roughness: .85 }),
+  oak: std({ map: T.oak, color: C('#ffffff'), roughness: .6 }),
+  green: std({ color: C('#344030'), roughness: .95 }),
+  cork: std({ map: T.cork, color: C('#ffffff'), roughness: 1 }),
+  dark: std({ color: C('#24221f'), roughness: .6, metalness: .2 }),
+  lin: std({ color: C('#DDD6C8'), roughness: 1 }),
+  leather: std({ color: C('#4a2f22'), roughness: .55 }),
+  glass: new THREE.MeshStandardMaterial({ color: C('#b9c8c6'), roughness: .05, metalness: .1, transparent: true, opacity: .16, depthWrite: false }),
+  chalk: new THREE.MeshBasicMaterial({ color: C('#e9ebe4') }),
+  stone: std({ color: C('#8C8A84'), roughness: .95 })
+};
+
+function boxGeo(w, h, d, s = 2) {
+  const g = new THREE.BoxGeometry(w, h, d); const uv = g.attributes.uv;
+  const dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
+  for (let f = 0; f < 6; f++) for (let v = 0; v < 4; v++) { const i = f * 4 + v; uv.setXY(i, uv.getX(i) * dims[f][0] / s, uv.getY(i) * dims[f][1] / s); }
+  return g;
+}
+const house = new THREE.Group(); scene.add(house);
+function slab(x0, x1, y0, y1, z0, z1, mat, cast = true) {
+  const m = new THREE.Mesh(boxGeo(x1 - x0, y1 - y0, z1 - z0), mat);
+  m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  m.castShadow = cast; m.receiveShadow = true; house.add(m); return m;
+}
+// mur : face intérieure en béton, le reste dans la matière extérieure
+function wall(x0, x1, y0, y1, z0, z1, inside, inMat = M.concrete, outMat = M.cedar) {
+  const mats = [outMat, outMat, outMat, outMat, outMat, outMat];
+  mats[{ '+x': 0, '-x': 1, '+z': 4, '-z': 5 }[inside]] = inMat;
+  const m = new THREE.Mesh(boxGeo(x1 - x0, y1 - y0, z1 - z0), mats);
+  m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  m.castShadow = true; m.receiveShadow = true; house.add(m); return m;
+}
+function glassZ(x0, x1, y0, y1, z, step = 2) {
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, y1 - y0), M.glass);
+  g.position.set((x0 + x1) / 2, (y0 + y1) / 2, z); house.add(g);
+  for (let x = x0; x <= x1 + .01; x += step) slab(x - .04, x + .04, y0, y1, z - .07, z + .07, M.cedar);
+  slab(x0, x1, y1 - .08, y1, z - .07, z + .07, M.cedar);
+}
+function glassX(z0, z1, y0, y1, x, step = 2) {
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(z1 - z0, y1 - y0), M.glass);
+  g.rotation.y = Math.PI / 2; g.position.set(x, (y0 + y1) / 2, (z0 + z1) / 2); house.add(g);
+  for (let z = z0; z <= z1 + .01; z += step) slab(x - .07, x + .07, y0, y1, z - .04, z + .04, M.cedar);
+  slab(x - .07, x + .07, y1 - .08, y1, z0, z1, M.cedar);
+}
+function picture(canvasEl, w, h, pos, rotY, frame = true) {
+  const g = new THREE.Group();
+  if (frame) { const f = new THREE.Mesh(boxGeo(w + .12, h + .12, .05), M.dark); f.castShadow = true; g.add(f); }
+  const t = tex(canvasEl);
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: C('#ffffff'), emissiveIntensity: .32, roughness: .7 }));
+  p.position.z = .03; g.add(p);
+  g.position.copy(pos); g.rotation.y = rotY; house.add(g); return { group: g, plane: p, texture: t };
+}
+const lights = { interior: [] };
+function roomLight(x, y, z, power, dist) { const l = new THREE.PointLight(C('#ffd9a8'), 0, dist, 2); l.position.set(x, y, z); l.userData.power = power; scene.add(l); lights.interior.push(l); return l; }
+
+/* ---------- Ciel ---------- */
+const skyU = { top: { value: C('#8FA3AA') }, hor: { value: C('#DCE0D8') }, bot: { value: C('#9AA6A0') }, sunDir: { value: new THREE.Vector3(0, .1, -1) }, sunCol: { value: C('#F2D9B0') }, sunVis: { value: 1 } };
+const sky = new THREE.Mesh(new THREE.SphereGeometry(500, 32, 16), new THREE.ShaderMaterial({
+  uniforms: skyU, side: THREE.BackSide, depthWrite: false, fog: false,
+  vertexShader: 'varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+  fragmentShader: `uniform vec3 top; uniform vec3 hor; uniform vec3 bot; uniform vec3 sunDir; uniform vec3 sunCol; uniform float sunVis; varying vec3 vDir;
+  void main(){ vec3 d = normalize(vDir); float h = d.y;
+    vec3 col = h > 0.0 ? mix(hor, top, pow(clamp(h,0.0,1.0), 0.6)) : mix(hor, bot, pow(clamp(-h,0.0,1.0), 0.35));
+    float s = max(dot(d, normalize(sunDir)), 0.0);
+    col += sunCol * (pow(s, 1400.0) * 6.0 + pow(s, 40.0) * 0.45 + pow(s, 5.0) * 0.18) * sunVis;
+    gl_FragColor = vec4(col, 1.0);
+    #include <tonemapping_fragment>
+    #include <encodings_fragment>
+  }`
+}));
+sky.renderOrder = -1; scene.add(sky);
+const starGeo = new THREE.BufferGeometry(); const starPos = [];
+for (let i = 0; i < 1600; i++) { const th = R() * Math.PI * 2, ph = Math.acos(R() * .95); starPos.push(Math.sin(ph) * Math.cos(th) * 450, Math.cos(ph) * 450, Math.sin(ph) * Math.sin(th) * 450); }
+starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
+const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false }));
+scene.add(stars);
+
+/* ---------- Lumières ---------- */
+const hemi = new THREE.HemisphereLight(C('#C7D2D2'), C('#3B3A2E'), .6); scene.add(hemi);
+const sun = new THREE.DirectionalLight(C('#F2D9B0'), 1.4);
+sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+Object.assign(sun.shadow.camera, { left: -38, right: 38, top: 38, bottom: -38, near: 1, far: 220 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = .03;
+scene.add(sun); scene.add(sun.target);
+
+/* ---------- Sol, chemin ---------- */
+const groundShape = new THREE.Shape(); groundShape.moveTo(-320, -320); groundShape.lineTo(320, -320); groundShape.lineTo(320, 320); groundShape.lineTo(-320, 320); groundShape.lineTo(-320, -320);
+const hole = new THREE.Path(); hole.moveTo(7.7, 3.7); hole.lineTo(14.3, 3.7); hole.lineTo(14.3, 12.3); hole.lineTo(7.7, 12.3); hole.lineTo(7.7, 3.7); groundShape.holes.push(hole);
+const groundGeo = new THREE.ShapeGeometry(groundShape); groundGeo.rotateX(-Math.PI / 2);
+{ const uv = groundGeo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 9, uv.getY(i) / 9); }
+const ground = new THREE.Mesh(groundGeo, std({ map: T.grass, color: C('#ffffff'), roughness: 1 }));
+ground.position.y = -0.01; ground.receiveShadow = true; scene.add(ground);
+const pathX = z => Math.sin(z / 13) * 1.4 * clamp((z - 8) / 10);
+{
+  const pos = [], uvs = [], idx = []; let i = 0;
+  for (let z = 6.2; z <= 92; z += 1) { const x = pathX(z), w = 1.1 + clamp((z - 30) / 60) * .5; pos.push(x - w, .012, z, x + w, .012, z); uvs.push(0, z / 3, 1, z / 3); if (i) { const a = (i - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } i++; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const p = new THREE.Mesh(g, std({ map: T.dirt, color: C('#ffffff'), roughness: 1, side: THREE.DoubleSide })); p.receiveShadow = true; scene.add(p);
+}
+
+/* ---------- Forêt (instanciée) ---------- */
+function inHouse(x, z) { return x > -44 && x < 24 && z > -30 && z < 16; }
+function blocked(x, z, m = 0) {
+  if (x > -44 - m && x < 24 + m && z > -30 - m && z < 16 + m) return true;
+  if (z > 4 && z < 96 && Math.abs(x - pathX(z)) < 2.6 + m + clamp((z - 30) / 40) * 2) return true;
+  if (Math.hypot(x - 38, z - 30) < 17.5 + m) return true;
+  // couloir de descente terrasse -> clairière
+  const t = clamp(((x - 0) * 22 + (z - 12) * 18) / (22 * 22 + 18 * 18)); const px = 22 * t, pz = 12 + 18 * t;
+  if (Math.hypot(x - px, z - pz) < 5.5 + m) return true;
+  if (Math.hypot(x - 27.2, z - 34.4) < 4.5 + m) return true;
+  return false;
+}
+const trees = [];
+const TREE_N = LITE ? 700 : small ? 1200 : 1900;
+const WEDGE = new THREE.Vector2(-.88, .47).normalize();
+function inWedge(x, z) { const d = Math.hypot(x, z); if (d < 14 || d > 190) return false; return (x * WEDGE.x + z * WEDGE.y) / d > Math.cos(.58); }
+let guard = 0;
+while (trees.length < TREE_N && guard++ < 60000) {
+  const near = trees.length < TREE_N * .38;
+  const r = near ? 10 + R() * 70 : 30 + Math.sqrt(R()) * 230;
+  const a = R() * Math.PI * 2;
+  const x = 4 + Math.cos(a) * r, z = 10 + Math.sin(a) * r;
+  const young = inWedge(x, z);
+  const h = young ? 3 + R() * 5 : 15 + R() * 19, w = .78 + R() * .26;
+  if (blocked(x, z, .2 * h * w * .7)) continue;
+  trees.push({ x, z, h, w, rot: R() * 6.28, c: R() });
+}
+// cour intérieure : trois jeunes arbres
+[[-18, -4], [-13, -3.6], [-9, -4.4]].forEach(([x, z]) => trees.push({ x, z, h: 7 + R() * 2, w: .9, rot: R() * 6, c: R() }));
+// le tronc de la montée
+trees.push({ x: 27.2, z: 34.4, h: 34, w: .8, rot: 0, c: .5 });
+const treeParts = [
+  { geo: new THREE.CylinderGeometry(.012, .02, .4, 6).translate(0, .2, 0), mat: std({ color: C('#3B2F26'), roughness: 1 }), trunk: true },
+  { geo: new THREE.ConeGeometry(.2, .36, 7).translate(0, .4, 0) },
+  { geo: new THREE.ConeGeometry(.17, .32, 7).translate(0, .55, 0) },
+  { geo: new THREE.ConeGeometry(.135, .28, 7).translate(0, .69, 0) },
+  { geo: new THREE.ConeGeometry(.09, .24, 7).translate(0, .82, 0) },
+  { geo: new THREE.ConeGeometry(.05, .18, 6).translate(0, .93, 0) }
+];
+const folMat = std({ color: C('#ffffff'), roughness: .95 });
+const dummy = new THREE.Object3D();
+const cA = C('#1a241d'), cB = C('#2c3a2b'), cC = C('#3c4a35'), tmpC = new THREE.Color();
+// arbres proches : ombres portées ; arbres lointains : sans ombre (beaucoup plus léger)
+const nearT = trees.filter(t => Math.hypot(t.x - 8, t.z - 18) < 70), farT = trees.filter(t => Math.hypot(t.x - 8, t.z - 18) >= 70);
+[[nearT, true], [farT, false]].forEach(([list, shadow]) => treeParts.forEach(part => {
+  const mesh = new THREE.InstancedMesh(part.geo, part.mat || folMat, list.length);
+  list.forEach((t, i) => {
+    dummy.position.set(t.x, 0, t.z); dummy.rotation.set(0, t.rot, 0); dummy.scale.set(t.h * t.w, t.h, t.h * t.w); dummy.updateMatrix();
+    mesh.setMatrixAt(i, dummy.matrix);
+    if (!part.trunk) { tmpC.copy(cA).lerp(t.c < .5 ? cB : cC, (t.c < .5 ? t.c * 2 : (t.c - .5) * 2) * .9); mesh.setColorAt(i, tmpC); }
+  });
+  mesh.castShadow = shadow; mesh.receiveShadow = shadow;
+  scene.add(mesh);
+}));
+
+/* ---------- La maison ---------- */
+// Hall  x[-6,6] z[-6,6] y[0,8]
+slab(-6, 6, -.15, .02, -6, 6, M.oak);
+wall(6, 6.3, 0, 8, -6.3, 6.3, '-x');
+wall(-6.3, -6, 0, 8, -6.3, -1.5, '+x'); wall(-6.3, -6, 0, 8, 1.5, 6.3, '+x'); wall(-6.3, -6, 3.5, 8, -1.5, 1.5, '+x');
+glassZ(-6, -1.2, 0, 8, 6.02, 1.6); glassZ(1.2, 6, 0, 8, 6.02, 1.6); glassZ(-1.2, 1.2, 3, 8, 6.02, 2.4);
+glassZ(-6, 6, 0, 8, -6.02, 2);
+slab(-8.3, 8.3, 8, 8.3, -8.3, 8, M.concrete);
+for (let i = 0; i < 22; i++) slab(4.7, 5.95, .3 + i * .35, .38 + i * .35, 4.6 - i * .42, 4.6 - i * .42 + .42, M.oak); // escalier flottant
+slab(-2.3, 2.3, .4, .48, -5.5, -4.6, M.oak); slab(-2.1, -1.8, 0, .4, -5.4, -4.7, M.concrete); slab(1.8, 2.1, 0, .4, -5.4, -4.7, M.concrete);
+roomLight(0, 6.5, 0, 26, 16);
+// Couloir x[-24,-6] z[-1.5,1.5] y[0,3.5]
+slab(-24, -6, -.15, .02, -1.5, 1.5, M.oak);
+wall(-24, -6.3, 0, 3.8, -1.8, -1.5, '+z'); wall(-24, -6.3, 0, 3.8, 1.5, 1.8, '-z');
+slab(-24, -6.3, 3.5, 3.8, -1.8, 1.8, M.concrete);
+roomLight(-15, 3.1, 0, 12, 16);
+// Atelier x[-36,-24] z[-6,6] y[0,4.5]
+slab(-36, -24, -.15, .02, -6, 6, M.oak);
+wall(-36.3, -36, 0, 4.8, -6.3, 6.3, '+x', M.green);
+wall(-24, -23.7, 0, 4.8, -6.3, -1.8, '-x'); wall(-24, -23.7, 0, 4.8, 1.8, 6.3, '-x'); wall(-24, -23.7, 3.5, 4.8, -1.8, 1.8, '-x');
+glassZ(-36, -24, 0, 4.5, 6.02, 2);
+wall(-36, -30, 0, 4.8, -6.3, -6, '+z', M.concrete, M.concrete); wall(-26, -24, 0, 4.8, -6.3, -6, '+z', M.concrete, M.concrete); wall(-30, -26, 3.2, 4.8, -6.3, -6, '+z', M.concrete, M.concrete);
+slab(-36.3, -23.7, 4.5, 4.8, -6.3, 6.3, M.concrete);
+slab(-36, -35.9, 1.3, 3.1, -2.7, 2.7, M.cork);
+slab(-35.2, -31.2, 1.2, 2.9, -6, -5.92, M.oak);
+for (let i = 0; i < 8; i++) { const x = -34.9 + i * .48; const m = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, .7 + (i % 3) * .15, 8), i % 2 ? M.dark : M.cedar); m.position.set(x, 2.05, -5.85); m.castShadow = true; house.add(m); }
+slab(-32.5, -27.5, .86, .92, -.4, 2.6, M.oak);
+[[-32.3, -.2], [-27.7, -.2], [-32.3, 2.4], [-27.7, 2.4]].forEach(([x, z]) => slab(x - .04, x + .04, 0, .86, z - .04, z + .04, M.dark));
+roomLight(-30, 4, 0, 16, 14);
+// Galerie x[-36,8] z[-12,-6] y[0,4]
+slab(-36, 8, -.15, .02, -12, -6, M.oak);
+wall(-36.3, 8, 0, 4.3, -12.3, -12, '+z');
+wall(-36.3, -36, 0, 4.3, -12, -6.3, '+x');
+glassZ(-23.7, -6.3, 0, 4, -6.02, 2.2);
+wall(6, 8, 0, 4.3, -6.3, -6, '-z', M.concrete, M.concrete);
+slab(-36.3, 8, 4, 4.3, -12.3, -6, M.concrete);
+roomLight(-17, 3.6, -9, 18, 20); roomLight(-1, 3.6, -9, 18, 20);
+// Cage d'escalier x[8,14] z[-12,-4] y[-4,12]
+wall(14, 14.3, -4, 12.4, -12.3, -3.7, '-x');
+wall(8, 14, -4, 12.4, -4, -3.7, '-z');
+wall(7.7, 8, -4, 0, -12, -4, '+x', M.concrete, M.concrete);
+wall(7.7, 8, 0, 8.3, -6, -4, '+x', M.concrete, M.concrete);
+wall(7.7, 8, 4.3, 8.3, -12, -6, '+x', M.concrete, M.concrete);
+wall(7.7, 8, 8.3, 12.4, -12, -8, '+x', M.concrete, M.cedar);
+wall(7.7, 8, 11, 12.4, -8, -4, '+x', M.concrete, M.cedar);
+wall(8, 14, 0, 12.4, -12.3, -12, '+z');
+slab(7.7, 14.3, 12.1, 12.5, -12.3, -3.7, M.concrete);
+slab(8, 14, -4.15, -3.98, -12, -4, M.oak);
+for (let i = 0; i < 64; i++) {
+  const a = i * .3926, y = -3.8 + i * .25;
+  const s = new THREE.Mesh(boxGeo(1.7, .07, .42), M.oak);
+  s.position.set(11 + Math.cos(a) * 1.5, y, -8 + Math.sin(a) * 1.5); s.rotation.y = -a; s.castShadow = true; s.receiveShadow = true; house.add(s);
+}
+roomLight(11, 4, -8, 14, 18);
+// Salle de projection x[6,18] z[-22,-12] y[-4,0]
+slab(6, 18, -4.15, -3.98, -22, -12, M.oak);
+wall(6, 9.5, -4, 0, -12.3, -12, '-z', M.concrete, M.concrete); wall(12.5, 18, -4, 0, -12.3, -12, '-z', M.concrete, M.concrete); wall(9.5, 12.5, -1, 0, -12.3, -12, '-z', M.concrete, M.concrete);
+wall(6, 18, -4, .3, -22.3, -22, '+z'); wall(5.7, 6, -4, .3, -22.3, -11.7, '+x');
+wall(18, 18.3, -4, -1.2, -22.3, -11.7, '-x'); wall(18, 18.3, -.6, .3, -22.3, -11.7, '-x');
+wall(18, 18.3, -1.2, -.6, -22.3, -19.2, '-x'); wall(18, 18.3, -1.2, -.6, -18.6, -11.7, '-x');
+slab(5.7, 18.3, 0, .3, -22.3, -11.7, M.concrete);
+for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) { const x = 8.4 + i * 2.1, z = -16.2 - r * 2.4; slab(x - .45, x + .45, -3.98, -3.5, z - .45, z + .45, M.leather); slab(x - .45, x + .45, -3.5, -2.8, z + .3, z + .45, M.leather); }
+roomLight(12, -.6, -15, 3.5, 9);
+const beam = new THREE.SpotLight(C('#ffb766'), 0, 30, .18, .6, 1.5); beam.position.set(24, 2.5, -18.9); beam.target.position.set(12, -4, -17); scene.add(beam); scene.add(beam.target);
+// Pièce maîtresse x[-8,8] z[-8,8] y[8.3,12]
+slab(-8, 8, 8.3, 8.36, -8, 8, M.oak);
+wall(-8.3, 8.3, 8.3, 12.4, -8.3, -8, '+z');
+glassZ(-8, 8, 8.36, 12.1, 8.02, 2); glassX(-8, 8, 8.36, 12.1, -8.02, 2); glassX(-4, 8, 8.36, 12.1, 8.02, 2);
+slab(-9, 9, 12.1, 12.5, -9, 9.4, M.concrete);
+slab(-8, 8, 8, 8.3, 8, 12, M.concrete);
+{ const r = new THREE.Mesh(new THREE.PlaneGeometry(16, .9), M.glass); r.position.set(0, 8.75, 11.98); house.add(r); slab(-8, 8, 9.18, 9.24, 11.94, 12.02, M.dark); }
+slab(-3, 3, 8.36, 8.38, -1, 3.4, M.lin, false);
+slab(-1.8, -.6, 8.36, 8.8, 1.6, 2.6, M.leather); slab(-1.8, -.6, 8.8, 9.5, 2.45, 2.6, M.leather);
+roomLight(0, 11.3, 0, 14, 16);
+
+/* ---------- Clairière ---------- */
+{
+  const g = new THREE.Mesh(new THREE.CircleGeometry(18, 48), std({ map: T.grass, color: C('#c9d6a8'), roughness: 1 })); g.rotation.x = -Math.PI / 2; g.position.set(38, .004, 30); g.receiveShadow = true; scene.add(g);
+  const line = (x0, z0, x1, z1, w = .12) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(x1 - x0) || w, Math.abs(z1 - z0) || w), M.chalk); m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, .02, (z0 + z1) / 2); scene.add(m); };
+  line(26, 23, 50, 23); line(26, 37, 50, 37); line(26, 23, 26, 37); line(50, 23, 50, 37);
+  for (let x = 29; x < 50; x += 3) line(x, 23, x, 37, .08);
+}
+const flood = [];
+[[24.5, 21.5], [51.5, 21.5], [24.5, 38.5], [51.5, 38.5]].forEach(([x, z], i) => {
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.08, .1, 8.5, 8), M.dark); pole.position.set(x, 4.25, z); pole.castShadow = true; scene.add(pole);
+  const head = new THREE.Mesh(boxGeo(1.4, .7, .25), new THREE.MeshStandardMaterial({ color: C('#30302c'), emissive: C('#eef3ff'), emissiveIntensity: 0 }));
+  head.position.set(x, 8.6, z); head.lookAt(38, 0, 30); scene.add(head); flood.push(head);
+  if (i === 0 || i === 3) { const s = new THREE.SpotLight(C('#e8eeff'), 0, 70, .75, .55, 1.2); s.position.set(x, 8.6, z); s.target.position.set(38, 0, 30); scene.add(s); scene.add(s.target); flood.push(s); }
+});
+{ const b = new THREE.Mesh(new THREE.SphereGeometry(.15, 16, 10), std({ color: C('#6E3B22'), roughness: .5 })); b.scale.set(1.45, .9, .9); b.position.set(37.6, .14, 30.4); b.rotation.y = .5; b.castShadow = true; scene.add(b); }
+const flyGeo = new THREE.BufferGeometry(); const flyBase = [];
+for (let i = 0; i < 90; i++) flyBase.push(24 + R() * 30, .4 + R() * 3.2, 19 + R() * 22);
+flyGeo.setAttribute('position', new THREE.Float32BufferAttribute(flyBase.slice(), 3));
+const flies = new THREE.Points(flyGeo, new THREE.PointsMaterial({ color: C('#E4EE7a'), size: .16, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+scene.add(flies);
+
+/* =========================================================
+   OBJETS — affiches provisoires, cadres du parcours, écran,
+   objets du hall. Tout sera remplacé par tes vrais visuels.
+   ========================================================= */
+const FONT = '"Space Grotesk", Arial, sans-serif';
+const PEN = '"Caveat", "Segoe Print", cursive';
+function stamp(x, w, h, dark) { x.font = `500 14px ${FONT}`; x.fillStyle = dark ? 'rgba(232,230,224,.55)' : 'rgba(26,26,24,.45)'; x.textAlign = 'left'; x.fillText('VISUEL PROVISOIRE', 22, h - 22); }
+function grainOn(x, w, h, a = .07) { speckle(x, w, h, 7000, a); }
+const POSTERS = {
+  rentree: (x, w, h) => { x.fillStyle = '#f7f5f0'; x.fillRect(0, 0, w, h); x.fillStyle = '#f0a531'; x.beginPath(); x.moveTo(30, 30); x.lineTo(w - 30, 40); x.lineTo(w - 40, h * .66); x.lineTo(40, h * .62); x.closePath(); x.fill(); x.fillStyle = '#2bb3b1'; x.fillRect(w - 150, h * .64, 10, 60); x.fillStyle = '#1A1A18'; x.beginPath(); x.arc(w - 110, h * .78, 26, 0, 7); x.fill(); x.fillRect(w - 136, h * .8, 52, 90); ['★', '●', '▲', '■', '♥'].forEach((s, i) => { x.fillStyle = ['#fff', '#2bb3b1', '#c4402f', '#fff', '#c4402f'][i]; x.font = `48px ${FONT}`; x.fillText(s, 70 + i * 80, 160 + (i % 2) * 90); }); x.fillStyle = '#1A1A18'; x.font = `700 46px ${FONT}`; x.fillText('Fête de', 40, h * .74); x.fillText('la rentrée', 40, h * .74 + 50); x.font = `500 20px ${FONT}`; x.fillText('+ collecte solidaire', 40, h * .74 + 88); },
+  sport: (x, w, h) => { x.fillStyle = '#E8E6E0'; x.fillRect(0, 0, w, h); x.strokeStyle = '#5C6B4E'; for (let i = 0; i < 7; i++) { x.lineWidth = 6; x.beginPath(); x.ellipse(w / 2, h * .42, 60 + i * 26, 30 + i * 18, -.2, 0, 7); x.stroke(); } x.fillStyle = '#C46A3C'; x.beginPath(); x.arc(w * .62, h * .3, 22, 0, 7); x.fill(); x.fillStyle = '#1A1A18'; x.font = `700 74px ${FONT}`; x.fillText('SPORT', 36, h * .8); x.font = `500 22px ${FONT}`; x.fillText('Stade Roger Salengro · Creil', 38, h * .8 + 40); },
+  incendies: (x, w, h) => { const g = x.createLinearGradient(0, h, 0, 0); g.addColorStop(0, '#c4402f'); g.addColorStop(.5, '#f08a4b'); g.addColorStop(1, '#1A1A18'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(26,26,24,.85)'; for (let i = 0; i < 9; i++) { x.beginPath(); x.moveTo(i * 64, h); x.quadraticCurveTo(i * 64 + 30, h * .55 - (i % 3) * 60, i * 64 + 60, h); x.fill(); } x.fillStyle = '#E8E6E0'; x.font = `700 54px ${FONT}`; x.fillText('Collecte', 36, 110); x.fillText('de dons', 36, 166); x.font = `500 20px ${FONT}`; x.fillText('Pour les sinistrés et les pompiers', 38, 206); },
+  compo: (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#f2c78a'); g.addColorStop(.55, '#f6e4c4'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = '#e8a25a'; x.beginPath(); x.arc(w * .7, h * .28, 70, 0, 7); x.fill(); x.fillStyle = '#5C6B4E'; x.fillRect(0, h * .55, w, h * .2); x.fillStyle = '#3d7fa8'; x.fillRect(0, h * .75, w, h * .25); x.fillStyle = '#8A4B2F'; x.fillRect(90, h * .3, 34, h * .26); x.beginPath(); x.ellipse(107, h * .3, 46, 26, 0, 0, 7); x.fill(); x.fillRect(w * .5, h * .38, 18, h * .18); x.beginPath(); x.moveTo(w * .5 - 10, h * .38); x.lineTo(w * .5 + 9, h * .26); x.lineTo(w * .5 + 28, h * .38); x.fill(); x.fillStyle = '#E8E6E0'; x.font = `700 92px ${FONT}`; x.fillText('CREIL', 36, h * .94); },
+  salon: (x, w, h) => { x.fillStyle = '#E8E6E0'; x.fillRect(0, 0, w, h); for (let i = 0; i < 46; i++) { const a = R() * 6.28, r = 40 + R() * 150; x.save(); x.translate(w / 2 + Math.cos(a) * r * .9, h * .38 + Math.sin(a) * r * .7); x.rotate(R() * 3); x.fillStyle = ['#5C6B4E', '#8A4B2F', '#D9A35B', '#2E3529'][i % 4]; x.fillRect(-16, -11, 32, 22); x.fillStyle = '#fff'; x.fillRect(-1, -11, 2, 22); x.restore(); } x.fillStyle = '#2E3529'; x.font = `700 130px ${FONT}`; x.textAlign = 'center'; x.fillText('40', w / 2, h * .44); x.textAlign = 'left'; x.font = `700 52px ${FONT}`; x.fillText('Merci.', 36, h * .82); x.font = `500 20px ${FONT}`; x.fillText('Aux bénévoles du Salon du livre et de la BD', 38, h * .82 + 36); },
+  logo40: (x, w, h) => { x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h); x.strokeStyle = '#1A1A18'; x.lineWidth = 3; x.beginPath(); x.arc(w / 2, h * .42, 150, 0, 7); x.stroke(); x.fillStyle = '#c4402f'; x.font = `700 120px ${FONT}`; x.textAlign = 'center'; x.fillText('40', w / 2, h * .46); x.font = `500 22px ${FONT}`; x.fillStyle = '#1A1A18'; x.fillText('ANS · 1986 – 2026', w / 2, h * .42 + 70); x.font = `500 24px ${FONT}`; x.fillText('Pistes de logo', w / 2, h * .84); x.textAlign = 'left'; },
+  fiche: (x, w, h) => { x.fillStyle = '#f2f3f5'; x.fillRect(0, 0, w, h); x.fillStyle = '#2f6fb3'; x.fillRect(0, 0, w, 120); x.fillStyle = '#fff'; x.font = `700 38px ${FONT}`; x.fillText('Fiche', 36, 60); x.fillText('manifestation', 36, 100); for (let i = 0; i < 8; i++) { x.fillStyle = '#9aa1ab'; x.font = `500 16px ${FONT}`; x.fillText(['Nom de l’événement', 'Date', 'Lieu', 'Public attendu', 'Besoins techniques', 'Sécurité', 'Communication', 'Validation'][i], 36, 170 + i * 66); x.strokeStyle = '#c9ced6'; x.lineWidth = 2; x.strokeRect(36, 180 + i * 66, w - 72, 30); } }
+};
+function posterCanvas(key) { return makeCanvas(512, 712, (x, w, h) => { (POSTERS[key] || POSTERS.sport)(x, w, h); grainOn(x, w, h, .05); stamp(x, w, h, key === 'incendies'); }); }
+
+/* Galerie : 7 cadres, du plus ancien au plus récent */
+const galleryFrames = [];
+SITE.galerie.forEach((g, i) => {
+  const x = -22 + i * 4.1;
+  const pic = picture(posterCanvas(g.key), 1.7, 2.36, new THREE.Vector3(x, 1.95, -11.94), 0);
+  pic.plane.userData = { kind: 'galerie', index: i };
+  galleryFrames.push(pic);
+});
+
+/* Couloir : les cadres du parcours */
+SITE.parcours.forEach((p, i) => {
+  const c = makeCanvas(512, 360, (x, w, h) => {
+    const hues = [['#7f8f86', '#c9cfc6'], ['#5C6B4E', '#B0B9A8'], ['#8A4B2F', '#D9A35B'], ['#2f6fb3', '#c9d6e6'], ['#2E3529', '#D8E36A']][i % 5];
+    const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, hues[0]); g.addColorStop(1, hues[1]); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    for (let k = 0; k < 5; k++) { x.fillStyle = `rgba(255,255,255,${.05 + R() * .08})`; x.beginPath(); x.arc(R() * w, R() * h, 40 + R() * 120, 0, 7); x.fill(); }
+    grainOn(x, w, h, .08);
+    x.fillStyle = 'rgba(232,230,224,.92)'; x.font = `600 64px ${PEN}`; x.fillText(p.date.trim(), 28, 84);
+    x.font = `700 30px ${FONT}`; x.fillText(p.title, 28, h - 60); x.font = `500 14px ${FONT}`; x.fillStyle = 'rgba(232,230,224,.7)'; x.fillText('PHOTO À VENIR', 28, h - 28);
+  });
+  picture(c, 1.25, .88, new THREE.Vector3(-9.6 - i * 2.4, 2.05, -1.44), 0);
+});
+
+/* Atelier : le tableau de liège */
+const boardPlanes = [];
+{
+  const color = makeCanvas(400, 560, (x, w, h) => { x.fillStyle = '#E8E6E0'; x.fillRect(0, 0, w, h); const cols = ['#5C6B4E', '#D9A35B', '#C46A3C', '#D8E36A', '#8A4B2F', '#7d8fb0']; for (let i = 0; i < 260; i++) { x.fillStyle = cols[i % 6]; x.globalAlpha = .15 + R() * .5; x.beginPath(); x.arc(w / 2 + (R() - .5) * w * 1.1, h * .38 + (R() - .5) * h * .6, 4 + R() * 26, 0, 7); x.fill(); } x.globalAlpha = 1; x.fillStyle = '#2E3529'; x.font = `700 44px ${FONT}`; x.fillText("COLOR'", 26, h * .8); x.fillText('SOLIDAIRE', 26, h * .8 + 44); x.font = `500 16px ${FONT}`; x.fillText('4 AVRIL 2027 · TRACY-LE-MONT', 28, h * .8 + 74); stamp(x, w, h); });
+  const com9 = makeCanvas(400, 400, (x, w, h) => { x.fillStyle = '#2E3529'; x.fillRect(0, 0, w, h); x.fillStyle = '#D8E36A'; x.font = `700 90px ${FONT}`; x.fillText("COM'9", 28, h * .55); x.fillStyle = '#E8E6E0'; x.font = `500 18px ${FONT}`; x.fillText('Le compte de la classe', 30, h * .55 + 40); stamp(x, w, h, true); });
+  const p1 = picture(color, 1.1, 1.54, new THREE.Vector3(-35.86, 2.2, -.9), Math.PI / 2, false); p1.plane.userData = { kind: 'open', key: 'color' };
+  const p2 = picture(com9, .9, .9, new THREE.Vector3(-35.86, 2.4, 1.3), Math.PI / 2, false); p2.plane.userData = { kind: 'open', key: 'com9' }; boardPlanes.push(p1.plane, p2.plane);
+  [[-35.85, 2.95, -.9], [-35.85, 2.82, 1.3]].forEach(([x, y, z]) => { const pin = new THREE.Mesh(new THREE.SphereGeometry(.03, 8, 6), std({ color: C('#c4402f') })); pin.position.set(x, y, z); house.add(pin); });
+}
+
+/* Salle de projection : l'écran animé */
+const screenCanvas = makeCanvas(640, 320, () => {});
+const screenTex = tex(screenCanvas);
+{
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(8, 3.9), new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false }));
+  m.position.set(12, -1.95, -21.88); house.add(m);
+}
+function drawScreen(t) {
+  const x = screenCanvas.getContext('2d'), w = 640, h = 320;
+  const k = (Math.sin(t * .4) + 1) / 2;
+  const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#173f78'); g.addColorStop(.5 + k * .3, '#2f6fb3'); g.addColorStop(1, '#d0397a'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  x.fillStyle = 'rgba(255,255,255,.12)'; for (let i = 0; i < 5; i++) { x.beginPath(); x.arc((t * 40 + i * 160) % (w + 200) - 100, h * .5 + Math.sin(t + i) * 60, 60, 0, 7); x.fill(); }
+  x.fillStyle = '#fff'; x.font = `700 54px ${FONT}`; x.fillText('Creil', 40, 140); x.fillText("c’est l’été", 40, 196);
+  x.font = `500 14px ${FONT}`; x.globalAlpha = .7; x.fillText('TEASER · VISUEL PROVISOIRE', 42, 240); x.globalAlpha = 1;
+  const s = Math.floor(t % 30); x.font = `500 13px ${FONT}`; x.fillText(`00:00:${String(s).padStart(2, '0')}`, w - 110, h - 22);
+  screenTex.needsUpdate = true;
+}
+drawScreen(0);
+
+/* Hall : les quatre objets du banc */
+const hallObjects = [];
+function objGroup(key, x) { const g = new THREE.Group(); g.position.set(x, .48, -5.05); g.userData = { kind: 'objet', key, baseY: .48, lift: 0 }; house.add(g); hallObjects.push(g); return g; }
+{
+  const n = objGroup('carnet', -1.55);
+  const cover = new THREE.Mesh(boxGeo(.42, .035, .3), std({ color: C('#5C6B4E'), roughness: .8 })); cover.position.y = .018; n.add(cover);
+  const pages = new THREE.Mesh(boxGeo(.4, .02, .28), std({ color: C('#efece4') })); pages.position.y = .045; n.add(pages);
+  const pencil = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, .3, 6), std({ color: C('#D9A35B') })); pencil.rotation.z = Math.PI / 2; pencil.rotation.y = .4; pencil.position.set(.02, .065, .02); n.add(pencil);
+  const c = objGroup('appareil', -.55);
+  const body = new THREE.Mesh(boxGeo(.26, .16, .1), std({ color: C('#1f1f1d'), roughness: .5 })); body.position.y = .08; c.add(body);
+  const lens = new THREE.Mesh(new THREE.CylinderGeometry(.045, .05, .08, 20), std({ color: C('#2a2a28'), metalness: .4, roughness: .3 })); lens.rotation.x = Math.PI / 2; lens.position.set(0, .08, .08); c.add(lens);
+  const b = objGroup('ballon', .5);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(.1, 20, 12), std({ color: C('#6E3B22'), roughness: .55 })); ball.scale.set(1.6, 1, 1); ball.position.y = .1; ball.rotation.y = .6; b.add(ball);
+  const lace = new THREE.Mesh(boxGeo(.12, .01, .015), std({ color: C('#f2f0ea') })); lace.position.set(0, .2, 0); lace.rotation.y = .6; b.add(lace);
+  const m = objGroup('carte', 1.5);
+  const mapC = makeCanvas(256, 180, (x, w, h) => { x.fillStyle = '#DDD6C8'; x.fillRect(0, 0, w, h); x.strokeStyle = '#7d8fb0'; x.lineWidth = 2; for (let i = 0; i < 6; i++) { x.beginPath(); x.moveTo(0, 20 + i * 30); x.bezierCurveTo(80, 10 + i * 34, 160, 40 + i * 24, w, 30 + i * 28); x.stroke(); } x.fillStyle = '#5C6B4E'; x.beginPath(); x.ellipse(170, 80, 22, 50, .5, 0, 7); x.fill(); x.fillStyle = '#c4402f'; x.beginPath(); x.arc(176, 70, 4, 0, 7); x.fill(); });
+  const map = new THREE.Mesh(new THREE.PlaneGeometry(.38, .27), std({ map: tex(mapC), roughness: .9 })); map.rotation.x = -Math.PI / 2; map.position.y = .006; m.add(map);
+}
+hallObjects.forEach(g => g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.userData.owner = g; } }));
+
+/* =========================================================
+   LA VISITE — chemin de caméra, lumière du jour, interface
+   ========================================================= */
+const ENV = {
+  aube:       { top: '#8FA3AA', hor: '#DCE0D8', bot: '#7d8a80', fog: '#C9D1CC', dens: .024, sun: [.45, .1, -.88], sunCol: '#F2D9B0', sunI: 1.5, hemiS: '#C7D2D2', hemiG: '#3B3A2E', hemiI: .62, exp: 1.0, inter: .35, stars: 0, flood: 0, flies: 0, ink: 'dark', vig: 0 },
+  matin:      { top: '#A9BCC4', hor: '#E6E3D6', bot: '#8b927f', fog: '#D8DAD2', dens: .016, sun: [.55, .32, -.77], sunCol: '#F5E6C8', sunI: 2.0, hemiS: '#D3DCDA', hemiG: '#4a463a', hemiI: .7, exp: 1.05, inter: .55, stars: 0, flood: 0, flies: 0, ink: 'dark', vig: 0 },
+  jour:       { top: '#9DB4C2', hor: '#E8E6DF', bot: '#8b927f', fog: '#DADCD6', dens: .010, sun: [.3, .75, -.55], sunCol: '#FFF4E0', sunI: 2.4, hemiS: '#D9E1E2', hemiG: '#4f4a3c', hemiI: .8, exp: 1.0, inter: .45, stars: 0, flood: 0, flies: 0, ink: 'dark', vig: 0 },
+  apresmidi:  { top: '#97ABB8', hor: '#EAE2D2', bot: '#8b927f', fog: '#DED8CA', dens: .010, sun: [-.35, .5, -.79], sunCol: '#FBE8C8', sunI: 2.2, hemiS: '#D9DCD6', hemiG: '#4f4a3c', hemiI: .75, exp: 1.0, inter: .6, stars: 0, flood: 0, flies: 0, ink: 'dark', vig: 0 },
+  doree:      { top: '#8E9AA6', hor: '#E9C79A', bot: '#6d6450', fog: '#D9B48A', dens: .009, sun: [.95, .14, -.1], sunCol: '#F2B66B', sunI: 2.3, hemiS: '#E2C9A8', hemiG: '#4a3a2a', hemiI: .55, exp: 1.05, inter: .9, stars: 0, flood: 0, flies: 0, ink: 'light', vig: .15 },
+  coucher:    { top: '#58647c', hor: '#E39A5C', bot: '#4c3e33', fog: '#C98B5E', dens: .008, sun: [-.86, .06, .5], sunCol: '#F08A4B', sunI: 1.9, hemiS: '#C99a7a', hemiG: '#3a2e26', hemiI: .45, exp: 1.08, inter: 1.0, stars: 0, flood: 0, flies: 0, ink: 'light', vig: .2 },
+  crepuscule: { top: '#26304a', hor: '#8A6A6A', bot: '#1e1e22', fog: '#3E4250', dens: .016, sun: [-.3, -.05, .95], sunCol: '#c96a4a', sunI: .15, hemiS: '#4a5470', hemiG: '#14140f', hemiI: .3, exp: 1.1, inter: 1.5, stars: .35, flood: 0, flies: 0, ink: 'light', vig: .35 },
+  nuit:       { top: '#070c12', hor: '#16242b', bot: '#0b100e', fog: '#121b1f', dens: .016, sun: [.25, .65, -.3], sunCol: '#9FB2C8', sunI: .28, hemiS: '#3A4A5A', hemiG: '#0a0d0c', hemiI: .2, exp: 1.15, inter: 1.6, stars: 1, flood: 1, flies: 0, ink: 'light', vig: .5 },
+  lucioles:   { top: '#060a10', hor: '#121d24', bot: '#090d0c', fog: '#0f171b', dens: .02, sun: [.25, .65, -.3], sunCol: '#9FB2C8', sunI: .22, hemiS: '#33404f', hemiG: '#080a09', hemiI: .16, exp: 1.2, inter: 1.6, stars: 1, flood: 0, flies: 1, ink: 'light', vig: .55 },
+  avantaube:  { top: '#2c3a52', hor: '#D99f7c', bot: '#3a3d3c', fog: '#8f8f93', dens: .0045, sun: [.45, .01, -.89], sunCol: '#F0A86A', sunI: .7, hemiS: '#6a7790', hemiG: '#1b1f1c', hemiI: .32, exp: 1.12, inter: 1.4, stars: .25, flood: 0, flies: 0, ink: 'light', vig: .25 },
+  leve:       { top: '#86a0b6', hor: '#F2D6A8', bot: '#5d6457', fog: '#cfc4b2', dens: .0045, sun: [.45, .13, -.88], sunCol: '#FFD9A0', sunI: 2.3, hemiS: '#C9D3DA', hemiG: '#3a3a30', hemiI: .62, exp: 1.02, inter: .4, stars: 0, flood: 0, flies: 0, ink: 'light', vig: .1 }
+};
+const ENVC = {};
+for (const k in ENV) { const e = ENV[k]; ENVC[k] = Object.assign({}, e, { top: C(e.top), hor: C(e.hor), bot: C(e.bot), fog: C(e.fog), sunCol: C(e.sunCol), hemiS: C(e.hemiS), hemiG: C(e.hemiG), sun: new THREE.Vector3(...e.sun).normalize() }); }
+
+/* Le parcours : arrêts (stop) et points de passage. w = poids du trajet qui y mène, hold = durée de l'arrêt (en hauteurs d'écran) */
+const NODES = [
+  { stop: 'foret', p: [0, 1.7, 70], t: [0, 3, 0], p2: [0, 1.7, 66.5], t2: [0, 3, 0], hold: 1.4, env: 'aube', clap: 'Sc. 01 · La forêt · 06:12', name: 'La forêt' },
+  { p: [.8, 1.75, 49], t: [0, 3.2, 0], env: 'aube', w: 1.1 },
+  { p: [-.4, 1.85, 35], t: [0, 3.6, 0], env: 'aube', w: .9 },
+  { stop: 'maison', p: [1.5, 2.1, 31], t: [-1.5, 5.2, 0], p2: [1.2, 2.0, 28], t2: [-1.5, 5.0, 0], hold: 1.2, env: 'aube', clap: 'Sc. 02 · La maison · 06:40', name: 'La maison', w: .9 },
+  { p: [0, 1.75, 11], t: [0, 1.8, 0], env: 'aube', w: .9 },
+  { p: [0, 1.7, 6.9], t: [0, 1.5, -4], env: 'matin', inside: true, w: .6 },
+  { stop: 'hall', p: [2.2, 1.6, 2.6], t: [1.7, .85, -4.8], p2: [1.8, 1.6, 2.1], t2: [1.7, .85, -4.8], hold: 1.6, env: 'matin', inside: true, clap: 'Sc. 04 · Le hall · 08:14', name: 'Le hall', w: .7 },
+  { p: [-2.6, 1.68, 1.1], t: [-9, 1.6, .3], env: 'matin', inside: true, w: .7 },
+  { p: [-6.6, 1.64, .45], t: [-9, 1.62, -1.5], env: 'matin', inside: true, w: .5 },
+  { stop: 'couloir', p: [-8.6, 1.66, 1.15], t: [-9.2, 1.95, -1.5], p2: [-19.6, 1.66, 1.15], t2: [-20.2, 1.95, -1.5], hold: 2.4, env: 'matin', inside: true, clap: 'Sc. 05 · Le couloir · 08:52', name: 'Le couloir', w: .5 },
+  { p: [-22.6, 1.66, .2], t: [-30, 1.6, -.4], env: 'jour', inside: true, w: .6 },
+  { stop: 'atelier', p: [-25.6, 1.72, 4.6], t: [-34, 1.8, -3.6], p2: [-26.2, 1.72, 4.1], t2: [-34, 1.8, -3.8], hold: 1.6, env: 'jour', inside: true, clap: 'Sc. 06 · L’atelier · 11:30', name: 'L’atelier', w: .6 },
+  { p: [-28.2, 1.7, -3.8], t: [-28, 1.7, -11], env: 'apresmidi', inside: true, w: .7 },
+  { p: [-27.4, 1.7, -8], t: [-22, 1.8, -12], env: 'apresmidi', inside: true, w: .6 },
+  { stop: 'galerie', p: [-22.4, 1.72, -7.3], t: [-22.2, 1.85, -12], p2: [2.6, 1.72, -7.3], t2: [2.8, 1.85, -12], hold: 4.2, env: 'apresmidi', inside: true, clap: 'Sc. 08 · La galerie · 15:05', name: 'La galerie', w: .6 },
+  { p: [6.4, 1.7, -8.4], t: [11, 1.2, -8.2], env: 'doree', inside: true, w: .6 },
+  { p: [10.4, 1.4, -8.2], t: [11, -3, -9.5], env: 'doree', inside: true, w: .5 },
+  { p: [11, -1.0, -8.6], t: [11.4, -2.4, -14], env: 'doree', inside: true, w: .7 },
+  { p: [11, -2.25, -11.6], t: [12, -2.1, -20], env: 'doree', inside: true, w: .5 },
+  { stop: 'projection', p: [12, -2.2, -13.6], t: [12, -1.95, -22], p2: [12, -2.25, -14.5], t2: [12, -1.95, -22], hold: 1.6, env: 'doree', inside: true, clap: 'Sc. 10 · La salle de projection · 18:20', name: 'La salle de projection', w: .5 },
+  { p: [11, -2.2, -11.2], t: [11, 0, -7.6], env: 'doree', inside: true, w: .6 },
+  { p: [11, 2.2, -8.1], t: [11.2, 10, -8.6], env: 'doree', inside: true, w: .8 },
+  { p: [11, 8.2, -8.2], t: [6, 9.8, -6], env: 'coucher', inside: true, w: .9 },
+  { p: [8.6, 9.7, -6], t: [0, 9.6, 0], env: 'coucher', inside: true, w: .6 },
+  { stop: 'maitresse', p: [4, 9.75, -4.6], t: [-12, 9.6, 4], p2: [3.4, 9.75, -4], t2: [-12, 9.6, 4], hold: 1.8, env: 'coucher', inside: true, clap: 'Sc. 12 · La pièce maîtresse · 20:48', name: 'La pièce maîtresse', w: .6 },
+  { p: [.6, 9.7, 6], t: [0, 9.3, 14], env: 'coucher', inside: true, w: .8 },
+  { p: [0, 9.6, 10.6], t: [10, 4.5, 24], env: 'crepuscule', w: .6 },
+  { p: [8, 6, 18], t: [24, 2, 28], env: 'crepuscule', w: .9 },
+  { p: [17.5, 2.8, 26], t: [38, 1.2, 30], env: 'nuit', w: .9 },
+  { stop: 'clairiere', p: [22, 1.8, 30], t: [38, 1.4, 30], p2: [23.2, 1.8, 30.2], t2: [38, 1.4, 30], hold: 1.5, env: 'nuit', clap: 'Sc. 14 · La clairière · 23:10', name: 'La clairière', w: .7 },
+  { stop: 'lucioles', p: [24.8, 1.6, 30.4], t: [38, 1.7, 30], p2: [25.4, 1.6, 30.5], t2: [38, 1.7, 30], hold: 1.8, env: 'lucioles', clap: 'Sc. 16 · Les lucioles · 00:35', name: 'Les lucioles', w: .9 },
+  { p: [26, 3.5, 32.6], t: [27.2, 30, 34.4], env: 'lucioles', w: .9 },
+  { p: [25.6, 22, 33], t: [18, 24, 8], env: 'avantaube', w: 1.1 },
+  { p: [25, 38, 58], t: [26, 24, -30], env: 'avantaube', w: 1.0 },
+  { stop: 'horizon', p: [26, 44, 66], t: [29.4, 25.3, -30], p2: [26, 44.6, 66.2], t2: [29.4, 26.3, -30], hold: 2.6, env: 'avantaube', clap: 'Sc. 18 · L’horizon · 05:58', name: 'L’horizon', w: .9 },
+  { stop: 'contact', p: [26, 45.2, 66.3], t: [29.4, 28.5, -30], p2: [26, 45.4, 66.3], t2: [29.4, 29.5, -30], hold: 1.4, env: 'leve', clap: 'Sc. 19 · Le contact · 06:31', name: 'Le contact', w: .8 }
+];
+const PTS = [], TGS = [], PENV = [], PIN = [], PAIRS = [];
+const STOPS = [];
+NODES.forEach(n => {
+  const add = (p, t) => { PTS.push(new THREE.Vector3(...p)); TGS.push(new THREE.Vector3(...t)); PENV.push(n.env); PIN.push(!!n.inside); };
+  if (PTS.length) PAIRS.push({ w: n.w || 1, stop: null });
+  add(n.p, n.t);
+  if (n.stop) { PAIRS.push({ w: n.hold, stop: n.stop }); add(n.p2, n.t2); }
+});
+let acc = 0;
+PAIRS.forEach((pr, i) => { pr.u0 = acc; acc += pr.w; pr.u1 = acc; pr.i = i; });
+const TOTAL = acc;
+NODES.filter(n => n.stop).forEach(n => { const pr = PAIRS.find(p => p.stop === n.stop); STOPS.push(Object.assign({ id: n.stop, u0: pr.u0, u1: pr.u1 }, n)); });
+const curveP = new THREE.CatmullRomCurve3(PTS, false, 'centripetal', .5);
+const curveT = new THREE.CatmullRomCurve3(TGS, false, 'centripetal', .5);
+
+/* ---------- Défilement ---------- */
+const spacer = $('spacer');
+function layout() { spacer.style.height = Math.round((TOTAL + 1) * innerHeight) + 'px'; }
+layout();
+let target = 0, cur = 0;
+function readScroll() { target = clamp(window.scrollY / innerHeight, 0, TOTAL); }
+window.addEventListener('scroll', readScroll, { passive: true });
+
+/* ---------- État de la visite ---------- */
+const state = { pair: PAIRS[0], f: 0, stop: null, open: 0, env: ENVC.aube, inside: false, stopObj: null };
+const envNow = Object.assign({}, ENVC.aube, { top: new THREE.Color(), hor: new THREE.Color(), bot: new THREE.Color(), fog: new THREE.Color(), sunCol: new THREE.Color(), hemiS: new THREE.Color(), hemiG: new THREE.Color(), sun: new THREE.Vector3() });
+const NUMK = ['dens', 'sunI', 'hemiI', 'exp', 'inter', 'stars', 'flood', 'flies', 'vig'];
+const COLK = ['top', 'hor', 'bot', 'fog', 'sunCol', 'hemiS', 'hemiG'];
+function blendEnv(a, b, t, inA, inB) {
+  NUMK.forEach(k => envNow[k] = lerp(a[k], b[k], t));
+  COLK.forEach(k => envNow[k].copy(a[k]).lerp(b[k], t));
+  envNow.sun.copy(a.sun).lerp(b.sun, t).normalize();
+  envNow.ink = t < .5 ? a.ink : b.ink;
+  const inside = lerp(inA ? 1 : 0, inB ? 1 : 0, t);
+  envNow.dens = lerp(envNow.dens, Math.min(envNow.dens, .0035), inside);
+  envNow.inside = inside;
+}
+const camPos = new THREE.Vector3(), camTgt = new THREE.Vector3(), look = new THREE.Vector3();
+const pointer = { x: 0, y: 0, sx: 0, sy: 0, px: -100, py: -100 };
+function evaluate(u, time) {
+  u = clamp(u, 0, TOTAL - 1e-4);
+  const pr = PAIRS.find(p => u >= p.u0 && u < p.u1) || PAIRS[PAIRS.length - 1];
+  const f = clamp((u - pr.u0) / pr.w);
+  const g = pr.stop ? f : easeIO(f);
+  const n = PTS.length - 1, tt = (pr.i + g) / n;
+  curveP.getPoint(tt, camPos); curveT.getPoint(tt, camTgt);
+  blendEnv(ENVC[PENV[pr.i]], ENVC[PENV[pr.i + 1]], smooth(f), PIN[pr.i], PIN[pr.i + 1]);
+  state.pair = pr; state.f = f; state.stop = pr.stop;
+  state.open = pr.stop ? smooth(clamp(f / .1)) * smooth(clamp((1 - f) / .1)) : 0;
+  state.stopObj = pr.stop ? STOPS.find(s => s.id === pr.stop) : null;
+}
+
+/* ---------- Application de la lumière ---------- */
+const sunWorld = new THREE.Vector3();
+function applyEnv(time) {
+  skyU.top.value.copy(envNow.top); skyU.hor.value.copy(envNow.hor); skyU.bot.value.copy(envNow.bot);
+  skyU.sunDir.value.copy(envNow.sun); skyU.sunCol.value.copy(envNow.sunCol); skyU.sunVis.value = clamp(envNow.sun.y * 6 + .6) * clamp(envNow.sunI / 1.2, .25, 1);
+  scene.fog.color.copy(envNow.fog); scene.fog.density = envNow.dens;
+  hemi.color.copy(envNow.hemiS); hemi.groundColor.copy(envNow.hemiG); hemi.intensity = envNow.hemiI;
+  sun.color.copy(envNow.sunCol); sun.intensity = envNow.sunI * clamp(envNow.sun.y * 8 + .3);
+  sun.position.copy(camPos).addScaledVector(envNow.sun, 90); sun.target.position.copy(camPos); sun.target.updateMatrixWorld();
+  renderer.toneMappingExposure = envNow.exp;
+  lights.interior.forEach(l => l.intensity = (l.userData.power || 8) * envNow.inter * .1);
+  beam.intensity = clamp((envNow.sunCol.r - envNow.sunCol.b) * 2) * 9 * (state.stop === 'projection' || PENV[state.pair.i] === 'doree' ? 1 : 0);
+  stars.material.opacity = envNow.stars; flies.material.opacity = envNow.flies;
+  flood.forEach(o => { if (o.isSpotLight) o.intensity = envNow.flood * 6; else o.material.emissiveIntensity = envNow.flood * 2.2; });
+  sky.position.copy(camPos); stars.position.copy(camPos);
+  $('vignette').style.opacity = envNow.vig;
+  if (envNow.flies > .01) {
+    const a = flies.geometry.attributes.position;
+    for (let i = 0; i < a.count; i++) a.setXYZ(i, flyBase[i * 3] + Math.sin(time * .4 + i) * .6, flyBase[i * 3 + 1] + Math.sin(time * .7 + i * 1.7) * .35, flyBase[i * 3 + 2] + Math.cos(time * .35 + i * .7) * .6);
+    a.needsUpdate = true;
+  }
+}
+
+/* =========================================================
+   INTERFACE
+   ========================================================= */
+gsap.ticker.lagSmoothing(0);
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+
+/* ---------- Logo ---------- */
+const VB = { x: 95, y: 230, w: 1255, h: 310 };
+const svg = el('svg', { viewBox: `${VB.x} ${VB.y} ${VB.w} ${VB.h}`, role: 'img', 'aria-label': 'Portfolio, signature Frise Axel' });
+const defs = el('defs', {}, svg);
+const region = { maskUnits: 'userSpaceOnUse', x: VB.x - 40, y: VB.y - 40, width: VB.w + 80, height: VB.h + 80 };
+const portLetters = el('g', { id: 'portLetters' }, defs);
+GLYPHS.port.forEach(d => el('path', { d, class: 'pl' }, portLetters));
+const sigG = el('g', { id: 'sigTraced' }, defs);
+const traceStrokes = [];
+GLYPHS.sig.forEach((d, i) => {
+  const m = el('mask', Object.assign({ id: 'tr' + i }, region), defs);
+  traceStrokes.push(el('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', pathLength: 1, 'stroke-dasharray': '1 1', 'stroke-dashoffset': 1 }, m));
+  el('path', { d, mask: `url(#tr${i})` }, sigG);
+});
+const dotSig = el('circle', { cx: 993.8, cy: 374.6, r: 5.2, style: 'transform-origin:993.8px 374.6px' }, sigG);
+el('use', { href: '#portLetters', style: 'fill:#5C6B4E' }, svg);
+const sigWrap = el('g', {}, svg);
+const sigUse = el('use', { href: '#sigTraced', style: 'fill:#B0B9A8' }, sigWrap);
+$('logo').appendChild(svg);
+const letters = [...portLetters.querySelectorAll('.pl')];
+const sigLengths = GLYPHS.sig.map(d => { const p = el('path', { d }, svg); const L = p.getTotalLength(); p.remove(); return L; });
+
+let introDone = false, cornered = false, introTl = null;
+const frostState = { blur: 22, a: .55 };
+function setFrost() { const f = $('frost'); const v = `blur(${frostState.blur}px) saturate(${.7 + (1 - frostState.blur / 22) * .3})`; f.style.backdropFilter = v; f.style.webkitBackdropFilter = v; f.style.background = `rgba(226,228,221,${frostState.a})`; f.style.display = frostState.blur < .2 && frostState.a < .01 ? 'none' : 'block'; }
+function finishIntro() {
+  if (introDone) return; introDone = true;
+  document.body.classList.remove('locked');
+  $('plan').classList.add('ready');
+}
+function playIntro() {
+  document.body.classList.add('locked');
+  gsap.set('#logo', { xPercent: -50, yPercent: -54 });
+  gsap.set(letters, { opacity: 0, y: 46 });
+  if (reduce) {
+    gsap.set(letters, { opacity: 1, y: 0 }); gsap.set(traceStrokes, { attr: { 'stroke-dashoffset': 0 } });
+    frostState.blur = 0; frostState.a = 0; setFrost(); finishIntro(); return;
+  }
+  const tl = introTl = gsap.timeline({ onComplete: finishIntro });
+  tl.to(letters, { opacity: 1, y: 0, duration: .95, ease: 'power3.out', stagger: .07 }, .4);
+  const total = sigLengths.reduce((a, b) => a + b, 0); let c = 1.35;
+  traceStrokes.forEach((s, i) => { const d = Math.max(.12, 2.4 * sigLengths[i] / total); tl.to(s, { attr: { 'stroke-dashoffset': 0 }, duration: d, ease: 'none' }, c); c += d * .92; });
+  tl.fromTo(dotSig, { scale: 0 }, { scale: 1, duration: .3, ease: 'back.out(3)' }, c + .05);
+  tl.to(frostState, { blur: 0, a: 0, duration: 2.2, ease: 'power2.inOut', onUpdate: setFrost }, c + 1.1);
+}
+setFrost();
+function skipIntro() { if (introTl && !introDone) introTl.progress(1); }
+['wheel', 'touchmove', 'keydown'].forEach(e => window.addEventListener(e, skipIntro, { passive: true }));
+
+function toCorner(on) {
+  if (on === cornered) return; cornered = on;
+  const logo = $('logo');
+  if (on) {
+    gsap.killTweensOf(letters);
+    gsap.to(letters, { opacity: 0, y: -24, duration: reduce ? 0 : .6, ease: 'power2.in', stagger: reduce ? 0 : { each: .035, from: 'center' } });
+    inkNow = ''; setInk(envNow.ink);
+    gsap.set(logo, { x: 0, y: 0, scale: 1 });
+    const wr = logo.getBoundingClientRect(), sr = sigWrap.getBoundingClientRect();
+    const s = Math.min(130, innerWidth * .26) / sr.width;
+    gsap.to(logo, { x: 22 - sr.left, y: 14 - sr.top, scale: s, transformOrigin: `${sr.left - wr.left}px ${sr.top - wr.top}px`, duration: reduce ? 0 : 1.1, delay: reduce ? 0 : .25, ease: 'power3.inOut' });
+    logo.classList.add('corner'); logo.setAttribute('role', 'button'); logo.setAttribute('tabindex', '0'); logo.setAttribute('aria-label', 'Revenir à l’entrée');
+  } else {
+    gsap.to(logo, { x: 0, y: 0, scale: 1, duration: reduce ? 0 : 1, ease: 'power3.inOut' });
+    gsap.killTweensOf(letters);
+    gsap.to(letters, { opacity: 1, y: 0, duration: reduce ? 0 : .8, delay: reduce ? 0 : .5, ease: 'power3.out', stagger: reduce ? 0 : .05 });
+    gsap.to(sigUse, { fill: '#B0B9A8', duration: .6 });
+    logo.classList.remove('corner'); logo.removeAttribute('tabindex'); logo.removeAttribute('role');
+  }
+}
+$('logo').addEventListener('click', () => { if (cornered) goToStop(0); });
+$('logo').addEventListener('keydown', e => { if (cornered && (e.key === 'Enter' || e.key === ' ')) goToStop(0); });
+let inkNow = 'dark';
+function setInk(ink) { if (ink === inkNow || !introDone || !cornered) return; inkNow = ink; gsap.to(sigUse, { fill: ink === 'light' ? '#E8E6E0' : '#2E3529', duration: .8 }); document.documentElement.style.setProperty('--plan-ink', ink === 'light' ? '#E8E6E0' : '#2E3529'); }
+
+/* ---------- Remplissage des panneaux ---------- */
+$('pitch').innerHTML = SITE.pitch;
+$('qualites').innerHTML = SITE.qualites.map(q => '— ' + q).join('<br>');
+$('capline').textContent = SITE.cap;
+SITE.parcours.forEach((p, i) => { const d = document.createElement('div'); d.className = 'step'; d.innerHTML = `<div class="date">${p.date}</div><b>${p.title}</b><small>${p.lieu}</small><small>${p.text} ${i < 2 ? TODO : ''}</small>`; $('timeline').appendChild(d); });
+const steps = [...document.querySelectorAll('.step')];
+$('ecole').innerHTML = SITE.ecole.map(e => `<li>${e.badge ? `<span class="badge">${e.badge}</span>` : ''}<button class="linkbtn" type="button" data-open="${e.key}">${e.label}</button><small>${e.text}</small></li>`).join('');
+$('outils').innerHTML = SITE.outils.map(o => `<li><small><b style="color:var(--charbon)">${o}</b> · niveau ?</small></li>`).join('');
+$('poste').innerHTML = SITE.poste;
+$('videos').innerHTML = SITE.videos.map(v => `<li>${v.key ? `<button class="linkbtn" type="button" data-open="${v.key}">${v.label}</button>` : `<b>${v.label}</b>`}<small>${v.text}</small></li>`).join('');
+$('nfl').textContent = SITE.nfl;
+$('contact').innerHTML = SITE.contact.map(c => `<li><small>${c.k}</small><span>${c.v}</span></li>`).join('');
+document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openProject(b.dataset.open); });
+$('restart').addEventListener('click', () => goToStop(0));
+
+/* ---------- En profondeur ---------- */
+const covers = {};
+function coverURL(key) {
+  if (covers[key]) return covers[key];
+  const p = SITE.projets[key]; const cols = p.cover || ['#2E3529', '#5C6B4E', '#B0B9A8', '#E8E6E0'];
+  const c = makeCanvas(1200, 700, (x, w, h) => {
+    x.fillStyle = cols[0]; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9; i++) { const g = x.createRadialGradient(R() * w, R() * h, 0, R() * w, R() * h, 200 + R() * 420); g.addColorStop(0, cols[1 + i % 3] + 'cc'); g.addColorStop(1, cols[1 + i % 3] + '00'); x.fillStyle = g; x.fillRect(0, 0, w, h); }
+    speckle(x, w, h, 26000, .1);
+  });
+  return (covers[key] = c.toDataURL('image/jpeg', .82));
+}
+const deep = $('deep');
+PHARES.forEach((p, i) => {
+  const b = document.createElement('button'); b.className = 'ghost'; b.type = 'button'; b.textContent = p.title; b.dataset.key = p.key;
+  b.addEventListener('mouseenter', () => previewPhare(i)); b.addEventListener('focus', () => previewPhare(i));
+  b.addEventListener('click', () => openProject(p.key));
+  deep.appendChild(b);
+});
+let phareOn = -1;
+function previewPhare(i) {
+  if (phareOn === i) return; phareOn = i;
+  [...deep.querySelectorAll('.ghost')].forEach((g, k) => g.classList.toggle('active', k === i));
+  const p = PHARES[i];
+  $('deep-bg').style.backgroundImage = `url(${coverURL(p.key)})`; $('deep-bg').style.opacity = .85;
+  const m = $('deep-meta'); m.classList.remove('on'); void m.offsetWidth;
+  $('dm-cadre').textContent = p.cadre; $('dm-comp').textContent = p.comp + ' (proposition)'; m.classList.add('on');
+}
+deep.addEventListener('mouseleave', () => { phareOn = -1; [...deep.querySelectorAll('.ghost')].forEach(g => g.classList.remove('active')); $('deep-bg').style.opacity = 0; $('deep-meta').classList.remove('on'); });
+
+/* ---------- Page projet ---------- */
+let projectOpen = false, lastFocus = null;
+function openProject(key) {
+  const p = SITE.projets[key]; if (!p) return;
+  lastFocus = document.activeElement;
+  $('pj-eyebrow').textContent = p.eyebrow; $('pj-title').textContent = p.title; $('pj-sub').textContent = p.sub;
+  $('pj-cover').style.backgroundImage = `url(${coverURL(key)})`;
+  $('pj-grid').innerHTML = p.sections.map(s => `<div class="sec"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('') +
+    `<div class="sec"><h3>Compétences du module E5</h3><div class="comp">${SITE.competences.map((c, i) => `<span class="${p.comp.includes(i + 1) ? 'on' : ''}">${c}</span>`).join('')}</div><p class="proto" style="margin-top:8px">à valider avec toi</p></div>`;
+  $('pj-reflex').innerHTML = p.reflex;
+  $('project').classList.add('on'); $('project').scrollTop = 0; projectOpen = true; document.body.classList.add('locked');
+  setTimeout(() => $('pj-back').focus(), 60);
+}
+function closeProject() { if (!projectOpen) return; $('project').classList.remove('on'); projectOpen = false; if (introDone) document.body.classList.remove('locked'); if (lastFocus) lastFocus.focus(); }
+$('pj-back').addEventListener('click', closeProject);
+
+/* ---------- Corpus : lucioles ---------- */
+const dots = SITE.corpus.map((c, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'dot'; b.textContent = c.label;
+  b.style.background = c.color; b.style.setProperty('--glow', c.glow);
+  b.addEventListener('mouseenter', () => showEncart(c.cat, c.label, c.text, b)); b.addEventListener('focus', () => showEncart(c.cat, c.label, c.text, b));
+  b.addEventListener('mouseleave', hideEncart); b.addEventListener('blur', hideEncart);
+  $('corpus').appendChild(b);
+  return { b, bx: .36 + (i % 4) * .15 + R() * .05, by: .3 + Math.floor(i / 4) * .21 + R() * .05, ph: R() * 6 };
+});
+const noteSvg = el('svg', { width: 1, height: 1 }, $('corpus-note')); const notePath = el('path', { fill: 'none', stroke: '#B0B9A8', 'stroke-width': 1.4, 'stroke-linecap': 'round' }, noteSvg);
+function layoutDots(t) {
+  const W = innerWidth, H = innerHeight, mob = W < 720;
+  dots.forEach((d, i) => {
+    const bx = mob ? .12 + (i % 3) * .3 : d.bx, by = mob ? .3 + Math.floor(i / 3) * .17 : d.by;
+    const x = bx * W + Math.sin(t * .25 + d.ph) * 14, y = by * H + Math.cos(t * .2 + d.ph * 1.3) * 12;
+    d.b.style.transform = `translate(${x}px, ${y}px)`; d.x = x; d.y = y;
+  });
+  const n = $('corpus-note'), d0 = dots[0];
+  const nx = mob ? 18 : d0.x - 60, ny = mob ? H * .2 : d0.y + 250;
+  n.style.transform = `translate(${nx}px, ${ny}px)`;
+  const sx = 40, sy = -14, ex = d0.x + 30 - nx, ey = d0.y + (mob ? 30 : 84) - ny;
+  notePath.setAttribute('d', `M${sx} ${sy} C${sx + 20} ${sy - 40}, ${ex - 40} ${ey + 30}, ${ex} ${ey}`);
+}
+
+/* ---------- Horizon ---------- */
+const hsteps = SITE.horizon.concat([{ when: '', title: SITE.horizonEnd.title, text: SITE.horizonEnd.text, end: true }]).map((h, i) => {
+  const d = document.createElement('div'); d.className = 'hstep'; d.innerHTML = `<div class="when">${h.when}</div><b>${h.title}</b><small>${h.text}</small>`; $('hsteps').appendChild(d);
+  return { d, end: !!h.end };
+});
+const routeDots = hsteps.map((h, i) => el('circle', { r: h.end ? 7 : 4, fill: h.end ? '#F2D9A0' : '#E8E6E0', opacity: 0, style: h.end ? 'filter:drop-shadow(0 0 10px #F2D9A0)' : '' }, $('route-dots')));
+const projV = new THREE.Vector3();
+function toScreen(v) { projV.copy(v).project(camera); return { x: (projV.x + 1) / 2 * innerWidth, y: (1 - projV.y) / 2 * innerHeight, z: projV.z }; }
+function catmull(pts) { let d = `M${pts[0].x} ${pts[0].y}`; for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2; d += ` C${p1.x + (p2.x - p0.x) / 6} ${p1.y + (p2.y - p0.y) / 6}, ${p2.x - (p3.x - p1.x) / 6} ${p2.y - (p3.y - p1.y) / 6}, ${p2.x} ${p2.y}`; } return d; }
+function layoutHorizon(prog) {
+  const W = innerWidth, H = innerHeight, mob = W < 720;
+  const home = toScreen(new THREE.Vector3(0, 11, 0));
+  const sunP = toScreen(camPos.clone().addScaledVector(envNow.sun, 300));
+  const end = { x: clamp(sunP.x, W * .6, W - 70), y: clamp(sunP.y + 10, H * .14, H * .45) };
+  const n = hsteps.length;
+  const pts = [home];
+  const x0 = W * .1, yl = Math.max(end.y + H * .2, H * .5);
+  for (let i = 0; i < n - 1; i++) { const t = i / (n - 1); pts.push({ x: lerp(x0, end.x, t), y: lerp(yl, end.y, t) + Math.sin(i * 1.9) * H * .015 }); }
+  pts.push(end);
+  const d = catmull(pts);
+  $('route').setAttribute('d', d); const rs = $('route-solid'); rs.setAttribute('d', d);
+  const L = rs.getTotalLength(); rs.style.strokeDasharray = `${L} ${L}`; rs.style.strokeDashoffset = L * (1 - prog);
+  hsteps.forEach((h, i) => {
+    const p = pts[i + 1], on = prog > (i + 1) / (pts.length - 1) - .04;
+    routeDots[i].setAttribute('cx', p.x); routeDots[i].setAttribute('cy', p.y); routeDots[i].setAttribute('opacity', on ? 1 : 0);
+    h.d.classList.toggle('on', on);
+    if (mob) { h.d.style.left = '16px'; h.d.style.top = (H * .3 + i * 64) + 'px'; h.d.style.width = '170px'; return; }
+    const below = i % 2 === 0, wbox = Math.min(200, (end.x - x0) / (n - 1) * 1.8);
+    h.d.style.width = wbox + 'px';
+    h.d.style.left = clamp(p.x - wbox / 2, 12, W - wbox - 12) + 'px';
+    h.d.style.top = (below ? p.y + 18 : p.y - (h.end ? 74 : 98)) + 'px';
+  });
+}
+/* ---------- Encart ---------- */
+function showEncart(meta, title, text, anchorEl, pos) {
+  $('en-meta').textContent = meta; $('en-title').textContent = title; $('en-text').innerHTML = text;
+  const e = $('encart'); let x, y;
+  if (anchorEl) { const r = anchorEl.getBoundingClientRect(); x = r.right + 12; y = r.top; } else { x = pos.x + 18; y = pos.y + 18; }
+  x = Math.min(x, innerWidth - 290); y = Math.min(Math.max(y, 60), innerHeight - 160);
+  e.style.left = x + 'px'; e.style.top = y + 'px'; e.classList.add('on');
+}
+function hideEncart() { $('encart').classList.remove('on'); }
+
+/* ---------- Plan au crayon ---------- */
+const plan = $('plan');
+const PX = x => (x + 44) * 1.0, PZ = z => (z + 26) * 1.0;
+const psvg = el('svg', { viewBox: '0 0 104 108', role: 'img', 'aria-label': 'Plan de la maison' }, plan);
+function pencilRect(x0, x1, z0, z1, stop, label, dashed) {
+  const g = el('g', {}, psvg);
+  const r = el('rect', { x: PX(x0), y: PZ(z0), width: x1 - x0, height: z1 - z0, class: 'room', 'stroke-dasharray': dashed ? '2 2' : 'none', tabindex: 0, role: 'button', 'aria-label': label }, g);
+  el('path', { class: 'ink', d: `M${PX(x0) - .6} ${PZ(z0) + .4} L${PX(x1) + .5} ${PZ(z0) - .3}`, opacity: .5 }, g);
+  r.addEventListener('click', () => goToStop(STOPS.findIndex(s => s.id === stop)));
+  r.addEventListener('keydown', e => { if (e.key === 'Enter') goToStop(STOPS.findIndex(s => s.id === stop)); });
+  r.addEventListener('mouseenter', e => planTip(label, e)); r.addEventListener('mouseleave', () => $('plan-tip').style.opacity = 0);
+}
+el('path', { class: 'ink', d: `M${PX(0)} ${PZ(76)} C${PX(1.5)} ${PZ(50)}, ${PX(-1)} ${PZ(30)}, ${PX(0)} ${PZ(6)}`, 'stroke-dasharray': '1.5 2' }, psvg);
+pencilRect(-6, 6, -6, 6, 'hall', 'Le hall');
+pencilRect(-24, -6, -1.5, 1.5, 'couloir', 'Le couloir');
+pencilRect(-36, -24, -6, 6, 'atelier', 'L’atelier');
+pencilRect(-36, 8, -12, -6, 'galerie', 'La galerie');
+pencilRect(6, 18, -22, -12, 'projection', 'La salle de projection', true);
+pencilRect(-8, 8, -8, 12, 'maitresse', 'La pièce maîtresse (étage)', true);
+{ const c = el('circle', { cx: PX(38), cy: PZ(30), r: 13, class: 'room', tabindex: 0, role: 'button', 'aria-label': 'La clairière' }, psvg); c.addEventListener('click', () => goToStop(STOPS.findIndex(s => s.id === 'clairiere'))); c.addEventListener('mouseenter', e => planTip('La clairière', e)); c.addEventListener('mouseleave', () => $('plan-tip').style.opacity = 0); }
+{ const g = el('g', { tabindex: 0, role: 'button', 'aria-label': 'L’horizon' }, psvg); el('path', { class: 'ink', d: `M${PX(22)} ${PZ(60)} L${PX(10)} ${PZ(46)} M${PX(10)} ${PZ(46)} l1 4 M${PX(10)} ${PZ(46)} l4 1` }, g); const hit = el('circle', { cx: PX(18), cy: PZ(55), r: 6, class: 'room', 'stroke-opacity': 0 }, g); hit.addEventListener('click', () => goToStop(STOPS.findIndex(s => s.id === 'horizon'))); hit.addEventListener('mouseenter', e => planTip('L’horizon', e)); hit.addEventListener('mouseleave', () => $('plan-tip').style.opacity = 0); }
+el('text', { x: 2, y: 104, class: 'lbl' }, psvg).textContent = 'plan';
+const here = el('circle', { r: 2.4, fill: '#8A4B2F', stroke: '#E8E6E0', 'stroke-width': .8 }, psvg);
+function planTip(label, e) { const t = $('plan-tip'); t.textContent = label; t.style.left = (e.clientX + 12) + 'px'; t.style.top = (e.clientY - 28) + 'px'; t.style.opacity = 1; }
+
+/* ---------- Mode oral, minuteur ---------- */
+let tween = null;
+function goToStop(i) {
+  if (i < 0 || i >= STOPS.length) return;
+  closeProject();
+  const s = STOPS[i]; const dest = (s.u0 + (s.u1 - s.u0) * (s.id === 'foret' ? 0 : .16)) * innerHeight;
+  const from = window.scrollY, dist = Math.abs(dest - from) / innerHeight;
+  const dur = reduce ? 0 : clamp(dist * 1.2, 1.2, 6) * 1000;
+  if (tween) cancelAnimationFrame(tween.raf);
+  const t0 = performance.now();
+  tween = { raf: 0 };
+  const step = now => { const k = dur ? clamp((now - t0) / dur) : 1; window.scrollTo(0, from + (dest - from) * easeIO(k)); readScroll(); if (k < 1) tween.raf = requestAnimationFrame(step); else tween = null; };
+  tween.raf = requestAnimationFrame(step);
+}
+function currentStopIndex(dir) {
+  const u = cur;
+  if (dir > 0) return STOPS.findIndex(s => s.u0 + (s.u1 - s.u0) * .16 > u + .02);
+  for (let i = STOPS.length - 1; i >= 0; i--) if (STOPS[i].u0 + (STOPS[i].u1 - STOPS[i].u0) * .16 < u - .05) return i;
+  return 0;
+}
+let timerOn = false, timerEnd = 0;
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeProject(); return; }
+  if (projectOpen) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); goToStop(currentStopIndex(1)); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); goToStop(currentStopIndex(-1)); }
+  if (e.key === 't' || e.key === 'T') { timerOn = !timerOn; $('timer').hidden = !timerOn; if (timerOn) timerEnd = performance.now() + 20 * 60 * 1000; }
+});
+function tickTimer(now) { if (!timerOn) return; const s = Math.max(0, Math.round((timerEnd - now) / 1000)); $('timer').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
+
+/* ---------- Curseur, survols 3D ---------- */
+const cursorEl = $('cursor');
+if (!touch) document.body.classList.add('has-cursor');
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let hovered = null;
+window.addEventListener('pointermove', e => {
+  pointer.px = e.clientX; pointer.py = e.clientY;
+  pointer.x = e.clientX / innerWidth - .5; pointer.y = e.clientY / innerHeight - .5;
+  cursorEl.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+  const t = e.target.closest && e.target.closest('button, [role=button], .room, a');
+  cursorEl.classList.toggle('pointer', !!t || !!hovered);
+}, { passive: true });
+function pick3D() {
+  if (touch || projectOpen) return;
+  const on = state.open > .5;
+  const targets = !on ? [] : state.stop === 'hall' ? hallObjects : state.stop === 'galerie' ? galleryFrames.map(g => g.plane) : state.stop === 'atelier' ? boardPlanes : [];
+  let hit = null;
+  if (targets.length && pointer.px > 0) {
+    ndc.set(pointer.px / innerWidth * 2 - 1, -(pointer.py / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
+    const hs = ray.intersectObjects(targets, true);
+    if (hs.length) { const o = hs[0].object; hit = o.userData.owner || o; }
+  }
+  if (hit !== hovered) {
+    hovered = hit; cursorEl.classList.toggle('pointer', !!hit);
+    if (!hit) hideEncart();
+    else if (hit.userData.kind === 'objet') { const o = SITE.objets[hit.userData.key]; showEncart(o.meta, o.title, o.text + TODO, null, { x: pointer.px, y: pointer.py }); }
+    else if (hit.userData.kind === 'galerie') { const g = SITE.galerie[hit.userData.index]; showEncart(g.client + ' · ' + g.date, g.title, g.text + ' <em>Clique pour la fiche.</em>', null, { x: pointer.px, y: pointer.py }); }
+    else if (hit.userData.kind === 'open') { const p = SITE.projets[hit.userData.key]; showEncart(p.eyebrow, p.title, '<em>Clique pour la fiche.</em>', null, { x: pointer.px, y: pointer.py }); }
+  }
+  hallObjects.forEach(g => { g.userData.lift = lerp(g.userData.lift, g === hovered ? 1 : 0, .12); g.position.y = g.userData.baseY + g.userData.lift * .14; g.rotation.y = g.userData.lift * .35; });
+}
+canvas.addEventListener('click', () => {
+  if (!hovered) return;
+  if (hovered.userData.kind === 'galerie') openProject(SITE.galerie[hovered.userData.index].key);
+  if (hovered.userData.kind === 'open') openProject(hovered.userData.key);
+});
+
+/* ---------- Grain ---------- */
+const grain = $('grain'), gctx = grain.getContext('2d'); grain.width = 200; grain.height = 200;
+const gimg = gctx.createImageData(200, 200);
+function noise() { const d = gimg.data; for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; } gctx.putImageData(gimg, 0, 0); }
+noise();
+
+/* ---------- Mise à jour de l'interface ---------- */
+const PANELS = { maison: ['p-maison'], hall: ['p-hall'], couloir: ['p-couloir'], atelier: ['p-atelier'], galerie: ['p-galerie-cartel', 'p-galerie-caption'], projection: ['p-projection'], maitresse: ['p-maitresse'], clairiere: ['p-clairiere'], lucioles: ['p-lucioles'], horizon: ['p-horizon'], contact: ['p-contact'] };
+const allPanels = [...document.querySelectorAll('.panel')];
+let lastClap = '', galIdx = -1;
+function updateUI(time, now) {
+  const open = state.open, stopId = state.stop;
+  const barH = Math.round(innerHeight * (innerWidth < 720 ? .06 : .085));
+  const film = introDone ? 1 - open : 0;
+  $('barTop').style.height = $('barBottom').style.height = Math.round(barH * film) + 'px';
+  const clap = state.stopObj ? state.stopObj.clap : (STOPS.find(s => s.u0 > cur) || STOPS[STOPS.length - 1]).clap;
+  if (clap !== lastClap) { $('clap').textContent = clap; lastClap = clap; }
+  // panneaux
+  allPanels.forEach(p => { p._want = 0; });
+  if (stopId && PANELS[stopId] && introDone) PANELS[stopId].forEach(id => { $(id)._want = open; });
+  if (stopId === 'galerie') { $('p-galerie-cartel')._want *= clamp((.2 - state.f) / .06); $('p-galerie-caption')._want *= clamp((state.f - .14) / .06); }
+  allPanels.forEach(p => { const v = p._want; p.style.opacity = v; p.classList.toggle('on', v > .02); if (p.id !== 'p-maitresse' && p.id !== 'p-lucioles' && p.id !== 'p-horizon' && p.id !== 'p-couloir' && p.id !== 'p-galerie-caption') p.style.translate = `0 ${(1 - v) * 14}px`; });
+  // couloir
+  if (stopId === 'couloir') { const k = clamp((state.f - .05) / .85); $('tl-path').setAttribute('stroke-dashoffset', 1 - k); const a = Math.min(steps.length - 1, Math.floor(k * steps.length)); steps.forEach((s, i) => s.classList.toggle('active', i <= a)); }
+  // galerie : cadre le plus proche
+  if (stopId === 'galerie') {
+    let best = 0, bd = 1e9; galleryFrames.forEach((g, i) => { const d = Math.abs(g.group.position.x - camPos.x); if (d < bd) { bd = d; best = i; } });
+    if (best !== galIdx) { galIdx = best; const g = SITE.galerie[best]; $('gc-meta').textContent = `${best + 1} / ${SITE.galerie.length} · ${g.client} · ${g.date}`; $('gc-title').textContent = g.title; $('gc-open').dataset.open = g.key; }
+  }
+  if (stopId === 'lucioles' && open > .02) layoutDots(time);
+  if (stopId === 'horizon' && open > .02) layoutHorizon(clamp((state.f - .06) / .8));
+  if (camPos.y < 0 || stopId === 'projection') drawScreen(time);
+  // logo en coin
+  if (introDone) toCorner(cur > STOPS[0].u0 + (STOPS[0].u1 - STOPS[0].u0) * .45);
+  setInk(envNow.ink);
+  $('keys').style.opacity = introDone ? (cur < STOPS[1].u1 ? .85 : 0) : 0;
+  cursorEl.classList.toggle('night', envNow.flood > .5 || envNow.flies > .5);
+  // plan
+  here.setAttribute('cx', PX(clamp(camPos.x, -44, 60))); here.setAttribute('cy', PZ(clamp(camPos.z, -26, 82)));
+  tickTimer(now);
+}
+
+/* ---------- Boucle ---------- */
+let last = performance.now(), lastNoise = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(.05, (now - last) / 1000); last = now; const time = now / 1000;
+  cur += (target - cur) * (reduce ? 1 : 1 - Math.exp(-dt * 4.2));
+  if (projectOpen) return;
+  evaluate(cur, time);
+  pointer.sx = lerp(pointer.sx, pointer.x, .04); pointer.sy = lerp(pointer.sy, pointer.y, .04);
+  look.copy(camTgt);
+  if (!reduce) { camPos.y += Math.sin(time * .9) * .012; look.x += Math.sin(time * .5) * .02; }
+  camera.position.copy(camPos);
+  camera.lookAt(look);
+  if (!reduce && !touch) { camera.rotateY(-pointer.sx * .045 * state.open); camera.rotateX(-pointer.sy * .03 * state.open); }
+  applyEnv(time);
+  pick3D();
+  updateUI(time, now);
+  renderer.render(scene, camera);
+  perf.n++; perf.t += dt;
+  if (perf.t > 1.2) { const ms = perf.t / perf.n * 1000; let d = dprNow; if (ms > 24) d = Math.max(.6, dprNow - .15); else if (ms < 13) d = Math.min(DPR_MAX, dprNow + .1); if (Math.abs(d - dprNow) > .01) { dprNow = d; renderer.setPixelRatio(d); } perf.n = 0; perf.t = 0; }
+}
+const perf = { n: 0, t: 0 };
+window.addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.fov = innerWidth < 720 ? 62 : 46; camera.updateProjectionMatrix(); layout(); readScroll(); if (cornered) { cornered = false; toCorner(true); } });
+camera.fov = innerWidth < 720 ? 62 : 46; camera.updateProjectionMatrix();
+readScroll(); cur = target;
+requestAnimationFrame(frame);
+playIntro();
+window.__maison = { skip: skipIntro, jump(i, k) { const s = STOPS[i]; const u = s.u0 + (s.u1 - s.u0) * k; window.scrollTo(0, u * innerHeight); readScroll(); cur = target; }, stops: STOPS.map(s => s.id) };
+
+})();
+</script>
+
+</body></html>

@@ -42,6 +42,8 @@ p{margin:0 0 1em}
 .wrap{width:min(var(--wrap),100% - 2*var(--gut));margin-inline:auto}
 .pad{padding:clamp(90px,11vw,160px) 0}
 .lede{font-size:clamp(18px,1.45vw,21px);line-height:1.5;max-width:34em}
+.bx-brief{max-width:46em;margin:34px 0 0;padding-left:18px;border-left:3px solid #CB984D;font-size:15.5px;line-height:1.55;opacity:.88}
+.bx-brief b{display:block;font-family:var(--hand);font-weight:700;font-size:23px;line-height:1;color:#2F7C7F;margin-bottom:6px}
 .hand{font-family:var(--hand);font-weight:700;line-height:1.05}
 .todo{display:inline-block;font-family:var(--hand);font-weight:700;font-size:19px;color:#B0452B;background:rgba(233,162,59,.18);padding:0 8px;border-radius:4px;transform:rotate(-1deg)}
 .tape{position:absolute;width:118px;height:auto;z-index:3;pointer-events:none;opacity:.92}
@@ -140,12 +142,8 @@ b,strong,blockquote{text-wrap:balance}
 .p-color .d strong{font-weight:800}
 .stamp{position:absolute;z-index:2;top:7%;right:7%;transform:rotate(8deg);border:2px solid #1b1b1b;border-radius:999px;padding:6px 13px;font-family:var(--f1);font-weight:700;font-size:12px;background:#fff}
 /* affiche Box */
-.p-box{background:#E2C48F;color:#1b1b1b}
-.p-box::before{content:"";position:absolute;inset:4.5%;border:2.5px dashed rgba(255,255,255,.85);border-radius:4px}
-.p-box .lg{position:absolute;left:16%;width:68%;height:auto;top:9%;object-fit:contain}
-.p-box svg.valise{position:absolute;left:8%;right:8%;width:84%;top:38%}
-.p-box .tg{display:block;position:absolute;left:8%;right:8%;bottom:8.5%;text-align:center;font-family:var(--hand);font-weight:700;font-size:clamp(24px,2.3vw,36px);line-height:1;color:#2F7C7F}
-.p-box .tg small{display:block;font-family:var(--f2);font-weight:500;font-size:12.5px;color:#3a2f22;margin-top:8px}
+.p-box{background:#E2C48F}
+.p-box img.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* Color board */
 .cs-notes{position:absolute;inset:0;padding:6%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3%;align-items:center}
 .board .cs-card{position:relative;left:auto;top:auto;width:auto;background:#fff;color:var(--ink);padding:18px 16px 16px;box-shadow:0 18px 30px -16px rgba(0,0,0,.35);transform:rotate(var(--r));position:relative;border-top:8px solid var(--c);z-index:2}
@@ -259,6 +257,73 @@ b,strong,blockquote{text-wrap:balance}
 /* ---------- coulisses ---------- */
 .coulisses{background:#E7E6E0}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.dm{--ia:#7FB3D5;--reel:#E9C46A;--moi:#E86A5C;background:var(--ink);color:var(--cream);border-radius:8px;padding:clamp(24px,3.4vw,48px)}
+.dm-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 30px;margin-bottom:clamp(22px,3vw,36px)}
+.dm-k{font-family:var(--hand);font-weight:700;font-size:28px;line-height:1;color:var(--gold);margin:0 0 8px;flex-basis:100%}
+.dm h3{font-family:var(--f1);font-weight:900;font-size:clamp(26px,2.8vw,40px);letter-spacing:-.035em;line-height:1.04;margin:0;color:#fff;max-width:18ch}
+.dm-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.dm-tabs button,.dm-filters button{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;background:rgba(244,238,226,.1);color:var(--cream);box-shadow:inset 0 0 0 1px rgba(244,238,226,.22)}
+.dm-tabs button[aria-selected="true"]{background:var(--cream);color:var(--ink);box-shadow:none}
+.dm-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,3.4vw,52px);align-items:start}
+.dm-fig{position:relative;margin:0;justify-self:center;width:100%;max-width:480px}
+.dm-fig img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 30px 50px -24px rgba(0,0,0,.8)}
+.dm-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dm-dim{fill:rgba(10,12,11,.72);opacity:0;transition:opacity .35s}
+.dm.focus .dm-dim{opacity:1}
+.dm-outlines rect{fill:none;stroke-width:.6;vector-effect:non-scaling-stroke;stroke-width:2.5;opacity:0;transition:opacity .35s}
+.dm-outlines rect.on{opacity:1}
+.dm-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.dm-filters i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.dm-filters [data-f="ia"] i{background:var(--ia)}.dm-filters [data-f="reel"] i{background:var(--reel)}.dm-filters [data-f="moi"] i{background:var(--moi)}
+.dm-filters button[aria-pressed="true"]{background:var(--cream);color:var(--ink);box-shadow:none}
+.dm-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dm-list li button{all:unset;font:inherit;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr;column-gap:12px;width:100%;cursor:pointer;padding:12px 14px;border-radius:6px;background:rgba(244,238,226,.05);transition:background .25s,opacity .25s}
+.dm-list li button:hover,.dm-list li button[aria-pressed="true"]{background:rgba(244,238,226,.13)}
+.dm-list li button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dm-list .dmt{font-family:var(--f2);grid-row:span 2;align-self:start;margin-top:3px;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--ink);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.dm-list .ia .dmt{background:var(--ia)}.dm-list .reel .dmt{background:var(--reel)}.dm-list .moi .dmt{background:var(--moi);color:#fff}
+.dm-list b{font-size:15.5px;line-height:1.3;color:#fff}
+.dm-list span.t{font-size:14.5px;line-height:1.45;color:rgba(244,238,226,.72);margin-top:3px}
+.dm.filt .dm-list li:not(.match){opacity:.35}
+.dm-note{font-size:13px;color:rgba(244,238,226,.55);margin:16px 0 0}
+.tri{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.6fr);gap:clamp(26px,3.4vw,52px);background:var(--ink);color:var(--cream);padding:clamp(24px,3.4vw,48px);border-radius:8px}
+.tri-k{font-family:var(--hand);font-weight:700;font-size:30px;line-height:1;color:var(--gold);margin:0 0 10px}
+.tri h3{font-family:var(--f1);font-weight:900;font-size:clamp(28px,2.8vw,40px);letter-spacing:-.035em;line-height:1.02;margin:0 0 14px;color:#fff}
+.tri-intro{font-size:15.5px;line-height:1.5;color:rgba(244,238,226,.78);margin:0 0 22px}
+.tri-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tri-tabs button{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;background:rgba(244,238,226,.1);color:var(--cream);box-shadow:inset 0 0 0 1px rgba(244,238,226,.22)}
+.tri-tabs button[aria-selected="true"]{background:var(--gold);color:var(--ink);box-shadow:none}
+.tri-tabs button span{opacity:.6;margin-right:6px;font-weight:500}
+.tri-brief{border-top:1px solid rgba(244,238,226,.18);padding-top:16px}
+.tri-brief b{display:block;font-size:13.5px;color:var(--gold);margin-bottom:6px}
+.tri-brief span{font-size:15.5px;line-height:1.5}
+.tri-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tri-grid.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tri-op{position:relative;display:block;padding:0;border:0;background:#000;border-radius:5px;overflow:hidden;cursor:pointer;aspect-ratio:16/9;transition:transform .35s var(--ease),filter .35s,opacity .35s}
+.tri-op img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.tri-op:hover img{transform:scale(1.04)}
+.tri-op:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tri-op .tri-n{position:absolute;left:10px;top:8px;font-family:var(--hand);font-weight:700;font-size:24px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.tri-op .tri-tag{position:absolute;right:10px;bottom:10px;font-family:var(--hand);font-weight:700;font-size:22px;line-height:1;padding:6px 12px 7px;border-radius:4px;transform:rotate(-3deg);opacity:0;transition:opacity .3s}
+.tri.done .tri-op{cursor:default}
+.tri.done .tri-op:not(.kept){filter:grayscale(1) brightness(.55)}
+.tri.done .tri-op:not(.kept) .tri-tag{opacity:1;background:#2a2d2b;color:#cfd3cf}
+.tri.done .tri-op.kept .tri-tag{opacity:1;background:var(--gold);color:var(--ink)}
+.tri-op.mine{box-shadow:0 0 0 3px #fff}
+.tri-res[hidden]{display:none}
+.tri-res{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-top:18px;align-items:start}
+.tri-vid{position:relative;border-radius:5px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.tri-vid video{display:block;width:100%;height:100%;object-fit:cover}
+.tri-stamp{position:absolute;left:12px;top:10px;font-family:var(--hand);font-weight:700;font-size:24px;background:var(--gold);color:var(--ink);padding:5px 12px 6px;border-radius:4px;transform:rotate(-2deg)}
+.tri-verdict{font-family:var(--f1);font-weight:900;font-size:21px;letter-spacing:-.03em;line-height:1.1;margin:0 0 14px;color:#fff}
+.tri-why b{display:block;font-size:13.5px;color:var(--gold);margin-bottom:4px}
+.tri-change{font-size:15.5px;line-height:1.5;margin:0 0 12px}
+.tri-next{font-size:14px;line-height:1.45;color:rgba(244,238,226,.65);margin:0 0 16px}
+.tri-again{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;background:var(--cream);color:var(--ink)}
+.tri-res:not([hidden]){animation:triIn .5s var(--ease) both}
+@keyframes triIn{from{opacity:0;transform:translateY(10px)}}
+@media (max-width:640px){.tri-op .tri-tag{font-size:16px;padding:4px 8px 5px;right:6px;bottom:6px}.tri-op .tri-n{font-size:19px}.tri-stamp{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.tri-res:not([hidden]){animation:none}.tri-op,.tri-op img{transition:none}}
 .step img{aspect-ratio:3/2;object-fit:cover;width:100%;border-radius:3px;margin-bottom:16px}
 .step .n{font-size:13px;color:var(--mute);margin:0 0 4px}
 .step b{display:block;font-family:var(--f1);font-weight:900;letter-spacing:-.03em;font-size:19px;line-height:1.08;margin-bottom:8px}
@@ -359,6 +424,15 @@ b,strong,blockquote{text-wrap:balance}
 .dr-gal figure.ph{background:transparent;box-shadow:none;border:2px dashed rgba(18,23,20,.25);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;font-family:var(--hand);font-weight:700;font-size:22px;color:var(--mute);padding:20px;text-align:center}
 .dr-gal figure.ph:first-child{grid-column:span 2;aspect-ratio:16/9}
 .dr-gal figure.w{grid-column:1/-1}
+.dr-gal figure.c{grid-column:1/-1;width:calc(50% - 7px);justify-self:center}
+.dr-sec{grid-column:1/-1;margin:22px 0 -2px;font-family:var(--f1);font-weight:900;font-size:20px;letter-spacing:-.01em;line-height:1.15}
+.dr-sec small{display:block;margin-top:4px;font-family:var(--f2);font-weight:500;font-size:14.5px;letter-spacing:0;color:var(--mute)}
+.dr-gal .dr-sec:first-child{margin-top:0}
+.dr-pdf{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:15px 18px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;box-shadow:0 14px 24px -16px rgba(0,0,0,.4)}
+.dr-pdf:hover,.dr-pdf:focus-visible{color:#3D5C42}
+.dr-brief{margin-top:22px;padding:14px 18px;background:rgba(61,92,66,.09);border-radius:6px}
+.dr-brief b{display:block;font-family:var(--hand);font-weight:700;font-size:23px;line-height:1;color:#3D5C42;margin-bottom:6px}
+.dr-brief p{margin:0;font-size:15px;line-height:1.5}
 .dr-gal .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .dr-gal img,.dr-gal video{display:block;width:100%;height:auto}
 .dr-gal video{background:#111;aspect-ratio:9/16;object-fit:contain}
@@ -381,7 +455,8 @@ b,strong,blockquote{text-wrap:balance}
 .s-bg,.s-bg>*{position:absolute;inset:0;width:100%;height:100%}
 .s-bg img{object-fit:cover;will-change:transform,filter,opacity}
 .s-bg .bx{opacity:0}
-.s-bg .b2{object-position:100% 0%;transform-origin:100% 20%}
+.s-bg img[data-i="2"]{object-position:72% 60%}
+.s-bg .b2{object-position:86% 0%;transform-origin:86% 30%}
 .s-bg [data-i="1"]{object-position:55% 60%}
 .s-bg [data-i="2"]{filter:brightness(.72) saturate(.9)}
 .pm-open{all:unset;cursor:pointer;font:inherit;color:inherit}
@@ -578,7 +653,7 @@ b,strong,blockquote{text-wrap:balance}
 .bx .fiche{background:#fff}
 @media (max-width:860px){
   .bx-top,.bx-logo,.pack-grid{grid-template-columns:1fr}
-  .bx-valise{justify-self:start;max-width:320px}
+  .bx-valise{justify-self:center;max-width:280px;margin-top:8px}
   .bx-steps,.swatches,.bx-type,.bx-gal{grid-template-columns:1fr 1fr}
   .bx-gal .wide{grid-column:span 2}
   .p-intro,.qqq,.rub,.cmp-grid,.onsite,.ep1,.plan-com,.timeline-cs{grid-template-columns:1fr!important}
@@ -825,11 +900,170 @@ b,strong,blockquote{text-wrap:balance}
 .kr-statrow{left:72px;display:flex;align-items:center;gap:26px}
 .kr-statrow>*{position:static}
 
+/* box 3D */
+.b3{position:relative;max-width:1480px;margin:clamp(26px,4vw,48px) auto 0;padding:0 clamp(12px,2.4vw,36px)}
+.b3-stage{position:relative;height:clamp(460px,74vh,780px);border-radius:8px;overflow:hidden;background:#2B1A12;box-shadow:inset 0 0 0 1px rgba(241,230,207,.08)}
+.b3-stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.b3-ui{position:absolute;left:clamp(24px,3.4vw,60px);top:clamp(14px,2vw,26px);right:clamp(24px,3.4vw,60px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;pointer-events:none}
+.b3-btns{display:flex;flex-wrap:wrap;gap:8px;pointer-events:auto}
+.b3-btns button,.b3-list button{font:inherit;font-size:14.5px;font-weight:600;border:0;cursor:pointer;border-radius:999px;padding:10px 18px;transition:background .2s,color .2s,transform .2s}
+.b3-btns button{background:#F1E6CF;color:#2B1A12}
+.b3-btns button:hover,.b3-btns button:focus-visible{background:#E9C46A}
+.b3-btns button:disabled{opacity:.45;cursor:default}
+.b3-btns button:focus-visible,.b3-list button:focus-visible{outline:2px solid #E9C46A;outline-offset:3px}
+.b3-hint{margin:0;font-size:13.5px;color:#D6C6A8;text-shadow:0 1px 8px rgba(0,0,0,.6);flex-basis:100%}
+.b3-cap{position:absolute;left:clamp(24px,3.4vw,60px);bottom:clamp(18px,2.4vw,30px);max-width:min(420px,calc(100% - 48px));background:rgba(241,230,207,.96);color:#2B1A12;padding:16px 20px 18px;border-radius:6px;box-shadow:0 20px 40px -18px rgba(0,0,0,.7)}
+.b3-cap b{display:block;font-family:var(--f1);font-weight:900;font-size:20px;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}
+.b3-cap span{font-size:15px;line-height:1.45}
+.b3-foot{margin-top:18px}
+.b3-list{display:flex;flex-wrap:wrap;gap:8px}
+.b3-list button{background:rgba(241,230,207,.1);color:#F1E6CF;box-shadow:inset 0 0 0 1px rgba(241,230,207,.25)}
+.b3-list button:hover{background:rgba(241,230,207,.2)}
+.b3-list button[aria-pressed="true"]{background:#E9C46A;color:#2B1A12;box-shadow:none}
+.b3-note{margin:16px 0 clamp(36px,5vw,60px);font-size:13.5px;color:#BFAE8E;max-width:70ch}
+.b3-fallback{display:none}
+.b3.b3-nogl .b3-stage,.b3.b3-nogl .b3-ui{display:none}
+.b3.b3-nogl .b3-fallback{display:block;text-align:center;color:#D6C6A8}
+.b3.b3-nogl .b3-fallback img{display:block;margin:0 auto 12px;max-width:520px;width:100%}
+@media (max-width:640px){.b3-stage{height:min(78vh,560px)}.b3-btns button{font-size:13.5px;padding:9px 14px}.b3-hint{display:none}.b3-cap{left:12px;right:12px;max-width:none;bottom:12px;padding:12px 14px}.b3-cap b{font-size:17px}.b3-cap span{font-size:14px}}
+
+@media (max-width:860px){#p-box .bx-top{grid-template-columns:1fr}#p-box .pack-grid{grid-template-columns:1fr}}
+
+.bx-aff{max-width:340px;transform:rotate(2deg);box-shadow:0 26px 40px -20px rgba(60,30,10,.45);filter:none}
+.b3-tall{height:330vh}
+.b3-sticky{position:sticky;top:72px}
+.b3-tall .b3-stage{height:calc(100vh - 96px);min-height:420px}
+.b3-steps{position:absolute;right:clamp(24px,3.4vw,60px);bottom:clamp(18px,2.4vw,30px);margin:0;padding:0;list-style:none;display:flex;gap:6px;counter-reset:st;transition:opacity .4s}
+.b3-steps li{counter-increment:st;font-size:13.5px;font-weight:600;color:rgba(241,230,207,.45);padding:7px 12px;border-radius:999px;background:rgba(241,230,207,.06);transition:color .3s,background .3s}
+.b3-steps li::before{content:counter(st) ". "}
+.b3-steps li.on{color:#2B1A12;background:#E9C46A}
+.b3-scrollhint{position:absolute;left:50%;top:clamp(16px,2.2vw,28px);transform:translateX(-50%);margin:0;font-family:var(--hand);font-weight:700;font-size:24px;color:#E9C46A;transition:opacity .4s;pointer-events:none}
+.b3-ui{transition:opacity .4s}
+.b3:not(.b3-ready) .b3-ui{opacity:0;pointer-events:none}
+.b3:not(.b3-ready) .b3-ui *{pointer-events:none}
+.b3.b3-ready .b3-steps,.b3.b3-ready .b3-scrollhint{opacity:0}
+.b3:not(.b3-ready) ~ .b3-foot .b3-list{opacity:.4;pointer-events:none}
+.b3.b3-nogl{height:auto}
+.b3.b3-nogl .b3-sticky{position:static}
+.b3.b3-nogl .b3-steps,.b3.b3-nogl .b3-scrollhint,.b3.b3-nogl .b3-cap{display:none}
+@media (max-width:640px){.b3-tall{height:300vh}.b3-steps{left:12px;right:12px;bottom:12px;flex-wrap:wrap;justify-content:center}.b3-steps li{font-size:12px;padding:5px 9px}.b3-scrollhint{font-size:20px;white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){.b3-tall{height:auto}.b3-sticky{position:static}.b3-steps,.b3-scrollhint{display:none}}
+
+.cdv-pair{display:grid;gap:10px}
+.cdv-pair img{display:block;width:100%;height:auto}
+
+/* revenir là où on en était */
+[data-resume]{display:none!important}
+.can-resume .pnav{grid-template-columns:1fr auto 1fr}
+.can-resume .pnav a.pnav-resume{display:block!important;text-align:center}
+.can-resume .p-hero a.back-resume{display:inline-flex!important;margin-left:22px}
+@media (max-width:860px){.can-resume .pnav{grid-template-columns:1fr}.can-resume .pnav a.pnav-resume{text-align:left}.can-resume .p-hero a.back-resume{margin-left:14px}}
+.can-resume .pnav a.pnav-resume b{font-size:clamp(22px,2.2vw,30px)}
+.can-resume .pnav{column-gap:clamp(20px,3vw,48px)}
+
+/* ---------- making-of du portfolio ---------- */
+.mk{background:var(--night);color:var(--cream)}
+.mk .p-hero{background:var(--night);color:var(--cream)}
+.mk .back{color:var(--cream)}
+.mk-k{display:block;width:fit-content;font-family:var(--hand);font-weight:700;color:var(--gold);font-size:30px;line-height:1;margin:0 0 14px;transform:rotate(-2deg)}
+.mk .p-hero h1{font-size:clamp(46px,7vw,112px);max-width:12ch}
+.mk .chips span{border-color:rgba(237,235,228,.45)}
+.mk .kpis div{border-top-color:rgba(237,235,228,.5)}
+.mk .kpis b{font-family:var(--f1);font-weight:900;color:var(--gold);letter-spacing:-.04em}
+.mk .kpis span{opacity:.8}
+.mk .sec-head p{color:rgba(237,235,228,.68)}
+.mk-reel-sec{padding-top:clamp(40px,5vw,70px)}
+.mk-reel{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:28px clamp(28px,3.4vw,48px);align-items:end}
+.mk-screen{background:#1B221D;border-radius:10px;overflow:hidden;box-shadow:0 40px 80px -34px rgba(0,0,0,.85),0 0 0 1px rgba(237,235,228,.1)}
+.mk-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#232B25}
+.mk-bar i{width:10px;height:10px;border-radius:50%;background:rgba(237,235,228,.22)}
+.mk-url{margin-left:12px;flex:0 1 300px;font-size:12px;line-height:1.5;padding:3px 12px;border-radius:99px;background:rgba(0,0,0,.35);color:rgba(237,235,228,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-view{position:relative;aspect-ratio:16/10;background:#0D120F}
+.mk-view>img,.mk-framer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;transition:opacity .45s var(--ease)}
+.mk-view>.on{opacity:1}
+.mk-framer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,28px);background:#E8E6E0;color:#2E3529;padding:5%}
+.mk-framer img{width:min(64%,480px);mix-blend-mode:multiply}
+.mk-framer ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;padding:0;margin:0}
+.mk-framer li{width:clamp(62px,8.4vw,108px);aspect-ratio:1;background:var(--c);color:var(--t,#E8E6E0);font-size:11px;line-height:1.3;padding:8px;border-radius:6px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:inset 0 0 0 1px rgba(26,26,24,.12)}
+.mk-framer li b{font-size:13px}
+.mk-framer p{margin:0;font-size:14px;opacity:.8;text-align:center}
+.mk-info{padding-bottom:6px}
+.mk-date{font-family:var(--hand);font-weight:700;color:var(--gold);font-size:26px;line-height:1;margin:0 0 10px}
+.mk-info h3{font-size:clamp(30px,3vw,44px);margin-bottom:16px}
+.mk-txt{font-size:16.5px;color:rgba(237,235,228,.8);min-height:6em;margin:0}
+.mk-ctrl{grid-column:1/-1}
+.mk-reel>*{min-width:0}
+.mk-ticks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));list-style:none;padding:0;margin:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.mk-ticks button{all:unset;box-sizing:border-box;display:block;width:100%;height:100%;padding:12px 8px 6px 0;border-top:3px solid rgba(237,235,228,.16);cursor:pointer;transition:border-color .3s}
+.mk-ticks button:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px}
+.mk-ticks span{display:block;font-size:12px;opacity:.6;margin-bottom:2px}
+.mk-ticks b{display:block;font-size:13.5px;font-weight:600;line-height:1.2;opacity:.72;transition:opacity .3s,color .3s}
+.mk-ticks button:hover b{opacity:1}
+.mk-ticks .past{border-top-color:rgba(233,162,59,.5)}
+.mk-ticks .on{border-top-color:var(--gold)}
+.mk-ticks .on b{opacity:1;color:var(--gold)}
+.mk-ch{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:clamp(24px,4vw,60px);padding:clamp(50px,6vw,84px) 0;border-top:1px solid rgba(237,235,228,.14)}
+.mk-when{position:sticky;top:110px;align-self:start;margin:0;font-family:var(--hand);font-weight:700;color:var(--gold);font-size:26px;line-height:1.05}
+.mk-ch h3{font-size:clamp(32px,3.6vw,54px);margin-bottom:24px}
+.mk-ch p{max-width:40em;color:rgba(237,235,228,.86)}
+.mk-ch i{font-style:italic}
+.mk-logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.mk-logos figure{margin:0;background:#fff;padding:8px}
+.mk-logos img{width:100%;aspect-ratio:1;object-fit:contain}
+.mk-logos figcaption{font-size:13px;color:var(--mute);padding-top:8px}
+.mk-logos .kept{box-shadow:0 0 0 3px var(--gold)}
+.mk-figs{display:grid;gap:24px;margin-top:32px;align-items:start}
+.mk-figs.two,.mk-figs.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mk-figs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mk-figs img:not(.tape){width:100%;height:auto}
+.mk-uni{display:grid;gap:clamp(40px,5vw,64px);margin-top:40px}
+.mk-uni h4{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.03em;margin-bottom:12px}
+.mk-uni h4 small{font-family:var(--hand);font-weight:700;color:var(--gold);font-size:22px;letter-spacing:0;margin-left:10px;white-space:nowrap}
+.mk-uni .mk-figs{margin-top:22px}
+.mk-note{margin-top:46px!important;padding-left:18px;border-left:3px solid var(--gold);font-size:18px}
+.mk-who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.mk-who>div{background:rgba(237,235,228,.06);box-shadow:inset 0 0 0 1px rgba(237,235,228,.12);padding:24px}
+.mk-who h4{font-size:20px;letter-spacing:-.03em;margin-bottom:12px;color:var(--gold)}
+.mk-who ul{margin:0;padding-left:18px;font-size:15.5px;color:rgba(237,235,228,.86)}
+.mk-who li{margin-bottom:6px}
+.mk-end{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;border-top:1px solid rgba(237,235,228,.14);padding-top:clamp(50px,6vw,80px)}
+.mk-end p{margin:0;font-family:var(--f1);font-weight:900;font-size:clamp(30px,3.6vw,56px);letter-spacing:-.035em;line-height:1;max-width:17ch}
+.mk-sig{font-family:var(--hand);font-weight:700;color:var(--gold);font-size:42px;line-height:1;transform:rotate(-4deg)}
+.mk .pnav a{color:var(--cream)}
+/* la porte discrète, dans le pied de page */
+.mk-door{margin:18px 0 0}
+.mk-door a{display:inline-flex;align-items:center;gap:10px;font-family:var(--hand);font-weight:700;font-size:21px;line-height:1.1;color:var(--gold);text-decoration:none;opacity:.5;transition:opacity .35s}
+.mk-door a:hover,.mk-door a:focus-visible{opacity:1}
+.mk-door svg{width:46px;height:20px;flex:none;overflow:visible}
+.mk-door path{stroke-dasharray:60;stroke-dashoffset:0;transition:stroke-dashoffset .6s var(--ease)}
+.mk-door a:hover path{animation:mkdraw .7s var(--ease)}
+@keyframes mkdraw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+@media (max-width:860px){
+  .mk-reel{grid-template-columns:1fr}
+  .mk-info{order:2;padding:0}
+  .mk-ctrl{order:3}
+  .mk-txt{min-height:0}
+  .mk-ticks{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:132px;overflow-x:auto;scrollbar-width:none;touch-action:auto;padding-bottom:4px}
+  .mk-ticks::-webkit-scrollbar{display:none}
+  .mk-ch{grid-template-columns:1fr;gap:14px}
+  .mk-when{position:static}
+  .mk-logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mk-figs.two,.mk-figs.three,.mk-figs.four{grid-template-columns:1fr}
+  .mk-who{grid-template-columns:1fr}
+  .mk-end{flex-direction:column;align-items:flex-start}
+  .mk-framer li{width:58px;font-size:9.5px;padding:6px}
+  .mk-framer li b{font-size:11px}
+  .mk-framer p{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.mk-view>img,.mk-framer{transition:none}.mk-door a:hover path{animation:none}}
+
 
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dm-body{grid-template-columns:1fr}
+  .dm-fig{max-width:360px}
   .future{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}
 }
 @media (max-width:860px){
@@ -1120,11 +1354,7 @@ b,strong,blockquote{text-wrap:balance}
       <!-- Box -->
       <article class="scene">
         <div class="poster-col">
-          <a class="poster p-box" href="#box" aria-label="Voir le projet My Worldwide Box">
-            <img class="lg" src="img/box/logo.webp" alt="Logo My Worldwide Box">
-            <svg class="valise" viewBox="0 0 420 330" aria-hidden="true"><use href="#valise"/></svg>
-            <span class="tg">«&#8239;Le monde livré chez&nbsp;vous&#8239;»<small>Une box voyage par mois, un pays à chaque&nbsp;fois</small></span>
-          </a>
+          <a class="poster p-box" href="#box" aria-label="Voir le projet My Worldwide Box"><img class="full" src="img/box/affiche-a2-valise.webp" alt="Affiche A2 My Worldwide Box : « Le monde livré chez vous », avec une valise illustrée"></a>
           <div class="billing"><b>My Worldwide Box</b>Un projet d’école, exercice de production<br>Concept, identité, supports et packaging<br>Projet mené seul<br>Prototype fabriqué à la main</div>
         </div>
         <div>
@@ -1136,7 +1366,7 @@ b,strong,blockquote{text-wrap:balance}
           <div class="board board-bx pre">
             <div class="it" style="--r:-3deg;left:4%;top:6%;width:44%"><img src="img/box/pistes.webp" alt="Pistes de recherche du logo"><img class="tape" src="img/paper/tape0.webp" alt="" style="left:38%;top:-14px;transform:rotate(-3deg)"></div>
             <div class="it" style="--r:3deg;left:56%;top:4%;width:25%"><img src="img/box/exterieur.webp" alt="Gabarit à plat de la box, face extérieure"></div>
-            <div class="it clear" style="--r:-2deg;left:22%;top:50%;width:42%"><svg viewBox="0 0 420 330" aria-hidden="true"><use href="#valise"/></svg></div>
+            <div class="it" style="--r:-2deg;left:22%;top:50%;width:44%"><img src="img/box/goodies.webp" alt="Magnets, stickers et pins aux couleurs de la box"></div>
             <div class="it" style="--r:4deg;left:70%;top:47%;width:24%"><img src="img/box/recette.webp" alt="Carte recette glissée dans la box"><img class="tape" src="img/paper/tape1.webp" alt="" style="right:-28px;top:-8px;transform:rotate(38deg)"></div>
             <div class="note" style="--r:-4deg;left:2%;top:54%;width:19%">8&nbsp;pistes avant le logo final</div>
             <div class="note" style="--r:3deg;left:78%;top:2%;width:21%;text-align:left">la box s’ouvre comme une&nbsp;valise</div>
@@ -1211,7 +1441,7 @@ b,strong,blockquote{text-wrap:balance}
     <div class="wrap">
       <div class="sec-head">
         <h2><span class="nw-d">D’autres projets,</span> en&nbsp;bref.</h2>
-        <p>Des réalisations plus courtes, qui montrent chacune une facette du métier. Cliquez sur une carte pour voir la fiche et les&nbsp;visuels. <span class="todo">projets d’école à ajouter</span></p>
+        <p>Des réalisations plus courtes, qui montrent chacune une facette du métier. Cliquez sur une carte pour voir la fiche et les&nbsp;visuels.</p>
       </div>
       <div class="cards" id="cards"></div>
     </div>
@@ -1266,11 +1496,11 @@ b,strong,blockquote{text-wrap:balance}
         <div class="s-step on"><span class="when">2028</span><b>PVT en <span class="nw">Nouvelle-Zélande</span></b><p>Travailler, voyager, progresser en anglais, et finir par un road trip en van du nord au&nbsp;sud.</p></div>
         <div class="s-step"><span class="when">puis, si le tirage au sort le permet</span><b>PVT au Canada</b><p>Toronto, à deux pas des États-Unis et de la culture sport américaine&#8239;: le foot US, le hockey, les&nbsp;stades.</p></div>
         <div class="s-step"><span class="when">au retour</span><b>Des études en sport business</b><p>Un bachelor puis un master, idéalement en alternance.</p></div>
-        <div class="s-step"><span class="when">l’objectif</span><b>La NFL</b><p>Le marketing international, de Paris à Londres, puis New&nbsp;York.</p></div>
+        <div class="s-step"><span class="when">l’objectif</span><b>La NFL</b><p>Son développement international, le Global Markets&nbsp;Program&#8239;: de Paris à Londres, puis New&nbsp;York.</p></div>
       </div>
       <div class="wrap s-line">
         <div class="tl" id="tl"><div class="seg"><span><span class="lg-l">Nouvelle-Zélande</span><span class="sm-l">NZ</span></span></div><div class="seg"><span>Canada</span></div><div class="seg"><span>Études</span></div><div class="seg"><span>NFL</span></div><i class="playhead" id="playhead"></i></div>
-        <div class="s-foot"><span>Faites défiler pour dérouler la suite</span><span class="credit">Photos&#8239;: Aoraki, Mount Cook, Toronto (Tianlei Wu) et stade, sur Unsplash&#8239;; mur de ballons&nbsp;NFL</span></div>
+        <div class="s-foot"><span>Faites défiler pour dérouler&nbsp;la&nbsp;suite</span><span class="credit">Photos&#8239;: Aoraki, Mount Cook, Toronto (Tianlei Wu), amphithéâtre (Dom&nbsp;Fou) et MetLife&nbsp;Stadium (Myron&nbsp;Mott), sur Unsplash&#8239;; mur&nbsp;de&nbsp;ballons&nbsp;NFL, auteur non&nbsp;identifié</span></div>
       </div>
     </div>
   </section>
@@ -1280,13 +1510,25 @@ b,strong,blockquote{text-wrap:balance}
     <div class="wrap">
       <div class="sec-head">
         <h2>L’IA, je m’en sers comme d’un&nbsp;outil.</h2>
-        <p>On me demandera forcément comment j’utilise l’intelligence artificielle. Voici la réponse, avec les étapes réelles de ce portfolio&#8239;: ce que j’ai décidé, ce que les outils ont produit, ce que j’ai&nbsp;corrigé.</p>
+        <p>On me demandera forcément comment j’utilise l’intelligence artificielle. Le plus simple, c’est de démonter deux de mes affiches, calque par calque&#8239;: ce que l’IA a généré, ce qui est réel, et ce que j’ai&nbsp;décidé.</p>
       </div>
-      <div class="steps">
-        <div class="step"><img src="img/ia/sheet.webp" alt="Planche du personnage sous quatre angles" loading="lazy"><p class="n">Le personnage</p><b>Une planche de référence</b><p>J’ai décrit ma vraie tenue, puis généré une planche sous quatre angles avec Firefly, pour garder le même personnage partout.</p></div>
-        <div class="step"><img src="img/ia/edit.webp" alt="Une retouche du personnage, casque à la main" loading="lazy"><p class="n">Les corrections</p><b>Une retouche à la fois</b><p>Chaque image est corrigée par des consignes précises&#8239;: ajouter un accessoire, garder la lumière. Je trie et je rejette beaucoup.</p></div>
-        <div class="step"><img src="img/ia/scene.webp" alt="Scène du film dans un stade au coucher du soleil" loading="lazy"><p class="n">Les scènes</p><b>Des décors au service du récit</b><p>Le scénario et les cadrages sont les miens. Les décors sont générés, puis animés avec Kling, plan par plan.</p></div>
-        <div class="step"><img src="img/ia/cinema.webp" alt="Scène du cinéma où mes créations sont projetées" loading="lazy"><p class="n">L’intégration</p><b>Mes vraies créations dans le film</b><p>Mes supports réels sont intégrés tels quels, pas réinventés par l’IA. Le site et le film sont codés avec Claude, à partir de mes choix.</p></div>
+      <div class="dm" id="demonte">
+        <div class="dm-head">
+          <p class="dm-k">mise en situation</p>
+          <h3>Qui a fait quoi&#8239;? Démontez l’affiche.</h3>
+          <div class="dm-tabs" role="tablist" aria-label="Les créations"></div>
+        </div>
+        <div class="dm-body">
+          <figure class="dm-fig"><img alt=""><svg class="dm-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="dm-mask"><rect width="100" height="100" fill="white"/><g class="dm-holes"></g></mask></defs><rect class="dm-dim" width="100" height="100" mask="url(#dm-mask)"/><g class="dm-outlines"></g></svg></figure>
+          <div class="dm-side">
+            <div class="dm-filters" role="group" aria-label="Afficher">
+              <button type="button" data-f="ia"><i></i>Ce que l’IA a généré</button>
+              <button type="button" data-f="reel"><i></i>Ce qui est réel</button>
+              <button type="button" data-f="moi"><i></i>Ce que j’ai décidé</button>
+            </div>
+            <ol class="dm-list"></ol>
+          </div>
+        </div>
       </div>
       <div class="who">
         <div><h4>Ce que je décide</h4><ul><li>L’idée, le scénario et la direction artistique</li><li>Les cadrages et le choix des images</li><li>Ce qui est gardé, corrigé ou jeté</li><li>Les textes et ce qui est montré</li></ul></div>
@@ -1330,7 +1572,8 @@ b,strong,blockquote{text-wrap:balance}
       <div class="foot">
         <div>
           <p>Portfolio BTS Communication, session 2027. Site conçu et dirigé par Axel Frise, codé avec Claude.</p>
-          <p>Photos de Nouvelle-Zélande sur Unsplash&#8239;: Tianlei Wu (Toronto), JinHui Chen, Jasper van der Meij, Ziyao Xiong, Laura Smetsers, Tyler Lastovich, Will Turner, NIR HIMI, Antoine Barres. Photo du mur de ballons NFL&#8239;: <span class="todo">source à préciser</span>. Photos de la cérémonie&#8239;: photographe de la Ville de Creil.</p>
+          <p class="mk-door"><a href="#making-of">psst… ce site a eu dix vies avant celle-ci<svg viewBox="0 0 46 20" aria-hidden="true"><path d="M2 12c8-5 17-7 27-4 5 1.5 8 3 11 3m-6-6 7 6-7 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+          <p>Photos de Nouvelle-Zélande sur Unsplash&#8239;: Tianlei Wu (Toronto), JinHui Chen, Jasper van der Meij, Ziyao Xiong, Laura Smetsers, Tyler Lastovich, Will Turner, NIR HIMI, Antoine Barres. Photo de l’amphithéâtre&#8239;: Dom Fou, sur Unsplash (diapositive ajoutée en montage)&#8239;; photo du MetLife Stadium&#8239;: Myron Mott, sur Unsplash. Photo du mur de ballons NFL&#8239;: auteur non identifié, image trouvée en ligne et élargie en montage&#8239;; elle sera retirée ou créditée sur simple demande de son auteur. Photos de la cérémonie&#8239;: photographe de la Ville de Creil.</p>
         </div>
         <span class="sig">Axel Frise</span>
       </div>
@@ -1737,7 +1980,7 @@ b,strong,blockquote{text-wrap:balance}
           <h1>My Worldwide Box</h1>
           <div class="chips"><span>École</span><span>BTS Communication, 1re&nbsp;année</span><span>Projet mené seul</span><span>Exercice de production</span></div>
         </div>
-        <svg class="bx-valise" viewBox="0 0 420 330" role="img" aria-label="Illustration de la box en forme de valise, ouverte"><use href="#valise"/></svg>
+        <img class="bx-valise bx-aff" src="img/box/affiche-a2-valise.webp" alt="Affiche A2 My Worldwide Box, avec la valise illustrée">
       </div>
       <div class="p-intro">
         <p class="lede">Une box mensuelle sur le thème du voyage&#8239;: chaque mois, un pays, ses saveurs, ses symboles et ses petites habitudes, livrés à domicile. Mon premier gros projet de BTS, mené seul, du nom de la marque jusqu’au prototype fabriqué à la&nbsp;main.</p>
@@ -1747,6 +1990,7 @@ b,strong,blockquote{text-wrap:balance}
           <div><b>1</b><span>prototype fabriqué</span></div>
         </div>
       </div>
+      <p class="bx-brief"><b>La consigne</b>Un exercice en trois temps du cours «&#8239;Conception et mise en œuvre de solutions de communication&#8239;»&#8239;: lancer sa propre box (concept, nom, logo), lui créer une charte et une identité visuelle, puis concevoir son packaging, du gabarit à plat jusqu’à la boîte en&nbsp;volume.</p>
     </div>
   </header>
 
@@ -1800,7 +2044,7 @@ b,strong,blockquote{text-wrap:balance}
       <div class="bx-gal">
         <figure class="bx-sheet wide" style="--r:-.6deg"><img src="img/box/goodies.webp" alt="Magnets, stickers et pins aux couleurs de la box" loading="lazy"><figcaption>Magnets, stickers et pins</figcaption></figure>
         <figure class="bx-sheet" style="--r:.8deg"><img class="tape" src="img/paper/tape1.webp" alt="" style="right:-20px;top:-10px;transform:rotate(30deg)"><img src="img/box/recette.webp" alt="Carte recette des scones anglais" loading="lazy"><figcaption>La carte recette du mois</figcaption></figure>
-        <figure class="bx-sheet" style="--r:-.5deg"><img src="img/box/cdv.webp" alt="Carte de visite, recto" loading="lazy"><figcaption>La carte de visite</figcaption></figure>
+        <figure class="bx-sheet bx-cdv" style="--r:-.5deg"><div class="cdv-pair"><img src="img/box/cdv.webp" alt="Carte de visite My Worldwide Box, recto avec le logo" width="1050" height="600" loading="lazy"><img src="img/box/cdv-verso.webp" alt="Carte de visite My Worldwide Box, verso avec le site, un numéro fictif et le compte Instagram" width="1050" height="600" loading="lazy"></div><figcaption>La carte de visite, recto et verso (numéro fictif)</figcaption></figure>
         <div class="bx-list">
           <p class="hand" style="font-size:26px;color:#2F7C7F;margin:0 0 10px">le plan des supports</p>
           <ul><li>Goodies&#8239;: stickers, magnets, pins</li><li>Affiches&#8239;: abribus, écrans, cinéma</li><li>Carte de visite</li><li>Réseaux sociaux</li><li>Site web</li><li>Presse</li><li>Carte pays et recette</li><li>Partenariats influenceurs</li><li>Teaser vidéo</li><li>Lettre de remerciement</li><li>Flyers, chez les commerçants et dans la box</li></ul>
@@ -1812,13 +2056,29 @@ b,strong,blockquote{text-wrap:balance}
   <section class="pad bx-pack">
     <div class="wrap">
       <div class="sec-head"><h2>Une box qui s’ouvre comme une valise.</h2><p>L’idée&#8239;: que l’ouverture fasse déjà voyager. Chaque objet a son compartiment, sur plusieurs étages, et un magnet par pays forme peu à peu un&nbsp;planisphère.</p></div>
+    </div>
+    <div class="b3 b3-tall" id="box-3d">
+      <div class="b3-sticky">
+        <div class="b3-stage"></div>
+        <ol class="b3-steps" aria-hidden="true"><li>Le gabarit à plat</li><li>Le pliage</li><li>La valise fermée</li><li>L’ouverture</li></ol>
+        <div class="b3-ui">
+          <div class="b3-btns"><button type="button" data-b3="open">Fermer la box</button><button type="button" data-b3="empty">Vider la box</button><button type="button" data-b3="inside">Regarder dedans</button></div>
+          <p class="b3-hint">Glissez pour faire tourner la box, cliquez sur un objet pour le découvrir.</p>
+        </div>
+        <p class="b3-scrollhint">Faites défiler pour plier la box</p>
+        <div class="b3-cap" hidden aria-live="polite"><b></b><span></span></div>
+      </div>
+      <div class="b3-fallback"><img src="img/box/exterieur.webp" alt="Le gabarit à plat de la box, face extérieure façon valise de cuir" loading="lazy"><p>La 3D ne peut pas s’afficher sur cet appareil&#8239;: voici le gabarit de la box.</p></div>
+    </div>
+    <div class="wrap b3-foot">
+      <div class="b3-list" role="group" aria-label="Le contenu de la box Angleterre"></div>
+      <p class="b3-note">Modèle 3D reconstitué d’après mon gabarit&#8239;: les faces reprennent mes impressions et mes stickers. Le contenu suit mon concept, pour la box Angleterre&#8239;: la lettre du pays, la recette, une spécialité, un snack, le magnet, les goodies et un mini objet&nbsp;typique.</p>
+    </div>
+    <div class="wrap">
       <div class="pack-grid">
         <figure class="bx-sheet" style="--r:-1deg"><img src="img/box/interieur.webp" alt="Gabarit à plat, face intérieure avec le motif de tampons" loading="lazy"><figcaption>Gabarit, face intérieure</figcaption></figure>
         <figure class="bx-sheet" style="--r:1deg"><img src="img/box/exterieur.webp" alt="Gabarit à plat, face extérieure façon valise de cuir" loading="lazy"><figcaption>Gabarit, face extérieure</figcaption></figure>
-        <div class="pack-ill">
-          <svg viewBox="0 0 420 330" role="img" aria-label="Le prototype en illustration : la box valise ouverte, avec un ourson de la garde royale, un bus londonien et la carte recette"><use href="#valise"/></svg>
-          <p class="hand">le prototype, fabriqué à la main pour un premier pays&#8239;: l’Angleterre</p>
-        </div>
+        <figure class="bx-sheet" style="--r:-.6deg"><img src="img/box3d/letter.webp" alt="La lettre Welcome to England glissée dans la box" loading="lazy"><figcaption>La lettre du pays, glissée dans la box</figcaption></figure>
       </div>
     </div>
   </section>
@@ -1828,6 +2088,257 @@ b,strong,blockquote{text-wrap:balance}
     <nav class="wrap pnav" aria-label="Autres projets"><a href="#color-solidaire"><span>Projet précédent</span><b>Color’ Solidaire</b></a><a href="#nouveaux-creillois"><span>Projet suivant</span><b>Nouveaux Creillois</b></a></nav>
   </section>
 </article>
+
+<!-- ============ PAGE : MAKING-OF DU PORTFOLIO ============ -->
+<article class="page mk" id="p-making-of" hidden>
+  <header class="p-hero">
+    <div class="wrap">
+      <a class="back" href="#" data-goto="contact"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Retour au site</a>
+      <p class="mk-k">le making-of</p>
+      <h1>Ce site a eu dix vies avant celle-ci.</h1>
+      <div class="chips"><span>Canva</span><span>Adobe Portfolio</span><span>Framer</span><span>Puis du code, avec Claude</span></div>
+      <div class="p-intro">
+        <p class="lede">Un logo né sur Canva, un modèle Adobe Portfolio, des heures sur Framer, puis des prototypes codés&#8239;: une maison dans la forêt, une carte marine, un logiciel de montage. Voici tout ce qui a été essayé, gardé ou jeté avant d’arriver ici.</p>
+        <div class="kpis">
+          <div><b>10</b><span>versions avant celle-ci</span></div>
+          <div><b>6</b><span>planches de pistes pour le logo</span></div>
+          <div><b>3</b><span>univers prototypés en trois&nbsp;jours</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- la même page d'accueil, dix fois -->
+  <section class="pad mk-reel-sec">
+    <div class="wrap">
+      <div class="sec-head"><h2>La même page d’accueil, dix&nbsp;fois.</h2><p>Cliquez sur une date ou faites-la glisser&#8239;: chaque image est une vraie capture de la version de&nbsp;l’époque.</p></div>
+      <div class="mk-reel" id="mk-reel">
+        <div class="mk-screen">
+          <div class="mk-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mk-url"></span></div>
+          <div class="mk-view">
+            <div class="mk-framer" data-k="framer" aria-label="La direction artistique de la version Framer : quatre couleurs, Space Grotesk et le logo">
+              <img src="img/mk/logo-6-crop.webp" alt="">
+              <ul>
+                <li style="--c:#5C6B4E"><b>Olive</b>#5C6B4E</li>
+                <li style="--c:#2E3529"><b>Sapin</b>#2E3529</li>
+                <li style="--c:#1A1A18"><b>Charbon</b>#1A1A18</li>
+                <li style="--c:#E8E6E0;--t:#1A1A18"><b>Os</b>#E8E6E0</li>
+              </ul>
+              <p>Space Grotesk · grain de pellicule · bandes noires de&nbsp;cinéma</p>
+            </div>
+          </div>
+        </div>
+        <div class="mk-info" aria-live="polite"><p class="mk-date"></p><h3></h3><p class="mk-txt"></p></div>
+        <div class="mk-ctrl">
+          <ol class="mk-ticks" aria-label="Les versions du site, de la plus ancienne à celle-ci"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- l'histoire -->
+  <section class="pad mk-story" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><h2>L’histoire, dans l’ordre.</h2><p>Sept étapes, des premiers essais de logo jusqu’à la version que vous êtes en train de&nbsp;lire.</p></div>
+
+      <div class="mk-ch">
+        <p class="mk-when">avant le site</p>
+        <div>
+          <h3>D’abord, un logo.</h3>
+          <p>Avant de penser au site, il fallait un nom sur la porte. J’ai cherché plusieurs pistes&#8239;: un monogramme AF à empattements, une signature manuscrite, un monogramme lié, un cartouche AXEL | FRISE. Le logo retenu est né sur Canva&#8239;: le mot PORTFOLIO en Wedges, traversé par ma signature en Amsterdam Four. J’ai ensuite testé les couleurs jusqu’à l’olive.</p>
+          <p>Je l’ai ensuite vectorisé sous Illustrator en gardant l’entrelacs&#8239;: la signature passe devant certaines lettres et derrière d’autres. Elle a signé presque toutes les versions du site, jusqu’à la&nbsp;V3.</p>
+          <div class="mk-logos">
+            <figure><img src="img/mk/logo-1.webp" alt="Monogramme AF à empattements, avec Axel Frise étudiant" loading="lazy"><figcaption>1. Le monogramme à empattements</figcaption></figure>
+            <figure><img src="img/mk/logo-2.webp" alt="La signature Frise Axel en écriture manuscrite, trois essais" loading="lazy"><figcaption>2. La signature, trois essais</figcaption></figure>
+            <figure><img src="img/mk/logo-3.webp" alt="Monogramme AF aux lettres liées" loading="lazy"><figcaption>3. Le monogramme lié</figcaption></figure>
+            <figure><img src="img/mk/logo-4.webp" alt="Cartouche AXEL FRISE en noir et blanc" loading="lazy"><figcaption>4. Le cartouche</figcaption></figure>
+            <figure><img src="img/mk/logo-5.webp" alt="PORTFOLIO et la signature, quatre essais de couleurs" loading="lazy"><figcaption>5. PORTFOLIO et la signature, essais de couleurs</figcaption></figure>
+            <figure class="kept"><img src="img/mk/logo-6.webp" alt="Le logo retenu : PORTFOLIO en olive, traversé par la signature" loading="lazy"><figcaption>6. La version retenue</figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="mk-ch">
+        <p class="mk-when">les débuts</p>
+        <div>
+          <h3>Canva, Adobe Portfolio, puis&nbsp;Framer.</h3>
+          <p>Il y a eu une maquette sur Canva, comme le logo&#8239;: un faux bureau d’ordinateur avec des dossiers à ouvrir, puis une route de montagne et des boutons en verre. Il y a eu Adobe Portfolio, avec un modèle tout fait. Puis, en août, j’ai tout repris sur Framer, depuis une page&nbsp;blanche.</p>
+          <p>C’est sur Framer que j’ai posé mes bases&#8239;: quatre couleurs (olive, sapin, os et charbon), une seule police, du grain de pellicule, des bandes noires de cinéma et la route en parallaxe. J’ai passé des heures sur un seul détail&#8239;: faire apparaître ma signature comme si elle s’écrivait. Masques, découpes, code&#8239;: chaque essai clignotait.</p>
+          <p>Surtout, c’est là que j’ai fixé la structure du portfolio&#8239;: quelques projets détaillés, des projets développés, et un corpus de pastilles pour tout le reste. Elle n’a plus bougé&nbsp;depuis.</p>
+          <div class="mk-figs two">
+            <figure class="bx-sheet" style="--r:-1deg"><img class="tape" src="img/paper/tape0.webp" alt="" style="left:38%;top:-16px;transform:rotate(3deg)"><img src="img/mk/canva-bureau.webp" alt="Maquette Canva : le logo PORTFOLIO au milieu d’un bureau d’ordinateur, avec des dossiers et des fichiers" loading="lazy"><figcaption>La maquette Canva, façon bureau d’ordinateur</figcaption></figure>
+            <figure class="bx-sheet" style="--r:.8deg"><img src="img/mk/canva-route.webp" alt="Maquette Canva : le logo PORTFOLIO devant une route de montagne, avec des boutons en verre" loading="lazy"><figcaption>La route de montagne et les boutons en verre</figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="mk-ch">
+        <p class="mk-when">27 septembre</p>
+        <div>
+          <h3>Passer au code.</h3>
+          <p>Tout a basculé avec une vidéo TikTok&#8239;: un portfolio où l’image avance au rythme du scroll. Ce genre d’animation se reproduit mal dans Framer, alors on est passés au code. Le premier prototype ressemblait à un film&#8239;: des fonds animés (une route au coucher du soleil, des lumières de ville, un stade), un timecode de caméra, trois chapitres.</p>
+          <p>On y trouve déjà «&#8239;Six calques, une lecture&#8239;», une affiche décomposée couche par couche. C’est l’ancêtre de «&#8239;Démontez l’affiche&#8239;», dans les coulisses de ce&nbsp;site.</p>
+          <div class="mk-figs three">
+            <figure class="bx-sheet" style="--r:-.8deg"><img src="img/mk/cinema-ouverture.webp" alt="Prototype cinéma : PORTFOLIO en grand sur une route au coucher du soleil" loading="lazy"><figcaption>L’ouverture</figcaption></figure>
+            <figure class="bx-sheet" style="--r:.6deg"><img src="img/mk/cinema-calques.webp" alt="Prototype cinéma : Six calques, une lecture, avec l’affiche Le sport se vit à Creil" loading="lazy"><figcaption>«&#8239;Six calques, une lecture&#8239;»</figcaption></figure>
+            <figure class="bx-sheet" style="--r:-.4deg"><img src="img/mk/cinema-route.webp" alt="Prototype cinéma : La route continue, sur la route au coucher du soleil" loading="lazy"><figcaption>Le contact&#8239;: «&#8239;La route continue.&#8239;»</figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="mk-ch">
+        <p class="mk-when">du 1<sup>er</sup> au 5 octobre</p>
+        <div>
+          <h3>Trois univers en trois&nbsp;jours.</h3>
+          <p>Le 1<sup>er</sup>&nbsp;octobre, j’ai posé trois concepts dans un document&#8239;: A, La Maison, une maison qu’on visite en un plan-séquence&#8239;; B, le Carnet de route, un voyage où les croquis deviennent réels&#8239;; C, la Vue éclatée, où chaque affiche se décompose en calques. Pour choisir, il fallait les voir. Trois prototypes ont suivi.</p>
+          <div class="mk-uni">
+            <div>
+              <h4>La Maison <small>3 octobre</small></h4>
+              <p>Une maison d’architecte au milieu d’une forêt, en 3D, qu’on visite pièce par pièce&#8239;: le couloir des années, la galerie de la Ville de Creil, la salle de projection pour mes vidéos. Son ouverture a eu droit à son propre test&#8239;: le logo qui se défait, ou le logo posé sur la&nbsp;forêt.</p>
+              <div class="mk-figs two">
+                <figure class="bx-sheet" style="--r:-.6deg"><img src="img/mk/maison-foret.webp" alt="La Maison : le logo PORTFOLIO dans une forêt de sapins, en 3D" loading="lazy"><figcaption>L’arrivée par la forêt</figcaption></figure>
+                <figure class="bx-sheet" style="--r:.7deg"><img src="img/mk/ouverture-foret.webp" alt="Test d’ouverture : la signature Frise Axel au milieu de sapins découpés" loading="lazy"><figcaption>Le test d’ouverture du logo</figcaption></figure>
+              </div>
+            </div>
+            <div>
+              <h4>Cap Frise <small>3 octobre</small></h4>
+              <p>Une carte marine, tracée comme un relevé ancien. Chaque projet devient une escale&#8239;: la cabane de plage pour me présenter, les vitrines du front de mer pour mes affiches, le phare, le feu de camp, et une bouteille à la mer pour le&nbsp;contact.</p>
+              <div class="mk-figs two">
+                <figure class="bx-sheet" style="--r:.5deg"><img src="img/mk/cap-carte.webp" alt="Cap Frise : la page de titre, carte de navigation édition 2027" loading="lazy"><figcaption>La carte de navigation</figcaption></figure>
+                <figure class="bx-sheet" style="--r:-.8deg"><img src="img/mk/cap-vitrines.webp" alt="Cap Frise : trois vitrines de boutiques de plage avec des affiches" loading="lazy"><figcaption>Les vitrines du front de mer</figcaption></figure>
+              </div>
+            </div>
+            <div>
+              <h4>Montage final <small>5 octobre</small></h4>
+              <p>Le portfolio déguisé en logiciel de montage&#8239;: mes projets sont des rushes sur une timeline, mes logiciels une console de mixage, et le contact s’affiche comme l’export final du&nbsp;film.</p>
+              <div class="mk-figs two">
+                <figure class="bx-sheet" style="--r:-.5deg"><img src="img/mk/montage-titre.webp" alt="Montage final : l’interface d’un logiciel de montage, avec la timeline et l’inspecteur" loading="lazy"><figcaption>La timeline et l’inspecteur</figcaption></figure>
+                <figure class="bx-sheet" style="--r:.6deg"><img src="img/mk/montage-console.webp" alt="Montage final : une console de mixage où chaque piste est un logiciel" loading="lazy"><figcaption>Mes logiciels en console de mixage</figcaption></figure>
+              </div>
+            </div>
+          </div>
+          <p class="mk-note">Aucun des trois n’est devenu le site. Mais le Carnet de route est revenu deux mois plus tard, dans la V3, et la Vue éclatée vit encore dans les&nbsp;coulisses.</p>
+        </div>
+      </div>
+
+      <div class="mk-ch">
+        <p class="mk-when">du 7 octobre au 13 novembre</p>
+        <div>
+          <h3>Un personnage, puis un&nbsp;film.</h3>
+          <p>Plutôt que de me montrer en photo, j’ai créé un double&#8239;: une figurine à mon image, casquette, casque autour du cou et clap à la main. Sa planche de référence a été validée le 7&nbsp;octobre. Il ne parle jamais&#8239;: il fait.</p>
+          <p>Avec lui est né <i>Hors champ</i>, l’histoire d’un petit moi qui sort d’un site trop sage pour tourner le film de son parcours. Premier décor testé le 29&nbsp;octobre, un terrain de foot US au coucher du soleil&#8239;; première version du film le 13&nbsp;novembre.</p>
+          <div class="mk-figs three">
+            <figure class="bx-sheet" style="--r:.6deg"><img src="img/mk/hc-fiche.webp" alt="Planche de référence du personnage sous quatre angles" loading="lazy"><figcaption>La planche du personnage</figcaption></figure>
+            <figure class="bx-sheet" style="--r:-.7deg"><img src="img/mk/hc-terrain.webp" alt="Le personnage sur un terrain de foot US au coucher du soleil, avec un casque et un maillot" loading="lazy"><figcaption>Le premier décor testé</figcaption></figure>
+            <figure class="bx-sheet" style="--r:.4deg"><img src="img/mk/hc-salle.webp" alt="Le personnage de dos dans une salle de cinéma, devant l’écran" loading="lazy"><figcaption>La première version du film</figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="mk-ch">
+        <p class="mk-when">du 16 novembre au 18 décembre</p>
+        <div>
+          <h3>Quatre versions en un&nbsp;mois.</h3>
+          <p>Le 16&nbsp;novembre arrive le site classique, à côté du film. Le 9&nbsp;décembre, deux refontes le même jour&#8239;: la V2 en papier déchiré et vert sapin, puis la V3 en carnet de route kraft, où les croquis deviennent des photos. Le concept B du 1<sup>er</sup>&nbsp;octobre, enfin réalisé.</p>
+          <p>La V4 arrive le 18&nbsp;décembre&#8239;: l’accueil cinéma que vous venez de traverser, avec mes projets «&#8239;à l’affiche&#8239;». Le film est refait dans la foulée, avec onze plans vidéo animés avec&nbsp;Kling.</p>
+          <div class="mk-figs four">
+            <figure class="bx-sheet" style="--r:-.6deg"><img src="img/mk/v1.webp" alt="Site V1 : fond clair, grand titre et le personnage à côté d’un cadre" loading="lazy"><figcaption>V1, 16 novembre</figcaption></figure>
+            <figure class="bx-sheet" style="--r:.5deg"><img src="img/mk/v2.webp" alt="Site V2 : montagnes et sapins en papier déchiré, soleil doré" loading="lazy"><figcaption>V2, 9 décembre</figcaption></figure>
+            <figure class="bx-sheet" style="--r:-.4deg"><img src="img/mk/v3.webp" alt="Site V3 : fond kraft, croquis de montagnes et petit van" loading="lazy"><figcaption>V3, 9 décembre</figcaption></figure>
+            <figure class="bx-sheet" style="--r:.7deg"><img src="img/mk/v-auj.webp" alt="Site V4 : le personnage dans un stade au coucher du soleil" loading="lazy"><figcaption>V4, 18 décembre</figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="mk-ch">
+        <p class="mk-when">tout du long</p>
+        <div>
+          <h3>Qui a fait quoi.</h3>
+          <p>Je ne code pas ce site à la main, et je préfère le dire clairement. Voici comment le travail s’est&nbsp;partagé.</p>
+          <div class="mk-who">
+            <div><h4>Moi</h4><ul><li>Les références qui m’ont donné envie</li><li>Le logo et la signature</li><li>Les choix&#8239;: quel concept, quelle direction, quelle version on garde</li><li>Les contenus et les textes de mes projets</li></ul></div>
+            <div><h4>Claude</h4><ul><li>Le code de chaque prototype et du site</li><li>Des propositions de concepts et de mises en page</li><li>Que j’accepte, corrige ou jette</li></ul></div>
+            <div><h4>Firefly et Kling</h4><ul><li>Le personnage et les décors du film</li><li>L’animation des plans</li><li>Jamais mes vraies créations, qui restent telles quelles</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" style="padding-top:0">
+    <div class="wrap mk-end">
+      <p>Dix brouillons, un&nbsp;site.</p>
+      <span class="mk-sig">Axel Frise</span>
+    </div>
+    <nav class="wrap pnav" aria-label="Après le making-of"><a href="#" data-goto="contact"><span>Retour</span><b>Au site</b></a><a href="film/index.html" data-film><span>La version film</span><b>Hors champ</b></a></nav>
+  </section>
+</article>
+
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const root = document.getElementById('mk-reel'); if (!root) return;
+  const nb = '\u202f';
+  const V = [
+    { k: 'canva-route', d: 'Les débuts', n: 'La maquette Canva', u: 'canva.com', t: 'Un faux bureau d’ordinateur, puis une route de montagne et des boutons en verre. Cette route va me suivre pendant des semaines.' },
+    { k: 'framer', d: 'Août 2026', n: 'Framer', u: 'framer.com', t: 'Mes quatre couleurs, une seule police, du grain et des bandes noires de cinéma. Cette version est restée dans mon compte Framer' + nb + ': voici sa direction artistique.' },
+    { k: 'cinema-ouverture', d: '27 septembre', n: 'Le prototype cinéma', u: 'prototype 1', t: 'Mon premier site en code' + nb + ': des fonds animés, un timecode de caméra, trois chapitres.' },
+    { k: 'maison-foret', d: '3 octobre', n: 'La Maison', u: 'prototype 2', t: 'Une maison d’architecte au fond d’une forêt, qu’on visite pièce par pièce.' },
+    { k: 'cap-carte', d: '3 octobre', n: 'Cap Frise', u: 'prototype 3', t: 'Une carte marine où chaque projet est une escale, jusqu’à la bouteille à la mer.' },
+    { k: 'montage-titre', d: '5 octobre', n: 'Montage final', u: 'prototype 4', t: 'Le portfolio déguisé en logiciel de montage' + nb + ': mes projets sont des rushes.' },
+    { k: 'v1', d: '16 novembre', n: 'Le site, V1', u: 'version 1', t: 'Le premier vrai site' + nb + ': clair, sobre, et mon personnage à côté du cadre, toujours un peu hors champ.' },
+    { k: 'v2', d: '9 décembre', n: 'La V2', u: 'version 2', t: 'Papier déchiré et vert sapin' + nb + ': la forêt revient, découpée à la main.' },
+    { k: 'v3', d: '9 décembre', n: 'La V3', u: 'version 3', t: 'Un carnet de route en kraft, des croquis qui deviennent des photos, et un van qui suit la lecture.' },
+    { k: 'v-auj', d: '18 décembre', n: 'La V4, celle-ci', u: 'version 4', t: 'Le cinéma' + nb + ': une grande image, mes projets «' + nb + 'à l’affiche' + nb + '», et le film à part entière.' }
+  ];
+  const view = root.querySelector('.mk-view'), framer = root.querySelector('.mk-framer');
+  const ticks = root.querySelector('.mk-ticks');
+  const info = root.querySelector('.mk-info'), url = root.querySelector('.mk-url');
+  const els = V.map(v => {
+    if (v.k === 'framer') return framer;
+    const im = document.createElement('img'); im.src = 'img/mk/' + v.k + '.webp'; im.alt = v.n + ', ' + v.d; im.loading = 'lazy'; im.decoding = 'async';
+    view.appendChild(im); return im;
+  });
+  V.forEach((v, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<button type="button" tabindex="-1"><span>${v.d}</span><b>${v.n}</b></button>`;
+    li.firstChild.addEventListener('click', () => set(i, true));
+    ticks.appendChild(li);
+  });
+  const bts = [...ticks.querySelectorAll('button')];
+  let cur = -1;
+  function set(i, focus) {
+    i = Math.max(0, Math.min(V.length - 1, i));
+    if (i !== cur) {
+      cur = i;
+      els.forEach((e, j) => e.classList.toggle('on', j === i));
+      bts.forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.toggle('past', j < i); b.tabIndex = j === i ? 0 : -1; if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      url.textContent = V[i].u;
+      info.querySelector('.mk-date').textContent = V[i].d;
+      info.querySelector('h3').textContent = V[i].n;
+      info.querySelector('.mk-txt').textContent = V[i].t;
+      if (window.frTypo) window.frTypo(info);
+      const b = bts[i];
+      if (ticks.scrollWidth > ticks.clientWidth + 2) ticks.scrollTo({ left: b.parentElement.offsetLeft - ticks.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' });
+    }
+    if (focus) bts[i].focus({ preventScroll: true });
+  }
+  ticks.addEventListener('keydown', e => {
+    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (d) { e.preventDefault(); set(cur + d, true); }
+    else if (e.key === 'Home') { e.preventDefault(); set(0, true); }
+    else if (e.key === 'End') { e.preventDefault(); set(V.length - 1, true); }
+  });
+  // glisser le doigt ou la souris le long des dates
+  let drag = false;
+  const at = x => { const r = ticks.getBoundingClientRect(); const li = [...ticks.children].find(l => { const q = l.getBoundingClientRect(); return x >= q.left && x < q.right; }); return li ? [...ticks.children].indexOf(li) : (x < r.left ? 0 : V.length - 1); };
+  ticks.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && ticks.scrollWidth > ticks.clientWidth + 2) return; drag = true; set(at(e.clientX)); });
+  addEventListener('pointermove', e => { if (drag) set(at(e.clientX)); });
+  addEventListener('pointerup', () => { drag = false; });
+  // préchargement des captures quand la section approche
+  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { els.forEach(e => { if (e.tagName === 'IMG') e.loading = 'eager'; }); o.disconnect(); } }, { rootMargin: '600px' }).observe(root);
+  set(0);
+});
+</script>
 
 
 <script src="js/lenis.min.js"></script>
@@ -1865,7 +2376,15 @@ b,strong,blockquote{text-wrap:balance}
     { k: 'Édition', c: '#6B4A5E', t: 'Le carnet de coloriage', y: '2025 et 2026', d: 'Les lieux de Creil à colorier, distribués aux enfants.', more: "Un carnet de coloriage qui reprend des lieux reconnaissables de la ville. Imprimé à quelques centaines d'exemplaires, distribué dans les écoles et pendant Creil c'est l'été. Une V2 est prévue, avec des jeux et des ateliers de sensibilisation.", s: ['Illustration', 'Mise en page', 'Distribution'],
       imgs: [['img/alt/coloriage/couverture.webp', 'La couverture'], ['img/alt/coloriage/hotel-de-ville.webp', 'L’hôtel de ville'], ['img/alt/coloriage/chateau.webp', 'Le château'], ['img/alt/coloriage/page-7.webp', 'Une page intérieure']] },
     { k: 'Print', c: '#B9791F', t: 'Les affiches rétro de Creil', y: 'en cours', d: 'Une série d’affiches de voyage, déclinée en goodies.', more: "Une série d'affiches façon affiche de voyage rétro, en aplats, avec les lieux emblématiques de la ville. Quatre sont prêtes, d'autres arrivent. Elles sont déjà déclinées en badges et en cartes postales pour le stock de goodies de la Ville.", s: ['Illustration', 'Firefly et détourage', 'Badges', 'Cartes postales'],
-      imgs: [['img/alt/retro/paysage.webp', 'Creil'], ['img/alt/retro/sport.webp', 'Le sport à Creil'], ['img/alt/retro/culture.webp', 'Culture'], ['img/alt/retro/triptyque.webp', 'Le triptyque'], ['img/alt/retro/badges.webp', 'Les badges', 'w'], ['img/alt/retro/carte-chateau-eau.webp', 'Carte postale : le château d’eau', 'w'], ['img/alt/retro/carte-passerelle.webp', 'Carte postale : la passerelle', 'w']] }
+      imgs: [['img/alt/retro/paysage.webp', 'Creil'], ['img/alt/retro/sport.webp', 'Le sport à Creil'], ['img/alt/retro/culture.webp', 'Culture'], ['img/alt/retro/triptyque.webp', 'Le triptyque'], ['img/alt/retro/badges.webp', 'Les badges', 'w'], ['img/alt/retro/carte-chateau-eau.webp', 'Carte postale : le château d’eau', 'w'], ['img/alt/retro/carte-passerelle.webp', 'Carte postale : la passerelle', 'w']] },
+    { k: "École", c: "#3D5C42", t: "Jules × <span class=\"nw\">Peaky Blinders</span>", y: "nov. 2026", d: "Le kit presse d’une capsule fictive, puis sa soirée de lancement.", more: "Deux exercices, un même projet. D’abord le lancement d’une capsule Jules inspirée de Peaky Blinders, pour la sortie du film sur Netflix : six pièces « dans le style de », sans visage ni nom de la série sur les vêtements, et un kit presse qui raconte l’ascension des Shelby, de la rue de Small Heath au manoir d’Arrow House. Puis la soirée de lancement : Arrow House, le 19 mars au domaine de Chantilly, pour 100 invités. Un spectacle équestre aux Grandes Écuries, un cortège de voitures d’époque jusqu’au château, puis l’avant-première du film. Les images de mise en scène sont générées par IA (Gemini) ; le récit, les documents, la stratégie, le budget et les plans sont les miens.", brief: "Deux séances, en travail individuel. Concevoir le kit presse d’un produit en édition limitée pour toucher journalistes et influenceurs : packaging, contenu (communiqué, visuels, objets exclusifs, invitation) et stratégie de diffusion. Puis, en agence événementielle, organiser sa soirée de lancement : veille, fiche concept, plan de communication, budget et prestataires, logistique, déroulé et plan d’aménagement.", s: ["Étude de marque", "Kit presse", "Stratégie de diffusion", "Veille créative", "Fiche concept", "Budget", "Plans et déroulé"],
+      imgs: [["#L’étude de marque", "Jules, son identité, sa communication, et ce qui la relie aux Shelby"], ["img/ecole/jules/diapo-02.webp", "L’identité visuelle de Jules"], ["img/ecole/jules/diapo-03.webp", "Sa communication"], ["img/ecole/jules/diapo-04.webp", "Deux univers, une même allure", "w"], ["#Le concept", "Une capsule de six pièces, et un récit en deux lieux"], ["img/ecole/jules/diapo-06.webp", "Une capsule « dans le style de »"], ["img/ecole/jules/diapo-08.webp", "De Small Heath à Arrow House"], ["img/ecole/jules/diapo-07.webp", "Six pièces, des prix Jules", "w"], ["#Le kit presse", "Un sac Gladstone qui s’ouvre en plusieurs temps"], ["img/ecole/jules/planche.webp", "Tous les documents du kit", "w"], ["img/ecole/jules/sac.webp", "Le packaging, vendu dans la capsule"], ["img/ecole/jules/kit.webp", "L’ouverture du sac"], ["img/ecole/jules/cle.webp", "Le télégramme et sa clé, à J-11"], ["img/ecole/jules/montre.webp", "La montre numérotée, objet exclusif"], ["img/ecole/jules/diapo-10.webp", "Chaque objet déclenche le suivant", "w"], ["img/ecole/jules/diapo-12.webp", "Le communiqué, déguisé en journal de 1919"], ["img/ecole/jules/diapo-14.webp", "L’invitation, un ticket de course"], ["#La diffusion", "À qui l’envoyer, quand, et comment en faire du contenu"], ["img/ecole/jules/diapo-15.webp", "Trois cercles, trois niveaux de kit"], ["img/ecole/jules/diapo-17.webp", "La mode homme d’abord, puis le cinéma"], ["img/ecole/jules/diapo-18.webp", "Tout se cale sur le 20 mars"], ["img/ecole/jules/diapo-19.webp", "Chaque réception devient un contenu"], ["#La veille créative", "Trois événements de marque autour d’une série ou d’un lieu de patrimoine"], ["img/ecole/jules/ev-veille-moss.webp", "Moss Bros. × Peaky Blinders: The Rise"], ["img/ecole/jules/ev-veille-bridgerton.webp", "Le Bal de la Reine, une expérience Bridgerton"], ["img/ecole/jules/ev-veille-jacquemus.webp", "Jacquemus à Versailles", "c"], ["#La soirée Arrow House", "Le concept, le public, les temps forts et l’ambiance"], ["img/ecole/jules/ev-fiche.webp", "La fiche concept"], ["img/ecole/jules/ev-public.webp", "Un public choisi, une soirée en deux actes"], ["img/ecole/jules/ev-temps.webp", "Cinq temps forts, de 19 h à minuit", "w"], ["img/ecole/jules/ev-ambiance.webp", "Ambiance, scénographie et accueil", "w"], ["#La communication et le budget", "Faire venir, faire parler, et payer le juste prix"], ["img/ecole/jules/ev-com-plan.webp", "Avant, pendant, après : le mini-plan"], ["img/ecole/jules/ev-com-supports.webp", "Les supports clés"], ["img/ecole/jules/ev-budget-fiche.webp", "La fiche budgétaire"], ["img/ecole/jules/ev-budget-choix.webp", "Où investir, où économiser, qui paie"], ["#La logistique et le déroulé", "Quatre plans d’aménagement et l’ordre de marche minute par minute"], ["img/ecole/jules/ev-plan-domaine.webp", "Plan n° 1 : le parcours dans le Domaine", "w"], ["img/ecole/jules/ev-plan-ecuries.webp", "Plan n° 2 : les Grandes Écuries", "w"], ["img/ecole/jules/ev-plan-chateau.webp", "Plan n° 3 : le cocktail au château", "w"], ["img/ecole/jules/ev-plan-jeu-de-paume.webp", "Plan n° 4 : l’avant-première au Jeu de Paume", "w"], ["img/ecole/jules/ev-deroule-1.webp", "L’ordre de marche, de la préparation à la course", "w"], ["img/ecole/jules/ev-deroule-2.webp", "L’ordre de marche, du cortège au retour", "w"], ["img/ecole/jules/ev-logistique.webp", "Équipes, sécurité et plans B", "c"], ["img/ecole/jules/kit-presse-et-soiree-jules-peaky-blinders.pdf", "Voir le diapo complet (42 diapos, PDF)", "p"]] },
+    { k: "École", c: "#3D5C42", t: "Discours médiatiques", y: "oct. 2026", d: "Une affiche argumentative pour Red Bull, une injonctive pour la Ville.", more: "Deux affiches, deux discours. Pour Red Bull, l’affiche classique de l’exercice, en discours argumentatif : « 9 concurrents sur 10 nous copient. Le 10e est en train d’y réfléchir. » Pour mon entreprise d’alternance, un discours injonctif autour de jeparticipe.creil.fr, la plateforme où les habitants signalent un problème de voirie : la même rue, abîmée puis réparée, de part et d’autre d’un curseur, et « Signalez-le. On s’en occupe. » La cible : les habitants qui ne signalent pas, parce qu’ils pensent que ça ne sert à rien. L’avant/après leur prouve le contraire.", brief: "Choisir un type de discours médiatique (injonctif, descriptif, narratif ou argumentatif) et concevoir une affiche qui met en valeur l’entreprise d’alternance auprès d’un public défini : une accroche fidèle au discours, des visuels, le logo et un appel à l’action. Évalué sur la pertinence, la créativité, la clarté et la présentation orale.", s: ["Argumentatif", "Injonctif", "Cible", "Appel à l’action"],
+      imgs: [["#Les deux affiches"], ["img/ecole/affiches/red-bull.webp", "Red Bull : le discours argumentatif"], ["img/ecole/affiches/jeparticipe.webp", "Ville de Creil : le discours injonctif"], ["#Le montage", "La rue avant et après, de part et d’autre du curseur"], ["img/ecole/affiches/jeparticipe-en-cours.webp", "La base photo de l’affiche", "c"]] },
+    { k: "École", c: "#3D5C42", t: "Inside Red Bull", y: "mai 2026", d: "Le premier numéro d’un journal interne, de la une au dossier.", more: "Le n°1 d’Inside Red Bull, le journal des salariés de la marque. Une ligne éditoriale en six rubriques (l’édito, l’événement, l’équipe, l’athlète, la vie interne et l’agenda), et un premier numéro consacré aux coulisses du Red Bull Rampage, la compétition de VTT freeride. La maquette reprend la charte de Red Bull : le bleu nuit, le rouge et l’argent, de grandes photos pour l’énergie et des titres courts en capitales.", brief: "Créer le journal interne d’une entreprise au choix, pour faire circuler l’information et renforcer le sentiment d’appartenance : un nom, une ligne éditoriale, une identité, puis la maquette de la une, des pages 2 et 3 et d’une double page.", s: ["Ligne éditoriale", "Mise en page", "Charte de marque"],
+      imgs: [["#La une"], ["img/ecole/journal/couverture.webp", "Le n°1, mai 2026", "c"], ["#Les pages 2 et 3", "Le sommaire et l’édito"], ["img/ecole/journal/p2-3.webp", "Sommaire et édito", "w"], ["#La double page", "Le dossier Red Bull Rampage"], ["img/ecole/journal/p4-5.webp", "L’ouverture du dossier", "w"], ["img/ecole/journal/p6-7.webp", "Les coulisses de l’événement", "w"]] },
+    { k: "École", c: "#3D5C42", t: "Compiègne, à 1 h de Paris", y: "avr. 2026", d: "Une campagne dans le métro parisien pour l’Office de tourisme.", more: "Un concept : montrer une Compiègne surprenante, là où on ne l’attend pas. Trois affiches classiques jouent la comparaison (« Notre château de Versailles, à 1 h de Paris »), trois affiches absurdes créent la surprise : un noble en selfie devant le château, une voiture de 1920 en course-poursuite, un safari en forêt. Le plan média vise les quais de quatre stations (La Défense, Opéra, Saint-Lazare, Châtelet) et des écrans DOOH en juin et juillet, pour un budget de 76 000 €. Un QR code porte l’offre : 20 % de réduction sur le séjour et deux places pour le château.", brief: "Faire de Compiègne la destination week-end évidente des Franciliens, avec une campagne d’affichage dans le métro : un concept, 2 à 3 lieux, 2 à 3 affiches sur un même principe, les formats métro justifiés, un plan média, un budget et une offre promotionnelle.", s: ["Concept créatif", "Affichage quais et DOOH", "Plan média", "Budget", "Offre QR code"],
+      imgs: [["#La veille", "Ce que font déjà les villes et les régions dans le métro"], ["img/ecole/compiegne/veille-normandie.webp", "Normandie : « ailleurs, c’est ici »"], ["img/ecole/compiegne/veille-bretagne.webp", "Bretagne"], ["img/ecole/compiegne/veille-nice.webp", "Nice Côte d’Azur"], ["img/ecole/compiegne/veille-marseille.webp", "Marseille, sur les quais"], ["#Les affiches classiques", "Le château, la forêt, le musée de la voiture"], ["img/ecole/compiegne/versailles.webp", "Notre château de Versailles"], ["img/ecole/compiegne/echappee-verte.webp", "Notre échappée verte"], ["img/ecole/compiegne/depart.webp", "Notre départ vers l’évasion", "c"], ["#Les affiches absurdes", "Les mêmes lieux, là où on ne les attend pas"], ["img/ecole/compiegne/selfie-royal.webp", "Selfie royal"], ["img/ecole/compiegne/jungle.webp", "Bienvenue dans la jungle"], ["img/ecole/compiegne/fast-curious.webp", "Fast and Curious", "c"], ["#L’offre promotionnelle", "Sur les affiches, et sur la landing page"], ["img/ecole/compiegne/offre-stickers.webp", "Les pastilles collées sur les affiches", "w"], ["img/ecole/compiegne/offre-bandeau.webp", "Le bandeau", "w"], ["#Les tests", "Les pistes écartées avant le rendu final"], ["img/ecole/compiegne/test-versailles-jardin.webp", "Le château, côté jardin"], ["img/ecole/compiegne/test-echappee-aerienne.webp", "La forêt, vue du ciel"], ["img/ecole/compiegne/test-depart-caleche.webp", "La calèche, avant la voiture"], ["img/ecole/compiegne/test-jungle-lapin.webp", "La jungle, version lapin"], ["img/ecole/compiegne/test-offre-rouge.webp", "L’offre en rouge, hors de la charte", "c"]] }
   ];
   const CATS = { print: ['Print', '#B9791F'], video: ['Vidéo', '#2F5B58'], edition: ['Édition', '#6B4A5E'], reseaux: ['Réseaux sociaux', '#7A8A4C'], event: ['Événementiel', '#9C5638'], identite: ['Identité', '#4D6276'], ecole: ['École', '#3D5C42'] };
   const CORPUS = [
@@ -1879,7 +2398,7 @@ b,strong,blockquote{text-wrap:balance}
     ['print', 'Repas des aînés', 'Mes tout premiers visuels, à l’automne 2025 : le menu, les affiches du repas et des coffrets gourmands.', [['img/alt/aines/menu.webp', 'Le menu'], ['img/alt/aines/affiche.webp', 'Affiche du repas'], ['img/alt/aines/coffrets.webp', 'Affiche des coffrets gourmands']]],
     ['identite', 'Le protocole', 'Bandeaux du pupitre du maire, invitations officielles, cartes de visite.', [['img/alt/protocole/pupitre.webp', 'Le bandeau en place, à la célébration de la libération de Creil. Photo : Ville de Creil, service communication', 'w'], ['img/alt/protocole/invitation.webp', 'Invitation du 11 novembre'], ['img/alt/protocole/post-11-novembre.webp', 'Post du 11 novembre'], ['img/alt/protocole/carte-recto.webp', 'Carte de visite, recto'], ['img/alt/protocole/carte-verso.webp', 'Carte de visite, verso']]],
     ['identite', 'Badges du COS', 'Les badges de l’arbre de Noël du comité des œuvres sociales, avec une identité distincte de celle du Marché de Noël.', [['img/alt/cos/badges.webp', 'Les badges nominatifs', 'w']]],
-    ['print', 'La rentrée', 'Affiche de la fête de la rentrée et de la collecte solidaire.'],
+    ['event', 'La rentrée', 'La fête de la rentrée « RéCREILation », déclinée de l’affiche à la signature mail. L’événement a été annulé à cause des intempéries : j’ai adapté les supports pour l’annoncer.', [['img/alt/rentree/affiche.webp', 'Affiche, avec les partenaires'], ['img/alt/rentree/post.webp', 'Post'], ['img/alt/rentree/story-1.webp', 'Story, 1 sur 2'], ['img/alt/rentree/story-2.webp', 'Story, 2 sur 2'], ['img/alt/rentree/bandeau.webp', 'Bandeau Facebook', 'w'], ['img/alt/rentree/invitation.webp', 'Invitation au lancement', 'w'], ['img/alt/rentree/signature.webp', 'Signature mail', 'w'], ['img/alt/rentree/post-annule.webp', 'Le post, une fois l’événement annulé', 'c'], ['img/alt/rentree/bandeau-annule.webp', 'Le bandeau Facebook annulé', 'w']]],
     ['ecole', 'Première séance', 'Campagne Decathlon en groupe : spot cinéma et réseaux sociaux.'],
     ['ecole', "L'OSARC", 'Double page magazine sur un rider de mountainboard du club de Venette.'],
     ['ecole', 'About it', "Podcast en anglais, en équipe : montage et jingle."],
@@ -1971,7 +2490,9 @@ b,strong,blockquote{text-wrap:balance}
   function gallery(imgs, n) {
     if (imgs && imgs.length) return imgs.map(([src, cap, o]) => {
       o = o || '';
-      const cls = o.includes('w') ? ' class="w"' : '';
+      if (src[0] === '#') return `<h5 class="dr-sec">${src.slice(1)}${cap ? `<small>${cap}</small>` : ''}</h5>`;
+      if (o.includes('p')) return `<a class="dr-pdf" href="${src}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>${cap}</span></a>`;
+      const cls = o.includes('w') ? ' class="w"' : o.includes('c') ? ' class="c"' : '';
       if (o.includes('v')) return `<figure${cls}><video src="${src}" poster="${src.replace(/\.mp4$/, '.webp')}" controls playsinline preload="none" aria-label="${cap}"></video><figcaption>${cap}</figcaption></figure>`;
       return `<figure${cls}><button type="button" class="zoom" data-src="${src}" aria-label="Agrandir : ${cap}"><img src="${src}" alt="${cap}" loading="lazy"></button><figcaption>${cap}</figcaption></figure>`;
     }).join('');
@@ -1979,7 +2500,7 @@ b,strong,blockquote{text-wrap:balance}
   }
   function openDrawer(d) {
     lastFocus = document.activeElement;
-    drBody.innerHTML = `<div class="dr-kind" style="--c:${d.c}">${d.k}</div><h3 id="dr-title">${d.t}</h3><div class="dr-yr">${d.y || ''}</div><p>${d.more}</p>`
+    drBody.innerHTML = `<div class="dr-kind" style="--c:${d.c}">${d.k}</div><h3 id="dr-title">${d.t}</h3><div class="dr-yr">${d.y || ''}</div><p>${d.more}</p>` + (d.brief ? `<div class="dr-brief"><b>La consigne</b><p>${d.brief}</p></div>` : '')
       + (d.s && d.s.length ? `<h4>Ce que j’ai fait</h4><div class="dr-chips">${d.s.map(x => '<span>' + x + '</span>').join('')}</div>` : '')
       + (d.noimg ? (d.note ? `<p class="dr-note">${d.note}</p>` : '') : `<h4>Les visuels</h4><div class="dr-gal">${gallery(d.imgs, d.s && d.s.length ? 3 : 2)}</div>`
       + (d.imgs && d.imgs.length ? '' : '<p class="todo" style="margin-top:16px">visuels à intégrer</p>'))
@@ -2007,9 +2528,9 @@ b,strong,blockquote{text-wrap:balance}
   addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) { e.stopImmediatePropagation(); lbClose(); } }, true);
 
   const HC = { c: '#C9A227', k: 'Projet perso · film', t: 'Hors champ', y: 'Depuis octobre 2026',
-    more: 'Le film de ce portfolio. On suit mon personnage, une figurine à mon image habillée comme moi, qui traverse mes projets au fil du scroll. J’ai écrit le scénario, choisi la direction artistique et chaque plan&#8239;; le personnage est né dans Firefly, les plans sont générés et animés avec Kling, et le film est codé avec Claude. Mes vrais supports y sont intégrés tels quels.',
+    more: 'Le film de ce portfolio. On suit mon personnage, une figurine à mon image habillée comme moi, qui traverse mes projets au fil du scroll. J’ai écrit le scénario, choisi la direction artistique et chaque plan&#8239;; le personnage est né dans Firefly, les plans sont générés et animés avec Kling, et le film est codé avec Claude. Mes vraies créations ne sont jamais recréées par l’IA&#8239;: elles s’affichent telles quelles à côté des scènes.',
     s: ['Scénario et découpage', 'Direction artistique', 'Planche du personnage', 'Génération et retouche d’images', 'Animation des plans', 'Montage au scroll'],
-    imgs: [['img/ia/sheet.webp', 'La planche du personnage, sous quatre angles'], ['img/ia/edit.webp', 'Une retouche à la fois'], ['img/ia/scene.webp', 'Une scène du film'], ['img/ia/cinema.webp', 'La salle de cinéma, où mes créations sont projetées']],
+    imgs: [['img/ia/sheet.webp', 'La planche du personnage, sous quatre angles'], ['img/ia/edit.webp', 'Une retouche à la fois'], ['img/ia/scene.webp', 'Une scène du film'], ['img/ia/cinema.webp', 'Mon personnage au cinéma, devant une scène du film']],
     link: ['Voir le film', 'film/index.html'] };
   $$('.pm[data-fiche=hc] .pm-img, .pm[data-fiche=hc] .pm-open').forEach(el => {
     el.addEventListener('click', () => openDrawer(HC));
@@ -2139,7 +2660,7 @@ b,strong,blockquote{text-wrap:balance}
       sBg1.style.filter = `grayscale(${(1 - d1).toFixed(3)}) brightness(${(.5 + d1 * .38).toFixed(3)}) contrast(${(1.15 - d1 * .15).toFixed(3)})`;
       sBg1.style.transform = `scale(${(1.14 - Math.min(1, p * 4) * .1).toFixed(4)})`;
     } else sBg1.style.filter = 'none';
-    sBgx.forEach(el => { const i = +el.dataset.i, a = i / 4; const o = Math.max(0, Math.min(1, (p - a + .035) / .07)); el.style.opacity = o.toFixed(3); if (!reduce) el.style.transform = `scale(${(1.12 - Math.max(0, Math.min(1, (p - a) * 4)) * .1).toFixed(4)})`; });
+    sBgx.forEach(el => { const i = +el.dataset.i, a = i / 4; const o = Math.max(0, Math.min(1, (p - a + .035) / .07)); el.style.opacity = o.toFixed(3); if (!reduce) { const z = i === 3 ? .04 : .1; el.style.transform = `scale(${(1.02 + z - Math.max(0, Math.min(1, (p - a) * 4)) * z).toFixed(4)})`; } });
     const step = Math.min(3, Math.floor(p * 4));
     if (step !== lastStep) { sSteps.forEach((el, i) => el.classList.toggle('on', i === step)); lastStep = step; }
     segs.forEach((sg, i) => { const f = Math.max(0, Math.min(1, p * 4 - i)); sg.style.setProperty('--f', f.toFixed(4)); });
@@ -2251,17 +2772,50 @@ b,strong,blockquote{text-wrap:balance}
   if (burgerEl) burgerEl.addEventListener('pointerdown', () => { const r = burgerEl.getBoundingClientRect(); navBox.style.setProperty('--mx', (r.left + r.width / 2) + 'px'); navBox.style.setProperty('--my', (r.top + r.height / 2) + 'px'); });
 
   // ---------- routeur ----------
-  const ROUTES = { 'nouveaux-creillois': 'Nouveaux Creillois', 'color-solidaire': 'Color’ Solidaire', 'box': 'My Worldwide Box', 'next-play': 'NEXT PLAY' };
+  const ROUTES = { 'nouveaux-creillois': 'Nouveaux Creillois', 'color-solidaire': 'Color’ Solidaire', 'box': 'My Worldwide Box', 'next-play': 'NEXT PLAY', 'making-of': 'Le making-of' };
   const curtain = $('#curtain');
   let pendingGoto = null;
+  function loadBox3D() {
+    if (loadBox3D.done) return; loadBox3D.done = true;
+    const el = document.getElementById('box-3d'); if (!el) return;
+    const sc = document.createElement('script'); sc.src = 'js/box3d.js';
+    sc.onload = () => { try { window.initBox3D(el, 'img/box3d/'); } catch (e) { el.classList.add('b3-nogl'); } };
+    sc.onerror = () => el.classList.add('b3-nogl');
+    document.head.appendChild(sc);
+  }
+  // ---------- revenir là où on s'était arrêté sur l'accueil ----------
+  let homeY = null, pendingResume = null, resumedAt = -1e9;
+  addEventListener('scroll', () => { if (!$('#home').hidden) homeY = scrollY; }, { passive: true });
+  const RESUME_ICO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  document.querySelectorAll('.page .pnav').forEach(n => {
+    const a = document.createElement('a'); a.href = '#'; a.className = 'pnav-resume'; a.dataset.resume = '';
+    a.innerHTML = '<span>Revenir</span><b>Là où j’en étais</b>'; n.insertBefore(a, n.children[1] || null);
+  });
+  document.querySelectorAll('.page .p-hero .back').forEach(b => {
+    const a = document.createElement('a'); a.href = '#'; a.className = 'back back-resume'; a.dataset.resume = '';
+    a.innerHTML = RESUME_ICO + 'Revenir où j’en étais'; b.after(a);
+  });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-resume]'); if (!a) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    pendingResume = homeY || 0;
+    history.pushState(null, '', location.pathname + location.search);
+    go(() => { menuNow(); show(); });
+  }, true);
+  addEventListener('popstate', () => { if (!(location.hash.slice(1) in ROUTES) && homeY !== null) pendingResume = homeY; });
   function show() {
     const id = location.hash.slice(1);
     const page = id in ROUTES ? id : null;
     $('#home').hidden = !!page;
     Object.keys(ROUTES).forEach(r => { document.getElementById('p-' + r).hidden = r !== page; });
     document.title = page ? ROUTES[page] + ' · Axel Frise' : 'Axel Frise · Portfolio';
+    if (page === 'box') loadBox3D();
     if (lenis) lenis.resize();
     if (pendingGoto) { const t = document.getElementById(pendingGoto); pendingGoto = null; if (t) { if (lenis) lenis.scrollTo(t, { immediate: true, offset: -60 }); else t.scrollIntoView(); onScroll(); return; } }
+    document.documentElement.classList.toggle('can-resume', !!page && homeY !== null && homeY > 200);
+    if (!page && performance.now() - resumedAt < 1200) { onScroll(); return; }
+    if (!page && pendingResume !== null) { const y = pendingResume; pendingResume = null; resumedAt = performance.now(); if (lenis) { lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true }); } else scrollTo(0, y); homeY = y; onScroll(); return; }
+    pendingResume = null;
     scrollTop0(); onScroll();
   }
   const SCENES = { projets: ['Scène 1', 'Projets'], perso: ['Scène 2', 'Projets perso'], moi: ['Scène 3', 'À propos'], parcours: ['Scène 4', 'Parcours'], contact: ['Scène 5', 'Contact'], top: ['Scène 0', 'Accueil'] };
@@ -2426,9 +2980,65 @@ b,strong,blockquote{text-wrap:balance}
     });
   }
 
+  window.frTypo = frTypo;
   frTypo(document.body);
   onScroll();
 }
+</script>
+
+
+
+<script>
+(() => {
+  const root = document.getElementById('demonte'); if (!root) return;
+  const T = { ia: 'IA', reel: 'Réel', moi: 'Moi' };
+  const P = [
+    { id: 'rb', tab: 'Red Bull, discours argumentatif', img: 'img/ecole/affiches/red-bull.webp', alt: 'Affiche Red Bull : une canette Winter Edition sous la pluie, « 9 concurrents sur 10 nous copient. Le 10e est en train d’y réfléchir. »',
+      L: [
+        { w: 'ia', b: 'La scène', t: 'La canette sous la pluie, le sol mouillé et la lumière&#8239;: une image générée en plusieurs variantes, dont je n’ai gardé qu’une.', r: [0, 0, 100, 66] },
+        { w: 'ia', b: 'Une retouche', t: 'L’image d’origine montrait des canettes concurrentes grises. Je les ai fait effacer pour ne garder que la nôtre.', r: [8, 50, 84, 16] },
+        { w: 'reel', b: 'La canette et le logo', t: 'Les vraies images de la marque, détourées et posées sur la scène. Rien n’est réinventé sur le produit.', r: [36, 14, 28, 49] },
+        { w: 'reel', b: '', t: '', r: [36, 82, 28, 11], hide: true },
+        { w: 'moi', b: 'L’accroche', t: '«&#8239;9 concurrents sur 10 nous copient. Le 10e est en train d’y réfléchir.&#8239;» Un discours argumentatif, comme le demandait l’exercice.', r: [16, 68, 68, 12] },
+        { w: 'moi', b: 'La typographie et la mise en page', t: 'Une police choisie en comparant une dizaine de candidates avec celle de la marque, et une composition centrée, très sobre, comme ses vraies publicités.', r: null }
+      ] },
+    { id: 'jp', tab: 'Ville de Creil, discours injonctif', img: 'img/ecole/affiches/jeparticipe.webp', alt: 'Affiche jeparticipe.creil.fr : la même rue abîmée puis réparée, de part et d’autre d’un curseur, « Signalez-le. On s’en occupe. »',
+      L: [
+        { w: 'ia', b: 'La rue, avant et après', t: 'Je n’avais pas de vraies photos de chantier pour l’exercice. Les deux images sont générées en modifiant une seule et même photo, pour garder exactement le même cadrage.', r: [0, 0, 100, 80] },
+        { w: 'moi', b: 'Le tri des propositions', t: 'J’ai refusé le premier résultat, un nid-de-poule en forme de cratère, pas crédible. J’ai demandé une usure plus réaliste, étalée sur toute la chaussée.', r: [0, 40, 50, 40] },
+        { w: 'moi', b: 'L’idée du curseur', t: 'Montrer la réparation comme sur un comparateur avant/après du web&#8239;: on comprend le service en un regard.', r: [35, 69, 30, 13] },
+        { w: 'moi', b: 'Le message et la cible', t: 'Un discours injonctif pour les habitants qui ne signalent pas, parce qu’ils pensent que ça ne sert à rien. La mise en page finale est faite avec Claude, à partir de ces choix.', r: [8, 4, 84, 28] },
+        { w: 'reel', b: 'La vraie plateforme', t: 'Le QR code mène vraiment à jeparticipe.creil.fr, et le logo est celui de la Ville.', r: [76, 82, 22, 17] }
+      ] }
+  ];
+  const tabs = root.querySelector('.dm-tabs'), img = root.querySelector('.dm-fig img'), holes = root.querySelector('.dm-holes'), outl = root.querySelector('.dm-outlines'), list = root.querySelector('.dm-list');
+  const filters = [...root.querySelectorAll('.dm-filters button')];
+  let cur = 0, filt = null, sel = null;
+  P.forEach((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = p.tab; b.addEventListener('click', () => load(i)); tabs.appendChild(b); });
+  const col = { ia: 'var(--ia)', reel: 'var(--reel)', moi: 'var(--moi)' };
+  function paint() {
+    const L = P[cur].L;
+    const on = L.map((l, k) => l.r && ((sel !== null && (k === sel || (L[sel].w === 'reel' && l.w === 'reel' && l.hide))) || (sel === null && filt && l.w === filt)));
+    holes.innerHTML = L.map((l, k) => on[k] ? '<rect x="' + l.r[0] + '" y="' + l.r[1] + '" width="' + l.r[2] + '" height="' + l.r[3] + '" rx="1" fill="black"/>' : '').join('');
+    outl.innerHTML = L.map((l, k) => l.r ? '<rect class="' + (on[k] ? 'on' : '') + '" x="' + l.r[0] + '" y="' + l.r[1] + '" width="' + l.r[2] + '" height="' + l.r[3] + '" rx="1" style="stroke:' + col[l.w] + '"/>' : '').join('');
+    root.classList.toggle('focus', on.some(Boolean));
+    root.classList.toggle('filt', !!filt && sel === null);
+    list.querySelectorAll('li').forEach((li) => { const k = +li.dataset.k; li.classList.toggle('match', P[cur].L[k].w === filt); li.querySelector('button').setAttribute('aria-pressed', String(k === sel)); });
+    filters.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === filt)));
+  }
+  function load(i) {
+    cur = i; filt = null; sel = null; const p = P[i];
+    tabs.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+    img.src = p.img; img.alt = p.alt;
+    list.innerHTML = p.L.map((l, k) => l.hide ? '' : '<li class="' + l.w + '" data-k="' + k + '"><button type="button" aria-pressed="false"><span class="dmt">' + T[l.w] + '</span><b>' + l.b + '</b><span class="t">' + l.t + '</span></button></li>').join('');
+    paint();
+  }
+  filters.forEach((b) => b.addEventListener('click', () => { filt = filt === b.dataset.f ? null : b.dataset.f; sel = null; paint(); }));
+  list.addEventListener('click', (e) => { const li = e.target.closest('li'); if (!li) return; const k = +li.dataset.k; sel = sel === k ? null : k; paint(); });
+  list.addEventListener('mouseover', (e) => { const li = e.target.closest('li'); if (!li || matchMedia('(hover: none)').matches) return; if (sel === null) { sel = +li.dataset.k; paint(); sel = null; } });
+  list.addEventListener('mouseleave', () => paint());
+  load(0);
+})();
 </script>
 </body>
 </html>

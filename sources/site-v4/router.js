@@ -1,5 +1,5 @@
   // ---------- routeur ----------
-  const ROUTES = { 'nouveaux-creillois': 'Nouveaux Creillois', 'color-solidaire': 'Color’ Solidaire', 'box': 'My Worldwide Box', 'next-play': 'NEXT PLAY' };
+  const ROUTES = { 'nouveaux-creillois': 'Nouveaux Creillois', 'color-solidaire': 'Color’ Solidaire', 'box': 'My Worldwide Box', 'next-play': 'NEXT PLAY', 'making-of': 'Le making-of' };
   const curtain = $('#curtain');
   let pendingGoto = null;
   function loadBox3D() {
