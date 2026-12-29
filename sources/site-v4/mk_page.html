@@ -6,50 +6,46 @@
       <a class="back" href="#" data-goto="contact"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Retour au site</a>
       <p class="mk-k">le making-of</p>
       <h1>Ce site a eu dix vies avant celle-ci.</h1>
-      <div class="chips"><span>Canva</span><span>Adobe Portfolio</span><span>Framer</span><span>Puis du code, avec Claude</span></div>
+      <div class="chips"><span>Pinterest</span><span>Canva</span><span>Adobe Portfolio</span><span>Framer</span><span>Puis du code, avec Claude</span></div>
       <div class="p-intro">
-        <p class="lede">Un logo né sur Canva, un modèle Adobe Portfolio, des heures sur Framer, puis des prototypes codés&#8239;: une maison dans la forêt, une carte marine, un logiciel de montage. Voici tout ce qui a été essayé, gardé ou jeté avant d’arriver ici.</p>
+        <p class="lede">Des épingles Pinterest, un logo né sur Canva, un modèle Adobe Portfolio, des heures sur Framer, puis des prototypes codés&#8239;: une maison dans la forêt, une carte marine, un logiciel de montage. Voici tout ce qui a été essayé, gardé ou jeté avant d’arriver ici.</p>
         <div class="kpis">
           <div><b>10</b><span>versions avant celle-ci</span></div>
           <div><b>6</b><span>planches de pistes pour le logo</span></div>
           <div><b>3</b><span>univers prototypés en trois&nbsp;jours</span></div>
         </div>
       </div>
+      <p class="mk-go">Faites défiler&#8239;: les anciennes versions vont se lancer, une par&nbsp;une.</p>
     </div>
   </header>
 
-  <!-- la même page d'accueil, dix fois -->
-  <section class="pad mk-reel-sec">
-    <div class="wrap">
-      <div class="sec-head"><h2>La même page d’accueil, dix&nbsp;fois.</h2><p>Cliquez sur une date ou faites-la glisser&#8239;: chaque image est une vraie capture de la version de&nbsp;l’époque.</p></div>
-      <div class="mk-reel" id="mk-reel">
+  <!-- la frise, au scroll : chaque version se lance et défile dans l'écran -->
+  <section class="mk-run" id="mk-reel" aria-label="La frise des versions du site">
+    <div class="mk-stick">
+      <div class="wrap mk-reel">
+        <div class="mk-head"><h2>La même page d’accueil, dix&nbsp;fois.</h2><p>Ce ne sont pas des captures&#8239;: chaque version se lance et défile au rythme de votre&nbsp;scroll.</p></div>
         <div class="mk-screen">
-          <div class="mk-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mk-url"></span></div>
-          <div class="mk-view">
-            <div class="mk-framer" data-k="framer" aria-label="La direction artistique de la version Framer : quatre couleurs, Space Grotesk et le logo">
-              <img src="img/mk/logo-6-crop.webp" alt="">
-              <ul>
-                <li style="--c:#5C6B4E"><b>Olive</b>#5C6B4E</li>
-                <li style="--c:#2E3529"><b>Sapin</b>#2E3529</li>
-                <li style="--c:#1A1A18"><b>Charbon</b>#1A1A18</li>
-                <li style="--c:#E8E6E0;--t:#1A1A18"><b>Os</b>#E8E6E0</li>
-              </ul>
-              <p>Space Grotesk · grain de pellicule · bandes noires de&nbsp;cinéma</p>
-            </div>
-          </div>
+          <div class="mk-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mk-url"></span><span class="mk-live">en direct</span></div>
+          <div class="mk-view"></div>
+          <div class="mk-sb" aria-hidden="true"><i></i></div>
         </div>
-        <div class="mk-info" aria-live="polite"><p class="mk-date"></p><h3></h3><p class="mk-txt"></p></div>
+        <div class="mk-info" aria-live="polite">
+          <p class="mk-date"></p><h3></h3><p class="mk-txt"></p>
+          <button type="button" class="mk-visit">Visiter cette version<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        </div>
         <div class="mk-ctrl">
-          <ol class="mk-ticks" aria-label="Les versions du site, de la plus ancienne à celle-ci"></ol>
+          <div class="mk-track" aria-hidden="true"><i></i></div>
+          <ol class="mk-ticks" aria-label="Aller à une version"></ol>
         </div>
       </div>
     </div>
   </section>
 
   <!-- l'histoire -->
-  <section class="pad mk-story" style="padding-top:0">
+  <section class="pad mk-story">
     <div class="wrap">
-      <div class="sec-head"><h2>L’histoire, dans l’ordre.</h2><p>Sept étapes, des premiers essais de logo jusqu’à la version que vous êtes en train de&nbsp;lire.</p></div>
+      <div class="sec-head"><h2>L’histoire, dans l’ordre.</h2><p>Sept étapes, des premières épingles jusqu’à la version que vous êtes en train de&nbsp;lire.</p></div>
+      <div class="mk-rail" aria-hidden="true"><i></i></div>
 
       <div class="mk-ch">
         <p class="mk-when">avant le site</p>
@@ -57,13 +53,18 @@
           <h3>D’abord, un logo.</h3>
           <p>Avant de penser au site, il fallait un nom sur la porte. J’ai cherché plusieurs pistes&#8239;: un monogramme AF à empattements, une signature manuscrite, un monogramme lié, un cartouche AXEL | FRISE. Le logo retenu est né sur Canva&#8239;: le mot PORTFOLIO en Wedges, traversé par ma signature en Amsterdam Four. J’ai ensuite testé les couleurs jusqu’à l’olive.</p>
           <p>Je l’ai ensuite vectorisé sous Illustrator en gardant l’entrelacs&#8239;: la signature passe devant certaines lettres et derrière d’autres. Elle a signé presque toutes les versions du site, jusqu’à la&nbsp;V3.</p>
+        </div>
+      </div>
+      <div class="mk-deal" id="mk-deal">
+        <div class="mk-deal-in">
+          <p class="mk-deal-k">les six planches, sur la table</p>
           <div class="mk-logos">
-            <figure><img src="img/mk/logo-1.webp" alt="Monogramme AF à empattements, avec Axel Frise étudiant" loading="lazy"><figcaption>1. Le monogramme à empattements</figcaption></figure>
-            <figure><img src="img/mk/logo-2.webp" alt="La signature Frise Axel en écriture manuscrite, trois essais" loading="lazy"><figcaption>2. La signature, trois essais</figcaption></figure>
-            <figure><img src="img/mk/logo-3.webp" alt="Monogramme AF aux lettres liées" loading="lazy"><figcaption>3. Le monogramme lié</figcaption></figure>
-            <figure><img src="img/mk/logo-4.webp" alt="Cartouche AXEL FRISE en noir et blanc" loading="lazy"><figcaption>4. Le cartouche</figcaption></figure>
-            <figure><img src="img/mk/logo-5.webp" alt="PORTFOLIO et la signature, quatre essais de couleurs" loading="lazy"><figcaption>5. PORTFOLIO et la signature, essais de couleurs</figcaption></figure>
-            <figure class="kept"><img src="img/mk/logo-6.webp" alt="Le logo retenu : PORTFOLIO en olive, traversé par la signature" loading="lazy"><figcaption>6. La version retenue</figcaption></figure>
+            <figure style="--r:-9deg"><img src="img/mk/logo-1.webp" alt="Monogramme AF à empattements, avec Axel Frise étudiant" loading="lazy"><figcaption>1. Le monogramme à empattements</figcaption></figure>
+            <figure style="--r:6deg"><img src="img/mk/logo-2.webp" alt="La signature Frise Axel en écriture manuscrite, trois essais" loading="lazy"><figcaption>2. La signature, trois essais</figcaption></figure>
+            <figure style="--r:-4deg"><img src="img/mk/logo-3.webp" alt="Monogramme AF aux lettres liées" loading="lazy"><figcaption>3. Le monogramme lié</figcaption></figure>
+            <figure style="--r:11deg"><img src="img/mk/logo-4.webp" alt="Cartouche AXEL FRISE en noir et blanc" loading="lazy"><figcaption>4. Le cartouche</figcaption></figure>
+            <figure style="--r:-7deg"><img src="img/mk/logo-5.webp" alt="PORTFOLIO et la signature, quatre essais de couleurs" loading="lazy"><figcaption>5. Les essais de couleurs</figcaption></figure>
+            <figure class="kept" style="--r:3deg"><img src="img/mk/logo-6.webp" alt="Le logo retenu : PORTFOLIO en olive, traversé par la signature" loading="lazy"><figcaption>6. La version retenue</figcaption></figure>
           </div>
         </div>
       </div>
@@ -71,13 +72,20 @@
       <div class="mk-ch">
         <p class="mk-when">les débuts</p>
         <div>
-          <h3>Canva, Adobe Portfolio, puis&nbsp;Framer.</h3>
-          <p>Il y a eu une maquette sur Canva, comme le logo&#8239;: un faux bureau d’ordinateur avec des dossiers à ouvrir, puis une route de montagne et des boutons en verre. Il y a eu Adobe Portfolio, avec un modèle tout fait. Puis, en août, j’ai tout repris sur Framer, depuis une page&nbsp;blanche.</p>
-          <p>C’est sur Framer que j’ai posé mes bases&#8239;: quatre couleurs (olive, sapin, os et charbon), une seule police, du grain de pellicule, des bandes noires de cinéma et la route en parallaxe. J’ai passé des heures sur un seul détail&#8239;: faire apparaître ma signature comme si elle s’écrivait. Masques, découpes, code&#8239;: chaque essai clignotait.</p>
+          <h3>Pinterest, Canva, Adobe Portfolio, puis&nbsp;Framer.</h3>
+          <p>Tout est parti de mes épingles Pinterest. En y cherchant «&#8239;portfolio&#8239;», on retrouve mes vraies sources&#8239;: un PORTFOLIO posé sur des pilules de verre, un bureau d’ordinateur plein de dossiers, des portfolios façon classeur. Ma maquette Canva reprend les deux premières idées, avec mon logo et une route de&nbsp;montagne.</p>
+          <div class="mk-figs one">
+            <figure class="bx-sheet mk-zoom" style="--r:-.6deg" data-par=".05"><img class="tape" src="img/paper/tape0.webp" alt="" style="left:44%;top:-16px;transform:rotate(-3deg)"><img src="img/mk/pinterest.webp" alt="Mes épingles Pinterest pour la recherche portfolio : logos en pilules de verre, bureaux à dossiers, portfolios façon classeur" loading="lazy"><figcaption>Mes épingles «&#8239;portfolio&#8239;» sur Pinterest (images de leurs auteurs&nbsp;respectifs)</figcaption></figure>
+          </div>
+          <div class="mk-figs two">
+            <figure class="bx-sheet mk-zoom" style="--r:-1deg" data-par=".09"><img src="img/mk/canva-bureau.webp" alt="Maquette Canva : le logo PORTFOLIO au milieu d’un bureau d’ordinateur, avec des dossiers et des fichiers" loading="lazy"><figcaption>La maquette Canva, façon bureau d’ordinateur</figcaption></figure>
+            <figure class="bx-sheet mk-zoom" style="--r:.8deg" data-par="-.05"><img src="img/mk/canva-route.webp" alt="Maquette Canva : le logo PORTFOLIO devant une route de montagne, avec des boutons en verre" loading="lazy"><figcaption>La route de montagne et les pilules de verre</figcaption></figure>
+          </div>
+          <p>Il y a eu Adobe Portfolio, avec un modèle tout fait. Puis, en août, j’ai tout repris sur Framer, depuis une page blanche. C’est là que j’ai posé mes bases&#8239;: quatre couleurs (olive, sapin, os et charbon), une seule police, du grain de pellicule, des bandes noires de cinéma et la route en parallaxe. J’ai passé des heures sur un seul détail&#8239;: faire apparaître ma signature comme si elle s’écrivait. Masques, découpes, code&#8239;: chaque essai clignotait.</p>
           <p>Surtout, c’est là que j’ai fixé la structure du portfolio&#8239;: quelques projets détaillés, des projets développés, et un corpus de pastilles pour tout le reste. Elle n’a plus bougé&nbsp;depuis.</p>
           <div class="mk-figs two">
-            <figure class="bx-sheet" style="--r:-1deg"><img class="tape" src="img/paper/tape0.webp" alt="" style="left:38%;top:-16px;transform:rotate(3deg)"><img src="img/mk/canva-bureau.webp" alt="Maquette Canva : le logo PORTFOLIO au milieu d’un bureau d’ordinateur, avec des dossiers et des fichiers" loading="lazy"><figcaption>La maquette Canva, façon bureau d’ordinateur</figcaption></figure>
-            <figure class="bx-sheet" style="--r:.8deg"><img src="img/mk/canva-route.webp" alt="Maquette Canva : le logo PORTFOLIO devant une route de montagne, avec des boutons en verre" loading="lazy"><figcaption>La route de montagne et les boutons en verre</figcaption></figure>
+            <figure class="bx-sheet mk-zoom" style="--r:.7deg" data-par=".07"><img src="img/mk/framer-hero.webp" alt="Version Framer : PORTFOLIO et la signature sur la route de montagne, entre deux bandes noires" loading="lazy"><figcaption>Framer&#8239;: l’accueil, entre deux bandes noires</figcaption></figure>
+            <figure class="bx-sheet mk-zoom" style="--r:-.8deg" data-par="-.04"><img src="img/mk/framer-apropos.webp" alt="Version Framer : Communicant en formation, obsédé par l’image" loading="lazy"><figcaption>Framer&#8239;: «&#8239;Communicant en formation, obsédé par l’image.&#8239;»</figcaption></figure>
           </div>
         </div>
       </div>
@@ -89,9 +97,9 @@
           <p>Tout a basculé avec une vidéo TikTok&#8239;: un portfolio où l’image avance au rythme du scroll. Ce genre d’animation se reproduit mal dans Framer, alors on est passés au code. Le premier prototype ressemblait à un film&#8239;: des fonds animés (une route au coucher du soleil, des lumières de ville, un stade), un timecode de caméra, trois chapitres.</p>
           <p>On y trouve déjà «&#8239;Six calques, une lecture&#8239;», une affiche décomposée couche par couche. C’est l’ancêtre de «&#8239;Démontez l’affiche&#8239;», dans les coulisses de ce&nbsp;site.</p>
           <div class="mk-figs three">
-            <figure class="bx-sheet" style="--r:-.8deg"><img src="img/mk/cinema-ouverture.webp" alt="Prototype cinéma : PORTFOLIO en grand sur une route au coucher du soleil" loading="lazy"><figcaption>L’ouverture</figcaption></figure>
-            <figure class="bx-sheet" style="--r:.6deg"><img src="img/mk/cinema-calques.webp" alt="Prototype cinéma : Six calques, une lecture, avec l’affiche Le sport se vit à Creil" loading="lazy"><figcaption>«&#8239;Six calques, une lecture&#8239;»</figcaption></figure>
-            <figure class="bx-sheet" style="--r:-.4deg"><img src="img/mk/cinema-route.webp" alt="Prototype cinéma : La route continue, sur la route au coucher du soleil" loading="lazy"><figcaption>Le contact&#8239;: «&#8239;La route continue.&#8239;»</figcaption></figure>
+            <figure class="bx-sheet mk-zoom" style="--r:-.8deg" data-par=".08"><img src="img/mk/cinema-ouverture.webp" alt="Prototype cinéma : PORTFOLIO en grand sur une route au coucher du soleil" loading="lazy"><figcaption>L’ouverture</figcaption></figure>
+            <figure class="bx-sheet mk-zoom" style="--r:.6deg" data-par="-.03"><img src="img/mk/cinema-calques.webp" alt="Prototype cinéma : Six calques, une lecture, avec l’affiche Le sport se vit à Creil" loading="lazy"><figcaption>«&#8239;Six calques, une lecture&#8239;»</figcaption></figure>
+            <figure class="bx-sheet mk-zoom" style="--r:-.4deg" data-par=".11"><img src="img/mk/cinema-route.webp" alt="Prototype cinéma : La route continue, sur la route au coucher du soleil" loading="lazy"><figcaption>Le contact&#8239;: «&#8239;La route continue.&#8239;»</figcaption></figure>
           </div>
         </div>
       </div>
@@ -100,47 +108,49 @@
         <p class="mk-when">du 1<sup>er</sup> au 5 octobre</p>
         <div>
           <h3>Trois univers en trois&nbsp;jours.</h3>
-          <p>Le 1<sup>er</sup>&nbsp;octobre, j’ai posé trois concepts dans un document&#8239;: A, La Maison, une maison qu’on visite en un plan-séquence&#8239;; B, le Carnet de route, un voyage où les croquis deviennent réels&#8239;; C, la Vue éclatée, où chaque affiche se décompose en calques. Pour choisir, il fallait les voir. Trois prototypes ont suivi.</p>
-          <div class="mk-uni">
-            <div>
-              <h4>La Maison <small>3 octobre</small></h4>
-              <p>Une maison d’architecte au milieu d’une forêt, en 3D, qu’on visite pièce par pièce&#8239;: le couloir des années, la galerie de la Ville de Creil, la salle de projection pour mes vidéos. Son ouverture a eu droit à son propre test&#8239;: le logo qui se défait, ou le logo posé sur la&nbsp;forêt.</p>
-              <div class="mk-figs two">
-                <figure class="bx-sheet" style="--r:-.6deg"><img src="img/mk/maison-foret.webp" alt="La Maison : le logo PORTFOLIO dans une forêt de sapins, en 3D" loading="lazy"><figcaption>L’arrivée par la forêt</figcaption></figure>
-                <figure class="bx-sheet" style="--r:.7deg"><img src="img/mk/ouverture-foret.webp" alt="Test d’ouverture : la signature Frise Axel au milieu de sapins découpés" loading="lazy"><figcaption>Le test d’ouverture du logo</figcaption></figure>
-              </div>
-            </div>
-            <div>
-              <h4>Cap Frise <small>3 octobre</small></h4>
-              <p>Une carte marine, tracée comme un relevé ancien. Chaque projet devient une escale&#8239;: la cabane de plage pour me présenter, les vitrines du front de mer pour mes affiches, le phare, le feu de camp, et une bouteille à la mer pour le&nbsp;contact.</p>
-              <div class="mk-figs two">
-                <figure class="bx-sheet" style="--r:.5deg"><img src="img/mk/cap-carte.webp" alt="Cap Frise : la page de titre, carte de navigation édition 2027" loading="lazy"><figcaption>La carte de navigation</figcaption></figure>
-                <figure class="bx-sheet" style="--r:-.8deg"><img src="img/mk/cap-vitrines.webp" alt="Cap Frise : trois vitrines de boutiques de plage avec des affiches" loading="lazy"><figcaption>Les vitrines du front de mer</figcaption></figure>
-              </div>
-            </div>
-            <div>
-              <h4>Montage final <small>5 octobre</small></h4>
-              <p>Le portfolio déguisé en logiciel de montage&#8239;: mes projets sont des rushes sur une timeline, mes logiciels une console de mixage, et le contact s’affiche comme l’export final du&nbsp;film.</p>
-              <div class="mk-figs two">
-                <figure class="bx-sheet" style="--r:-.5deg"><img src="img/mk/montage-titre.webp" alt="Montage final : l’interface d’un logiciel de montage, avec la timeline et l’inspecteur" loading="lazy"><figcaption>La timeline et l’inspecteur</figcaption></figure>
-                <figure class="bx-sheet" style="--r:.6deg"><img src="img/mk/montage-console.webp" alt="Montage final : une console de mixage où chaque piste est un logiciel" loading="lazy"><figcaption>Mes logiciels en console de mixage</figcaption></figure>
-              </div>
-            </div>
+          <p>Le 1<sup>er</sup>&nbsp;octobre, j’ai posé trois concepts dans un document&#8239;: A, La Maison, une maison qu’on visite en un plan-séquence&#8239;; B, le Carnet de route, un voyage où les croquis deviennent réels&#8239;; C, la Vue éclatée, où chaque affiche se décompose en calques. Pour choisir, il fallait les voir. Trois prototypes ont&nbsp;suivi.</p>
+        </div>
+      </div>
+      <div class="mk-hrun" id="mk-hrun">
+        <div class="mk-hstick">
+          <div class="mk-hrow">
+            <article class="mk-uni">
+              <div class="mk-uni-img"><img src="img/mk/maison-foret.webp" alt="La Maison : le logo PORTFOLIO dans une forêt de sapins, en 3D" loading="lazy"><img src="img/mk/ouverture-foret.webp" alt="Test d’ouverture : la signature Frise Axel au milieu de sapins découpés" loading="lazy"></div>
+              <div class="mk-uni-txt"><p class="mk-uni-n">Concept A · 3 octobre</p><h4>La Maison</h4><p>Une maison d’architecte au milieu d’une forêt, en 3D, qu’on visite pièce par pièce&#8239;: le couloir des années, la galerie de la Ville de Creil, la salle de projection pour mes vidéos. Son ouverture a eu droit à son propre test&#8239;: le logo qui se défait, ou le logo posé sur la&nbsp;forêt.</p></div>
+            </article>
+            <article class="mk-uni">
+              <div class="mk-uni-img"><img src="img/mk/cap-carte.webp" alt="Cap Frise : la page de titre, carte de navigation édition 2027" loading="lazy"><img src="img/mk/cap-vitrines.webp" alt="Cap Frise : trois vitrines de boutiques de plage avec des affiches" loading="lazy"></div>
+              <div class="mk-uni-txt"><p class="mk-uni-n">3 octobre</p><h4>Cap Frise</h4><p>Une carte marine, tracée comme un relevé ancien. Chaque projet devient une escale&#8239;: la cabane de plage pour me présenter, les vitrines du front de mer pour mes affiches, le phare, le feu de camp, et une bouteille à la mer pour le&nbsp;contact.</p></div>
+            </article>
+            <article class="mk-uni">
+              <div class="mk-uni-img"><img src="img/mk/montage-titre.webp" alt="Montage final : l’interface d’un logiciel de montage, avec la timeline et l’inspecteur" loading="lazy"><img src="img/mk/montage-console.webp" alt="Montage final : une console de mixage où chaque piste est un logiciel" loading="lazy"></div>
+              <div class="mk-uni-txt"><p class="mk-uni-n">5 octobre</p><h4>Montage final</h4><p>Le portfolio déguisé en logiciel de montage&#8239;: mes projets sont des rushes sur une timeline, mes logiciels une console de mixage, et le contact s’affiche comme l’export final du&nbsp;film.</p></div>
+            </article>
+            <article class="mk-uni mk-uni-end">
+              <p>Aucun des trois n’est devenu le site. Mais le Carnet de route est revenu deux mois plus tard, dans la V3, et la Vue éclatée vit encore dans les&nbsp;coulisses.</p>
+            </article>
           </div>
-          <p class="mk-note">Aucun des trois n’est devenu le site. Mais le Carnet de route est revenu deux mois plus tard, dans la V3, et la Vue éclatée vit encore dans les&nbsp;coulisses.</p>
         </div>
       </div>
 
-      <div class="mk-ch">
+      <div class="mk-ch mk-ch-turn">
         <p class="mk-when">du 7 octobre au 13 novembre</p>
-        <div>
-          <h3>Un personnage, puis un&nbsp;film.</h3>
-          <p>Plutôt que de me montrer en photo, j’ai créé un double&#8239;: une figurine à mon image, casquette, casque autour du cou et clap à la main. Sa planche de référence a été validée le 7&nbsp;octobre. Il ne parle jamais&#8239;: il fait.</p>
-          <p>Avec lui est né <i>Hors champ</i>, l’histoire d’un petit moi qui sort d’un site trop sage pour tourner le film de son parcours. Premier décor testé le 29&nbsp;octobre, un terrain de foot US au coucher du soleil&#8239;; première version du film le 13&nbsp;novembre.</p>
-          <div class="mk-figs three">
-            <figure class="bx-sheet" style="--r:.6deg"><img src="img/mk/hc-fiche.webp" alt="Planche de référence du personnage sous quatre angles" loading="lazy"><figcaption>La planche du personnage</figcaption></figure>
-            <figure class="bx-sheet" style="--r:-.7deg"><img src="img/mk/hc-terrain.webp" alt="Le personnage sur un terrain de foot US au coucher du soleil, avec un casque et un maillot" loading="lazy"><figcaption>Le premier décor testé</figcaption></figure>
-            <figure class="bx-sheet" style="--r:.4deg"><img src="img/mk/hc-salle.webp" alt="Le personnage de dos dans une salle de cinéma, devant l’écran" loading="lazy"><figcaption>La première version du film</figcaption></figure>
+        <div class="mk-turnwrap">
+          <div>
+            <h3>Un personnage, puis un&nbsp;film.</h3>
+            <p>Plutôt que de me montrer en photo, j’ai créé un double&#8239;: une figurine à mon image, casquette, casque autour du cou et clap à la main. Sa planche de référence a été validée le 7&nbsp;octobre. Il ne parle jamais&#8239;: il fait.</p>
+            <p>Avec lui est né <i>Hors champ</i>, l’histoire d’un petit moi qui sort d’un site trop sage pour tourner le film de son parcours. Premier décor testé le 29&nbsp;octobre, un terrain de foot US au coucher du soleil&#8239;; première version du film le 13&nbsp;novembre.</p>
+            <div class="mk-figs two">
+              <figure class="bx-sheet mk-zoom" style="--r:-.7deg" data-par=".06"><img src="img/mk/hc-terrain.webp" alt="Le personnage sur un terrain de foot US au coucher du soleil, avec un casque et un maillot" loading="lazy"><figcaption>Le premier décor testé</figcaption></figure>
+              <figure class="bx-sheet mk-zoom" style="--r:.5deg" data-par="-.04"><img src="img/mk/hc-salle.webp" alt="Le personnage de dos dans une salle de cinéma, devant l’écran" loading="lazy"><figcaption>La première version du film</figcaption></figure>
+            </div>
+            <figure class="bx-sheet mk-zoom mk-fiche" style="--r:.4deg"><img src="img/mk/hc-fiche.webp" alt="Planche de référence du personnage sous quatre angles" loading="lazy"><figcaption>La planche de référence</figcaption></figure>
+          </div>
+          <div class="mk-turn" id="mk-turn" aria-label="Le personnage, qui tourne sur lui-même au fil du scroll">
+            <div class="mk-turn-stage">
+              <img src="img/mk/turn/turn0.webp" alt="" class="on"><img src="img/mk/turn/turn1.webp" alt="" loading="lazy"><img src="img/mk/turn/turn2.webp" alt="" loading="lazy"><img src="img/mk/turn/turn3.webp" alt="" loading="lazy"><img src="img/mk/turn/turn4.webp" alt="" loading="lazy"><img src="img/mk/turn/turn5.webp" alt="" loading="lazy">
+            </div>
+            <p class="mk-turn-k">il tourne quand vous faites défiler</p>
           </div>
         </div>
       </div>
@@ -151,12 +161,14 @@
           <h3>Quatre versions en un&nbsp;mois.</h3>
           <p>Le 16&nbsp;novembre arrive le site classique, à côté du film. Le 9&nbsp;décembre, deux refontes le même jour&#8239;: la V2 en papier déchiré et vert sapin, puis la V3 en carnet de route kraft, où les croquis deviennent des photos. Le concept B du 1<sup>er</sup>&nbsp;octobre, enfin réalisé.</p>
           <p>La V4 arrive le 18&nbsp;décembre&#8239;: l’accueil cinéma que vous venez de traverser, avec mes projets «&#8239;à l’affiche&#8239;». Le film est refait dans la foulée, avec onze plans vidéo animés avec&nbsp;Kling.</p>
-          <div class="mk-figs four">
-            <figure class="bx-sheet" style="--r:-.6deg"><img src="img/mk/v1.webp" alt="Site V1 : fond clair, grand titre et le personnage à côté d’un cadre" loading="lazy"><figcaption>V1, 16 novembre</figcaption></figure>
-            <figure class="bx-sheet" style="--r:.5deg"><img src="img/mk/v2.webp" alt="Site V2 : montagnes et sapins en papier déchiré, soleil doré" loading="lazy"><figcaption>V2, 9 décembre</figcaption></figure>
-            <figure class="bx-sheet" style="--r:-.4deg"><img src="img/mk/v3.webp" alt="Site V3 : fond kraft, croquis de montagnes et petit van" loading="lazy"><figcaption>V3, 9 décembre</figcaption></figure>
-            <figure class="bx-sheet" style="--r:.7deg"><img src="img/mk/v-auj.webp" alt="Site V4 : le personnage dans un stade au coucher du soleil" loading="lazy"><figcaption>V4, 18 décembre</figcaption></figure>
-          </div>
+        </div>
+      </div>
+      <div class="mk-deck" id="mk-deck">
+        <div class="mk-deck-in">
+          <figure style="--r:-1.6deg"><img src="img/mk/v1.webp" alt="Site V1 : fond clair, grand titre et le personnage à côté d’un cadre" loading="lazy"><figcaption><b>V1</b>16 novembre</figcaption></figure>
+          <figure style="--r:1.2deg"><img src="img/mk/v2.webp" alt="Site V2 : montagnes et sapins en papier déchiré, soleil doré" loading="lazy"><figcaption><b>V2</b>9 décembre</figcaption></figure>
+          <figure style="--r:-.8deg"><img src="img/mk/v3.webp" alt="Site V3 : fond kraft, croquis de montagnes et petit van" loading="lazy"><figcaption><b>V3</b>9 décembre</figcaption></figure>
+          <figure style="--r:.6deg"><img src="img/mk/v-auj.webp" alt="Site V4 : le personnage dans un stade au coucher du soleil" loading="lazy"><figcaption><b>V4</b>18 décembre</figcaption></figure>
         </div>
       </div>
 
@@ -182,70 +194,184 @@
     </div>
     <nav class="wrap pnav" aria-label="Après le making-of"><a href="#" data-goto="contact"><span>Retour</span><b>Au site</b></a><a href="film/index.html" data-film><span>La version film</span><b>Hors champ</b></a></nav>
   </section>
+
+  <!-- visite d'une ancienne version, en grand -->
+  <div class="mk-visitbox" id="mk-visitbox" hidden role="dialog" aria-modal="true" aria-label="Ancienne version du site">
+    <div class="mk-visitbar"><span class="mk-visitname"></span><span class="mk-visithint">faites défiler, c’est la vraie page</span><button type="button" class="mk-close">Fermer</button></div>
+    <div class="mk-visitframe"></div>
+  </div>
+  <div class="mk-lb" id="mk-lb" hidden role="dialog" aria-modal="true" aria-label="Image en grand"><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="mk-close">Fermer</button></div>
 </article>
 
 <script>
 addEventListener('DOMContentLoaded', () => {
-  const root = document.getElementById('mk-reel'); if (!root) return;
+  const page = document.getElementById('p-making-of'); if (!page) return;
   const nb = '\u202f';
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (RM) page.classList.add('mk-static');
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+  /* ---------- la frise ---------- */
   const V = [
-    { k: 'canva-route', d: 'Les débuts', n: 'La maquette Canva', u: 'canva.com', t: 'Un faux bureau d’ordinateur, puis une route de montagne et des boutons en verre. Cette route va me suivre pendant des semaines.' },
-    { k: 'framer', d: 'Août 2026', n: 'Framer', u: 'framer.com', t: 'Mes quatre couleurs, une seule police, du grain et des bandes noires de cinéma. Cette version est restée dans mon compte Framer' + nb + ': voici sa direction artistique.' },
-    { k: 'cinema-ouverture', d: '27 septembre', n: 'Le prototype cinéma', u: 'prototype 1', t: 'Mon premier site en code' + nb + ': des fonds animés, un timecode de caméra, trois chapitres.' },
-    { k: 'maison-foret', d: '3 octobre', n: 'La Maison', u: 'prototype 2', t: 'Une maison d’architecte au fond d’une forêt, qu’on visite pièce par pièce.' },
-    { k: 'cap-carte', d: '3 octobre', n: 'Cap Frise', u: 'prototype 3', t: 'Une carte marine où chaque projet est une escale, jusqu’à la bouteille à la mer.' },
-    { k: 'montage-titre', d: '5 octobre', n: 'Montage final', u: 'prototype 4', t: 'Le portfolio déguisé en logiciel de montage' + nb + ': mes projets sont des rushes.' },
-    { k: 'v1', d: '16 novembre', n: 'Le site, V1', u: 'version 1', t: 'Le premier vrai site' + nb + ': clair, sobre, et mon personnage à côté du cadre, toujours un peu hors champ.' },
-    { k: 'v2', d: '9 décembre', n: 'La V2', u: 'version 2', t: 'Papier déchiré et vert sapin' + nb + ': la forêt revient, découpée à la main.' },
-    { k: 'v3', d: '9 décembre', n: 'La V3', u: 'version 3', t: 'Un carnet de route en kraft, des croquis qui deviennent des photos, et un van qui suit la lecture.' },
-    { k: 'v-auj', d: '18 décembre', n: 'La V4, celle-ci', u: 'version 4', t: 'Le cinéma' + nb + ': une grande image, mes projets «' + nb + 'à l’affiche' + nb + '», et le film à part entière.' }
+    { d: 'Les débuts', n: 'La maquette Canva', u: 'canva.com', poster: 'canva/10', seq: 12, t: 'Un faux bureau d’ordinateur, une route de montagne, des pilules de verre. Mes épingles Pinterest, passées à ma sauce.' },
+    { d: 'Août 2026', n: 'Framer', u: 'framer.com', poster: 'framer-hero', long: 'framer-long', t: 'Mes quatre couleurs, une seule police, la route en parallaxe et des bandes noires de cinéma. La page s’arrêtait à l’accueil et au «' + nb + 'À propos' + nb + '».' },
+    { d: '27 septembre', n: 'Le prototype cinéma', u: 'prototype 1', poster: 'cinema-ouverture', src: 'old/cinema/index.html', t: 'Mon premier site en code' + nb + ': des fonds animés, un timecode de caméra, trois chapitres.' },
+    { d: '3 octobre', n: 'La Maison', u: 'prototype 2', poster: 'maison-foret', src: 'old/maison/index.html', t: 'Une maison d’architecte au fond d’une forêt, en 3D, qu’on visite pièce par pièce.' },
+    { d: '3 octobre', n: 'Cap Frise', u: 'prototype 3', poster: 'cap-carte', src: 'old/capfrise/index.html', t: 'Une carte marine où chaque projet est une escale, jusqu’à la bouteille à la mer.' },
+    { d: '5 octobre', n: 'Montage final', u: 'prototype 4', poster: 'montage-titre', src: 'old/montage/index.html', t: 'Le portfolio déguisé en logiciel de montage' + nb + ': mes projets sont des rushes.' },
+    { d: '16 novembre', n: 'Le site, V1', u: 'version 1', poster: 'v1', src: 'old/v1/index.html', t: 'Le premier vrai site' + nb + ': clair, sobre, et mon personnage à côté du cadre, toujours un peu hors champ.' },
+    { d: '9 décembre', n: 'La V2', u: 'version 2', poster: 'v2', src: 'old/v2/index.html', t: 'Papier déchiré et vert sapin' + nb + ': la forêt revient, découpée à la main.' },
+    { d: '9 décembre', n: 'La V3', u: 'version 3', poster: 'v3', src: 'old/v3/index.html', t: 'Un carnet de route en kraft, des croquis qui deviennent des photos, et un van qui suit la lecture.' },
+    { d: '18 décembre', n: 'La V4', u: 'version 4', poster: 'v-auj', src: 'old/v4/index.html', t: 'Le cinéma' + nb + ': une grande image, mes projets «' + nb + 'à l’affiche' + nb + '», et le film à part entière. C’est la base de ce que vous lisez.' }
   ];
-  const view = root.querySelector('.mk-view'), framer = root.querySelector('.mk-framer');
-  const ticks = root.querySelector('.mk-ticks');
-  const info = root.querySelector('.mk-info'), url = root.querySelector('.mk-url');
-  const els = V.map(v => {
-    if (v.k === 'framer') return framer;
-    const im = document.createElement('img'); im.src = 'img/mk/' + v.k + '.webp'; im.alt = v.n + ', ' + v.d; im.loading = 'lazy'; im.decoding = 'async';
-    view.appendChild(im); return im;
+  const N = V.length;
+  const run = document.getElementById('mk-reel');
+  const view = run.querySelector('.mk-view'), ticks = run.querySelector('.mk-ticks');
+  const info = run.querySelector('.mk-info'), url = run.querySelector('.mk-url'), sb = run.querySelector('.mk-sb i');
+  const fill = run.querySelector('.mk-track i'), live = run.querySelector('.mk-live'), visit = run.querySelector('.mk-visit');
+  const slots = V.map((v, i) => {
+    const s = document.createElement('div'); s.className = 'mk-slot';
+    const im = document.createElement('img'); im.className = 'mk-poster'; im.src = 'img/mk/' + v.poster + '.webp'; im.alt = v.n + ', ' + v.d; im.loading = i < 2 ? 'eager' : 'lazy'; im.decoding = 'async';
+    s.appendChild(im);
+    if (v.seq) { v.frames = []; for (let f = 1; f <= v.seq; f++) { const fi = document.createElement('img'); fi.className = 'mk-seq'; fi.alt = ''; fi.dataset.src = 'img/mk/canva/' + String(f).padStart(2, '0') + '.webp'; s.appendChild(fi); v.frames.push(fi); } }
+    if (v.long) { const li = document.createElement('img'); li.className = 'mk-long'; li.alt = ''; li.dataset.src = 'img/mk/' + v.long + '.webp'; s.appendChild(li); v.longEl = li; }
+    view.appendChild(s); v.slot = s; return s;
   });
   V.forEach((v, i) => {
     const li = document.createElement('li');
-    li.innerHTML = `<button type="button" tabindex="-1"><span>${v.d}</span><b>${v.n}</b></button>`;
-    li.firstChild.addEventListener('click', () => set(i, true));
+    li.innerHTML = `<button type="button"><span>${v.d}</span><b>${v.n}</b></button>`;
+    li.firstChild.addEventListener('click', () => goTo(i));
     ticks.appendChild(li);
   });
   const bts = [...ticks.querySelectorAll('button')];
-  let cur = -1;
-  function set(i, focus) {
-    i = Math.max(0, Math.min(V.length - 1, i));
+  ticks.addEventListener('keydown', e => {
+    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (d) { e.preventDefault(); const j = clamp(cur + d, 0, N - 1); goTo(j); bts[j].focus({ preventScroll: true }); }
+  });
+  const runLen = () => Math.max(0, run.offsetHeight - innerHeight);
+  function goTo(i) {
+    if (RM || !runLen()) { setIdx(i, 0); return; }
+    const top = run.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: top + (i + .08) / N * runLen(), behavior: 'smooth' });
+  }
+  // les anciennes versions tournent dans des iframes : une active, la suivante préchargée
+  const frames = new Map();
+  function ensureFrame(i) {
+    const v = V[i]; if (!v || !v.src || frames.has(i)) return;
+    const f = document.createElement('iframe'); f.className = 'mk-live-frame'; f.title = v.n + ' (ancienne version)'; f.setAttribute('tabindex', '-1'); f.setAttribute('aria-hidden', 'true');
+    v.ready = false;
+    f.addEventListener('load', () => { setTimeout(() => { if (!frames.has(i)) return; v.ready = true; v.slot.classList.add('live'); applyScroll(i); }, 900); });
+    f.src = v.src; v.slot.appendChild(f); frames.set(i, f);
+  }
+  function dropFar(i) { frames.forEach((f, j) => { if (Math.abs(j - i) > 1) { f.remove(); frames.delete(j); V[j].ready = false; V[j].slot.classList.remove('live'); } }); }
+  function loadMedia(i) { const v = V[i]; if (!v) return; (v.frames || []).concat(v.longEl ? [v.longEl] : []).forEach(e => { if (!e.getAttribute('src')) { e.addEventListener('load', () => applyScroll(i), { once: true }); e.src = e.dataset.src; } }); }
+  let cur = -1, local = 0;
+  function setIdx(i, u) {
     if (i !== cur) {
       cur = i;
-      els.forEach((e, j) => e.classList.toggle('on', j === i));
-      bts.forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.toggle('past', j < i); b.tabIndex = j === i ? 0 : -1; if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      slots.forEach((s, j) => s.classList.toggle('on', j === i));
+      bts.forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.toggle('past', j < i); if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
       url.textContent = V[i].u;
       info.querySelector('.mk-date').textContent = V[i].d;
       info.querySelector('h3').textContent = V[i].n;
       info.querySelector('.mk-txt').textContent = V[i].t;
+      live.textContent = V[i].src ? 'en direct' : V[i].seq ? 'diaporama Canva' : 'capture Framer';
+      visit.hidden = !V[i].src;
       if (window.frTypo) window.frTypo(info);
+      ensureFrame(i); ensureFrame(i + 1); loadMedia(i); loadMedia(i + 1); dropFar(i);
       const b = bts[i];
       if (ticks.scrollWidth > ticks.clientWidth + 2) ticks.scrollTo({ left: b.parentElement.offsetLeft - ticks.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' });
     }
-    if (focus) bts[i].focus({ preventScroll: true });
+    local = u; applyScroll(i);
   }
-  ticks.addEventListener('keydown', e => {
-    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    if (d) { e.preventDefault(); set(cur + d, true); }
-    else if (e.key === 'Home') { e.preventDefault(); set(0, true); }
-    else if (e.key === 'End') { e.preventDefault(); set(V.length - 1, true); }
+  function applyScroll(i) {
+    if (i !== cur) return;
+    const v = V[i], s = ease(clamp((local - .1) / .8));
+    sb.style.transform = `translateY(${(s * 300).toFixed(1)}%)`;
+    if (v.seq) { const k = Math.min(v.seq - 1, Math.floor(clamp(local / .92) * v.seq)); v.frames.forEach((f, j) => f.classList.toggle('on', j === k && f.complete && f.naturalWidth > 0)); }
+    if (v.longEl && v.longEl.naturalHeight) { const vh = v.slot.clientHeight, h = v.longEl.clientHeight; v.longEl.style.transform = `translateY(${(-s * Math.max(0, h - vh)).toFixed(1)}px)`; v.longEl.classList.add('on'); }
+    const f = frames.get(i);
+    if (f && v.ready) { try { const w = f.contentWindow, d = w.document.documentElement; const max = d.scrollHeight - w.innerHeight; if (max > 0) w.scrollTo(0, Math.round(s * max)); } catch (e) {} }
+  }
+  // l'iframe garde une fenêtre de 1440 × 900 : on la met à l'échelle de l'écran
+  const fit = () => view.style.setProperty('--k', (view.clientWidth / 1440).toFixed(4));
+  new ResizeObserver(fit).observe(view); fit();
+
+  /* ---------- visiter une version, en grand ---------- */
+  const box = document.getElementById('mk-visitbox'), boxFrame = box.querySelector('.mk-visitframe');
+  visit.addEventListener('click', () => {
+    const v = V[cur]; if (!v || !v.src) return;
+    box.querySelector('.mk-visitname').textContent = v.n + ', ' + v.d;
+    boxFrame.innerHTML = ''; const f = document.createElement('iframe'); f.src = v.src; f.title = v.n; boxFrame.appendChild(f);
+    box.hidden = false; document.documentElement.classList.add('mk-lock'); box.querySelector('.mk-close').focus();
   });
-  // glisser le doigt ou la souris le long des dates
-  let drag = false;
-  const at = x => { const r = ticks.getBoundingClientRect(); const li = [...ticks.children].find(l => { const q = l.getBoundingClientRect(); return x >= q.left && x < q.right; }); return li ? [...ticks.children].indexOf(li) : (x < r.left ? 0 : V.length - 1); };
-  ticks.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && ticks.scrollWidth > ticks.clientWidth + 2) return; drag = true; set(at(e.clientX)); });
-  addEventListener('pointermove', e => { if (drag) set(at(e.clientX)); });
-  addEventListener('pointerup', () => { drag = false; });
-  // préchargement des captures quand la section approche
-  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { els.forEach(e => { if (e.tagName === 'IMG') e.loading = 'eager'; }); o.disconnect(); } }, { rootMargin: '600px' }).observe(root);
-  set(0);
+  const closeBox = () => { box.hidden = true; boxFrame.innerHTML = ''; document.documentElement.classList.remove('mk-lock'); visit.focus({ preventScroll: true }); };
+  box.querySelector('.mk-close').addEventListener('click', closeBox);
+
+  /* ---------- images en grand ---------- */
+  const lb = document.getElementById('mk-lb');
+  page.querySelectorAll('.mk-zoom img:not(.tape), .mk-uni-img img, .mk-deck img, .mk-logos img').forEach(im => {
+    im.tabIndex = 0; im.setAttribute('role', 'button'); im.setAttribute('aria-label', 'Voir en grand : ' + im.alt);
+    const open = () => { const L = lb.querySelector('img'); L.src = im.currentSrc || im.src; L.alt = im.alt; const c = im.closest('figure')?.querySelector('figcaption'); lb.querySelector('figcaption').textContent = c ? c.textContent : im.alt; lb.hidden = false; document.documentElement.classList.add('mk-lock'); lb.querySelector('.mk-close').focus(); };
+    im.addEventListener('click', open); im.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+  const closeLb = () => { lb.hidden = true; document.documentElement.classList.remove('mk-lock'); };
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.mk-close')) closeLb(); });
+  addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!lb.hidden) closeLb(); if (!box.hidden) closeBox(); });
+
+  /* ---------- le reste, au scroll ---------- */
+  const deal = document.getElementById('mk-deal'), cards = [...deal.querySelectorAll('figure')];
+  function layoutDeal() { // écart entre la place finale de chaque planche et le centre de la table
+    const g = deal.querySelector('.mk-logos');
+    cards.forEach(c => { c.style.transform = 'none'; });
+    const gr = g.getBoundingClientRect();
+    cards.forEach(c => { const r = c.getBoundingClientRect(); c.style.setProperty('--dx', (gr.left + gr.width / 2 - (r.left + r.width / 2)).toFixed(0) + 'px'); c.style.setProperty('--dy', (gr.top + gr.height / 2 - (r.top + r.height / 2)).toFixed(0) + 'px'); });
+    cards.forEach(c => { c.style.transform = ''; });
+  }
+  const hrun = document.getElementById('mk-hrun'), hrow = hrun.querySelector('.mk-hrow');
+  const deck = document.getElementById('mk-deck'), deckCards = [...deck.querySelectorAll('figure')];
+  const turn = document.getElementById('mk-turn'), turnImgs = [...turn.querySelectorAll('img')];
+  const story = page.querySelector('.mk-story'), rail = page.querySelector('.mk-rail i'), whens = [...page.querySelectorAll('.mk-when')];
+  const pars = [...page.querySelectorAll('[data-par]')];
+  const prog = el => { const r = el.getBoundingClientRect(); const len = el.offsetHeight - innerHeight; return len > 0 ? clamp(-r.top / len) : (r.top < innerHeight * .5 ? 1 : 0); };
+  const hDist = () => Math.max(0, hrow.scrollWidth - innerWidth);
+  function size() {
+    if (!RM) hrun.style.height = (hDist() + innerHeight * 1.15) + 'px';
+    layoutDeal();
+  }
+  let ticking = false, lastTurn = -1;
+  function frame() {
+    ticking = false;
+    if (page.hidden) return;
+    const H = innerHeight;
+    if (!RM) {
+      const p = prog(run), x = p * N * .9999, i = Math.min(N - 1, Math.floor(x));
+      fill.style.transform = `scaleX(${p.toFixed(4)})`;
+      setIdx(i, x - i);
+    }
+    const dp = RM ? 1 : prog(deal);
+    deal.style.setProperty('--k', ease(clamp(dp / .55)).toFixed(3));
+    deal.style.setProperty('--f', ease(clamp((dp - .62) / .3)).toFixed(3));
+    if (!RM) hrow.style.transform = `translate3d(${(-prog(hrun) * hDist()).toFixed(1)}px,0,0)`;
+    const kp = RM ? 1 : prog(deck);
+    deckCards.forEach((c, j) => { const t = j === 0 ? 1 : clamp(kp * (deckCards.length - .4) - (j - 1) * .95); c.style.setProperty('--t', ease(t).toFixed(3)); });
+    const tr = turn.getBoundingClientRect();
+    if (tr.bottom > 0 && tr.top < H) { const k = ((Math.floor((H - tr.top) / 70) % 6) + 6) % 6; if (k !== lastTurn) { lastTurn = k; turnImgs.forEach((m, j) => m.classList.toggle('on', j === k)); } }
+    const sr = story.getBoundingClientRect(); rail.style.transform = `scaleY(${clamp((H * .55 - sr.top) / sr.height).toFixed(4)})`;
+    whens.forEach(w => w.classList.toggle('lit', w.getBoundingClientRect().top < H * .55));
+    if (!RM) pars.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < -100 || r.top > H + 100) return; el.style.setProperty('--py', ((r.top + r.height / 2 - H / 2) * -(+el.dataset.par)).toFixed(1) + 'px'); });
+  }
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', () => { if (!page.hidden) { size(); req(); } });
+  addEventListener('load', () => { if (!page.hidden) { size(); req(); } });
+  // la page s'ouvre et se ferme par le routeur : on se recale à chaque fois
+  new MutationObserver(() => {
+    if (!page.hidden) requestAnimationFrame(() => { size(); req(); });
+    else { frames.forEach(f => f.remove()); frames.clear(); V.forEach(v => { v.ready = false; v.slot.classList.remove('live'); }); cur = -1; }
+  }).observe(page, { attributes: true, attributeFilter: ['hidden'] });
+  if (RM) setIdx(0, 0);
+  if (!page.hidden) { size(); req(); }
 });
 </script>

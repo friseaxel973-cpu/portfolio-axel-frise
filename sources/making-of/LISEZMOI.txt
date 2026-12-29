@@ -5,3 +5,7 @@ Making-of du portfolio (page #making-of du site, scène « Making-of » du film)
 - canva/ : la première maquette Canva (PDF + pages)
 - hors-champ-v1/ : images de la première version du film (13/11) et planche du personnage
 Sources non récupérables d'ici : Framer (connexion requise), Pinterest (lecture bloquée). Pas de trace des planches Firefly rejetées.
+Ajouts du 29/12 (après-midi) :
+- framer/ : captures du projet Framer « Fuzzy Star » (accueil + À propos), prises dans l'éditeur via Chrome
+- pinterest/ : captures de la recherche « portfolio » dans les épingles enregistrées
+- old/ (à la racine du site) : les anciennes versions jouables dans la frise du making-of (CDN et polices rapatriés en local, intitulé de poste corrigé)
