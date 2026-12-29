@@ -6,6 +6,7 @@
 <title>Axel Frise · Portfolio</title>
 <meta name="description" content="Portfolio d’Axel Frise, étudiant en BTS Communication et alternant au service communication de la Ville de Creil.">
 <style>
+@font-face{font-family:Mukta;src:url(fonts/mukta-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:U;src:url(fonts/unbounded-latin-900-normal.woff2) format('woff2');font-weight:900;font-display:swap}
 @font-face{font-family:U;src:url(fonts/unbounded-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:F;src:url(fonts/funnel-display-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
@@ -942,50 +943,72 @@ b,strong,blockquote{text-wrap:balance}
   </section>
 
   <!-- COULISSES -->
-  <section class="pad coulisses" id="coulisses">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>L’IA, je m’en sers comme d’un&nbsp;outil.</h2>
-        <p>On me demandera forcément comment j’utilise l’intelligence artificielle. Le plus simple, c’est de démonter deux de mes affiches, calque par calque&#8239;: ce que l’IA a généré, ce qui est réel, et ce que j’ai&nbsp;décidé.</p>
-      </div>
-      <div class="dm" id="demonte">
-        <div class="dm-head">
-          <p class="dm-k">mise en situation</p>
-          <h3>Qui a fait quoi&#8239;? Démontez l’affiche.</h3>
-          <div class="dm-tabs" role="tablist" aria-label="Les créations"></div>
-        </div>
-        <div class="dm-body">
-          <figure class="dm-fig"><img alt=""><svg class="dm-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="dm-mask"><rect width="100" height="100" fill="white"/><g class="dm-holes"></g></mask></defs><rect class="dm-dim" width="100" height="100" mask="url(#dm-mask)"/><g class="dm-outlines"></g></svg></figure>
-          <div class="dm-side">
-            <div class="dm-filters" role="group" aria-label="Afficher">
-              <button type="button" data-f="ia"><i></i>Ce que l’IA a généré</button>
-              <button type="button" data-f="reel"><i></i>Ce qui est réel</button>
-              <button type="button" data-f="moi"><i></i>Ce que j’ai décidé</button>
-            </div>
-            <ol class="dm-list"></ol>
+  <section class="coulisses" id="coulisses">
+      <div class="pad lt-intro">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>L’IA, je m’en sers comme d’un&nbsp;outil.</h2>
+            <p>On me demandera forcément comment j’utilise l’intelligence artificielle. Le plus simple, c’est de poser une de mes affiches sur la table lumineuse et de la démonter, calque par calque&#8239;: ce que l’IA a généré, ce qui est réel, et ce que j’ai&nbsp;décidé.</p>
           </div>
         </div>
       </div>
-      <div class="who">
-        <div><h4>Ce que je décide</h4><ul><li>L’idée, le scénario et la direction artistique</li><li>Les cadrages et le choix des images</li><li>Ce qui est gardé, corrigé ou jeté</li><li>Les textes et ce qui est montré</li></ul></div>
-        <div><h4>Ce que l’IA produit</h4><ul><li>Des propositions d’images et des variantes</li><li>L’animation des décors</li><li>Du code, que je teste et fais corriger</li><li>Des pistes, jamais une version finale</li></ul></div>
-        <div><h4>Ce que je ne lui confie pas</h4><ul><li>Les visages de vraies personnes</li><li>Les chiffres et les faits, toujours vérifiés</li><li>La validation finale d’un support</li><li>Mes supports réels, qui restent tels quels</li></ul></div>
+
+      <div class="lt" id="demonte">
+        <div class="lt-stick">
+          <div class="wrap lt-grid">
+            <div class="lt-table" aria-hidden="true">
+              <div class="lt-light"></div>
+              <div class="lt-stack">
+                <div class="lt-sheet s-ia" data-l="1"><img src="img/ecole/affiches/rb-ia.webp" alt=""><span class="lt-tape">IA</span></div>
+                <div class="lt-sheet s-reel" data-l="2"><img src="img/ecole/affiches/rb-reel.webp" alt=""><span class="lt-tape">réel</span></div>
+                <div class="lt-sheet s-moi" data-l="3">
+                  <svg class="lt-guides" viewBox="0 0 100 141.4" preserveAspectRatio="none"><path d="M50 4v133.4M8 0v141.4M92 0v141.4M8 96.4h84M8 103.3h84"/></svg>
+                  <p class="lt-txt">9 concurrents sur 10 nous copient.<br>Le 10e est en train d’y réfléchir.</p>
+                  <span class="lt-tape">moi</span>
+                </div>
+              </div>
+            </div>
+            <div class="lt-notes">
+              <p class="lt-k">sur la table lumineuse</p>
+              <h3>Démontez l’affiche.</h3>
+              <p class="lt-sub">Affiche Red Bull, un discours argumentatif demandé en cours.</p>
+              <ol class="lt-steps">
+                <li data-s="0"><button type="button"><span>l’affiche finie</span><b>Telle qu’elle a été rendue.</b><em>Faites défiler&#8239;: elle va se séparer en trois calques.</em></button></li>
+                <li data-s="1"><button type="button"><span>calque 1 · ce que l’IA a généré</span><b>La scène.</b><em>La canette sous la pluie, le sol mouillé et la lumière&#8239;: une image générée en plusieurs variantes, dont je n’ai gardé qu’une. L’image d’origine montrait des canettes concurrentes grises, que j’ai fait effacer.</em></button></li>
+                <li data-s="2"><button type="button"><span>calque 2 · ce qui est réel</span><b>La canette et le logo.</b><em>Les vraies images de la marque, détourées et posées sur la scène. Rien n’est réinventé sur le produit.</em></button></li>
+                <li data-s="3"><button type="button"><span>calque 3 · ce que j’ai décidé</span><b>L’accroche et la mise en page.</b><em>«&#8239;9 concurrents sur 10 nous copient. Le 10e est en train d’y réfléchir.&#8239;» Une police choisie en comparant une dizaine de candidates avec celle de la marque, et une composition centrée, très sobre, comme ses vraies publicités.</em></button></li>
+                <li data-s="4"><button type="button"><span>remis ensemble</span><b>Trois calques, une affiche.</b><em>L’IA fournit le décor. Le produit est réel, le message et la mise en page sont les miens.</em></button></li>
+              </ol>
+            </div>
+          </div>
+        </div>
       </div>
-      <table class="toolsai">
-        <thead><tr><th>Outil</th><th>À quoi il me sert</th><th>Où on le voit</th></tr></thead>
-        <tbody>
-          <tr><td>Adobe Firefly</td><td>Générer ou retoucher des éléments d’image, que je détoure et intègre ensuite dans mes compositions.</td><td>Le personnage, certaines illustrations des affiches rétro</td></tr>
-          <tr><td>Kling</td><td>Animer des images fixes en courts plans vidéo.</td><td>Les scènes du film Hors champ</td></tr>
-          <tr><td>Claude</td><td>Coder le site et le film, m’aider à structurer et à relire. Pour NEXT PLAY, le montage est fait avec lui, à partir de mon script et de ma voix.</td><td>Ce site, le film, les épisodes NEXT PLAY</td></tr>
-        </tbody>
-      </table>
-      <p class="todo" style="margin-top:14px">texte à relire ensemble avant publication</p>
-      <div class="rule">
-        <img src="img/nz/clouds.webp" alt="Mer de nuages au coucher du soleil, en Nouvelle-Zélande" loading="lazy">
-        <blockquote>Une image générée n’est qu’un brouillon. Le travail commence&nbsp;après.<small>ma règle</small></blockquote>
+
+      <div class="pad lt-after">
+        <div class="wrap">
+          <div class="lt-pins">
+            <figure class="bx-sheet lt-pin" style="--r:-1.4deg"><img class="tape" src="img/paper/tape0.webp" alt="" style="left:38%;top:-16px;transform:rotate(3deg)"><p class="lt-pin-k">ce que je décide</p><ul><li>L’idée, le scénario et la direction artistique</li><li>Les cadrages et le choix des images</li><li>Ce qui est gardé, corrigé ou jeté</li><li>Les textes et ce qui est montré</li></ul></figure>
+            <figure class="bx-sheet lt-pin" style="--r:.9deg"><img class="tape" src="img/paper/tape1.webp" alt="" style="left:30%;top:-14px;transform:rotate(-4deg)"><p class="lt-pin-k">ce que l’IA produit</p><ul><li>Des propositions d’images et des variantes</li><li>L’animation des décors</li><li>Du code, que je teste et fais corriger</li><li>Des pistes, jamais une version finale</li></ul></figure>
+            <figure class="bx-sheet lt-pin" style="--r:-.6deg"><img class="tape" src="img/paper/tape0.webp" alt="" style="left:44%;top:-16px;transform:rotate(-2deg)"><p class="lt-pin-k">ce que je ne lui confie pas</p><ul><li>Les visages de vraies personnes</li><li>Les chiffres et les faits, toujours vérifiés</li><li>La validation finale d’un support</li><li>Mes supports réels, qui restent tels quels</li></ul></figure>
+          </div>
+
+          <div class="lt-credits">
+            <p class="lt-credits-k">générique</p>
+            <dl>
+              <div><dt>idée, direction artistique et choix finaux</dt><dd><b>Axel Frise</b></dd></div>
+              <div><dt>génère ou retouche des éléments d’image, que je détoure et intègre ensuite dans mes compositions</dt><dd><b>Adobe Firefly</b><span>le personnage, certaines illustrations des affiches rétro</span></dd></div>
+              <div><dt>anime des images fixes en courts plans vidéo</dt><dd><b>Kling</b><span>les scènes du film Hors champ</span></dd></div>
+              <div><dt>code le site et le film, m’aide à structurer et à relire&#8239;; pour NEXT PLAY, le montage est fait avec lui, à partir de mon script et de ma voix</dt><dd><b>Claude</b><span>ce site, le film, les épisodes NEXT PLAY</span></dd></div>
+            </dl>
+          </div>
+
+          <div class="rule">
+            <img src="img/nz/clouds.webp" alt="Mer de nuages au coucher du soleil, en Nouvelle-Zélande" loading="lazy">
+            <blockquote>Une image générée n’est qu’un brouillon. Le travail commence&nbsp;après.<small>ma règle</small></blockquote>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
   <!-- CONTACT -->
   <section class="pad contact" id="contact">
@@ -1425,57 +1448,50 @@ b,strong,blockquote{text-wrap:balance}
 
 
 
+
 <script>
-(() => {
-  const root = document.getElementById('demonte'); if (!root) return;
-  const T = { ia: 'IA', reel: 'Réel', moi: 'Moi' };
-  const P = [
-    { id: 'rb', tab: 'Red Bull, discours argumentatif', img: 'img/ecole/affiches/red-bull.webp', alt: 'Affiche Red Bull : une canette Winter Edition sous la pluie, « 9 concurrents sur 10 nous copient. Le 10e est en train d’y réfléchir. »',
-      L: [
-        { w: 'ia', b: 'La scène', t: 'La canette sous la pluie, le sol mouillé et la lumière&#8239;: une image générée en plusieurs variantes, dont je n’ai gardé qu’une.', r: [0, 0, 100, 66] },
-        { w: 'ia', b: 'Une retouche', t: 'L’image d’origine montrait des canettes concurrentes grises. Je les ai fait effacer pour ne garder que la nôtre.', r: [8, 50, 84, 16] },
-        { w: 'reel', b: 'La canette et le logo', t: 'Les vraies images de la marque, détourées et posées sur la scène. Rien n’est réinventé sur le produit.', r: [36, 14, 28, 49] },
-        { w: 'reel', b: '', t: '', r: [36, 82, 28, 11], hide: true },
-        { w: 'moi', b: 'L’accroche', t: '«&#8239;9 concurrents sur 10 nous copient. Le 10e est en train d’y réfléchir.&#8239;» Un discours argumentatif, comme le demandait l’exercice.', r: [16, 68, 68, 12] },
-        { w: 'moi', b: 'La typographie et la mise en page', t: 'Une police choisie en comparant une dizaine de candidates avec celle de la marque, et une composition centrée, très sobre, comme ses vraies publicités.', r: null }
-      ] },
-    { id: 'jp', tab: 'Ville de Creil, discours injonctif', img: 'img/ecole/affiches/jeparticipe.webp', alt: 'Affiche jeparticipe.creil.fr : la même rue abîmée puis réparée, de part et d’autre d’un curseur, « Signalez-le. On s’en occupe. »',
-      L: [
-        { w: 'ia', b: 'La rue, avant et après', t: 'Je n’avais pas de vraies photos de chantier pour l’exercice. Les deux images sont générées en modifiant une seule et même photo, pour garder exactement le même cadrage.', r: [0, 0, 100, 80] },
-        { w: 'moi', b: 'Le tri des propositions', t: 'J’ai refusé le premier résultat, un nid-de-poule en forme de cratère, pas crédible. J’ai demandé une usure plus réaliste, étalée sur toute la chaussée.', r: [0, 40, 50, 40] },
-        { w: 'moi', b: 'L’idée du curseur', t: 'Montrer la réparation comme sur un comparateur avant/après du web&#8239;: on comprend le service en un regard.', r: [35, 69, 30, 13] },
-        { w: 'moi', b: 'Le message et la cible', t: 'Un discours injonctif pour les habitants qui ne signalent pas, parce qu’ils pensent que ça ne sert à rien. La mise en page finale est faite avec Claude, à partir de ces choix.', r: [8, 4, 84, 28] },
-        { w: 'reel', b: 'La vraie plateforme', t: 'Le QR code mène vraiment à jeparticipe.creil.fr, et le logo est celui de la Ville.', r: [76, 82, 22, 17] }
-      ] }
-  ];
-  const tabs = root.querySelector('.dm-tabs'), img = root.querySelector('.dm-fig img'), holes = root.querySelector('.dm-holes'), outl = root.querySelector('.dm-outlines'), list = root.querySelector('.dm-list');
-  const filters = [...root.querySelectorAll('.dm-filters button')];
-  let cur = 0, filt = null, sel = null;
-  P.forEach((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = p.tab; b.addEventListener('click', () => load(i)); tabs.appendChild(b); });
-  const col = { ia: 'var(--ia)', reel: 'var(--reel)', moi: 'var(--moi)' };
-  function paint() {
-    const L = P[cur].L;
-    const on = L.map((l, k) => l.r && ((sel !== null && (k === sel || (L[sel].w === 'reel' && l.w === 'reel' && l.hide))) || (sel === null && filt && l.w === filt)));
-    holes.innerHTML = L.map((l, k) => on[k] ? '<rect x="' + l.r[0] + '" y="' + l.r[1] + '" width="' + l.r[2] + '" height="' + l.r[3] + '" rx="1" fill="black"/>' : '').join('');
-    outl.innerHTML = L.map((l, k) => l.r ? '<rect class="' + (on[k] ? 'on' : '') + '" x="' + l.r[0] + '" y="' + l.r[1] + '" width="' + l.r[2] + '" height="' + l.r[3] + '" rx="1" style="stroke:' + col[l.w] + '"/>' : '').join('');
-    root.classList.toggle('focus', on.some(Boolean));
-    root.classList.toggle('filt', !!filt && sel === null);
-    list.querySelectorAll('li').forEach((li) => { const k = +li.dataset.k; li.classList.toggle('match', P[cur].L[k].w === filt); li.querySelector('button').setAttribute('aria-pressed', String(k === sel)); });
-    filters.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === filt)));
+addEventListener('DOMContentLoaded', () => {
+  const run = document.getElementById('demonte'); if (!run) return;
+  const stack = run.querySelector('.lt-stack'), sheets = [...run.querySelectorAll('.lt-sheet')];
+  const steps = [...run.querySelectorAll('.lt-steps li')];
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  // découpage du scroll : affiche finie, séparation, trois calques, remise en place
+  const B = [0, .12, .32, .5, .68, .86, 1];
+  const stepOf = p => p < B[2] ? (p < B[1] + .1 ? 0 : 1) : p < B[3] ? 1 : p < B[4] ? 2 : p < B[5] ? 3 : 4;
+  const at = s => [.04, .4, .58, .76, .95][s];
+  let cur = -1;
+  function setStep(s) {
+    if (s === cur) return; cur = s;
+    steps.forEach((li, j) => li.classList.toggle('on', j === s));
+    sheets.forEach(sh => sh.classList.toggle('on', +sh.dataset.l === s));
+    stack.classList.toggle('dim', s >= 1 && s <= 3);
   }
-  function load(i) {
-    cur = i; filt = null; sel = null; const p = P[i];
-    tabs.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
-    img.src = p.img; img.alt = p.alt;
-    list.innerHTML = p.L.map((l, k) => l.hide ? '' : '<li class="' + l.w + '" data-k="' + k + '"><button type="button" aria-pressed="false"><span class="dmt">' + T[l.w] + '</span><b>' + l.b + '</b><span class="t">' + l.t + '</span></button></li>').join('');
-    paint();
+  function frame() {
+    ticking = false;
+    if (RM) { run.style.setProperty('--t', 1); run.style.setProperty('--e', 1); return; }
+    const r = run.getBoundingClientRect(), len = run.offsetHeight - innerHeight;
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = clamp(-r.top / len);
+    const open = p < B[5] ? ease(clamp((p - B[1]) / (B[2] - B[1] - .04))) : 1 - ease(clamp((p - B[5]) / (1 - B[5] - .04)));
+    run.style.setProperty('--t', open.toFixed(3));
+    run.style.setProperty('--e', open.toFixed(3));
+    const s = stepOf(p); setStep(s);
+    sheets.forEach(sh => sh.style.setProperty('--a', (+sh.dataset.l === s ? 1 : 0)));
   }
-  filters.forEach((b) => b.addEventListener('click', () => { filt = filt === b.dataset.f ? null : b.dataset.f; sel = null; paint(); }));
-  list.addEventListener('click', (e) => { const li = e.target.closest('li'); if (!li) return; const k = +li.dataset.k; sel = sel === k ? null : k; paint(); });
-  list.addEventListener('mouseover', (e) => { const li = e.target.closest('li'); if (!li || matchMedia('(hover: none)').matches) return; if (sel === null) { sel = +li.dataset.k; paint(); sel = null; } });
-  list.addEventListener('mouseleave', () => paint());
-  load(0);
-})();
+  let ticking = false;
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
+  steps.forEach((li, s) => li.querySelector('button').addEventListener('click', () => {
+    if (RM) { setStep(s); return; }
+    const top = run.getBoundingClientRect().top + scrollY, len = run.offsetHeight - innerHeight;
+    scrollTo({ top: top + at(s) * len, behavior: 'smooth' });
+  }));
+  if (RM) { setStep(0); steps.forEach(li => li.classList.add('on')); }
+  else setStep(0);
+  req();
+});
 </script>
 </body>
 </html>

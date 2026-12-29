@@ -6,6 +6,7 @@
 <title>Axel Frise · Portfolio</title>
 <meta name="description" content="Portfolio d’Axel Frise, étudiant en BTS Communication et alternant au service communication de la Ville de Creil.">
 <style>
+@font-face{font-family:Mukta;src:url(fonts/mukta-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:U;src:url(fonts/unbounded-latin-900-normal.woff2) format('woff2');font-weight:900;font-display:swap}
 @font-face{font-family:U;src:url(fonts/unbounded-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:F;src:url(fonts/funnel-display-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
@@ -1177,6 +1178,85 @@ html.mk-lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.mk-door.seen a,.mk-door.seen svg,.mk-door.seen path{animation:none}.mk-door.seen a{opacity:.9;text-shadow:0 0 10px rgba(233,162,59,.4)}}
 @keyframes mkdraw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
 
+/* ---------- l'IA : la table lumineuse ---------- */
+.lt-intro{padding-bottom:clamp(30px,4vw,50px)}
+.lt{position:relative;height:440vh;background:var(--night);color:var(--cream)}
+.lt-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;align-content:center;padding-top:var(--bar)}
+.lt-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:clamp(30px,5vw,80px);align-items:center}
+.lt-table{position:relative;height:min(74svh,760px);display:grid;place-items:center;perspective:1600px}
+.lt-light{position:absolute;inset:6% 4%;border-radius:14px;background:radial-gradient(70% 60% at 50% 50%,rgba(255,244,214,.20),rgba(255,244,214,.06) 55%,transparent 75%);box-shadow:inset 0 0 0 1px rgba(255,244,214,.10);opacity:calc(.35 + var(--t,0) * .65)}
+.lt-light::after{content:'';position:absolute;inset:0;border-radius:inherit;background-image:linear-gradient(rgba(255,244,214,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,244,214,.07) 1px,transparent 1px);background-size:32px 32px;opacity:var(--t,0)}
+.lt-stack{position:relative;height:min(64svh,640px);aspect-ratio:1131/1600;transform-style:preserve-3d;transform:rotateX(calc(var(--t,0) * 56deg)) rotateZ(calc(var(--t,0) * -34deg)) scale(calc(1 - var(--t,0) * .16));will-change:transform}
+.lt-sheet{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--e,0) * var(--z) + var(--a,0) * 70px));transition:opacity .35s var(--ease),filter .35s var(--ease)}
+.lt-sheet img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.s-ia{--z:0px}
+.s-ia img{box-shadow:0 calc(var(--t,0) * 40px) calc(20px + var(--t,0) * 50px) rgba(0,0,0,.55)}
+.s-reel{--z:130px}
+.s-moi{--z:260px}
+.lt-sheet::before{content:'';position:absolute;inset:0;border-radius:2px;background:rgba(255,248,230,calc(var(--e,0) * .05));box-shadow:inset 0 0 0 calc(var(--e,0) * 1.5px) rgba(255,248,230,.45);pointer-events:none}
+.s-ia::before{background:none}
+.lt-stack.dim .lt-sheet{opacity:.32;filter:saturate(.6)}
+.lt-stack.dim .lt-sheet.on{opacity:1;filter:none}
+.lt-tape{position:absolute;top:-14px;left:8%;padding:4px 14px 5px;background:rgba(242,233,206,.92);color:#2E3529;font-family:var(--hand);font-weight:700;font-size:20px;line-height:1;transform:rotate(-4deg) translateZ(1px);box-shadow:0 2px 6px rgba(0,0,0,.25);opacity:var(--e,0)}
+.s-reel .lt-tape{left:auto;right:10%;transform:rotate(3deg)}
+.s-moi .lt-tape{left:40%;transform:rotate(-2deg)}
+.lt-guides{position:absolute;inset:0;width:100%;height:100%;opacity:calc(var(--e,0) * .9)}
+.lt-guides path{fill:none;stroke:var(--gold);stroke-width:.25;stroke-dasharray:1.2 1.2;vector-effect:non-scaling-stroke}
+.lt-txt{position:absolute;left:0;right:0;top:68.1%;margin:0;text-align:center;color:#fff;font-family:Mukta,var(--f2);font-weight:500;font-size:calc(min(64svh,640px) * .03396);line-height:1.38;letter-spacing:0;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.lt-notes{min-width:0}
+.lt-k{margin:0 0 8px;font-family:var(--hand);font-weight:700;font-size:24px;color:var(--gold)}
+.lt-notes h3{font-size:clamp(34px,3.6vw,56px);margin-bottom:10px}
+.lt-sub{margin:0 0 26px;color:rgba(237,235,228,.7);font-size:15.5px}
+.lt-steps{list-style:none;padding:0;margin:0;display:grid;gap:4px;counter-reset:none}
+.lt-steps button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:10px 0 10px 18px;border-left:2px solid rgba(237,235,228,.16);transition:border-color .35s}
+.lt-steps button:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px}
+.lt-steps span{display:block;font-family:var(--hand);font-weight:700;font-size:19px;line-height:1.1;color:rgba(233,162,59,.6);transition:color .35s}
+.lt-steps b{display:block;font-family:var(--f1);font-weight:900;letter-spacing:-.03em;font-size:19px;line-height:1.15;margin-top:3px;opacity:.55;transition:opacity .35s}
+.lt-steps em{display:block;max-height:0;opacity:0;overflow:hidden;font-style:normal;font-size:15px;line-height:1.5;color:rgba(237,235,228,.82);transition:max-height .5s var(--ease),opacity .4s var(--ease),margin .5s var(--ease)}
+.lt-steps li.on button{border-left-color:var(--gold)}
+.lt-steps li.on span{color:var(--gold)}
+.lt-steps li.on b{opacity:1}
+.lt-steps li.on em{max-height:16em;opacity:1;margin-top:6px}
+.lt-after{padding-top:clamp(70px,8vw,110px)}
+.lt-pins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,40px);align-items:start}
+.lt-pin{margin:0;padding:30px 26px 26px!important}
+.lt-pin-k{margin:0 0 12px;font-family:var(--hand);font-weight:700;font-size:26px;line-height:1.05;color:#2F7C7F}
+.lt-pin ul{margin:0;padding-left:18px;font-size:15.5px;line-height:1.5;color:#2E3529}
+.lt-pin li{margin-bottom:6px}
+.lt-credits{margin-top:clamp(70px,8vw,110px);text-align:center}
+.lt-credits-k{margin:0 0 30px;font-family:var(--hand);font-weight:700;font-size:28px;color:var(--moss,#3D5C42)}
+.lt-credits dl{margin:0 auto;max-width:760px;display:grid;gap:clamp(26px,3vw,40px)}
+.lt-credits dt{font-size:14.5px;line-height:1.45;color:#5A6158;max-width:34em;margin:0 auto 8px;text-wrap:balance}
+.lt-credits dd{margin:0}
+.lt-credits dd b{display:block;font-family:var(--f1);font-weight:900;letter-spacing:-.04em;font-size:clamp(30px,3.6vw,52px);line-height:1;color:#16201A}
+.lt-credits dd span{display:block;margin-top:8px;font-family:var(--hand);font-weight:700;font-size:20px;color:var(--moss,#3D5C42)}
+.lt-credits dd span::before{content:'on le voit\00a0: ';opacity:.7}
+@media (max-width:860px){
+  .lt{height:460vh}
+  .lt-grid{grid-template-columns:1fr;gap:6px;align-content:start}
+  .lt-stick{align-content:start;padding-top:calc(var(--bar) + 6px)}
+  .lt-table{height:46svh}
+  .lt-stack{height:40svh}
+  .lt-txt{font-size:calc(40svh * .03396)}
+  .lt-tape{font-size:15px;top:-11px;padding:3px 10px 4px}
+  .s-reel{--z:70px}.s-moi{--z:140px}
+  .lt-stack{transform:translateY(calc(var(--t,0) * 4svh)) rotateX(calc(var(--t,0) * 56deg)) rotateZ(calc(var(--t,0) * -34deg)) scale(calc(1 - var(--t,0) * .26))}
+  .lt-k{font-size:19px;margin-bottom:2px}
+  .lt-notes h3{font-size:26px;margin-bottom:4px}
+  .lt-sub{display:none}
+  .lt-steps li:not(.on){display:none}
+  .lt-steps button{padding:4px 0 4px 12px}
+  .lt-steps em{font-size:14px;line-height:1.45}
+  .lt-pins{grid-template-columns:1fr}
+}
+@media (max-height:700px) and (min-width:861px){.lt-sub{display:none}.lt-steps em{font-size:14px}}
+@media (prefers-reduced-motion:reduce){
+  .lt{height:auto}
+  .lt-stick{position:relative;height:auto;padding:60px 0}
+  .lt-steps li em{max-height:none;opacity:1;margin-top:6px}
+  .lt-steps li b{opacity:1}
+}
+
 
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
@@ -1626,50 +1706,72 @@ html.mk-lock{overflow:hidden}
   </section>
 
   <!-- COULISSES -->
-  <section class="pad coulisses" id="coulisses">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>L’IA, je m’en sers comme d’un&nbsp;outil.</h2>
-        <p>On me demandera forcément comment j’utilise l’intelligence artificielle. Le plus simple, c’est de démonter deux de mes affiches, calque par calque&#8239;: ce que l’IA a généré, ce qui est réel, et ce que j’ai&nbsp;décidé.</p>
-      </div>
-      <div class="dm" id="demonte">
-        <div class="dm-head">
-          <p class="dm-k">mise en situation</p>
-          <h3>Qui a fait quoi&#8239;? Démontez l’affiche.</h3>
-          <div class="dm-tabs" role="tablist" aria-label="Les créations"></div>
-        </div>
-        <div class="dm-body">
-          <figure class="dm-fig"><img alt=""><svg class="dm-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="dm-mask"><rect width="100" height="100" fill="white"/><g class="dm-holes"></g></mask></defs><rect class="dm-dim" width="100" height="100" mask="url(#dm-mask)"/><g class="dm-outlines"></g></svg></figure>
-          <div class="dm-side">
-            <div class="dm-filters" role="group" aria-label="Afficher">
-              <button type="button" data-f="ia"><i></i>Ce que l’IA a généré</button>
-              <button type="button" data-f="reel"><i></i>Ce qui est réel</button>
-              <button type="button" data-f="moi"><i></i>Ce que j’ai décidé</button>
-            </div>
-            <ol class="dm-list"></ol>
+  <section class="coulisses" id="coulisses">
+      <div class="pad lt-intro">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>L’IA, je m’en sers comme d’un&nbsp;outil.</h2>
+            <p>On me demandera forcément comment j’utilise l’intelligence artificielle. Le plus simple, c’est de poser une de mes affiches sur la table lumineuse et de la démonter, calque par calque&#8239;: ce que l’IA a généré, ce qui est réel, et ce que j’ai&nbsp;décidé.</p>
           </div>
         </div>
       </div>
-      <div class="who">
-        <div><h4>Ce que je décide</h4><ul><li>L’idée, le scénario et la direction artistique</li><li>Les cadrages et le choix des images</li><li>Ce qui est gardé, corrigé ou jeté</li><li>Les textes et ce qui est montré</li></ul></div>
-        <div><h4>Ce que l’IA produit</h4><ul><li>Des propositions d’images et des variantes</li><li>L’animation des décors</li><li>Du code, que je teste et fais corriger</li><li>Des pistes, jamais une version finale</li></ul></div>
-        <div><h4>Ce que je ne lui confie pas</h4><ul><li>Les visages de vraies personnes</li><li>Les chiffres et les faits, toujours vérifiés</li><li>La validation finale d’un support</li><li>Mes supports réels, qui restent tels quels</li></ul></div>
+
+      <div class="lt" id="demonte">
+        <div class="lt-stick">
+          <div class="wrap lt-grid">
+            <div class="lt-table" aria-hidden="true">
+              <div class="lt-light"></div>
+              <div class="lt-stack">
+                <div class="lt-sheet s-ia" data-l="1"><img src="img/ecole/affiches/rb-ia.webp" alt=""><span class="lt-tape">IA</span></div>
+                <div class="lt-sheet s-reel" data-l="2"><img src="img/ecole/affiches/rb-reel.webp" alt=""><span class="lt-tape">réel</span></div>
+                <div class="lt-sheet s-moi" data-l="3">
+                  <svg class="lt-guides" viewBox="0 0 100 141.4" preserveAspectRatio="none"><path d="M50 4v133.4M8 0v141.4M92 0v141.4M8 96.4h84M8 103.3h84"/></svg>
+                  <p class="lt-txt">9 concurrents sur 10 nous copient.<br>Le 10e est en train d’y réfléchir.</p>
+                  <span class="lt-tape">moi</span>
+                </div>
+              </div>
+            </div>
+            <div class="lt-notes">
+              <p class="lt-k">sur la table lumineuse</p>
+              <h3>Démontez l’affiche.</h3>
+              <p class="lt-sub">Affiche Red Bull, un discours argumentatif demandé en cours.</p>
+              <ol class="lt-steps">
+                <li data-s="0"><button type="button"><span>l’affiche finie</span><b>Telle qu’elle a été rendue.</b><em>Faites défiler&#8239;: elle va se séparer en trois calques.</em></button></li>
+                <li data-s="1"><button type="button"><span>calque 1 · ce que l’IA a généré</span><b>La scène.</b><em>La canette sous la pluie, le sol mouillé et la lumière&#8239;: une image générée en plusieurs variantes, dont je n’ai gardé qu’une. L’image d’origine montrait des canettes concurrentes grises, que j’ai fait effacer.</em></button></li>
+                <li data-s="2"><button type="button"><span>calque 2 · ce qui est réel</span><b>La canette et le logo.</b><em>Les vraies images de la marque, détourées et posées sur la scène. Rien n’est réinventé sur le produit.</em></button></li>
+                <li data-s="3"><button type="button"><span>calque 3 · ce que j’ai décidé</span><b>L’accroche et la mise en page.</b><em>«&#8239;9 concurrents sur 10 nous copient. Le 10e est en train d’y réfléchir.&#8239;» Une police choisie en comparant une dizaine de candidates avec celle de la marque, et une composition centrée, très sobre, comme ses vraies publicités.</em></button></li>
+                <li data-s="4"><button type="button"><span>remis ensemble</span><b>Trois calques, une affiche.</b><em>L’IA fournit le décor. Le produit est réel, le message et la mise en page sont les miens.</em></button></li>
+              </ol>
+            </div>
+          </div>
+        </div>
       </div>
-      <table class="toolsai">
-        <thead><tr><th>Outil</th><th>À quoi il me sert</th><th>Où on le voit</th></tr></thead>
-        <tbody>
-          <tr><td>Adobe Firefly</td><td>Générer ou retoucher des éléments d’image, que je détoure et intègre ensuite dans mes compositions.</td><td>Le personnage, certaines illustrations des affiches rétro</td></tr>
-          <tr><td>Kling</td><td>Animer des images fixes en courts plans vidéo.</td><td>Les scènes du film Hors champ</td></tr>
-          <tr><td>Claude</td><td>Coder le site et le film, m’aider à structurer et à relire. Pour NEXT PLAY, le montage est fait avec lui, à partir de mon script et de ma voix.</td><td>Ce site, le film, les épisodes NEXT PLAY</td></tr>
-        </tbody>
-      </table>
-      <p class="todo" style="margin-top:14px">texte à relire ensemble avant publication</p>
-      <div class="rule">
-        <img src="img/nz/clouds.webp" alt="Mer de nuages au coucher du soleil, en Nouvelle-Zélande" loading="lazy">
-        <blockquote>Une image générée n’est qu’un brouillon. Le travail commence&nbsp;après.<small>ma règle</small></blockquote>
+
+      <div class="pad lt-after">
+        <div class="wrap">
+          <div class="lt-pins">
+            <figure class="bx-sheet lt-pin" style="--r:-1.4deg"><img class="tape" src="img/paper/tape0.webp" alt="" style="left:38%;top:-16px;transform:rotate(3deg)"><p class="lt-pin-k">ce que je décide</p><ul><li>L’idée, le scénario et la direction artistique</li><li>Les cadrages et le choix des images</li><li>Ce qui est gardé, corrigé ou jeté</li><li>Les textes et ce qui est montré</li></ul></figure>
+            <figure class="bx-sheet lt-pin" style="--r:.9deg"><img class="tape" src="img/paper/tape1.webp" alt="" style="left:30%;top:-14px;transform:rotate(-4deg)"><p class="lt-pin-k">ce que l’IA produit</p><ul><li>Des propositions d’images et des variantes</li><li>L’animation des décors</li><li>Du code, que je teste et fais corriger</li><li>Des pistes, jamais une version finale</li></ul></figure>
+            <figure class="bx-sheet lt-pin" style="--r:-.6deg"><img class="tape" src="img/paper/tape0.webp" alt="" style="left:44%;top:-16px;transform:rotate(-2deg)"><p class="lt-pin-k">ce que je ne lui confie pas</p><ul><li>Les visages de vraies personnes</li><li>Les chiffres et les faits, toujours vérifiés</li><li>La validation finale d’un support</li><li>Mes supports réels, qui restent tels quels</li></ul></figure>
+          </div>
+
+          <div class="lt-credits">
+            <p class="lt-credits-k">générique</p>
+            <dl>
+              <div><dt>idée, direction artistique et choix finaux</dt><dd><b>Axel Frise</b></dd></div>
+              <div><dt>génère ou retouche des éléments d’image, que je détoure et intègre ensuite dans mes compositions</dt><dd><b>Adobe Firefly</b><span>le personnage, certaines illustrations des affiches rétro</span></dd></div>
+              <div><dt>anime des images fixes en courts plans vidéo</dt><dd><b>Kling</b><span>les scènes du film Hors champ</span></dd></div>
+              <div><dt>code le site et le film, m’aide à structurer et à relire&#8239;; pour NEXT PLAY, le montage est fait avec lui, à partir de mon script et de ma voix</dt><dd><b>Claude</b><span>ce site, le film, les épisodes NEXT PLAY</span></dd></div>
+            </dl>
+          </div>
+
+          <div class="rule">
+            <img src="img/nz/clouds.webp" alt="Mer de nuages au coucher du soleil, en Nouvelle-Zélande" loading="lazy">
+            <blockquote>Une image générée n’est qu’un brouillon. Le travail commence&nbsp;après.<small>ma règle</small></blockquote>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
   <!-- CONTACT -->
   <section class="pad contact" id="contact">
@@ -3261,57 +3363,50 @@ addEventListener('DOMContentLoaded', () => {
 
 
 
+
 <script>
-(() => {
-  const root = document.getElementById('demonte'); if (!root) return;
-  const T = { ia: 'IA', reel: 'Réel', moi: 'Moi' };
-  const P = [
-    { id: 'rb', tab: 'Red Bull, discours argumentatif', img: 'img/ecole/affiches/red-bull.webp', alt: 'Affiche Red Bull : une canette Winter Edition sous la pluie, « 9 concurrents sur 10 nous copient. Le 10e est en train d’y réfléchir. »',
-      L: [
-        { w: 'ia', b: 'La scène', t: 'La canette sous la pluie, le sol mouillé et la lumière&#8239;: une image générée en plusieurs variantes, dont je n’ai gardé qu’une.', r: [0, 0, 100, 66] },
-        { w: 'ia', b: 'Une retouche', t: 'L’image d’origine montrait des canettes concurrentes grises. Je les ai fait effacer pour ne garder que la nôtre.', r: [8, 50, 84, 16] },
-        { w: 'reel', b: 'La canette et le logo', t: 'Les vraies images de la marque, détourées et posées sur la scène. Rien n’est réinventé sur le produit.', r: [36, 14, 28, 49] },
-        { w: 'reel', b: '', t: '', r: [36, 82, 28, 11], hide: true },
-        { w: 'moi', b: 'L’accroche', t: '«&#8239;9 concurrents sur 10 nous copient. Le 10e est en train d’y réfléchir.&#8239;» Un discours argumentatif, comme le demandait l’exercice.', r: [16, 68, 68, 12] },
-        { w: 'moi', b: 'La typographie et la mise en page', t: 'Une police choisie en comparant une dizaine de candidates avec celle de la marque, et une composition centrée, très sobre, comme ses vraies publicités.', r: null }
-      ] },
-    { id: 'jp', tab: 'Ville de Creil, discours injonctif', img: 'img/ecole/affiches/jeparticipe.webp', alt: 'Affiche jeparticipe.creil.fr : la même rue abîmée puis réparée, de part et d’autre d’un curseur, « Signalez-le. On s’en occupe. »',
-      L: [
-        { w: 'ia', b: 'La rue, avant et après', t: 'Je n’avais pas de vraies photos de chantier pour l’exercice. Les deux images sont générées en modifiant une seule et même photo, pour garder exactement le même cadrage.', r: [0, 0, 100, 80] },
-        { w: 'moi', b: 'Le tri des propositions', t: 'J’ai refusé le premier résultat, un nid-de-poule en forme de cratère, pas crédible. J’ai demandé une usure plus réaliste, étalée sur toute la chaussée.', r: [0, 40, 50, 40] },
-        { w: 'moi', b: 'L’idée du curseur', t: 'Montrer la réparation comme sur un comparateur avant/après du web&#8239;: on comprend le service en un regard.', r: [35, 69, 30, 13] },
-        { w: 'moi', b: 'Le message et la cible', t: 'Un discours injonctif pour les habitants qui ne signalent pas, parce qu’ils pensent que ça ne sert à rien. La mise en page finale est faite avec Claude, à partir de ces choix.', r: [8, 4, 84, 28] },
-        { w: 'reel', b: 'La vraie plateforme', t: 'Le QR code mène vraiment à jeparticipe.creil.fr, et le logo est celui de la Ville.', r: [76, 82, 22, 17] }
-      ] }
-  ];
-  const tabs = root.querySelector('.dm-tabs'), img = root.querySelector('.dm-fig img'), holes = root.querySelector('.dm-holes'), outl = root.querySelector('.dm-outlines'), list = root.querySelector('.dm-list');
-  const filters = [...root.querySelectorAll('.dm-filters button')];
-  let cur = 0, filt = null, sel = null;
-  P.forEach((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = p.tab; b.addEventListener('click', () => load(i)); tabs.appendChild(b); });
-  const col = { ia: 'var(--ia)', reel: 'var(--reel)', moi: 'var(--moi)' };
-  function paint() {
-    const L = P[cur].L;
-    const on = L.map((l, k) => l.r && ((sel !== null && (k === sel || (L[sel].w === 'reel' && l.w === 'reel' && l.hide))) || (sel === null && filt && l.w === filt)));
-    holes.innerHTML = L.map((l, k) => on[k] ? '<rect x="' + l.r[0] + '" y="' + l.r[1] + '" width="' + l.r[2] + '" height="' + l.r[3] + '" rx="1" fill="black"/>' : '').join('');
-    outl.innerHTML = L.map((l, k) => l.r ? '<rect class="' + (on[k] ? 'on' : '') + '" x="' + l.r[0] + '" y="' + l.r[1] + '" width="' + l.r[2] + '" height="' + l.r[3] + '" rx="1" style="stroke:' + col[l.w] + '"/>' : '').join('');
-    root.classList.toggle('focus', on.some(Boolean));
-    root.classList.toggle('filt', !!filt && sel === null);
-    list.querySelectorAll('li').forEach((li) => { const k = +li.dataset.k; li.classList.toggle('match', P[cur].L[k].w === filt); li.querySelector('button').setAttribute('aria-pressed', String(k === sel)); });
-    filters.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === filt)));
+addEventListener('DOMContentLoaded', () => {
+  const run = document.getElementById('demonte'); if (!run) return;
+  const stack = run.querySelector('.lt-stack'), sheets = [...run.querySelectorAll('.lt-sheet')];
+  const steps = [...run.querySelectorAll('.lt-steps li')];
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  // découpage du scroll : affiche finie, séparation, trois calques, remise en place
+  const B = [0, .12, .32, .5, .68, .86, 1];
+  const stepOf = p => p < B[2] ? (p < B[1] + .1 ? 0 : 1) : p < B[3] ? 1 : p < B[4] ? 2 : p < B[5] ? 3 : 4;
+  const at = s => [.04, .4, .58, .76, .95][s];
+  let cur = -1;
+  function setStep(s) {
+    if (s === cur) return; cur = s;
+    steps.forEach((li, j) => li.classList.toggle('on', j === s));
+    sheets.forEach(sh => sh.classList.toggle('on', +sh.dataset.l === s));
+    stack.classList.toggle('dim', s >= 1 && s <= 3);
   }
-  function load(i) {
-    cur = i; filt = null; sel = null; const p = P[i];
-    tabs.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
-    img.src = p.img; img.alt = p.alt;
-    list.innerHTML = p.L.map((l, k) => l.hide ? '' : '<li class="' + l.w + '" data-k="' + k + '"><button type="button" aria-pressed="false"><span class="dmt">' + T[l.w] + '</span><b>' + l.b + '</b><span class="t">' + l.t + '</span></button></li>').join('');
-    paint();
+  function frame() {
+    ticking = false;
+    if (RM) { run.style.setProperty('--t', 1); run.style.setProperty('--e', 1); return; }
+    const r = run.getBoundingClientRect(), len = run.offsetHeight - innerHeight;
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = clamp(-r.top / len);
+    const open = p < B[5] ? ease(clamp((p - B[1]) / (B[2] - B[1] - .04))) : 1 - ease(clamp((p - B[5]) / (1 - B[5] - .04)));
+    run.style.setProperty('--t', open.toFixed(3));
+    run.style.setProperty('--e', open.toFixed(3));
+    const s = stepOf(p); setStep(s);
+    sheets.forEach(sh => sh.style.setProperty('--a', (+sh.dataset.l === s ? 1 : 0)));
   }
-  filters.forEach((b) => b.addEventListener('click', () => { filt = filt === b.dataset.f ? null : b.dataset.f; sel = null; paint(); }));
-  list.addEventListener('click', (e) => { const li = e.target.closest('li'); if (!li) return; const k = +li.dataset.k; sel = sel === k ? null : k; paint(); });
-  list.addEventListener('mouseover', (e) => { const li = e.target.closest('li'); if (!li || matchMedia('(hover: none)').matches) return; if (sel === null) { sel = +li.dataset.k; paint(); sel = null; } });
-  list.addEventListener('mouseleave', () => paint());
-  load(0);
-})();
+  let ticking = false;
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
+  steps.forEach((li, s) => li.querySelector('button').addEventListener('click', () => {
+    if (RM) { setStep(s); return; }
+    const top = run.getBoundingClientRect().top + scrollY, len = run.offsetHeight - innerHeight;
+    scrollTo({ top: top + at(s) * len, behavior: 'smooth' });
+  }));
+  if (RM) { setStep(0); steps.forEach(li => li.classList.add('on')); }
+  else setStep(0);
+  req();
+});
 </script>
 </body>
 </html>
